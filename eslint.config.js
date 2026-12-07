@@ -91,6 +91,10 @@ export default tseslint.config(
     rules: {
       "jsdoc/require-param": ["error", { checkDestructured: false }],
       "jsdoc/check-param-names": ["error", { checkDestructured: false }],
+      // A component's JSX is markup, not logic: one element per line inflates line counts and each conditional
+      // render counts as a branch. Components get 90 lines and complexity 12; plain .ts logic keeps 50 and 10.
+      "max-lines-per-function": ["error", { max: 90, skipBlankLines: true, skipComments: true }],
+      complexity: ["error", 12],
     },
   },
   {

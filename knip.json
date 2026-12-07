@@ -12,14 +12,7 @@
     },
     "frontend": {
       "entry": ["src/main.tsx"],
-      "ignoreDependencies": [
-        "@radix-ui/react-tooltip",
-        "@xyflow/react",
-        "pdfjs-dist",
-        "wouter",
-        "zod",
-        "zustand"
-      ]
+      "ignoreDependencies": []
     }
   }
 }

@@ -1,0 +1,1972 @@
+{
+  "generatedAt": "2026-12-07T21:16:00.419Z",
+  "source": "https://roleready-web.vercel.app (live analyser)",
+  "analysis": {
+    "username": "prasadbhalerao1",
+    "roleId": "backend-developer",
+    "analyzedAt": "2026-12-07T21:15:53.224Z",
+    "repos": [
+      {
+        "name": "portfolio",
+        "url": "https://github.com/prasadbhalerao1/portfolio",
+        "pushedAt": "2026-11-30T14:37:37Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "TypeScript",
+            "bytes": 90836
+          },
+          {
+            "name": "JavaScript",
+            "bytes": 6778
+          },
+          {
+            "name": "HTML",
+            "bytes": 6361
+          },
+          {
+            "name": "CSS",
+            "bytes": 3088
+          }
+        ],
+        "totalCommits": 53,
+        "distinctCommitDays": 11,
+        "pullRequests": 0,
+        "evidenceCount": 6
+      },
+      {
+        "name": "mile-404",
+        "url": "https://github.com/prasadbhalerao1/mile-404",
+        "pushedAt": "2026-11-30T12:46:11Z",
+        "description": "Visit Hollow Mile. You'll never want to leave. A haunted 1958 tourism site for the haX.baby 404 Hackathon.",
+        "languages": [
+          {
+            "name": "TypeScript",
+            "bytes": 618372
+          },
+          {
+            "name": "CSS",
+            "bytes": 87444
+          },
+          {
+            "name": "JavaScript",
+            "bytes": 47707
+          },
+          {
+            "name": "Python",
+            "bytes": 28524
+          },
+          {
+            "name": "HTML",
+            "bytes": 21058
+          },
+          {
+            "name": "Shell",
+            "bytes": 15784
+          }
+        ],
+        "totalCommits": 82,
+        "distinctCommitDays": 2,
+        "pullRequests": 0,
+        "evidenceCount": 15
+      },
+      {
+        "name": "NiftyFix",
+        "url": "https://github.com/prasadbhalerao1/NiftyFix",
+        "pushedAt": "2026-11-26T12:56:05Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "TypeScript",
+            "bytes": 1971245
+          },
+          {
+            "name": "Astro",
+            "bytes": 105811
+          },
+          {
+            "name": "CSS",
+            "bytes": 19616
+          },
+          {
+            "name": "JavaScript",
+            "bytes": 5489
+          },
+          {
+            "name": "HTML",
+            "bytes": 570
+          }
+        ],
+        "totalCommits": 165,
+        "distinctCommitDays": 5,
+        "pullRequests": 0,
+        "evidenceCount": 13
+      },
+      {
+        "name": "gotham-ai",
+        "url": "https://github.com/prasadbhalerao1/gotham-ai",
+        "pushedAt": "2026-11-11T16:13:09Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "JavaScript",
+            "bytes": 298917
+          },
+          {
+            "name": "CSS",
+            "bytes": 5531
+          },
+          {
+            "name": "HTML",
+            "bytes": 1359
+          }
+        ],
+        "totalCommits": 85,
+        "distinctCommitDays": 5,
+        "pullRequests": 1,
+        "evidenceCount": 17
+      },
+      {
+        "name": "treasureHunt",
+        "url": "https://github.com/prasadbhalerao1/treasureHunt",
+        "pushedAt": "2026-10-10T18:26:10Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "JavaScript",
+            "bytes": 111437
+          },
+          {
+            "name": "HTML",
+            "bytes": 5144
+          },
+          {
+            "name": "CSS",
+            "bytes": 930
+          }
+        ],
+        "totalCommits": 66,
+        "distinctCommitDays": 9,
+        "pullRequests": 1,
+        "evidenceCount": 23
+      },
+      {
+        "name": "waypoint2",
+        "url": "https://github.com/prasadbhalerao1/waypoint2",
+        "pushedAt": "2026-07-19T19:29:48Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "TypeScript",
+            "bytes": 236713
+          },
+          {
+            "name": "JavaScript",
+            "bytes": 184949
+          },
+          {
+            "name": "CSS",
+            "bytes": 2711
+          },
+          {
+            "name": "Dockerfile",
+            "bytes": 850
+          },
+          {
+            "name": "HTML",
+            "bytes": 383
+          }
+        ],
+        "totalCommits": 37,
+        "distinctCommitDays": 7,
+        "pullRequests": 1,
+        "evidenceCount": 24
+      },
+      {
+        "name": "e-commerse-Nexus",
+        "url": "https://github.com/prasadbhalerao1/e-commerse-Nexus",
+        "pushedAt": "2026-07-05T17:03:07Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "JavaScript",
+            "bytes": 292182
+          },
+          {
+            "name": "CSS",
+            "bytes": 3776
+          },
+          {
+            "name": "HTML",
+            "bytes": 3125
+          }
+        ],
+        "totalCommits": 46,
+        "distinctCommitDays": 4,
+        "pullRequests": 0,
+        "evidenceCount": 22
+      },
+      {
+        "name": "Fullstack_Social_Media_Webapp",
+        "url": "https://github.com/prasadbhalerao1/Fullstack_Social_Media_Webapp",
+        "pushedAt": "2026-06-26T22:15:24Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "JavaScript",
+            "bytes": 350307
+          },
+          {
+            "name": "CSS",
+            "bytes": 11674
+          },
+          {
+            "name": "HTML",
+            "bytes": 359
+          }
+        ],
+        "totalCommits": 93,
+        "distinctCommitDays": 4,
+        "pullRequests": 0,
+        "evidenceCount": 27
+      }
+    ],
+    "evidence": [
+      {
+        "id": "dep-node-ts:portfolio:package.json",
+        "skillId": "javascript-typescript",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-node-ts",
+        "repo": "portfolio",
+        "path": "package.json",
+        "detail": "typescript listed in package.json",
+        "caveat": "Language bytes are a stronger signal."
+      },
+      {
+        "id": "git-history:portfolio:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "portfolio",
+        "path": ".gitignore",
+        "detail": "Commit history on several days: .gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "lang-js-ts:portfolio:eslint.config.js",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "portfolio",
+        "path": "eslint.config.js",
+        "detail": "JavaScript or TypeScript code in the repository: eslint.config.js",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "readme-mention:portfolio:http",
+        "skillId": "http",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "portfolio",
+        "path": "README.md",
+        "detail": "README mentions \"https\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:portfolio:javascript-typescript",
+        "skillId": "javascript-typescript",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "portfolio",
+        "path": "README.md",
+        "detail": "README mentions \"typescript\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:portfolio:cli-linux",
+        "skillId": "cli-linux",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "portfolio",
+        "path": "README.md",
+        "detail": "README mentions \"bash\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "ci-workflow:mile-404:.github/workflows/deploy.yml",
+        "skillId": "ci-cd",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "ci-workflow",
+        "repo": "mile-404",
+        "path": ".github/workflows/deploy.yml",
+        "line": 27,
+        "detail": "CI workflow found: `npm test` in .github/workflows/deploy.yml",
+        "caveat": "Workflow file is configuration evidence; verify recent successful runs separately."
+      },
+      {
+        "id": "dep-node-ts:mile-404:package.json",
+        "skillId": "javascript-typescript",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-node-ts",
+        "repo": "mile-404",
+        "path": "package.json",
+        "detail": "typescript listed in package.json",
+        "caveat": "Language bytes are a stronger signal."
+      },
+      {
+        "id": "dep-test:mile-404:package.json",
+        "skillId": "testing",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-test",
+        "repo": "mile-404",
+        "path": "package.json",
+        "detail": "vitest listed in package.json",
+        "caveat": "A test framework without test files proves nothing."
+      },
+      {
+        "id": "git-history:mile-404:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "mile-404",
+        "path": ".gitignore",
+        "detail": "Commit history on several days: .gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "lang-js-ts:mile-404:.agents/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "mile-404",
+        "path": ".agents/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx",
+        "detail": "JavaScript or TypeScript code in the repository: .agents/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "lang-python:mile-404:scripts/seo-heads.py",
+        "skillId": "python",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-python",
+        "repo": "mile-404",
+        "path": "scripts/seo-heads.py",
+        "detail": "Python code in the repository: scripts/seo-heads.py",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "schema-migrations:mile-404:migrations/0001_register.sql",
+        "skillId": "database-modelling",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "schema-migrations",
+        "repo": "mile-404",
+        "path": "migrations/0001_register.sql",
+        "line": 3,
+        "detail": "Database schema or migration files found: `CREATE TABLE` in migrations/0001_register.sql",
+        "caveat": "Inspect schema quality, constraints and migrations; filenames alone are weak."
+      },
+      {
+        "id": "sql-queries:mile-404:migrations/0001_register.sql",
+        "skillId": "sql",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "sql-queries",
+        "repo": "mile-404",
+        "path": "migrations/0001_register.sql",
+        "line": 3,
+        "detail": "SQL queries or ORM operations found: `CREATE TABLE` in migrations/0001_register.sql",
+        "caveat": "ORM calls indicate data access patterns, not deep SQL proficiency."
+      },
+      {
+        "id": "test-suite:mile-404:src/audio/assets.test.ts",
+        "skillId": "testing",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "test-suite",
+        "repo": "mile-404",
+        "path": "src/audio/assets.test.ts",
+        "line": 21,
+        "detail": "Automated test files found: `describe(` in src/audio/assets.test.ts",
+        "caveat": "Test files are not proof that tests pass; inspect assertions and execution results."
+      },
+      {
+        "id": "readme-mention:mile-404:http",
+        "skillId": "http",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "mile-404",
+        "path": "README.md",
+        "detail": "README mentions \"https\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:mile-404:javascript-typescript",
+        "skillId": "javascript-typescript",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "mile-404",
+        "path": "README.md",
+        "detail": "README mentions \"javascript\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:mile-404:testing",
+        "skillId": "testing",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "mile-404",
+        "path": "README.md",
+        "detail": "README mentions \"unit tests\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:mile-404:cli-linux",
+        "skillId": "cli-linux",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "mile-404",
+        "path": "README.md",
+        "detail": "README mentions \"bash\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:mile-404:system-design",
+        "skillId": "system-design",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "mile-404",
+        "path": "README.md",
+        "detail": "README mentions \"architecture\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:mile-404:nodejs",
+        "skillId": "nodejs",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "mile-404",
+        "path": "README.md",
+        "detail": "README mentions \"node\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "ci-workflow:NiftyFix:.github/workflows/ci.yml",
+        "skillId": "ci-cd",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "ci-workflow",
+        "repo": "NiftyFix",
+        "path": ".github/workflows/ci.yml",
+        "line": 29,
+        "detail": "CI workflow found: `npm test` in .github/workflows/ci.yml",
+        "caveat": "Workflow file is configuration evidence; verify recent successful runs separately."
+      },
+      {
+        "id": "dep-node-ts:NiftyFix:package.json",
+        "skillId": "javascript-typescript",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-node-ts",
+        "repo": "NiftyFix",
+        "path": "package.json",
+        "detail": "typescript listed in package.json",
+        "caveat": "Language bytes are a stronger signal."
+      },
+      {
+        "id": "dep-test:NiftyFix:tools/package.json",
+        "skillId": "testing",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-test",
+        "repo": "NiftyFix",
+        "path": "tools/package.json",
+        "detail": "vitest listed in tools/package.json",
+        "caveat": "A test framework without test files proves nothing."
+      },
+      {
+        "id": "dep-validation:NiftyFix:tools/package.json",
+        "skillId": "api-validation",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-validation",
+        "repo": "NiftyFix",
+        "path": "tools/package.json",
+        "detail": "valibot listed in tools/package.json",
+        "caveat": "Check that every request body is actually validated."
+      },
+      {
+        "id": "git-history:NiftyFix:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "NiftyFix",
+        "path": ".gitignore",
+        "detail": "Commit history on several days: .gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "lang-js-ts:NiftyFix:apps/site/astro.config.ts",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "NiftyFix",
+        "path": "apps/site/astro.config.ts",
+        "detail": "JavaScript or TypeScript code in the repository: apps/site/astro.config.ts",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "test-suite:NiftyFix:apps/www-redirect/src/index.test.ts",
+        "skillId": "testing",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "test-suite",
+        "repo": "NiftyFix",
+        "path": "apps/www-redirect/src/index.test.ts",
+        "line": 4,
+        "detail": "Automated test files found: `describe(` in apps/www-redirect/src/index.test.ts",
+        "caveat": "Test files are not proof that tests pass; inspect assertions and execution results."
+      },
+      {
+        "id": "readme-mention:NiftyFix:nodejs",
+        "skillId": "nodejs",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "NiftyFix",
+        "path": "README.md",
+        "detail": "README mentions \"node\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:NiftyFix:http",
+        "skillId": "http",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "NiftyFix",
+        "path": "README.md",
+        "detail": "README mentions \"http\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:NiftyFix:testing",
+        "skillId": "testing",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "NiftyFix",
+        "path": "README.md",
+        "detail": "README mentions \"unit tests\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:NiftyFix:javascript-typescript",
+        "skillId": "javascript-typescript",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "NiftyFix",
+        "path": "README.md",
+        "detail": "README mentions \"typescript\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:NiftyFix:cli-linux",
+        "skillId": "cli-linux",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "NiftyFix",
+        "path": "README.md",
+        "detail": "README mentions \"shell\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:NiftyFix:system-design",
+        "skillId": "system-design",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "NiftyFix",
+        "path": "README.md",
+        "detail": "README mentions \"architecture\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "dep-express:gotham-ai:backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-express",
+        "repo": "gotham-ai",
+        "path": "backend/package.json",
+        "detail": "express listed in backend/package.json",
+        "caveat": "Listed only; look for routes and middleware."
+      },
+      {
+        "id": "dep-mongodb:gotham-ai:backend/package.json",
+        "skillId": "mongodb",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-mongodb",
+        "repo": "gotham-ai",
+        "path": "backend/package.json",
+        "detail": "mongoose listed in backend/package.json",
+        "caveat": "Listed only; look for schemas and queries."
+      },
+      {
+        "id": "dep-security:gotham-ai:backend/package.json",
+        "skillId": "security-basics",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-security",
+        "repo": "gotham-ai",
+        "path": "backend/package.json",
+        "detail": "helmet listed in backend/package.json",
+        "caveat": "Middleware must be configured, not just installed."
+      },
+      {
+        "id": "dep-validation:gotham-ai:backend/package.json",
+        "skillId": "api-validation",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-validation",
+        "repo": "gotham-ai",
+        "path": "backend/package.json",
+        "detail": "zod listed in backend/package.json",
+        "caveat": "Check that every request body is actually validated."
+      },
+      {
+        "id": "error-middleware:gotham-ai:backend/middleware/errorHandler.js",
+        "skillId": "error-handling",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "error-middleware",
+        "repo": "gotham-ai",
+        "path": "backend/middleware/errorHandler.js",
+        "line": 14,
+        "detail": "Central error handling found: `err, req, res, next` in backend/middleware/errorHandler.js",
+        "caveat": "Check that errors are logged and never leak stack traces."
+      },
+      {
+        "id": "express-middleware:gotham-ai:backend/middleware/errorHandler.js",
+        "skillId": "express",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-middleware",
+        "repo": "gotham-ai",
+        "path": "backend/middleware/errorHandler.js",
+        "line": 73,
+        "detail": "Express middleware pattern found: `next(` in backend/middleware/errorHandler.js",
+        "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
+      },
+      {
+        "id": "express-routes:gotham-ai:backend/routes/contactRoutes.js",
+        "skillId": "rest-api-design",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-routes",
+        "repo": "gotham-ai",
+        "path": "backend/routes/contactRoutes.js",
+        "line": 15,
+        "detail": "HTTP route handlers found: `router.post` in backend/routes/contactRoutes.js",
+        "caveat": "Routes need inspection for correct semantics, validation and authorization."
+      },
+      {
+        "id": "git-history:gotham-ai:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "gotham-ai",
+        "path": ".gitignore",
+        "detail": "Commit history on several days: .gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "lang-js-ts:gotham-ai:backend/config/database.js",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "gotham-ai",
+        "path": "backend/config/database.js",
+        "detail": "JavaScript or TypeScript code in the repository: backend/config/database.js",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "manifest-express:gotham-ai:backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "manifest-express",
+        "repo": "gotham-ai",
+        "path": "backend/package.json",
+        "detail": "express listed in backend/package.json",
+        "caveat": "Dependency proves declared usage only; inspect route/middleware call sites."
+      },
+      {
+        "id": "mongo-code:gotham-ai:backend/models/Contact.js",
+        "skillId": "mongodb",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "mongo-code",
+        "repo": "gotham-ai",
+        "path": "backend/models/Contact.js",
+        "line": 3,
+        "detail": "MongoDB schema or query code found: `mongoose.Schema` in backend/models/Contact.js",
+        "caveat": "Check indexes and validation."
+      },
+      {
+        "id": "node-entrypoint:gotham-ai:backend/middleware/errorHandler.js",
+        "skillId": "nodejs",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "node-entrypoint",
+        "repo": "gotham-ai",
+        "path": "backend/middleware/errorHandler.js",
+        "line": 64,
+        "detail": "Node application entrypoint found: `process.env` in backend/middleware/errorHandler.js",
+        "caveat": "Entrypoint presence is not a code-quality judgement."
+      },
+      {
+        "id": "security-middleware:gotham-ai:backend/routes/contactRoutes.js",
+        "skillId": "security-basics",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "security-middleware",
+        "repo": "gotham-ai",
+        "path": "backend/routes/contactRoutes.js",
+        "line": 9,
+        "detail": "Security middleware configured: `rateLimit(` in backend/routes/contactRoutes.js",
+        "caveat": "Configuration still needs review."
+      },
+      {
+        "id": "validation-code:gotham-ai:backend/middleware/validators.js",
+        "skillId": "api-validation",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "validation-code",
+        "repo": "gotham-ai",
+        "path": "backend/middleware/validators.js",
+        "line": 5,
+        "detail": "Request validation in code: `z.object(` in backend/middleware/validators.js",
+        "caveat": "Check every route, not just one."
+      },
+      {
+        "id": "readme-mention:gotham-ai:http",
+        "skillId": "http",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "gotham-ai",
+        "path": "README.md",
+        "detail": "README mentions \"https\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:gotham-ai:cli-linux",
+        "skillId": "cli-linux",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "gotham-ai",
+        "path": "README.md",
+        "detail": "README mentions \"bash\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:gotham-ai:express",
+        "skillId": "express",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "gotham-ai",
+        "path": "README.md",
+        "detail": "README mentions \"express\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "auth-code:treasureHunt:Backend/middleware/authMiddleware.js",
+        "skillId": "authentication",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "auth-code",
+        "repo": "treasureHunt",
+        "path": "Backend/middleware/authMiddleware.js",
+        "line": 14,
+        "detail": "Authentication implementation signals found: `jwt.verify` in Backend/middleware/authMiddleware.js",
+        "caveat": "Inspect password hashing, token expiry, session handling and authorization separately."
+      },
+      {
+        "id": "dep-auth:treasureHunt:Backend/package.json",
+        "skillId": "authentication",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-auth",
+        "repo": "treasureHunt",
+        "path": "Backend/package.json",
+        "detail": "jsonwebtoken listed in Backend/package.json",
+        "caveat": "Listed only; inspect hashing, expiry and authorisation."
+      },
+      {
+        "id": "dep-express:treasureHunt:Backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-express",
+        "repo": "treasureHunt",
+        "path": "Backend/package.json",
+        "detail": "express listed in Backend/package.json",
+        "caveat": "Listed only; look for routes and middleware."
+      },
+      {
+        "id": "dep-mongodb:treasureHunt:Backend/package.json",
+        "skillId": "mongodb",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-mongodb",
+        "repo": "treasureHunt",
+        "path": "Backend/package.json",
+        "detail": "mongoose listed in Backend/package.json",
+        "caveat": "Listed only; look for schemas and queries."
+      },
+      {
+        "id": "dep-security:treasureHunt:Backend/package.json",
+        "skillId": "security-basics",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-security",
+        "repo": "treasureHunt",
+        "path": "Backend/package.json",
+        "detail": "helmet listed in Backend/package.json",
+        "caveat": "Middleware must be configured, not just installed."
+      },
+      {
+        "id": "error-middleware:treasureHunt:Backend/middleware/errorMiddleware.js",
+        "skillId": "error-handling",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "error-middleware",
+        "repo": "treasureHunt",
+        "path": "Backend/middleware/errorMiddleware.js",
+        "line": 1,
+        "detail": "Central error handling found: `err, req, res, next` in Backend/middleware/errorMiddleware.js",
+        "caveat": "Check that errors are logged and never leak stack traces."
+      },
+      {
+        "id": "express-middleware:treasureHunt:Backend/middleware/authMiddleware.js",
+        "skillId": "express",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-middleware",
+        "repo": "treasureHunt",
+        "path": "Backend/middleware/authMiddleware.js",
+        "line": 31,
+        "detail": "Express middleware pattern found: `next(` in Backend/middleware/authMiddleware.js",
+        "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
+      },
+      {
+        "id": "express-routes:treasureHunt:Backend/routes/adminRoutes.js",
+        "skillId": "rest-api-design",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-routes",
+        "repo": "treasureHunt",
+        "path": "Backend/routes/adminRoutes.js",
+        "line": 19,
+        "detail": "HTTP route handlers found: `router.get` in Backend/routes/adminRoutes.js",
+        "caveat": "Routes need inspection for correct semantics, validation and authorization."
+      },
+      {
+        "id": "git-history:treasureHunt:Backend/.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "treasureHunt",
+        "path": "Backend/.gitignore",
+        "detail": "Commit history on several days: Backend/.gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "http-status-handling:treasureHunt:Backend/middleware/authMiddleware.js",
+        "skillId": "http",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "http-status-handling",
+        "repo": "treasureHunt",
+        "path": "Backend/middleware/authMiddleware.js",
+        "line": 34,
+        "detail": "Explicit HTTP status codes in handlers: `res.status(4` in Backend/middleware/authMiddleware.js",
+        "caveat": "Shows status codes are set deliberately; not caching or header handling."
+      },
+      {
+        "id": "lang-js-ts:treasureHunt:Backend/config/constants.js",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "treasureHunt",
+        "path": "Backend/config/constants.js",
+        "detail": "JavaScript or TypeScript code in the repository: Backend/config/constants.js",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "manifest-express:treasureHunt:Backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "manifest-express",
+        "repo": "treasureHunt",
+        "path": "Backend/package.json",
+        "detail": "express listed in Backend/package.json",
+        "caveat": "Dependency proves declared usage only; inspect route/middleware call sites."
+      },
+      {
+        "id": "mongo-code:treasureHunt:Backend/models/Location.js",
+        "skillId": "mongodb",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "mongo-code",
+        "repo": "treasureHunt",
+        "path": "Backend/models/Location.js",
+        "line": 3,
+        "detail": "MongoDB schema or query code found: `mongoose.Schema` in Backend/models/Location.js",
+        "caveat": "Check indexes and validation."
+      },
+      {
+        "id": "node-entrypoint:treasureHunt:Backend/middleware/authMiddleware.js",
+        "skillId": "nodejs",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "node-entrypoint",
+        "repo": "treasureHunt",
+        "path": "Backend/middleware/authMiddleware.js",
+        "line": 14,
+        "detail": "Node application entrypoint found: `process.env` in Backend/middleware/authMiddleware.js",
+        "caveat": "Entrypoint presence is not a code-quality judgement."
+      },
+      {
+        "id": "readme-mention:treasureHunt:mongodb",
+        "skillId": "mongodb",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"mongodb\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:nodejs",
+        "skillId": "nodejs",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"node.js\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:git",
+        "skillId": "git",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"git\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:cli-linux",
+        "skillId": "cli-linux",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"bash\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:http",
+        "skillId": "http",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"https\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:authentication",
+        "skillId": "authentication",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"jwt\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:system-design",
+        "skillId": "system-design",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"architecture\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:express",
+        "skillId": "express",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"express\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:treasureHunt:rest-api-design",
+        "skillId": "rest-api-design",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "treasureHunt",
+        "path": "README.md",
+        "detail": "README mentions \"rest api\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "auth-code:waypoint2:server/src/models/Booking.js",
+        "skillId": "authentication",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "auth-code",
+        "repo": "waypoint2",
+        "path": "server/src/models/Booking.js",
+        "line": 60,
+        "detail": "Authentication implementation signals found: `session` in server/src/models/Booking.js",
+        "caveat": "Inspect password hashing, token expiry, session handling and authorization separately."
+      },
+      {
+        "id": "dep-express:waypoint2:server/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-express",
+        "repo": "waypoint2",
+        "path": "server/package.json",
+        "detail": "express listed in server/package.json",
+        "caveat": "Listed only; look for routes and middleware."
+      },
+      {
+        "id": "dep-llm-sdk:waypoint2:server/package.json",
+        "skillId": "llm-api-integration",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-llm-sdk",
+        "repo": "waypoint2",
+        "path": "server/package.json",
+        "detail": "openai listed in server/package.json",
+        "caveat": "A listed SDK does not show how prompts, errors or outputs are handled."
+      },
+      {
+        "id": "dep-mongodb:waypoint2:server/package.json",
+        "skillId": "mongodb",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-mongodb",
+        "repo": "waypoint2",
+        "path": "server/package.json",
+        "detail": "mongoose listed in server/package.json",
+        "caveat": "Listed only; look for schemas and queries."
+      },
+      {
+        "id": "dep-node-ts:waypoint2:Frontend/package.json",
+        "skillId": "javascript-typescript",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-node-ts",
+        "repo": "waypoint2",
+        "path": "Frontend/package.json",
+        "detail": "typescript listed in Frontend/package.json",
+        "caveat": "Language bytes are a stronger signal."
+      },
+      {
+        "id": "dep-security:waypoint2:server/package.json",
+        "skillId": "security-basics",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-security",
+        "repo": "waypoint2",
+        "path": "server/package.json",
+        "detail": "helmet listed in server/package.json",
+        "caveat": "Middleware must be configured, not just installed."
+      },
+      {
+        "id": "dockerfile:waypoint2:server/Dockerfile",
+        "skillId": "docker",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "dockerfile",
+        "repo": "waypoint2",
+        "path": "server/Dockerfile",
+        "line": 3,
+        "detail": "Docker configuration found: `FROM ` in server/Dockerfile",
+        "caveat": "A Dockerfile is evidence of configuration, not proof of secure or reproducible images."
+      },
+      {
+        "id": "git-history:waypoint2:Frontend/.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "waypoint2",
+        "path": "Frontend/.gitignore",
+        "detail": "Commit history on several days: Frontend/.gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "http-status-handling:waypoint2:server/src/controllers/adminController.js",
+        "skillId": "http",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "http-status-handling",
+        "repo": "waypoint2",
+        "path": "server/src/controllers/adminController.js",
+        "line": 53,
+        "detail": "Explicit HTTP status codes in handlers: `res.status(4` in server/src/controllers/adminController.js",
+        "caveat": "Shows status codes are set deliberately; not caching or header handling."
+      },
+      {
+        "id": "lang-js-ts:waypoint2:Frontend/eslint.config.js",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "waypoint2",
+        "path": "Frontend/eslint.config.js",
+        "detail": "JavaScript or TypeScript code in the repository: Frontend/eslint.config.js",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "manifest-express:waypoint2:server/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "manifest-express",
+        "repo": "waypoint2",
+        "path": "server/package.json",
+        "detail": "express listed in server/package.json",
+        "caveat": "Dependency proves declared usage only; inspect route/middleware call sites."
+      },
+      {
+        "id": "mongo-code:waypoint2:server/src/controllers/adminController.js",
+        "skillId": "mongodb",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "mongo-code",
+        "repo": "waypoint2",
+        "path": "server/src/controllers/adminController.js",
+        "line": 82,
+        "detail": "MongoDB schema or query code found: `.aggregate(` in server/src/controllers/adminController.js",
+        "caveat": "Check indexes and validation."
+      },
+      {
+        "id": "node-entrypoint:waypoint2:server/src/controllers/adminController.js",
+        "skillId": "nodejs",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "node-entrypoint",
+        "repo": "waypoint2",
+        "path": "server/src/controllers/adminController.js",
+        "line": 27,
+        "detail": "Node application entrypoint found: `process.env` in server/src/controllers/adminController.js",
+        "caveat": "Entrypoint presence is not a code-quality judgement."
+      },
+      {
+        "id": "readme-mention:waypoint2:http",
+        "skillId": "http",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"https\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:javascript-typescript",
+        "skillId": "javascript-typescript",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"typescript\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:authentication",
+        "skillId": "authentication",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"authentication\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:nodejs",
+        "skillId": "nodejs",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"node.js\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:express",
+        "skillId": "express",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"express.js\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:mongodb",
+        "skillId": "mongodb",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"mongodb\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:security-basics",
+        "skillId": "security-basics",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"cors\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:rest-api-design",
+        "skillId": "rest-api-design",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"rest\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:error-handling",
+        "skillId": "error-handling",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"error handling\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:cli-linux",
+        "skillId": "cli-linux",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"bash\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:waypoint2:git",
+        "skillId": "git",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "waypoint2",
+        "path": "README.md",
+        "detail": "README mentions \"git\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "auth-code:e-commerse-Nexus:backend/src/common/middleware/auth.js",
+        "skillId": "authentication",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "auth-code",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/common/middleware/auth.js",
+        "line": 22,
+        "detail": "Authentication implementation signals found: `session` in backend/src/common/middleware/auth.js",
+        "caveat": "Inspect password hashing, token expiry, session handling and authorization separately."
+      },
+      {
+        "id": "dep-auth:e-commerse-Nexus:backend/package.json",
+        "skillId": "authentication",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-auth",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "bcryptjs listed in backend/package.json",
+        "caveat": "Listed only; inspect hashing, expiry and authorisation."
+      },
+      {
+        "id": "dep-express:e-commerse-Nexus:backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-express",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "express listed in backend/package.json",
+        "caveat": "Listed only; look for routes and middleware."
+      },
+      {
+        "id": "dep-mongodb:e-commerse-Nexus:backend/package.json",
+        "skillId": "mongodb",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-mongodb",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "mongoose listed in backend/package.json",
+        "caveat": "Listed only; look for schemas and queries."
+      },
+      {
+        "id": "dep-security:e-commerse-Nexus:backend/package.json",
+        "skillId": "security-basics",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-security",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "helmet listed in backend/package.json",
+        "caveat": "Middleware must be configured, not just installed."
+      },
+      {
+        "id": "dep-validation:e-commerse-Nexus:backend/package.json",
+        "skillId": "api-validation",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-validation",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "zod listed in backend/package.json",
+        "caveat": "Check that every request body is actually validated."
+      },
+      {
+        "id": "dep-websocket:e-commerse-Nexus:backend/package.json",
+        "skillId": "websockets",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-websocket",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "socket.io listed in backend/package.json",
+        "caveat": "Listed only; look for connection handling code."
+      },
+      {
+        "id": "express-middleware:e-commerse-Nexus:backend/src/app/app.js",
+        "skillId": "express",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-middleware",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/app/app.js",
+        "line": 25,
+        "detail": "Express middleware pattern found: `app.use(` in backend/src/app/app.js",
+        "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
+      },
+      {
+        "id": "git-history:e-commerse-Nexus:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "e-commerse-Nexus",
+        "path": ".gitignore",
+        "detail": "Commit history on several days: .gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "lang-js-ts:e-commerse-Nexus:backend/api/index.js",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/api/index.js",
+        "detail": "JavaScript or TypeScript code in the repository: backend/api/index.js",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "manifest-express:e-commerse-Nexus:backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "manifest-express",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "express listed in backend/package.json",
+        "caveat": "Dependency proves declared usage only; inspect route/middleware call sites."
+      },
+      {
+        "id": "mongo-code:e-commerse-Nexus:backend/src/app/landing.js",
+        "skillId": "mongodb",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "mongo-code",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/app/landing.js",
+        "line": 23,
+        "detail": "MongoDB schema or query code found: `mongoose.connect` in backend/src/app/landing.js",
+        "caveat": "Check indexes and validation."
+      },
+      {
+        "id": "node-entrypoint:e-commerse-Nexus:backend/src/app/app.js",
+        "skillId": "nodejs",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "node-entrypoint",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/app/app.js",
+        "line": 22,
+        "detail": "Node application entrypoint found: `express()` in backend/src/app/app.js",
+        "caveat": "Entrypoint presence is not a code-quality judgement."
+      },
+      {
+        "id": "security-middleware:e-commerse-Nexus:backend/src/app/app.js",
+        "skillId": "security-basics",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "security-middleware",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/app/app.js",
+        "line": 27,
+        "detail": "Security middleware configured: `helmet(` in backend/src/app/app.js",
+        "caveat": "Configuration still needs review."
+      },
+      {
+        "id": "websocket-code:e-commerse-Nexus:backend/src/app/server.js",
+        "skillId": "websockets",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "websocket-code",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/app/server.js",
+        "line": 19,
+        "detail": "WebSocket implementation found: `socket.io` in backend/src/app/server.js",
+        "caveat": "Inspect reconnect, auth and message lifecycle."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:express",
+        "skillId": "express",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"express\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:mongodb",
+        "skillId": "mongodb",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"mongodb\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:websockets",
+        "skillId": "websockets",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"socket.io\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:nodejs",
+        "skillId": "nodejs",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"node.js\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:api-validation",
+        "skillId": "api-validation",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"zod\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:authentication",
+        "skillId": "authentication",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"jwt\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:security-basics",
+        "skillId": "security-basics",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"cors\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "auth-code:Fullstack_Social_Media_Webapp:backend/middleware/auth.middleware.js",
+        "skillId": "authentication",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "auth-code",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/middleware/auth.middleware.js",
+        "line": 13,
+        "detail": "Authentication implementation signals found: `jwt.verify` in backend/middleware/auth.middleware.js",
+        "caveat": "Inspect password hashing, token expiry, session handling and authorization separately."
+      },
+      {
+        "id": "dep-auth:Fullstack_Social_Media_Webapp:backend/package.json",
+        "skillId": "authentication",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-auth",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/package.json",
+        "detail": "bcryptjs listed in backend/package.json",
+        "caveat": "Listed only; inspect hashing, expiry and authorisation."
+      },
+      {
+        "id": "dep-express:Fullstack_Social_Media_Webapp:backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-express",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/package.json",
+        "detail": "express listed in backend/package.json",
+        "caveat": "Listed only; look for routes and middleware."
+      },
+      {
+        "id": "dep-mongodb:Fullstack_Social_Media_Webapp:backend/package.json",
+        "skillId": "mongodb",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-mongodb",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/package.json",
+        "detail": "mongoose listed in backend/package.json",
+        "caveat": "Listed only; look for schemas and queries."
+      },
+      {
+        "id": "dep-security:Fullstack_Social_Media_Webapp:backend/package.json",
+        "skillId": "security-basics",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-security",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/package.json",
+        "detail": "cors listed in backend/package.json",
+        "caveat": "Middleware must be configured, not just installed."
+      },
+      {
+        "id": "dep-websocket:Fullstack_Social_Media_Webapp:backend/package.json",
+        "skillId": "websockets",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-websocket",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/package.json",
+        "detail": "socket.io listed in backend/package.json",
+        "caveat": "Listed only; look for connection handling code."
+      },
+      {
+        "id": "error-middleware:Fullstack_Social_Media_Webapp:backend/middleware/error.middleware.js",
+        "skillId": "error-handling",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "error-middleware",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/middleware/error.middleware.js",
+        "line": 7,
+        "detail": "Central error handling found: `err, req, res, next` in backend/middleware/error.middleware.js",
+        "caveat": "Check that errors are logged and never leak stack traces."
+      },
+      {
+        "id": "express-middleware:Fullstack_Social_Media_Webapp:backend/middleware/auth.middleware.js",
+        "skillId": "express",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-middleware",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/middleware/auth.middleware.js",
+        "line": 21,
+        "detail": "Express middleware pattern found: `next(` in backend/middleware/auth.middleware.js",
+        "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
+      },
+      {
+        "id": "express-routes:Fullstack_Social_Media_Webapp:backend/routes/message.routes.js",
+        "skillId": "rest-api-design",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-routes",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/routes/message.routes.js",
+        "line": 18,
+        "detail": "HTTP route handlers found: `router.get` in backend/routes/message.routes.js",
+        "caveat": "Routes need inspection for correct semantics, validation and authorization."
+      },
+      {
+        "id": "git-history:Fullstack_Social_Media_Webapp:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": ".gitignore",
+        "detail": "Commit history on several days: .gitignore",
+        "caveat": "Shows version control use; not branching or review practice."
+      },
+      {
+        "id": "http-status-handling:Fullstack_Social_Media_Webapp:backend/middleware/error.middleware.js",
+        "skillId": "http",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "http-status-handling",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/middleware/error.middleware.js",
+        "line": 3,
+        "detail": "Explicit HTTP status codes in handlers: `res.status(4` in backend/middleware/error.middleware.js",
+        "caveat": "Shows status codes are set deliberately; not caching or header handling."
+      },
+      {
+        "id": "lang-js-ts:Fullstack_Social_Media_Webapp:backend/config/cloudinary.js",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/config/cloudinary.js",
+        "detail": "JavaScript or TypeScript code in the repository: backend/config/cloudinary.js",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "manifest-express:Fullstack_Social_Media_Webapp:backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "manifest-express",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/package.json",
+        "detail": "express listed in backend/package.json",
+        "caveat": "Dependency proves declared usage only; inspect route/middleware call sites."
+      },
+      {
+        "id": "mongo-code:Fullstack_Social_Media_Webapp:backend/models/conversation.model.js",
+        "skillId": "mongodb",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "mongo-code",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/models/conversation.model.js",
+        "line": 3,
+        "detail": "MongoDB schema or query code found: `mongoose.Schema` in backend/models/conversation.model.js",
+        "caveat": "Check indexes and validation."
+      },
+      {
+        "id": "node-entrypoint:Fullstack_Social_Media_Webapp:backend/middleware/auth.middleware.js",
+        "skillId": "nodejs",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "node-entrypoint",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "backend/middleware/auth.middleware.js",
+        "line": 13,
+        "detail": "Node application entrypoint found: `process.env` in backend/middleware/auth.middleware.js",
+        "caveat": "Entrypoint presence is not a code-quality judgement."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:mongodb",
+        "skillId": "mongodb",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"mongodb\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:express",
+        "skillId": "express",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"express\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:nodejs",
+        "skillId": "nodejs",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"node.js\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:system-design",
+        "skillId": "system-design",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"architecture\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:rest-api-design",
+        "skillId": "rest-api-design",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"api design\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:websockets",
+        "skillId": "websockets",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"socket.io\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:authentication",
+        "skillId": "authentication",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"jwt\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:error-handling",
+        "skillId": "error-handling",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"error handling\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:http",
+        "skillId": "http",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"http\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:security-basics",
+        "skillId": "security-basics",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"cors\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:git",
+        "skillId": "git",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"git\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:Fullstack_Social_Media_Webapp:cli-linux",
+        "skillId": "cli-linux",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "README.md",
+        "detail": "README mentions \"terminal\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      }
+    ],
+    "partial": false,
+    "notes": []
+  },
+  "jd": {
+    "requirements": [
+      {
+        "skillId": "rest-api-design",
+        "emphasis": "mentioned",
+        "quote": "build and maintain rest apis in node.js (express or fastify) that reconcile settlement files.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "nodejs",
+        "emphasis": "must",
+        "quote": "strong javascript or typescript fundamentals and node.js.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "express",
+        "emphasis": "mentioned",
+        "quote": "build and maintain rest apis in node.js (express or fastify) that reconcile settlement files.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "postgresql",
+        "emphasis": "mentioned",
+        "quote": "- design postgresql schemas and write efficient sql queries and migrations.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "sql",
+        "emphasis": "mentioned",
+        "quote": "- design postgresql schemas and write efficient sql queries and migrations.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "redis",
+        "emphasis": "mentioned",
+        "quote": "- use redis for caching and rate limiting on partner-facing endpoints.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "testing",
+        "emphasis": "mentioned",
+        "quote": "- write unit and integration tests and keep our ci/cd pipeline green.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "ci-cd",
+        "emphasis": "mentioned",
+        "quote": "- write unit and integration tests and keep our ci/cd pipeline green.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "javascript-typescript",
+        "emphasis": "must",
+        "quote": "strong javascript or typescript fundamentals and node.js.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "docker",
+        "emphasis": "mentioned",
+        "quote": "docker and docker-compose for local environments.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "job-queues",
+        "emphasis": "mentioned",
+        "quote": "- exposure to message queues such as kafka or rabbitmq.",
+        "origin": "keyword"
+      },
+      {
+        "skillId": "git",
+        "emphasis": "mentioned",
+        "quote": "- git workflows and code review.",
+        "origin": "keyword"
+      }
+    ],
+    "unmapped": ["kafka", "kubernetes", "fastify"],
+    "mode": "ai"
+  }
+}

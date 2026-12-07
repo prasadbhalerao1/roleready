@@ -6,16 +6,14 @@
  */
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { App } from "./app/App.tsx";
 import "./styles/globals.css";
 
 const container = document.getElementById("root");
 if (container) {
   createRoot(container).render(
     <StrictMode>
-      <main className="mx-auto max-w-[1120px] px-4 py-16 sm:px-8">
-        <h1>Know where you stand.</h1>
-        <p className="mt-4 max-w-xl text-ink-muted">Your code says more than a questionnaire.</p>
-      </main>
+      <App />
     </StrictMode>,
   );
 }

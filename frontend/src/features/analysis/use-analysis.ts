@@ -1,0 +1,223 @@
+/**
+ * @file State machine for the Analyze page: load repos → pick → run (streamed stages) → save → dashboard.
+ * Owns: API calls for repos, analysis and JD extraction, cancellation, and writing the result to the profile store.
+ * Does not: render UI or read the resume file (read-resume.ts does).
+ * Why: one hook keeps the page component declarative and makes every state (including errors) explicit and testable.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { MAX_REPOS_PER_ANALYSIS } from "@roleready/shared/constants/limits";
+import type { JdResponse } from "@roleready/shared/schemas/ai";
+import type { AnalysisStage, ReposResponse } from "@roleready/shared/schemas/github";
+import { api, ApiError, errorMessage, type CallOptions } from "../../lib/api-client.ts";
+import { useProfileStore } from "../../store/profile-store.ts";
+import { useSettingsStore } from "../../store/settings-store.ts";
+import type { Byok } from "@roleready/shared/schemas/byok";
+
+/** Progress of one streamed stage. */
+export interface StageProgress {
+  stage: AnalysisStage;
+  done: number;
+  total: number;
+}
+
+/** Page state. */
+export type AnalysisState =
+  | { phase: "loading-repos" }
+  | { phase: "pick"; repos: ReposResponse }
+  | { phase: "running"; repos: ReposResponse; progress: StageProgress | null }
+  | {
+      phase: "error";
+      code: string;
+      message: string;
+      retryAfterSeconds?: number | undefined;
+      repos?: ReposResponse | undefined;
+    };
+
+/** Optional extra sources gathered on the page. */
+export interface ExtraSources {
+  resumeSkillIds: string[];
+  jdText: string;
+}
+
+/** Minimum JD length the API accepts; shorter text is ignored rather than rejected. */
+const JD_MIN = 40;
+
+/**
+ * Error state from any thrown value.
+ * @param error - Caught value.
+ * @param repos - Repos to keep showing, if any.
+ * @returns Error state.
+ */
+function toErrorState(error: unknown, repos?: ReposResponse): AnalysisState {
+  const api = error instanceof ApiError ? error : undefined;
+  return {
+    phase: "error",
+    code: api?.code ?? "UNKNOWN",
+    message: errorMessage(error),
+    retryAfterSeconds: api?.details.retryAfterSeconds,
+    repos,
+  };
+}
+
+/**
+ * Lists repos; state updates happen only in async callbacks.
+ * @param input - Request and callbacks.
+ * @param input.username - GitHub login.
+ * @param input.roleId - Role slug.
+ * @param input.signal - Abort signal.
+ * @param input.onState - Receives the next state.
+ * @param input.onSuggested - Receives the preselected repos.
+ */
+function fetchRepos(input: {
+  username: string;
+  roleId: string;
+  signal: AbortSignal;
+  onState: (s: AnalysisState) => void;
+  onSuggested: (names: string[]) => void;
+}) {
+  api
+    .repos({ username: input.username, roleId: input.roleId }, { signal: input.signal })
+    .then((repos) => {
+      input.onSuggested(repos.suggested.slice(0, MAX_REPOS_PER_ANALYSIS));
+      input.onState({ phase: "pick", repos });
+    })
+    .catch((error: unknown) => {
+      if (!input.signal.aborted) input.onState(toErrorState(error));
+    });
+}
+
+/**
+ * Starts JD extraction; failures resolve to undefined so the analysis still completes.
+ * @param roleId - Role slug.
+ * @param text - JD text.
+ * @param options - Signal and BYOK settings.
+ * @returns JD response or undefined.
+ */
+function extractJd(
+  roleId: string,
+  text: string,
+  options: CallOptions,
+): Promise<JdResponse | undefined> {
+  if (text.trim().length < JD_MIN) return Promise.resolve(undefined);
+  return api.jd({ roleId, text: text.trim() }, options).catch(() => undefined);
+}
+
+/** Everything one analysis run needs. */
+interface RunInput {
+  username: string;
+  roleId: string;
+  repoNames: string[];
+  repos: ReposResponse;
+  extra: ExtraSources;
+  byok: Byok | null;
+  signal: AbortSignal;
+  onState: (state: AnalysisState) => void;
+  onDone: () => void;
+}
+
+/**
+ * Runs the streamed analysis and JD extraction in parallel, then saves the profile.
+ * @param input - Run input.
+ * @returns Resolves when saved, cancelled or failed (failures become an error state, never a rejection).
+ */
+async function runAnalysis(input: RunInput): Promise<void> {
+  const { username, roleId, repos, signal, onState } = input;
+  onState({ phase: "running", repos, progress: null });
+  const jdPromise = extractJd(roleId, input.extra.jdText, {
+    signal,
+    byok: input.byok ?? undefined,
+  });
+  try {
+    const analysis = await api.analyze(
+      { username, roleId, repoNames: input.repoNames },
+      (e) => {
+        onState({
+          phase: "running",
+          repos,
+          progress: { stage: e.stage, done: e.done, total: e.total },
+        });
+      },
+      { signal },
+    );
+    const store = useProfileStore.getState();
+    store.start(roleId, username);
+    store.setAnalysis(analysis);
+    store.setSources({ resumeSkillIds: input.extra.resumeSkillIds, jd: await jdPromise });
+    input.onDone();
+  } catch (error) {
+    onState(signal.aborted ? { phase: "pick", repos } : toErrorState(error, repos));
+  }
+}
+
+/**
+ * Adds or removes a repo, never exceeding the per-analysis cap.
+ * @param current - Selected repo names.
+ * @param name - Repo to toggle.
+ * @returns New selection.
+ */
+export function toggleRepo(current: readonly string[], name: string): string[] {
+  if (current.includes(name)) return current.filter((n) => n !== name);
+  return current.length >= MAX_REPOS_PER_ANALYSIS ? [...current] : [...current, name];
+}
+
+/**
+ * Drives the analysis flow for a username and role (the page remounts the hook per username/role).
+ * @param username - GitHub login.
+ * @param roleId - Role slug.
+ * @param onDone - Called after the profile is saved.
+ * @returns State, selection and actions.
+ */
+export function useAnalysis(username: string, roleId: string, onDone: () => void) {
+  const [state, setState] = useState<AnalysisState>({ phase: "loading-repos" });
+  const [selected, setSelected] = useState<string[]>([]);
+  const abort = useRef<AbortController | null>(null);
+  const byok = useSettingsStore((s) => s.byok);
+
+  const load = useCallback(() => {
+    abort.current?.abort();
+    abort.current = new AbortController();
+    fetchRepos({
+      username,
+      roleId,
+      signal: abort.current.signal,
+      onState: setState,
+      onSuggested: setSelected,
+    });
+  }, [username, roleId]);
+
+  useEffect(() => {
+    load();
+    return () => abort.current?.abort();
+  }, [load]);
+
+  const retry = useCallback(() => {
+    setState({ phase: "loading-repos" });
+    load();
+  }, [load]);
+
+  const toggle = useCallback((name: string) => {
+    setSelected((current) => toggleRepo(current, name));
+  }, []);
+
+  const run = useCallback(
+    (repos: ReposResponse, extra: ExtraSources) => {
+      const controller = new AbortController();
+      abort.current = controller;
+      return runAnalysis({
+        username,
+        roleId,
+        repoNames: selected,
+        repos,
+        extra,
+        byok,
+        signal: controller.signal,
+        onState: setState,
+        onDone,
+      });
+    },
+    [byok, onDone, roleId, selected, username],
+  );
+
+  const cancel = useCallback(() => abort.current?.abort(), []);
+  return { state, selected, toggle, run, cancel, retry };
+}

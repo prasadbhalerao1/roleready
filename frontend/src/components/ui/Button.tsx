@@ -34,6 +34,28 @@ const SIZE: Record<"md" | "sm", string> = {
 };
 
 /**
+ * Class string for anything that should look like a button (also used by router links styled as buttons).
+ * @param variant - Visual variant.
+ * @param size - Size.
+ * @param className - Extra layout classes.
+ * @returns Class string.
+ */
+export function buttonClass(
+  variant: Variant = "primary",
+  size: "md" | "sm" = "md",
+  className?: string,
+): string {
+  return cx(
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] font-semibold no-underline select-none",
+    "transition-[transform,background-color,filter,box-shadow] duration-[120ms] ease-[cubic-bezier(.2,.8,.2,1)]",
+    "not-disabled:hover:-translate-y-px not-disabled:active:translate-y-0 not-disabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
+    SIZE[size],
+    VARIANT[variant],
+    className,
+  );
+}
+
+/**
  * Accessible button with variants and a loading state.
  * @param props - Button props.
  */
@@ -52,20 +74,13 @@ export function Button({
   return (
     <button
       type={type}
-      disabled={disabled ?? loading}
+      disabled={Boolean(disabled) || loading}
       aria-busy={loading || undefined}
-      className={cx(
-        "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-semibold select-none",
-        "transition-[transform,background-color,filter] duration-[120ms] ease-[cubic-bezier(.2,.8,.2,1)]",
-        "enabled:hover:-translate-y-px enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60",
-        SIZE[size],
-        VARIANT[variant],
-        className,
-      )}
+      className={buttonClass(variant, size, className)}
       {...rest}
     >
       {loading ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : null}
-      <span>{label}</span>
+      <span className="inline-flex items-center gap-2">{label}</span>
     </button>
   );
 }

@@ -1,0 +1,23 @@
+Backend Developer Intern - Payments Platform (Pune, hybrid)
+
+We are a small fintech team building the payment reconciliation service used by 40+ partner banks. As a backend intern you will ship real features from week two.
+
+What you will do
+- Build and maintain REST APIs in Node.js (Express or Fastify) that reconcile settlement files.
+- Design PostgreSQL schemas and write efficient SQL queries and migrations.
+- Use Redis for caching and rate limiting on partner-facing endpoints.
+- Write unit and integration tests and keep our CI/CD pipeline green.
+
+Must have
+- Strong JavaScript or TypeScript fundamentals and Node.js.
+- Experience building REST APIs.
+- Working knowledge of PostgreSQL and SQL.
+- Familiarity with Redis.
+
+Good to have
+- Docker and docker-compose for local environments.
+- Exposure to message queues such as Kafka or RabbitMQ.
+- Basic understanding of Kubernetes deployments.
+- Git workflows and code review.
+
+You will pair with a senior engineer, own one service end to end by month three, and present your work to the team.
