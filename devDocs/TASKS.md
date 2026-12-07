@@ -59,9 +59,9 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] `shared/domain/skills/{normalize,match-aliases,match-jd}.ts` per §5. Tests: `Java` vs `JavaScript`, `Go` vs `Google`/`go-getter`, `Node.js`/`nodejs`/`node`, `C++`, `CI/CD`, `Postgres`→postgresql, must/mentioned emphasis by sentence, unmapped terms, empty/whitespace/12k-char inputs.
 
 ### T-09 `feat(domain): add data-driven evidence rule engine`
-- [ ] `shared/domain/detectors/{engine,manifests,globs,content-match,languages,readme,activity}.ts` per IMPLEMENTATION §3.3 — generic interpreter of `evidence-rules.json`, no skill-specific branches; every finding carries `ruleId`, `path`, optional `line`, `caveat`.
-- [ ] Fixtures `tests/fixtures/snapshots/*.ts` (express+pg+jest API, React site, Python RAG, empty repo, repo with empty test files, **backend/+frontend/ monorepo with nested manifests**, express+mongoose+socket.io+kafkajs service).
-- [ ] Tests per detector incl. malformed package.json (invalid JSON → no crash, note), huge path lists, empty tests ignored.
+- [x] `shared/domain/detectors/{engine,manifests,globs,content-match,languages,readme,activity}.ts` per IMPLEMENTATION §3.3 — generic interpreter of `evidence-rules.json`, no skill-specific branches; every finding carries `ruleId`, `path`, optional `line`, `caveat`.
+- [x] Fixtures `tests/fixtures/snapshots/*.ts` (express+pg+jest API, React site, Python RAG, empty repo, repo with empty test files, **backend/+frontend/ monorepo with nested manifests**, express+mongoose+socket.io+kafkajs service).
+- [x] Tests per detector incl. malformed package.json (invalid JSON → no crash, note), huge path lists, empty tests ignored.
 
 ### T-10 `feat(domain): merge evidence and compute transparent priorities`
 - [ ] `shared/constants/weights.ts` (rationale comments), `shared/domain/evidence/merge.ts` (highest level per skill, keep citations, self/resume capped at claimed), `shared/domain/priority/compute.ts` + `reasons.ts`. Table-driven tests for every importance × emphasis × level combination (45 cases).

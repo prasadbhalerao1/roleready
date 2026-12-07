@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-09**
+- Current phase: next task **T-10**
 
 ## Log
 
@@ -33,3 +33,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-06 | 2026-12-08 00:34 | Knowledge base: 3 roles (role-specific why, 5 phases each), 58 skills (3 tasks, hours, detectability), 86 evidence rules, 31 resources (31/31 links verified), integrity suite. Seed corrections D-042, loader D-043.
 - T-07 | 2026-12-08 00:34 | 16 project briefs: 7 industry (6 milestones, 4-6 proof criteria, stretch goals), 9 practice (3 milestones, 2-3 proof criteria). Same commit as T-06: base seed projects fail the schema, so the import is only green with the briefs.
 - T-08 | 2026-12-08 00:38 | normalize + alias matcher with tech-aware boundaries + JD matcher (must/mentioned per sentence, verbatim quotes, unmapped list). 28 tests; shared/domain 100% covered. Coverage thresholds added (global 90, domain 100).
+- T-09 | 2026-12-08 00:44 | Generic rule engine (globs, manifests npm/pip/pyproject/maven/go, round-robin sampler, literal content match, requires chains, ladder mapping), README claims, activity facts; 7 realistic fixtures incl. monorepo + empty tests; 139 tests total, detectors 100% lines/branches.
