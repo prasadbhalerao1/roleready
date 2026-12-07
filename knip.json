@@ -15,7 +15,7 @@
     "shared": {},
     "backend": {
       "entry": ["src/vercel.ts", "scripts/*.mjs"],
-      "ignoreDependencies": ["@google/genai", "@neondatabase/serverless", "drizzle-orm", "zod"]
+      "ignoreDependencies": ["@neondatabase/serverless", "drizzle-orm"]
     },
     "frontend": {
       "entry": ["src/main.tsx"],

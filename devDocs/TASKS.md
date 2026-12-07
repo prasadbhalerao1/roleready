@@ -95,8 +95,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 3 — AI orchestration & observability
 
 ### T-16 `feat(ai): add guarded Gemini orchestrator with schema validation and fallbacks`
-- [ ] `backend/src/adapters/llm/{gemini-client,gemini-pool}.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model, keyIndex}> }`; key pool + model chain per AI_ORCHESTRATION step 4), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` copied verbatim from docs/PROMPTS.md, per AI_ORCHESTRATION.md.
-- [ ] Tests with fake client: every outcome listed in AI_ORCHESTRATION §Evaluation.
+- [x] `backend/src/adapters/llm/{gemini-client,gemini-pool}.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model, keyIndex}> }`; key pool + model chain per AI_ORCHESTRATION step 4), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` copied verbatim from docs/PROMPTS.md, per AI_ORCHESTRATION.md.
+- [x] Tests with fake client: every outcome listed in AI_ORCHESTRATION §Evaluation.
 
 ### T-17 `feat(observability): trace AI calls to Langfuse behind a tracer interface`
 - [ ] `backend/src/observability/{tracer,noop-tracer,langfuse-tracer}.ts`; install `@langfuse/tracing @langfuse/otel @opentelemetry/sdk-trace-node` (verify exact setup in installed types/README); lazy import; `forceFlush` before response; tests assert noop when keys absent and that no raw text goes into metadata.
