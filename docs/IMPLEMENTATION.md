@@ -68,6 +68,8 @@ projects: Record<ProjectId, ProjectProgress>, updatedAt }`.
 | docker | Docker & containers | infra | – |
 | deployment | Cloud deployment | infra | docker |
 | observability | Logging & observability | infra | deployment |
+| mongodb | MongoDB | data | programming-fundamentals |
+| websockets | Real-time with WebSockets | backend | http, nodejs |
 | system-design ✱ | System design fundamentals | design | rest-apis, postgresql, caching-redis |
 | react | React | frontend | javascript |
 | nextjs | Next.js | frontend | react, nodejs |
@@ -77,16 +79,16 @@ projects: Record<ProjectId, ProjectProgress>, updatedAt }`.
 | rag | Retrieval-augmented generation | ai | embeddings-vector-db |
 | ai-evaluation ✱ | LLM evaluation | ai | rag, testing |
 
-(30 rows incl. ai-evaluation; keep all.) Each skill: 2–3 aliases, 1–2 sentence original description,
+(32 skills; keep all.) Each skill: 2–3 aliases, 1–2 sentence original description,
 2–3 resources (official docs preferred: MDN, nodejs.org, postgresql.org/docs, redis.io/docs,
 docs.docker.com, docs.github.com/actions, react.dev, nextjs.org/docs, ai.google.dev, owasp.org).
 
 **Role requirements.**
 - backend (deepest): core = git, http, rest-apis, nodejs, express, sql, postgresql, testing, authentication;
-  important = typescript, orm, caching-redis, docker, api-security, ci-cd, message-queues, rate-limiting, deployment, system-design;
+  important = typescript, orm, mongodb, caching-redis, docker, api-security, ci-cd, message-queues, rate-limiting, websockets, deployment, system-design;
   optional = observability. Languages: JavaScript, TypeScript, Python, Java, Go.
 - fullstack: core = git, http, javascript, react, rest-apis, nodejs, sql, testing; important = typescript, nextjs,
-  postgresql, authentication, accessibility, deployment, ci-cd, orm; optional = docker, caching-redis. Languages: TypeScript, JavaScript.
+  postgresql, mongodb, authentication, accessibility, deployment, ci-cd, orm; optional = docker, caching-redis. Languages: TypeScript, JavaScript.
 - ai-engineer: core = git, python, http, rest-apis, llm-apis, embeddings-vector-db, rag, testing; important = ai-evaluation,
   docker, deployment, sql, api-security; optional = observability, caching-redis. Languages: Python, TypeScript.
 
@@ -102,11 +104,8 @@ context), skillIds, requirements[], milestones[6] (`{id, title, tasks[3], delive
 | event-registration | Event Registration & Capacity Manager | fullstack | react, nextjs, authentication, postgresql, accessibility, testing |
 | rag-assistant | Citation-Grounded RAG Assistant | ai-engineer | llm-apis, embeddings-vector-db, rag, ai-evaluation, python, testing |
 
-**Demo profile** (`shared/data/demo-profile.ts`): role backend, username `demo-student`, a realistic JD (original
-text, ~180 words, mentions Node.js, PostgreSQL, Redis "must have", Docker, "nice to have" Kafka → unmapped term),
-a **pre-computed `AnalysisResult` fixture** (3 repos: `campus-canteen-api` with express+pg+jest tests,
-`portfolio-site` React, `dsa-practice` Python) and the rate-limiter project in progress with 2 milestones done.
-The demo never calls GitHub.
+**Demo profile, sample resume and sample JD:** see docs/DEMO.md (real analyser snapshot of the author's public repos,
+labelled and dated; never calls GitHub at runtime).
 
 ---
 
@@ -125,7 +124,11 @@ The demo never calls GitHub.
   gomod: object(expression:"HEAD:go.mod"){ ... on Blob { text } }
   defaultBranchRef{ name target{ ... on Commit { oid history(first:100){ totalCount nodes{ committedDate author{ user{ login } } } } } } }
   pullRequests{ totalCount } }`.
-  Also try `readme.md` lowercase only if `README.md` is null (second tiny query, same batch pattern).
+  Also try `readme.md` lowercase only if `README.md` is null.
+- **Monorepo manifests:** after the trees arrive, collect nested manifest paths (`**/package.json`, `**/requirements.txt`,
+  `**/pyproject.toml`, `**/pom.xml`, `**/go.mod`; skip `node_modules`, `vendor`, `.venv`, `dist`, `build`, depth ≤ 3, max 4 per
+  repo) and fetch them in **one more aliased GraphQL query** (`object(expression:"HEAD:backend/package.json")`). Total for
+  10 monorepos stays ~13 requests. Each manifest is attributed by path, so citations read `repo / backend/package.json`.
 - `fetchTree(owner, name, oid)` — REST `GET /repos/{owner}/{name}/git/trees/{oid}?recursive=1`; keep `path`, `type`, `size`; respect `truncated`.
 - All calls: `AbortSignal.timeout(8000)`, 1 retry on 5xx/network with 300 ms jitter, **no retry on 4xx**.
   Map 404 → `AppError("GITHUB_USER_NOT_FOUND")`, 403/429 with rate headers → `GITHUB_RATE_LIMITED` (include reset time), others → `GITHUB_UNAVAILABLE`.
@@ -141,8 +144,8 @@ Rule IDs are stable and shown in the UI. Highest level per skill wins; all evide
 | Detector | Rule examples (ruleId → skill, level) |
 |---|---|
 | languages | `lang.<name>` → javascript/typescript/python … `used` if ≥ 5% of repo bytes |
-| npm-deps | parse package.json deps+devDeps: `express|fastify|hono|koa`→express `used`; `pg|postgres|@prisma/client|drizzle-orm|typeorm|sequelize`→postgresql/orm `used`; `redis|ioredis`→caching-redis `used`; `bullmq|bull|amqplib|kafkajs`→message-queues `used`; `jest|vitest|mocha|supertest|@playwright/test`→testing `used`; `jsonwebtoken|passport|bcrypt|next-auth|@auth/core`→authentication `used`; `express-rate-limit|rate-limiter-flexible`→rate-limiting `used`; `react`→react `used`; `next`→nextjs `used`; `zod|joi|helmet`→api-security `used`; `pino|winston|@opentelemetry/api`→observability `used` |
-| python-deps | requirements/pyproject: `fastapi|flask|django`→rest-apis `used`; `openai|google-genai|anthropic|langchain`→llm-apis `used`; `chromadb|faiss-cpu|pinecone|qdrant-client|pgvector`→embeddings-vector-db `used`; `pytest`→testing `used`; `psycopg|sqlalchemy`→postgresql/orm `used` |
+| npm-deps | parse package.json deps+devDeps: `express|fastify|hono|koa`→express `used`; `pg|postgres|@prisma/client|drizzle-orm|typeorm|sequelize`→postgresql/orm `used`; `redis|ioredis|@upstash/redis`→caching-redis `used`; `mongoose|mongodb`→mongodb `used`; `socket.io|ws|socket.io-client`→websockets `used`; `bullmq|bull|amqplib|kafkajs`→message-queues `used`; `jest|vitest|mocha|supertest|@playwright/test`→testing `used`; `jsonwebtoken|passport|bcrypt|next-auth|@auth/core`→authentication `used`; `express-rate-limit|rate-limiter-flexible|@upstash/ratelimit`→rate-limiting `used`; `react`→react `used`; `next`→nextjs `used`; `zod|joi|helmet`→api-security `used`; `pino|winston|@opentelemetry/api`→observability `used` |
+| python-deps | requirements/pyproject: `fastapi|flask|django`→rest-apis `used`; `openai|google-genai|anthropic|langchain`→llm-apis `used` (npm: `openai|@google/genai|@anthropic-ai/sdk|langchain` too); `chromadb|faiss-cpu|pinecone|qdrant-client|pgvector`→embeddings-vector-db `used`; `pytest`→testing `used`; `psycopg|sqlalchemy`→postgresql/orm `used` |
 | structure | paths: `routes/|controllers/|api/` + server dep → rest-apis `built`; `prisma/schema.prisma` containing provider postgresql, `migrations/`, `*.sql` → postgresql `built`; `Dockerfile`, `docker-compose.y*ml` → docker `built`; `.github/workflows/*.y*ml` → ci-cd `built`; `middleware/auth*`, `auth/` → authentication `built`; `queue|worker|jobs/` dirs + queue dep → message-queues `built`; `components/*.tsx|jsx` + react → react `built`; `app/**/page.tsx` → nextjs `built`; `*rag*|*retriev*|*embed*` + vector dep → rag `built` |
 | tests | test files `**/*.test.*`, `**/*.spec.*`, `tests/**`, `test_*.py` with **size ≥ 200 bytes** (empty files ignored) → testing `built`; if also CI workflow present → testing evidence detail notes "runs in CI" |
 | readme | README mentions of skill aliases (word-boundary match) → `claimed` with source github (weak); README length < 300 chars adds a "thin README" note, no level |

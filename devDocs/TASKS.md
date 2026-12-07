@@ -61,7 +61,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ### T-09 `feat(domain): add repository detectors with rule-cited evidence`
 - [ ] `shared/domain/detectors/{languages,npm-deps,python-deps,structure,tests,readme,activity,index}.ts` per §3.3; each rule has a stable `ruleId` and human `detail`.
-- [ ] Fixtures `tests/fixtures/snapshots/*.ts` (express+pg+jest API, React site, Python RAG, empty repo, repo with empty test files, monorepo-ish).
+- [ ] Fixtures `tests/fixtures/snapshots/*.ts` (express+pg+jest API, React site, Python RAG, empty repo, repo with empty test files, **backend/+frontend/ monorepo with nested manifests**, express+mongoose+socket.io+kafkajs service).
 - [ ] Tests per detector incl. malformed package.json (invalid JSON → no crash, note), huge path lists, empty tests ignored.
 
 ### T-10 `feat(domain): merge evidence and compute transparent priorities`
@@ -126,6 +126,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 5 — Features (the product)
 
 - [ ] Loading system per DESIGN.md §Loading & waiting: branded shell + critical CSS in `frontend/index.html`, `RouteProgress` (150 ms delay, stepped bar), `useDelayedFlag`, prefetch-on-hover for lazy routes, `StageProgress` component, `SlowRequestNotice` (Cancel / Continue with partial), optimistic save indicator. Tests: no full-page spinner exists (grep test), skeleton → content without layout shift, slow-request actions appear after 6 s (fake timers).
+
+- [ ] Demo assets per docs/DEMO.md: `samples/resume-sample.md` → `scripts/make-sample-resume.mjs` (pdf-lib, devDep) → `samples/resume-sample.pdf` (< 50 KB); `samples/jd-backend-intern.txt`; `scripts/snapshot-demo.mjs` runs the real analyser on `prasadbhalerao1` and writes `shared/data/demo-profile.ts` (6 repos, dated). Verify DEMO.md acceptance table against live analysis; fix detectors where it fails.
 
 ### T-22 `feat(onboarding): landing with role + GitHub entry and demo profile`
 - [ ] `frontend/src/pages/Landing.tsx` + `frontend/src/features/landing/*` (one component per section: Hero, HeroEvidenceDemo, SourcesSection, EvidenceLadder, RoadmapPreview, ProofDemo, HonestyStrip, FinalCta) exactly per DESIGN.md §Landing; micro-interactions per §Micro-interaction catalogue. Tests: axe, reduced-motion shows final states, demo pause control, slider keyboard. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.

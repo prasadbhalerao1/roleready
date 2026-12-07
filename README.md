@@ -21,6 +21,7 @@ and tells you the one project to build next. Then it checks that project against
 | [Architecture](docs/ARCHITECTURE.md) | System diagram, request flows, module boundaries |
 | [Implementation spec](docs/IMPLEMENTATION.md) | Domain model, data, detectors, formulas, API contracts, screens |
 | [Decisions](docs/DECISIONS.md) | Every significant choice with alternatives and reasoning |
+| [Demo plan](docs/DEMO.md) | Test account, sample resume and JD, 2-minute demo script |
 | [Prompts](docs/PROMPTS.md) | Versioned prompts, output schemas, grounding rules, evaluation set |
 | [AI orchestration](docs/AI_ORCHESTRATION.md) | Where AI is (and is not) used, pipeline, grounding, observability |
 | [Security](docs/SECURITY.md) | Data handling, threat model, controls, responsible AI |
