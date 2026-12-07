@@ -56,7 +56,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] Every industry project: 6 milestones with tasks + acceptance criteria, ≥ 4 `proofCriteria`, 2–3 stretch goals; practice projects ≥ 3 milestones, ≥ 2 proof criteria. Write like engineering tickets with concrete thresholds. Integrity tests extended.
 
 ### T-08 `feat(domain): add alias matcher for JD and resume text`
-- [ ] `shared/domain/skills/{normalize,match-aliases,match-jd}.ts` per §5. Tests: `Java` vs `JavaScript`, `Go` vs `Google`/`go-getter`, `Node.js`/`nodejs`/`node`, `C++`, `CI/CD`, `Postgres`→postgresql, must/mentioned emphasis by sentence, unmapped terms, empty/whitespace/12k-char inputs.
+- [x] `shared/domain/skills/{normalize,match-aliases,match-jd}.ts` per §5. Tests: `Java` vs `JavaScript`, `Go` vs `Google`/`go-getter`, `Node.js`/`nodejs`/`node`, `C++`, `CI/CD`, `Postgres`→postgresql, must/mentioned emphasis by sentence, unmapped terms, empty/whitespace/12k-char inputs.
 
 ### T-09 `feat(domain): add data-driven evidence rule engine`
 - [ ] `shared/domain/detectors/{engine,manifests,globs,content-match,languages,readme,activity}.ts` per IMPLEMENTATION §3.3 — generic interpreter of `evidence-rules.json`, no skill-specific branches; every finding carries `ruleId`, `path`, optional `line`, `caveat`.

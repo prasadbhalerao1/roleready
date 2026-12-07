@@ -27,6 +27,14 @@ export default defineConfig({
         "frontend/src/main.tsx",
       ],
       reporter: ["text-summary", "json-summary"],
+      // TESTING.md: the decision engine is fully covered; everything else stays above 90%.
+      thresholds: {
+        lines: 90,
+        branches: 90,
+        functions: 90,
+        statements: 90,
+        "shared/domain/**": { lines: 100, branches: 100, functions: 100, statements: 100 },
+      },
     },
   },
 });
