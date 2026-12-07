@@ -34,11 +34,11 @@ The GitHub repo is **private** during development; it is made public only at sub
 - Acceptance: workflow valid; `docker build -f backend/Dockerfile .` succeeds (Docker is installed).
 
 ### T-04 `chore: deploy backend and frontend as separate Vercel projects`
-- [ ] GitHub remote `origin` already exists (private repo `roleready`). Do NOT change its visibility. Push `main` only.
-- [ ] Backend: `cd backend && npx vercel link --yes --project roleready-web-api`; add env vars from `backend/.env.local` with `npx vercel env add <NAME> production` (value via stdin; never echo); `npx vercel --prod --yes`; verify `<api-url>/api/health`.
-- [ ] Frontend: put the real API URL into `frontend/vercel.json`; `cd frontend && npx vercel link --yes --project roleready-web`; `npx vercel --prod --yes`; verify `/` and `/api/health` through the frontend origin.
-- [ ] Add the frontend production origin to backend `ALLOWED_ORIGINS` and redeploy the backend.
-- [ ] Record both URLs in README and `devDocs/STATE.md`. If any step fails -> Fallback F1.
+- [x] GitHub remote `origin` already exists (private repo `roleready`). Do NOT change its visibility. Push `main` only.
+- [x] Backend: `cd backend && npx vercel link --yes --project roleready-web-api`; add env vars from `backend/.env.local` with `npx vercel env add <NAME> production` (value via stdin; never echo); `npx vercel --prod --yes`; verify `<api-url>/api/health`.
+- [x] Frontend: put the real API URL into `frontend/vercel.json`; `cd frontend && npx vercel link --yes --project roleready-web`; `npx vercel --prod --yes`; verify `/` and `/api/health` through the frontend origin.
+- [x] Add the frontend production origin to backend `ALLOWED_ORIGINS` and redeploy the backend.
+- [x] Record both URLs in README and `devDocs/STATE.md`. If any step fails -> Fallback F1.
 - **Gate 0:** frontend URL serves the shell and `<frontend>/api/health` returns JSON via the rewrite.
 
 ---

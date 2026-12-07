@@ -31,7 +31,9 @@
     "db:generate": "npm run db:generate -w backend",
     "db:migrate": "npm run db:migrate -w backend",
     "verify": "npm run lint && npm run typecheck && npm run knip && npm run coverage && npm run build && npm run size",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "deploy:api": "npm run build -w backend && cd backend && vercel deploy --prebuilt --prod --yes",
+    "deploy:web": "cd frontend && vercel build --prod --yes && vercel deploy --prebuilt --prod --yes"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

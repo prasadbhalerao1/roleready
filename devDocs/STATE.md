@@ -7,7 +7,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - Repo: github.com/prasadbhalerao1/roleready — **private** until submission (owner flips to public). Single branch `main`.
 - Frontend Vercel project: `roleready-web` → https://roleready-web.vercel.app (placeholder page deployed to reserve the domain;
   linked from a scratch folder — run `npx vercel link --yes --project roleready-web` inside `frontend/`).
-- Backend Vercel project: `roleready-web-api` (not created yet; `roleready-api` subdomain is taken). Function region `sin1`.
+- Backend Vercel project: `roleready-web-api` (created 2026-12-08, production env vars set from backend/.env.local; Langfuse keys empty → tracing off). Function region `sin1`.
 - Neon Postgres: project `roleready` (id `orange-block-97524923`), region `aws-ap-southeast-1`, database `roleready`, Postgres 18, free tier.
 - GitHub App "RoleReady Placement" (slug `roleready-placement`, zero permissions, webhook off, any account). Callbacks:
   `https://roleready-web.vercel.app/api/auth/github/callback`, `http://localhost:5173/api/auth/github/callback`.
@@ -19,8 +19,8 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 
 ## Status
 
-- Production URL: placeholder only
-- Current phase: next task **T-04**
+- Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
+- Current phase: next task **T-05**
 
 ## Log
 
@@ -28,3 +28,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-01 | 2026-12-08 00:05 | npm workspaces, Hono /api/health, esbuild bundles, Vite SPA; dev proxy verified. Vite 8 instead of 7 (D-040).
 - T-02 | 2026-12-08 00:06 | ESLint strictTypeChecked + jsdoc + a11y + size/complexity limits + layer boundaries, Prettier, knip, size-limit (entry 67.65 KB gz of 150 KB). hono/vercel deprecated -> @hono/vercel.
 - T-03 | 2026-12-08 00:20 | CI (verify + audit, e2e gated on specs), frontend vercel.json headers/rewrites, backend Build Output API (D-041), Dockerfile verified: image builds, runs as node, /api/health 200.
+- T-04 | 2026-12-08 00:21 | Gate 0 passed: https://roleready-web.vercel.app serves the shell with CSP/HSTS; /api/health via rewrite 200 (API direct 0.45 s). Node pinned 22.x via engines (project default 26.x is rejected by Vercel).

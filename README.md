@@ -4,7 +4,7 @@
 your target role needs and which of them your repositories actually prove — with the exact file as evidence —
 and tells you the one project to build next. Then it checks that project against real acceptance criteria.
 
-> Live application: _link added after first deployment_
+> Live application: **https://roleready-web.vercel.app** · API health: https://roleready-web.vercel.app/api/health
 
 | | |
 |---|---|
