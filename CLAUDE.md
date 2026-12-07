@@ -87,6 +87,24 @@ Dependency direction is one-way: `frontend → shared`, `backend → shared`. `s
 - Render all user/GitHub/AI text as plain text. Never `dangerouslySetInnerHTML`. README text is never rendered as HTML.
 - Never execute, eval or install anything from a student's repository. Read metadata and bounded text only.
 
+## 5A. Writing for the reader (reviewers skim docs, commits and comments first)
+
+Every file opens with this header (adapt wording, keep the four parts):
+```ts
+/**
+ * @file Proof Check evaluator — turns a repository snapshot into per-criterion results.
+ * Owns: criterion evaluation, ownership/fork guards, the 70% upgrade threshold.
+ * Does not: perform I/O, read the clock (receives `now`), or decide UI wording.
+ * Why: proof must be deterministic and explainable, so every result cites the rule and file it came from.
+ */
+```
+- Exported functions: JSDoc with one-sentence purpose, `@param`, `@returns`, and `@example` for non-trivial domain functions.
+- Inline comments explain **why** (a threshold, a security choice, a trade-off), never restate the code. Cite the decision: `// D-027: same-origin proxy keeps the session cookie first-party`.
+- Names say what things are (`buildRoadmap`, `isCommitSpreadSufficient`), no abbreviations, no generic `utils.ts` / `helpers.ts`.
+- Each workspace and each `features/<name>` folder has a short README (what it owns, entry points, how to test).
+- Commit bodies name the decision, the rejected alternative and the risk handled; mention test counts only from real runs.
+- Tone everywhere: factual and specific. No superlatives, no scores we did not measure, no text addressed to graders.
+
 ## 6. Commits (single branch `main`, push after every commit)
 
 - Conventional Commits: `feat(scope): …`, `fix`, `refactor`, `test`, `docs`, `chore`, `perf`, `ci`, `build`.
