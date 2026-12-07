@@ -24,6 +24,7 @@ walls of text, "AI sparkle" clichés, stock illustrations.
 | `--claim` | `#5A5F6B` | `#B3B8C2` | claimed (neutral grey — a claim is not evidence) |
 | `--danger` | `#A23B2A` | `#F09080` | errors, missing |
 | `--focus` | `#1F3A5F` | `#9DBCE6` | 2px ring + 2px offset |
+| `--phase-1..6` | `#1F5F8B` `#2E6A4E` `#8A5A00` `#A23B2A` `#3D5A80` `#6B5B2E` | `#8EC1E6` `#7DC4A0` `#E2B866` `#F09080` `#A9C1E0` `#D4C08A` | roadmap stage edges/badges (always with stage number) |
 
 The contrast test must pass for: ink, ink-muted, accent,
 evidence, signal, claim, danger on bg/surface/surface-2 (≥ 4.5:1) and accent-ink on accent (≥ 4.5:1); border-strong

@@ -14,8 +14,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 0 — Foundation & deploy skeleton
 
 ### T-01 `build: scaffold Vite + React + TS strict with Hono API skeleton`
-- [ ] Install runtime deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces hono @hono/node-server @google/genai`
-- [ ] Install dev deps: `vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/node tailwindcss @tailwindcss/vite vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli tsx esbuild`
+- [ ] Install runtime deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces hono @hono/node-server @google/genai @neondatabase/serverless drizzle-orm`
+- [ ] Install dev deps: `vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/node tailwindcss @tailwindcss/vite vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli tsx esbuild drizzle-kit`
 - [ ] `tsconfig.json` (references) + `tsconfig.app.json` (src, shared; `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax`, jsx react-jsx) + `tsconfig.server.json` (server, shared, api; `module`/`moduleResolution` `NodeNext`).
 - [ ] `vite.config.ts`: react + tailwind plugins, `server.proxy['/api'] → http://localhost:8787`, `build.target es2022`, manualChunks none (rely on route lazy()).
 - [ ] `index.html` (lang en, meta description, theme-color both schemes, title "RoleReady — Know where you stand").
@@ -51,7 +51,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] `shared/schemas/{common,github,ai,profile,proof,receipt}.ts` exactly per IMPLEMENTATION §1, §3.2, §6. Export inferred types. Username/repo/url regexes with tests (valid, invalid, boundary: 39 chars, leading hyphen, double hyphen, unicode, `../`).
 
 ### T-06 `feat(data): add skill taxonomy, role templates and curated resources`
-- [ ] `shared/data/skills.ts`, `roles.ts`, `resources.ts` per IMPLEMENTATION §2 (original descriptions, official-doc resources).
+- [ ] `shared/data/skills.ts`, `roles.ts` (incl. `phases`, IMPLEMENTATION §9), `resources.ts` per IMPLEMENTATION §2 (original descriptions, official-doc resources). Skills also get `tasks: string[3]` for the detail panel checklist.
 - [ ] `shared/data/data-integrity.test.ts`: zod-validate all data, IDs unique, every reference resolves, prerequisite graph acyclic, every role requirement has a `why`.
 
 ### T-07 `feat(data): add five industry-style project briefs with proof criteria`
@@ -70,7 +70,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] `shared/constants/weights.ts` (rationale comments), `shared/domain/evidence/merge.ts` (highest level per skill, keep citations, self/resume capped at claimed), `shared/domain/priority/compute.ts` + `reasons.ts`. Table-driven tests for every importance × emphasis × level combination (45 cases).
 
 ### T-11 `feat(domain): build prerequisite-ordered roadmap and project recommender`
-- [ ] `shared/domain/roadmap/{topo-sort,build-roadmap}.ts`, `shared/domain/recommend/recommend-project.ts`. Tests: prerequisites always before dependents (property-style over all roles), single `next`, locked logic, overrides, cycle detection throws, tie-breaks deterministic.
+- [ ] `shared/domain/roadmap/{topo-sort,build-roadmap,group-phases,schedule}.ts`, `shared/domain/recommend/recommend-project.ts`. Tests: prerequisites always before dependents (property-style over all roles), single `next`, locked logic, overrides, cycle detection throws, tie-breaks deterministic.
 
 ### T-12 `feat(domain): add Proof Check evaluator with ownership and activity guards`
 - [ ] `shared/domain/proof/{guards,criteria,evaluate}.ts` and `shared/domain/receipt/codec.ts` (base64url JSON in fragment, zod on decode, size cap 4 KB). Tests: owner mismatch, fork, 70% threshold boundary (69/70/71), partial states, commit spread 1/2/3 days across timezones (UTC), tampered/oversize receipt.
@@ -137,8 +137,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] **Evidence Map** (signature interaction, DESIGN.md §Signature): `src/features/evidence/EvidenceMap.tsx` (SVG, keyboard buttons, live region, table toggle) + tests (keyboard, axe, table equivalence).
 - [ ] `src/pages/Dashboard.tsx` + `src/features/{evidence,briefing}/*`: counts by level (no %), top gaps with reasons, recommended project card ("because…"), briefing panel (`/api/ai/briefing`, labelled mode, citations rendered as chips), repo cards with activity facts, reset + export.
 
-### T-25 `feat(roadmap): interactive prerequisite graph with list view and skill drawer`
-- [ ] `src/pages/Roadmap.tsx` (lazy) + `src/features/roadmap/*`: React Flow layered layout (compute layers from topo depth — no extra layout lib), keyboard-focusable nodes, legend, filters, list view default < 768 px, skill drawer with evidence citations and actions (I know this / Start learning → store → re-rank).
+### T-25 `feat(roadmap): mind-map canvas with timeline, list and detail panel`
+- [ ] Per IMPLEMENTATION §9: `src/pages/Roadmap.tsx` (lazy) + `src/features/roadmap/{MindMapView,TimelineView,ListView,DetailPanel,RoadmapToolbar,layout}.tsx`. Tree layout computed in `layout.ts` (pure, tested; no layout library). Tabs (Radix), zoom/fit/fullscreen controls, keyboard navigation, phase colour tokens + numbers, notes/tasks persisted, actions re-rank. Axe + keyboard tests for all three views.
 
 ### T-26 `feat(projects): project catalogue and workspace with milestones`
 - [ ] `src/pages/{Projects,ProjectWorkspace}.tsx` + `src/features/projects/*`: cards, recommended badge, brief, milestones (sequential unlock, persisted), acceptance criteria section separate from milestones, stretch goals.
@@ -149,6 +149,20 @@ The GitHub repo is **private** during development; it is made public only at sub
 ### T-28 `feat(receipt): shareable Proof Receipt`
 - [ ] `src/pages/Receipt.tsx` + "Share receipt" button (copies link; Web Share API when available). Read-only view, disclaimer, check date, invalid/tampered link → friendly error.
 - **Gate 5:** full demo path works on the deployed URL (demo profile and a real username).
+
+---
+
+## Phase 5B — Accounts & server persistence (only after Gate 5; guest mode must keep working)
+
+### T-36 `feat(db): add Postgres schema, migrations and repositories`
+- [ ] `server/db/{client,schema}.ts`, `drizzle.config.ts`, migration generated by drizzle-kit and applied to the Neon DB (`DATABASE_URL` from .env.local), repositories in `server/db/repositories/*` (every function takes `userId`). Tests run against a mocked repository interface (unit) and, if `DATABASE_URL_TEST` is set, against a Neon branch.
+
+### T-37 `feat(auth): add username/password accounts with scrypt and revocable sessions`
+- [ ] `server/lib/password.ts` (scrypt, timing-safe, dummy hash), `server/lib/session-token.ts`, `server/middleware/session.ts`, `server/routes/auth.ts`, `server/services/auth/*` per IMPLEMENTATION §8 and D-019/D-020. Tests: signup validation, duplicate username, login success/failure (same message), timing path for unknown user, rate limits, logout revokes, recovery rotates code and revokes sessions, cookie attributes, cross-origin POST with cookie → 403.
+
+### T-38 `feat(profile): sync progress to the account with conflict-safe saves`
+- [ ] `server/routes/profile.ts`, proof-check history insert + list, `src/features/account/*` (sign-up with recovery code screen, login, menu), `src/store/sync.ts` (import guest data, debounced save, 409 dialog). Tests: two-user authorisation, version conflict, guest import never overwrites, history append-only.
+- **Gate 5B:** create account on production → complete a milestone → log in from a fresh browser → progress present; guest demo still works logged-out.
 
 ---
 

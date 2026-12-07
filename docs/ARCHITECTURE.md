@@ -31,11 +31,15 @@ flowchart LR
     C[(LRU+TTL cache<br/>key: repo@pushedAt / input hash)]
     GH[GitHub adapter<br/>1 GraphQL batch + REST trees]
     GM[Gemini adapter<br/>timeout · retry · model fallback]
+    AU[/auth + profile routes/]
+    DB[(Neon Postgres<br/>users · sessions · profiles · proof_checks)]
     T[Tracer → Langfuse<br/>no-op without keys]
   end
 
   Client -->|JSON, zod contracts| MW
-  MW --> R1 & R2 & R3 & R4 & R5
+  MW --> R1 & R2 & R3 & R4 & R5 & AU
+  AU --> DB
+  S2 -->|history when signed in| DB
   R1 --> S1 --> GH
   R2 --> S2 --> GH
   S1 & S2 --> D
@@ -79,6 +83,7 @@ server/
   ai/                         orchestrator, prompts/ (versioned), guards, grounding
   adapters/github/            graphql-client, rest-client, queries, map-snapshot
   adapters/llm/               gemini-client
+  db/                         schema, client, migrations, repositories (profiles, sessions, users, proof-checks)
   observability/              tracer interface, langfuse tracer, noop tracer
   lib/                        app-error, logger, lru-cache, hash, rate-limiter
 shared/

@@ -17,6 +17,8 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 | Code quality | No dead code/deps | `knip.json` | `npm run knip` | NOT STARTED |
 | Security | Strict validation at every boundary | `shared/schemas/*` | route negative tests | NOT STARTED |
 | Security | Origin check, headers, CSP, body limits, rate limits | `server/middleware/*`, `vercel.json` | middleware tests, live header check in smoke | NOT STARTED |
+| Security | Accounts: scrypt, revocable sessions, per-user authorisation, CSRF (SameSite + origin) | `server/lib/password.ts`, `server/middleware/session.ts`, `server/db/repositories/*` | auth/session/authz tests | NOT STARTED |
+| Problem alignment | Progress kept across devices without overwrites | `server/routes/profile.ts`, `src/store/sync.ts` | concurrency + import tests, Gate 5B | NOT STARTED |
 | Security | SSRF-safe URL check | `server/lib/safe-head.ts` | `safe-head.test.ts` | NOT STARTED |
 | Security | Prompt-injection resistance, grounding | `server/ai/*` | `ai-injection.test.ts` | NOT STARTED |
 | Security | No secrets in client bundle / repo | `server/config/env.ts` | bundle-grep test, git history grep | NOT STARTED |

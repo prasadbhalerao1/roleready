@@ -10,12 +10,16 @@
 | Job description text | Browser; sent to server for extraction; to Gemini only if AI enabled | Not stored server-side; JD extraction cache keyed by hash, 24 h |
 | Secrets (GitHub token, Gemini key, Langfuse keys) | Server env only | – |
 
-No accounts, no database, no cookies. The Proof Receipt travels in the URL fragment, which browsers never send to servers.
+Accounts are optional. Account data (username, scrypt password hash, recovery-code hash, profile JSON, proof-check history) lives in Neon Postgres; the only cookie is the session cookie. The Proof Receipt travels in the URL fragment, which browsers never send to servers.
 
 ## Threat model (STRIDE, condensed)
 
 | Threat | Vector | Control | Test |
 |---|---|---|---|
+| Spoofing | Credential stuffing / brute force | scrypt hashing, generic login errors, dummy-hash timing equalisation, 5/min/IP + 10/h/username limits | `auth.test.ts` |
+| Spoofing | Session theft | 32-byte random token, only SHA-256 stored, `__Host-` cookie HttpOnly+Secure+SameSite=Lax, 30-day expiry, revoked on logout/recovery | `session.test.ts` |
+| Elevation | Reading/writing another user's profile or history | every query filtered by session user id; no user id accepted from the client | `profile-authz.test.ts` (two users) |
+| Tampering | Lost updates across devices | optimistic `version` check → 409 | `profile-concurrency.test.ts` |
 | Spoofing | Claiming someone else's repo as proof | `guard.owner` — repo owner must equal profile username; forks rejected | `proof/guards.test.ts` |
 | Tampering | Forged receipt link | Receipt decoded with zod; values re-derived for display; labelled "from public GitHub data"; check-time shown | `receipt.test.ts` |
 | Tampering | Corrupt/old localStorage | Versioned zod schema; invalid state discarded with a notice | `storage.test.ts` |
@@ -31,7 +35,9 @@ No accounts, no database, no cookies. The Proof Receipt travels in the URL fragm
 ## Controls
 
 - **Input validation:** every route body parsed with `z.strictObject` schemas from `shared/schemas` (unknown keys rejected); usernames, repo names and URLs validated with anchored regexes; strings length-capped.
-- **CSRF:** the API is cookie-less, so classic CSRF has no session to ride. We still enforce an **Origin allowlist** (`hono/csrf` + `ALLOWED_ORIGINS`) on all non-GET routes and require `Content-Type: application/json`, which blocks cross-site form posts.
+- **CSRF:** the session cookie is `SameSite=Lax` (not sent on cross-site POSTs) **and** every state-changing route enforces an **Origin allowlist** (`hono/csrf` + `ALLOWED_ORIGINS`) on all non-GET routes and require `Content-Type: application/json`, which blocks cross-site form posts. Both layers are tested (cross-origin POST with a valid cookie → 403).
+- **SQL:** Drizzle query builder only (parameterised); no string-built SQL; DB role limited to the app schema.
+- **Passwords:** scrypt (N=2^15, r=8, p=1), 12–128 chars, checked against a small list of common passwords; never logged.
 - **CORS:** no CORS headers are emitted — the SPA and API are same-origin; cross-origin browser calls fail by default.
 - **Headers** (Hono `secureHeaders` for API, `vercel.json` for static):
   `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`

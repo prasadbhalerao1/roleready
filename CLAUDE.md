@@ -12,7 +12,9 @@ optionally adds a resume (claims) and a job description (employer requirements).
 engine reconciles the three sources into an evidence profile where **every finding links to the repo
 and file that produced it**, builds a prerequisite-ordered roadmap, recommends an industry-style
 project, and later runs a **Proof Check** of the student's project repo against that project's
-acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); code decides.
+acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); code decides. Optional username/password accounts
+keep progress (completed projects, proof history) across devices without overwrites; guest mode needs no login.
+Only public repositories are analysed.
 
 ## 2. Non-negotiable principles
 
@@ -35,6 +37,7 @@ acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); 
 | Graph | `@xyflow/react` (lazy-loaded route chunk) |
 | Resume | `pdfjs-dist` (dynamic import on file pick only) |
 | Backend | Hono (`hono`) — one app, two runtimes: Vercel function (`api/[[...route]].ts` via `hono/vercel`) and Node (`@hono/node-server`) for Docker |
+| Data | Neon Postgres (`@neondatabase/serverless`) + Drizzle ORM — optional; guest mode (localStorage) when `DATABASE_URL` is absent |
 | Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) — schemas in `shared/schemas` used by client AND server |
 | AI | `@google/genai` (Gemini), structured output via `responseMimeType: "application/json"` + `responseJsonSchema: z.toJSONSchema(schema)` |
 | Observability | Langfuse (`@langfuse/tracing` + `@langfuse/otel`) behind `server/observability/tracer.ts`; no-op when keys absent |
