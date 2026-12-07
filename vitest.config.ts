@@ -4,6 +4,7 @@
  * Does not: configure Playwright end-to-end tests (playwright.config.ts does).
  * Why: one runner across the monorepo gives a single coverage report and one `npm test`.
  */
+import { resolve } from "node:path";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -13,7 +14,12 @@ export default defineConfig({
       { test: { name: "backend", root: "backend", environment: "node" } },
       {
         extends: "frontend/vite.config.ts",
-        test: { name: "frontend", root: "frontend", environment: "jsdom" },
+        test: {
+          name: "frontend",
+          root: "frontend",
+          environment: "jsdom",
+          setupFiles: [resolve(import.meta.dirname, "frontend/src/test/setup.ts")],
+        },
       },
     ],
     coverage: {

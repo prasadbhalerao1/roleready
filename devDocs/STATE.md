@@ -20,7 +20,15 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-19**
+- Current phase: next task **T-20**
+
+## Resume here (handover for a fresh session)
+
+- Done and green through T-19: shared domain (Gate 1), API with GitHub analysis, Proof Check, AI JD/briefing + BYOK (Gates 2-3 verified live), design tokens.
+- Every commit: run `scratchpad`-style blocking gate = secrets grep + `npm run verify` (same as CI). After every push: `gh run list -L 1` must be success AND `npx vercel ls` (in backend/) must show Ready, then curl live URLs.
+- Vercel: API project `roleready-web-api` deploys automatically from GitHub pushes (Root Directory = backend, install uses --include=dev). Frontend `roleready-web` deploys with `npm run deploy:web` (prebuilt).
+- Local AI: Ollama serves qwen2.5 models from D:\AI\ollama\models (start with OLLAMA_MODELS set); `npm run eval:ai -- --provider ollama --model qwen2.5:7b-instruct`.
+- Next: T-20 component library, T-21 app shell + error pages + api-client + store (Gate 4), then Phase 5 features (landing, analysis, dashboard + Evidence Map, roadmap, projects, proof, receipt), BYOK settings UI with the dashboard.
 
 ## Log
 
@@ -44,3 +52,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-17 | 2026-12-08 01:24 | [~] Langfuse via ingestion REST API (D-047) instead of @langfuse/otel SDK; log tracer when keys absent (prod: keys empty → log tracer). 4 tests incl. no-text guarantee and delivery failures.
 - T-18 | 2026-12-08 01:33 | /api/ai/jd (keyword + AI merge, keyword wins ties, unmapped union) and /api/ai/briefing (grounded AI or template, always labelled), template briefing in shared/domain, 12-case eval: keyword-only P 95.7/R 95.7, +AI P 95.8/R 100 after the injection filter and alias additions found by the eval. D-048 simple model schema after Gemini 400. GATE 3: without a key both endpoints return keyword/template. Repo-wide em/en dash cleanup (owner request).
 - T-18B | 2026-12-08 01:45 | BYOK: OpenAI-compatible (OpenAI, Groq, OpenRouter, Ollama) + Anthropic transports, fixed endpoint allowlist, x-llm-* headers, Ollama refused in production (90 s budget locally), eval runs on any provider (--provider). 11 tests. Ollama restarted with OLLAMA_MODELS=D:\AI\ollama\models (qwen2.5 1.5b/7b/7b-instruct, coder 7b). Live: /api/ai/jd answered mode=ai in production (2.4 s).
+- T-19 | 2026-12-08 02:01 | tokens.css (DESIGN.md values, light + dark + data-theme override), Tailwind v4 @theme inline mapping, Fraunces opsz (display only) + system UI stack + mono, fluid clamp() type scale, focus-visible ring, reduced-motion rule, motion.ts tokens (120/200/280, all ≤300), theme hook + pre-paint theme-init.js (CSP-safe), branded first-paint shell; WCAG contrast test on all required pairs in both themes (48 frontend tests).

@@ -7,7 +7,6 @@
   "exports": {
     "./schemas/*": "./schemas/*.ts",
     "./domain/*": "./domain/*.ts",
-    "./data/*": "./data/*.ts",
     "./constants/*": "./constants/*.ts",
     "./knowledge": "./knowledge/index.ts",
     "./knowledge/*": "./knowledge/*"

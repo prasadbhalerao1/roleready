@@ -114,7 +114,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 4 - Frontend foundation (premium + accessible)
 
 ### T-19 `feat(ui): add design tokens, typography, themes and motion primitives`
-- [ ] `frontend/src/styles/{tokens.css,globals.css}`, Tailwind v4 `@theme` mapping to tokens, Fraunces import (latin subset only), `frontend/src/styles/motion.ts`, theme toggle hook, `tokens.test.ts` contrast test (implement WCAG relative luminance).
+- [x] `frontend/src/styles/{tokens.css,globals.css}`, Tailwind v4 `@theme` mapping to tokens, Fraunces import (latin subset only), `frontend/src/styles/motion.ts`, theme toggle hook, `tokens.test.ts` contrast test (implement WCAG relative luminance).
 
 ### T-20 `feat(ui): add accessible component library`
 - [ ] `frontend/src/components/ui/`: Button (variants primary/secondary/ghost, loading state), Field (label, hint, error wiring), Select, TextArea, Card, StatusPill, EvidenceChip, Badge, Dialog/Drawer (Radix), Tabs (Radix), Skeleton, EmptyState, Alert, VisuallyHidden, SkipLink. Each with header comment + axe test.

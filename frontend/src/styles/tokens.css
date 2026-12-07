@@ -1,0 +1,87 @@
+/*
+ * @file Design tokens (DESIGN.md §Tokens). Values are binding; contrast ratios are verified by tokens.test.ts.
+ * Owns: colour, radius, shadow and font tokens for light and dark themes.
+ * Does not: style components (globals.css and Tailwind utilities do).
+ * Why: one source of colour truth keeps both themes accessible and lets the theme switch without re-rendering.
+ */
+:root {
+  color-scheme: light;
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-2: #f2eee7;
+  --ink: #16181d;
+  --ink-muted: #4b505a;
+  --border: #e2dcd2;
+  --border-strong: #8a8f98;
+  --accent: #1f3a5f;
+  --accent-ink: #ffffff;
+  --evidence: #2e6a4e;
+  --signal: #8a5a00;
+  --claim: #5a5f6b;
+  --danger: #a23b2a;
+  --focus: #1f3a5f;
+  --phase-1: #1f5f8b;
+  --phase-2: #2e6a4e;
+  --phase-3: #8a5a00;
+  --phase-4: #a23b2a;
+  --phase-5: #3d5a80;
+  --phase-6: #6b5b2e;
+  --shadow-overlay: 0 12px 32px -12px rgb(22 24 29 / 0.28);
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111317;
+    --surface: #191c22;
+    --surface-2: #20242b;
+    --ink: #eeeae2;
+    --ink-muted: #a7acb5;
+    --border: #2c3139;
+    --border-strong: #6b717c;
+    --accent: #9dbce6;
+    --accent-ink: #0c1726;
+    --evidence: #7dc4a0;
+    --signal: #e2b866;
+    --claim: #b3b8c2;
+    --danger: #f09080;
+    --focus: #9dbce6;
+    --phase-1: #8ec1e6;
+    --phase-2: #7dc4a0;
+    --phase-3: #e2b866;
+    --phase-4: #f09080;
+    --phase-5: #a9c1e0;
+    --phase-6: #d4c08a;
+    --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111317;
+  --surface: #191c22;
+  --surface-2: #20242b;
+  --ink: #eeeae2;
+  --ink-muted: #a7acb5;
+  --border: #2c3139;
+  --border-strong: #6b717c;
+  --accent: #9dbce6;
+  --accent-ink: #0c1726;
+  --evidence: #7dc4a0;
+  --signal: #e2b866;
+  --claim: #b3b8c2;
+  --danger: #f09080;
+  --focus: #9dbce6;
+  --phase-1: #8ec1e6;
+  --phase-2: #7dc4a0;
+  --phase-3: #e2b866;
+  --phase-4: #f09080;
+  --phase-5: #a9c1e0;
+  --phase-6: #d4c08a;
+  --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+}
