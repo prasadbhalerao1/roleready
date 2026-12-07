@@ -37,3 +37,17 @@ Runtime (client): react, react-dom, wouter, zustand, zod, @xyflow/react (lazy), 
 Runtime (server): hono, @hono/node-server (container only), @google/genai, @langfuse/tracing + @langfuse/otel (lazy, only when keys set), zod.
 Everything else is a devDependency. `knip` in CI fails on unused files, exports or dependencies.
 Measured numbers live in EVALUATION_EVIDENCE.md.
+
+## Speed is a product requirement
+
+| Target (production, India, mobile 4G) | Budget | How |
+|---|---|---|
+| Landing LCP | < 1.5 s | static shell from CDN, no blocking fonts (swap + preload), SVG-only hero, no API call before first paint |
+| Route change | < 100 ms | lazy chunks prefetched on link hover/focus (`import()` warm-up), skeletons sized to final layout |
+| Re-prioritise after an edit | < 16 ms | engine runs in the browser (shared package), memoised selectors |
+| API warm p95 (cached analysis, profile read) | < 250 ms | function in `sin1` beside Neon `ap-southeast-1`, LRU cache, single SQL query per request, no ORM N+1 |
+| GitHub analysis of 10 repos (cold) | < 4 s | 1 GraphQL batch + parallel tree calls (`Promise.all`), progress streamed to the UI stages |
+| Cold start (function) | < 800 ms | one esbuild bundle, lazy-import Langfuse and Gemini SDKs, no work at module top level except config parse |
+
+Saves are optimistic (UI updates instantly, server sync debounced); the dashboard renders from local state first and
+reconciles with the account copy when it arrives.

@@ -21,7 +21,7 @@ Planned paths come from docs/IMPLEMENTATION.md; mark rows ✅ once the file exis
 | AI pipeline | `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/*.v1.ts` | versioned prompts |
 | GitHub / LLM I/O | `backend/src/adapters/{github,llm}/*` | only places calling external APIs |
 | Tracing | `backend/src/observability/*` | interface + Langfuse + noop |
-| Backend utilities | `backend/src/lib/*` | app-error, logger, lru-cache, rate-limiter, hash, password, session-token, safe-head |
+| Backend utilities | `backend/src/lib/*` | app-error, logger, lru-cache, rate-limiter, hash, session-token, signed-cookie, safe-head |
 | Backend deploy | `backend/vercel.json`, `backend/Dockerfile`, `backend/.env.example` | |
 | App shell | `frontend/src/app/*` | router, layout, error boundary, route focus, providers |
 | Pages | `frontend/src/pages/*` | one per route, compose features |

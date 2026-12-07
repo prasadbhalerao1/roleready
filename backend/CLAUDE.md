@@ -1,6 +1,6 @@
 # backend/ — agent rules (read root CLAUDE.md first; this file adds backend specifics)
 
-Hono API service for RoleReady. Deployed as its own Vercel project (`roleready-api`) as one esbuild-bundled
+Hono API service for RoleReady. Deployed as its own Vercel project (`roleready-web-api`) as one esbuild-bundled
 serverless function; runs locally / in Docker via `@hono/node-server`. The ONLY workspace holding secrets or doing
 network I/O (GitHub, Gemini, Postgres, Langfuse).
 
@@ -19,7 +19,7 @@ src/adapters/llm/*      LlmClient interface + Gemini implementation
 src/ai/*                orchestrator, budget, grounding, prompts/*.v1.ts (AI_ORCHESTRATION.md)
 src/db/*                drizzle schema, client, repositories (every function takes userId), migrations in drizzle/
 src/observability/*     Tracer interface, LangfuseTracer (lazy import), NoopTracer
-src/lib/*               app-error, logger, lru-cache, rate-limiter, hash, password (scrypt), session-token, safe-head (SSRF)
+src/lib/*               app-error, logger, lru-cache, rate-limiter, hash, session-token, signed-cookie, safe-head (SSRF)
 ```
 
 ## Rules

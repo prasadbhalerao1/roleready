@@ -10,14 +10,14 @@ priorities, ordering, recommendations, proof results) are pure, deterministic, u
 
 ```mermaid
 flowchart LR
-  subgraph Browser["Browser — React SPA (frontend/, Vercel project roleready)"]
+  subgraph Browser["Browser — React SPA (frontend/, Vercel project roleready-web)"]
     UI[Pages & features] --> Store[(zustand store<br/>localStorage, zod-validated)]
     UI --> Engine[shared/domain engine<br/>priority · roadmap · recommend]
     UI --> Resume[Resume parser<br/>pdf.js, in-browser]
     UI --> Client[api-client.ts]
   end
 
-  subgraph Server["Hono API (backend/, Vercel project roleready-api)"]
+  subgraph Server["Hono API (backend/, Vercel project roleready-web-api)"]
     MW[Middleware<br/>request-id · secure headers · CSRF origin check<br/>body limit · rate limit · error mapper]
     R1[/POST /api/github/analyze/]
     R2[/POST /api/github/proof/]

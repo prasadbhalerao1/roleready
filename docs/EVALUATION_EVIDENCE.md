@@ -17,7 +17,7 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 | Code quality | No dead code/deps | `knip.json` | `npm run knip` | NOT STARTED |
 | Security | Strict validation at every boundary | `shared/schemas/*` | route negative tests | NOT STARTED |
 | Security | Origin check, headers, CSP, body limits, rate limits | `backend/src/middleware/*`, `frontend/vercel.json` | middleware tests, live header check in smoke | NOT STARTED |
-| Security | Accounts: scrypt, revocable sessions, per-user authorisation, CSRF (SameSite + origin) | `backend/src/lib/password.ts`, `backend/src/middleware/session.ts`, `backend/src/db/repositories/*` | auth/session/authz tests | NOT STARTED |
+| Security | GitHub sign-in (PKCE, state), revocable sessions, per-user authorisation, CSRF (SameSite + origin) | `backend/src/services/auth/*`, `backend/src/middleware/session.ts`, `backend/src/db/repositories/*` | auth/session/authz tests | NOT STARTED |
 | Problem alignment | Progress kept across devices without overwrites | `backend/src/routes/profile.ts`, `frontend/src/store/sync.ts` | concurrency + import tests, Gate 5B | NOT STARTED |
 | Security | SSRF-safe URL check | `backend/src/lib/safe-head.ts` | `safe-head.test.ts` | NOT STARTED |
 | Security | Prompt-injection resistance, grounding | `backend/src/ai/*` | `ai-injection.test.ts` | NOT STARTED |

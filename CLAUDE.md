@@ -12,8 +12,8 @@ optionally adds a resume (claims) and a job description (employer requirements).
 engine reconciles the three sources into an evidence profile where **every finding links to the repo
 and file that produced it**, builds a prerequisite-ordered roadmap, recommends an industry-style
 project, and later runs a **Proof Check** of the student's project repo against that project's
-acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); code decides. Optional username/password accounts
-keep progress (completed projects, proof history) across devices without overwrites; guest mode needs no login.
+acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); code decides. Optional "Sign in with GitHub" (GitHub App, identity only)
+keeps progress (completed projects, proof history) across devices without overwrites; guest mode (typed username, browser storage) is the fallback.
 Only public repositories are analysed.
 
 ## 2. Non-negotiable principles
@@ -47,7 +47,7 @@ Two **separate deployments**, both on the free Vercel Hobby plan. **No paid serv
 | Observability | Langfuse (free cloud tier; `@langfuse/tracing` + `@langfuse/otel`) behind `backend/src/observability/tracer.ts`; no-op when keys absent |
 | Tests | Vitest (workspace projects) + Testing Library + `vitest-axe` + MSW; Playwright + `@axe-core/playwright`; `scripts/smoke.mjs` for live URLs |
 | Quality gates | ESLint flat config (type-checked) `--max-warnings 0`, Prettier, `knip`, `size-limit`, Lighthouse CI |
-| Hosting | Vercel project `roleready` (root `frontend/`), Vercel project `roleready-api` (root `backend/`). Dockerfile (backend) for portability |
+| Hosting | Vercel project `roleready-web` (root `frontend/`), Vercel project `roleready-web-api` (root `backend/`). Dockerfile (backend) for portability |
 
 Before using any third-party API, open its installed type definitions in `node_modules/<pkg>` and code
 against those, not memory. If an API differs from this file, follow the types and add a DECISIONS.md note.

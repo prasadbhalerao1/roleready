@@ -248,33 +248,52 @@ Error body always `{ error: { code, message, requestId } }`. Codes listed in `ba
 
 ---
 
-## 8. Accounts and persistence (optional; guest mode remains)
+## 8. Accounts and persistence — "Sign in with GitHub" (guest mode remains)
 
-**Tables** (`backend/src/db/schema.ts`, Drizzle, migrations in `backend/src/db/migrations/`):
-- `users(id uuid pk default gen_random_uuid(), username text unique not null, password_hash text not null, recovery_hash text not null, created_at timestamptz default now())` — username `^[a-z0-9_-]{3,30}$` (stored lowercase).
-- `sessions(token_hash text pk, user_id uuid fk→users on delete cascade, expires_at timestamptz not null, created_at timestamptz default now())` + index on `user_id`.
-- `profiles(user_id uuid pk fk→users on delete cascade, data jsonb not null, version int not null default 1, updated_at timestamptz default now())` — `data` validated with `ProfileStateSchema` on every write and read.
-- `proof_checks(id uuid pk, user_id uuid fk, project_id text, repo text, result jsonb, created_at timestamptz default now())` + index `(user_id, created_at desc)` — append-only.
+Identity: GitHub App **RoleReady Placement** (client ID in `GITHUB_CLIENT_ID`, secret in `GITHUB_CLIENT_SECRET`), callback
+URLs `https://roleready-web.vercel.app/api/auth/github/callback` and `http://localhost:5173/api/auth/github/callback`
+(both reach the backend through the frontend's `/api` proxy). The app requests **no permissions**: we only learn who the
+user is. The user's GitHub token is used once to call `GET /user` and is **never stored**. Repository analysis always
+uses our server-side read-only PAT against **public** data.
 
-**Routes** (`backend/src/routes/{auth,profile}.ts`):
+Flow (`backend/src/services/auth/*`):
+1. `GET /api/auth/github/start?returnTo=/dashboard` → create `state` (32 random bytes) + PKCE `code_verifier`; store both in
+   a short-lived `__Host-rr_oauth` cookie (HttpOnly, Secure, SameSite=Lax, 10 min, HMAC-signed with `SESSION_SECRET`);
+   302 to `https://github.com/login/oauth/authorize?client_id&redirect_uri&state&code_challenge&code_challenge_method=S256`.
+   `returnTo` must be a same-site relative path (allowlist regex) — no open redirects.
+2. `GET /api/auth/github/callback?code&state` → constant-time compare state with cookie; POST
+   `https://github.com/login/oauth/access_token` (client id/secret, code, code_verifier, redirect_uri); `GET https://api.github.com/user`
+   → upsert `users(github_id, login, name, avatar_url)`; discard the GitHub token; create session; clear oauth cookie;
+   302 to `returnTo`. Any failure → 302 `/login?error=<code>` (no details leaked).
+3. Session: opaque 32-byte token in `__Host-rr_session` (HttpOnly, Secure, SameSite=Lax, Path=/, 30-day rolling); DB stores SHA-256 only.
+
+**Tables** (`backend/src/db/schema.ts`, Drizzle; migrations in `backend/drizzle/`):
+- `users(id uuid pk, github_id bigint unique not null, login text not null, name text, avatar_url text, created_at, last_login_at)`
+- `sessions(token_hash text pk, user_id uuid fk→users on delete cascade, expires_at timestamptz, created_at)` + index `user_id`
+- `profiles(user_id uuid pk fk, data jsonb not null, version int not null default 1, updated_at)` — `data` zod-validated on read/write
+- `proof_checks(id uuid pk, user_id uuid fk, project_id text, repo text, result jsonb, created_at)` + index `(user_id, created_at desc)` — append-only
+
+**Routes**
 
 | Route | Request | Response | Notes |
 |---|---|---|---|
-| `POST /api/auth/signup` | `{username, password (12–128 chars)}` | `{user:{id,username}, recoveryCode}` | recovery code (16 chars, base32) shown once; sets cookie |
-| `POST /api/auth/login` | `{username, password}` | `{user}` | generic 401 "Invalid username or password"; rate limit 5/min/IP + 10/hour/username |
-| `POST /api/auth/logout` | – | 204 | deletes session row, clears cookie |
-| `POST /api/auth/recover` | `{username, recoveryCode, newPassword}` | `{user, recoveryCode}` | rotates recovery code, revokes all sessions |
-| `GET /api/auth/me` | – | `{user}` or 401 | |
+| `GET /api/auth/github/start` | `?returnTo` | 302 to GitHub | 503 `ACCOUNTS_UNAVAILABLE` if DB or app credentials missing |
+| `GET /api/auth/github/callback` | `?code&state` | 302 | state + PKCE verified |
+| `POST /api/auth/logout` | – | 204 | deletes session, clears cookie |
+| `GET /api/auth/me` | – | `{user:{id,login,name,avatarUrl}}` or 401 | |
+| `DELETE /api/account` | – | 204 | deletes user + cascade (right to erasure) |
 | `GET /api/profile` | – | `{data, version}` or 404 | |
-| `PUT /api/profile` | `{data, version}` | `{version}` | `UPDATE … WHERE user_id=$1 AND version=$2`; 0 rows → 409 `{current:{data,version}}` |
-| `GET /api/proof-checks` | `?projectId` optional | `{items: ProofCheck[≤50]}` | own rows only |
+| `PUT /api/profile` | `{data, version}` | `{version}` | `UPDATE … WHERE user_id=$1 AND version=$2`; 0 rows → 409 `{current}` |
+| `GET /api/proof-checks` | `?projectId` | `{items ≤ 50}` | own rows only |
 
-`POST /api/github/proof` also inserts into `proof_checks` when a session exists.
-Middleware `backend/src/middleware/session.ts` resolves the cookie → `c.var.user` (or null); `requireUser` guard for protected routes. Every query filters by `c.var.user.id` (authorisation at the data layer, tested with two users).
+Signed-in users: the analysed username is their GitHub `login` (ownership guard is now **proven**). Guests: type any
+username (fallback mode), progress in localStorage, Proof Check guard compares against the typed username and the UI
+labels results "unverified owner". `POST /api/github/proof` records history when a session exists.
 
-**Client:** `frontend/src/features/account/*` — sign-up (shows recovery code with copy + "I saved it" confirmation), login, logout, account menu. `frontend/src/store/sync.ts`: on login, if server profile missing → upload local; if both exist and differ → dialog "Keep account progress" / "Replace with this device" (default: keep account). Saves debounced 1.5 s; 409 → same dialog. Guest users see "Create an account to keep your progress across devices".
-
-Without `DATABASE_URL`, auth routes return 503 `ACCOUNTS_UNAVAILABLE` and the UI hides account entry points (guest mode only).
+**Client:** `frontend/src/features/account/*` — "Sign in with GitHub" button (plain link to `/api/auth/github/start`),
+avatar menu (logout, delete account), `/login` page with error messages. `frontend/src/store/sync.ts`: on sign-in, if
+server profile missing → upload guest data; if both exist and differ → dialog "Keep account progress" / "Replace with this
+device" (default keep). Debounced saves (1.5 s); 409 → same dialog.
 
 ## 9. Roadmap canvas (replaces the plain DAG view of §7.4)
 

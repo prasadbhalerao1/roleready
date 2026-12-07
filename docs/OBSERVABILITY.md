@@ -5,7 +5,7 @@
 | Signal | Where | Contents | Never contains |
 |---|---|---|---|
 | Request ID | `x-request-id` response header, every log line, every error body | UUID per request (accepts a well-formed incoming ID) | – |
-| Structured logs | `backend/src/lib/logger.ts` → stdout (Vercel function logs of `roleready-api`; container logs when self-hosted) | `{ts, level, requestId, route, status, durationMs, event, cache: hit/miss, upstream: github/gemini, upstreamMs}` | request bodies, README/JD/resume text, tokens, IPs (hashed only for rate-limit diagnostics) |
+| Structured logs | `backend/src/lib/logger.ts` → stdout (Vercel function logs of `roleready-web-api`; container logs when self-hosted) | `{ts, level, requestId, route, status, durationMs, event, cache: hit/miss, upstream: github/gemini, upstreamMs}` | request bodies, README/JD/resume text, tokens, IPs (hashed only for rate-limit diagnostics) |
 | AI traces | Langfuse via `backend/src/observability/langfuse-tracer.ts` | trace per AI request; generation span with model, prompt version, latency, token usage, outcome (`ok`, `schema_fail`, `grounding_fail`, `timeout`, `budget`, `disabled`), fallback reason, cache hit, input length + SHA-256 | raw prompts with user text, personal data |
 | Health | `GET /api/health` | status, version (git SHA), feature flags (github/ai/tracing as booleans) | secret values |
 
