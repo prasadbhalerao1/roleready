@@ -38,16 +38,16 @@ Accounts are optional. Account data (username, scrypt password hash, recovery-co
 - **CSRF:** the session cookie is `SameSite=Lax` (not sent on cross-site POSTs) **and** every state-changing route enforces an **Origin allowlist** (`hono/csrf` + `ALLOWED_ORIGINS`) on all non-GET routes and require `Content-Type: application/json`, which blocks cross-site form posts. Both layers are tested (cross-origin POST with a valid cookie → 403).
 - **SQL:** Drizzle query builder only (parameterised); no string-built SQL; DB role limited to the app schema.
 - **Passwords:** scrypt (N=2^15, r=8, p=1), 12–128 chars, checked against a small list of common passwords; never logged.
-- **CORS:** no CORS headers are emitted — the SPA and API are same-origin; cross-origin browser calls fail by default.
-- **Headers** (Hono `secureHeaders` for API, `vercel.json` for static):
+- **CORS:** no CORS headers are emitted — the browser reaches the API only through the frontend's same-origin rewrite; direct cross-origin browser calls fail by default.
+- **Headers** (Hono `secureHeaders` on every API response; `frontend/vercel.json` for the SPA — Vite emits no inline scripts, so a strict nonce-free CSP works):
   `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
   (`'unsafe-inline'` for styles only — required by React Flow's inline positioning; scripts stay strict),
   `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Cross-Origin-Opener-Policy: same-origin`.
 - **Uploads:** PDF only, ≤ 5 MB, magic-byte check `%PDF-`, parsed in a pdf.js worker, never uploaded.
-- **Secrets:** `.env*` gitignored and dockerignored; `.env.example` documents every variable; server validates env at boot and runs in documented degraded mode when optional keys are absent.
+- **Secrets:** `.env*` gitignored and dockerignored; `backend/.env.example` and `frontend/.env.example` document every variable (frontend holds no secrets); server validates env at boot and runs in documented degraded mode when optional keys are absent.
 - **Dependencies:** lockfile committed; `npm audit --audit-level=high` in CI must pass; minimal dependency set (DECISIONS.md D-008/D-011/D-016).
-- **Container:** multistage build, production deps only, runs as non-root `node` user, no secrets baked into the image.
+- **Container (backend/Dockerfile, optional):** multistage build, production deps only, runs as non-root `node` user, no secrets baked into the image.
 
 ## Responsible AI
 

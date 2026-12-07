@@ -1,40 +1,53 @@
 # Deployment
 
-## Topology
+## Topology — two independent deployments, zero paid services
 
-- **Vercel (primary):** Vite builds the SPA to `dist/`; `api/[[...route]].ts` exposes the Hono app as a serverless function under `/api/*`. `vercel.json` sets the SPA rewrite, security headers and immutable caching for hashed assets.
-- **Container (portable):** `Dockerfile` builds the SPA and bundles the server (`dist-server/node.js`); one Node process serves static files and the API on `PORT` (default 8787). Suitable for Cloud Run or any container host.
+```mermaid
+flowchart LR
+  B[Browser] -->|https://roleready.vercel.app| FE[Vercel project: roleready<br/>frontend/ — React SPA, CDN]
+  FE -->|rewrite /api/* (reverse proxy)| API[Vercel project: roleready-api<br/>backend/ — Hono serverless function]
+  API --> GH[(GitHub API)]
+  API --> GM[(Gemini API)]
+  API --> DB[(Neon Postgres)]
+  API --> LF[(Langfuse)]
+```
+
+- **Frontend (`frontend/`)** — Vite builds the React app; served from Vercel's CDN. `frontend/vercel.json`:
+  SPA fallback rewrite, `/api/(.*)` → `https://roleready-api.vercel.app/api/$1`, security headers, immutable caching of hashed assets.
+  Because the browser only ever talks to the frontend origin, the session cookie is first-party and no CORS is needed.
+- **Backend (`backend/`)** — `npm run build -w backend` bundles the Hono app (and `@roleready/shared`) with esbuild into
+  `backend/api/index.js`; `backend/vercel.json` rewrites `/(.*)` → `/api` and sets function `maxDuration: 30`. All secrets live only in this project.
+- **Portable container** — `backend/Dockerfile` runs the same Hono app with `@hono/node-server` (non-root, healthcheck, graceful shutdown) for local or any-host use. Not required for production.
+
+Both projects are on the free Hobby plan; Neon, Gemini and Langfuse are used on their free tiers.
 
 ## Environment variables
 
-See `.env.example` (each variable documented). Required for full functionality: `GITHUB_TOKEN`, `GEMINI_API_KEY`,
-`ALLOWED_ORIGINS` (must include the production origin). Optional: Langfuse keys. The server validates configuration at
-startup and reports enabled features at `GET /api/health` (booleans only, never values).
+| Project | File (local) | Variables |
+|---|---|---|
+| backend | `backend/.env.local` (from `backend/.env.example`) | `GITHUB_TOKEN`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`, `AI_DAILY_CALL_LIMIT`, `DATABASE_URL`, `LANGFUSE_*`, `ALLOWED_ORIGINS`, `RATE_LIMIT_*`, `LOG_LEVEL`, `PORT` |
+| frontend | `frontend/.env.local` (from `frontend/.env.example`) | `VITE_APP_URL` (public, used for share links). **No secrets — anything prefixed `VITE_` ships to the browser.** |
 
-## Vercel
+`ALLOWED_ORIGINS` on the backend must contain the frontend production origin (requests arrive through the rewrite with the browser's `Origin`).
+
+## First deployment
 
 ```bash
-npx vercel link --yes
-npx vercel env add GITHUB_TOKEN production      # repeat for each variable
+# backend
+cd backend && npx vercel link --yes --project roleready-api
+npx vercel env add GITHUB_TOKEN production     # repeat per variable, values from backend/.env.local
+npx vercel --prod --yes                        # note the URL, e.g. https://roleready-api.vercel.app
+# frontend
+cd ../frontend && npx vercel link --yes --project roleready
+# set the API URL in frontend/vercel.json rewrite, commit, then:
 npx vercel --prod --yes
-npm run smoke -- https://<production-url>
+npm run smoke -- https://roleready.vercel.app
 ```
-
-## Docker
-
-```bash
-docker build -t roleready .
-docker run --rm -p 8787:8787 --env-file .env.local roleready
-curl http://localhost:8787/api/health
-```
-
-Image: multistage `node:22-alpine`, production dependencies only, non-root `node` user, `HEALTHCHECK` on `/api/health`,
-graceful shutdown on `SIGTERM` (stop accepting connections, finish in-flight requests, exit within 10 s).
 
 ## Release checklist
 
-1. `npm run verify` green locally.
-2. Deploy, then `npm run smoke -- <url>` green (headers, health, real GitHub call, AI mode).
-3. Lighthouse on the production URL; record in EVALUATION_EVIDENCE.md.
+1. `npm run verify` green at the repo root.
+2. Deploy backend, then frontend; `npm run smoke -- <frontend-url>` green (headers, health via rewrite, real GitHub call, AI mode, auth round-trip).
+3. Lighthouse on the frontend URL; record in EVALUATION_EVIDENCE.md.
 4. `git branch -a` shows only `main`; repository size measured; secrets grep clean.
-5. Repository visibility set to **public** before submitting (required by the event rules).
+5. Repository visibility set to **public** by the owner before submitting (event rule).

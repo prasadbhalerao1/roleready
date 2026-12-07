@@ -3,23 +3,26 @@
 Requirements: Node 22, npm 11, Git. Optional: Docker.
 
 ```bash
-npm ci
-cp .env.example .env.local     # fill GITHUB_TOKEN / GEMINI_API_KEY for full features
-npm run dev                    # Vite on :5173 (proxies /api) + API on :8787
+npm ci                                            # installs all workspaces
+cp backend/.env.example backend/.env.local        # secrets: GITHUB_TOKEN, GEMINI_API_KEY, DATABASE_URL …
+cp frontend/.env.example frontend/.env.local      # public values only
+npm run db:migrate                                # only if DATABASE_URL is set
+npm run dev                                       # API on :8787 + web on :5173 (Vite proxies /api)
 ```
 
-| Script | What it does |
+| Root script | What it does |
 |---|---|
-| `npm run dev` | web + API with reload |
-| `npm run build` / `npm start` | production build; serve `dist/` + API from one Node process |
-| `npm run lint` · `typecheck` · `knip` · `format` | static checks |
-| `npm run test` · `coverage` | Vitest (unit, integration, components, a11y) |
-| `npm run test:e2e` | Playwright against a production build with mocked API |
-| `npm run size` | bundle budget |
+| `npm run dev` | backend (tsx watch) + frontend (vite) together |
+| `npm run build` | build shared checks, backend bundle (`backend/api/index.js`), frontend (`frontend/dist`) |
+| `npm run lint` · `typecheck` · `knip` · `format` | static checks across workspaces |
+| `npm run test` · `coverage` | Vitest across workspaces |
+| `npm run test:e2e` | Playwright against production builds with mocked GitHub/Gemini |
+| `npm run size` | frontend bundle budget |
+| `npm run db:generate` · `db:migrate` | Drizzle migrations (backend) |
 | `npm run smoke -- <url>` | live checks against a deployment |
 | `npm run lighthouse -- <url>` | Lighthouse CI |
 | `npm run eval:ai` | offline JD-extraction evaluation (needs `GEMINI_API_KEY`) |
 | `npm run verify` | everything CI runs |
 
 Without keys: GitHub analysis uses the limited unauthenticated path (marked partial), AI features use keyword/template
-modes, and the demo profile works fully.
+modes, accounts are hidden without `DATABASE_URL`, and the demo profile works fully.

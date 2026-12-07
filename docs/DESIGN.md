@@ -6,7 +6,7 @@ flashy. The roadmap graph is the one visually rich surface; everything around it
 **Never:** purple/pink gradients, card overload, glass everywhere, emoji UI, hover-only information, centered
 walls of text, "AI sparkle" clichés, stock illustrations.
 
-## Tokens (`src/styles/tokens.css`) — values are binding; ratios verified by `tokens.test.ts`
+## Tokens (`frontend/src/styles/tokens.css`) — values are binding; ratios verified by `tokens.test.ts`
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -46,7 +46,7 @@ and focus vs bg (≥ 3:1). If a value fails, adjust lightness only, keep hue, an
 - **Status pill:** icon + label + colour (`CheckCircle2` Proof-checked, `Hammer` Built, `Package` Used, `MessageSquare` Claimed, `CircleDashed` Not seen, `Lock` Locked, `ArrowRight` Next).
 - Header: wordmark "RoleReady" (Fraunces), nav (Dashboard, Roadmap, Projects), theme toggle. Footer: privacy line + disclaimer.
 
-## Motion (`src/styles/motion.ts`)
+## Motion (`frontend/src/styles/motion.ts`)
 
 - Durations 120 / 200 / 320 ms; easing `cubic-bezier(.2,.8,.2,1)`. Animate `transform`/`opacity` only.
 - Signature moment: the 3-stage analysis sequence — each stage line fills, then results cross-fade in; evidence counts tick up (skipped under reduced motion).

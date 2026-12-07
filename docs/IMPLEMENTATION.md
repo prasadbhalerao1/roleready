@@ -32,7 +32,7 @@ interface RoadmapItem { skillId: SkillId; status: RoadmapStatus; priority: numbe
   reasons: string[]; blockedBy: SkillId[] }
 ```
 
-Student state (`src/store`, persisted, schema `shared/schemas/profile.ts`, `version: 1`):
+Student state (`frontend/src/store`, persisted, schema `shared/schemas/profile.ts`, `version: 1`):
 `{ version, roleId, githubUsername?, analysis?: AnalysisResult, resumeSkillIds: SkillId[], selfSkillIds: SkillId[],
 jd?: { text: string; requirements: JdRequirement[]; unmapped: string[] }, skillOverrides: Record<SkillId,"in-progress"|"known">,
 projects: Record<ProjectId, ProjectProgress>, updatedAt }`.
@@ -112,7 +112,7 @@ The demo never calls GitHub.
 
 ## 3. GitHub analysis
 
-### 3.1 Adapter (`server/adapters/github`)
+### 3.1 Adapter (`backend/src/adapters/github`)
 - `listRepos(username)` — GraphQL `user(login){ repositories(first:30, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false, orderBy:{field:PUSHED_AT,direction:DESC}) { nodes { name pushedAt primaryLanguage{name} isArchived } } }`.
 - `fetchSnapshots(owner, names[≤10])` — ONE query with aliases `r0…r9`, each:
   `repository(owner,name){ name url pushedAt description isFork stargazerCount
@@ -204,7 +204,7 @@ word-boundary regex per alias (escape regex chars; treat `c++`, `node.js`, `ci/c
 `mentioned` otherwise. Unmapped: capitalised tech-like tokens and known-but-unsupported terms (`kafka`, `kubernetes`,
 `graphql`, `aws`, `gcp`) not in taxonomy → `unmapped[]`.
 
-Resume extraction (`src/features/onboarding/resume`): pdf.js text → same alias matcher → `claimed` suggestions the
+Resume extraction (`frontend/src/features/onboarding/resume`): pdf.js text → same alias matcher → `claimed` suggestions the
 student confirms with checkboxes. Scanned/empty PDF (< 50 chars text) → friendly message + paste box. Max 5 MB, MIME
 `application/pdf` and magic bytes `%PDF-`.
 
@@ -221,11 +221,11 @@ student confirms with checkboxes. Scanned/empty PDF (< 50 chars text) → friend
 | `POST /api/ai/jd` | `{ roleId, text (40..12000 chars) }` | `{ requirements: JdRequirement[], unmapped: string[], mode:"ai"|"keyword", note? }` | 400, 429 |
 | `POST /api/ai/briefing` | `{ roleId, topGaps: {skillId, priority, reasons[]}[≤5], strengths: {skillId, level, evidenceId}[≤8], recommendedProjectId }` | `{ paragraphs: string[1..4], citations: string[], mode:"ai"|"template" }` | 400, 429 |
 
-Error body always `{ error: { code, message, requestId } }`. Codes listed in `server/lib/app-error.ts`.
+Error body always `{ error: { code, message, requestId } }`. Codes listed in `backend/src/lib/app-error.ts`.
 
 ---
 
-## 7. Screens (`src/pages`) — see DESIGN.md for look
+## 7. Screens (`frontend/src/pages`) — see DESIGN.md for look
 
 1. **Landing `/`** — H1 "Know where you stand.", sub "Your code says more than a questionnaire.", role select, GitHub
    username field (primary CTA "Analyse my GitHub"), secondary "Explore a demo profile". Below: 3-step "How it works"
@@ -250,13 +250,13 @@ Error body always `{ error: { code, message, requestId } }`. Codes listed in `se
 
 ## 8. Accounts and persistence (optional; guest mode remains)
 
-**Tables** (`server/db/schema.ts`, Drizzle, migrations in `server/db/migrations/`):
+**Tables** (`backend/src/db/schema.ts`, Drizzle, migrations in `backend/src/db/migrations/`):
 - `users(id uuid pk default gen_random_uuid(), username text unique not null, password_hash text not null, recovery_hash text not null, created_at timestamptz default now())` — username `^[a-z0-9_-]{3,30}$` (stored lowercase).
 - `sessions(token_hash text pk, user_id uuid fk→users on delete cascade, expires_at timestamptz not null, created_at timestamptz default now())` + index on `user_id`.
 - `profiles(user_id uuid pk fk→users on delete cascade, data jsonb not null, version int not null default 1, updated_at timestamptz default now())` — `data` validated with `ProfileStateSchema` on every write and read.
 - `proof_checks(id uuid pk, user_id uuid fk, project_id text, repo text, result jsonb, created_at timestamptz default now())` + index `(user_id, created_at desc)` — append-only.
 
-**Routes** (`server/routes/{auth,profile}.ts`):
+**Routes** (`backend/src/routes/{auth,profile}.ts`):
 
 | Route | Request | Response | Notes |
 |---|---|---|---|
@@ -270,9 +270,9 @@ Error body always `{ error: { code, message, requestId } }`. Codes listed in `se
 | `GET /api/proof-checks` | `?projectId` optional | `{items: ProofCheck[≤50]}` | own rows only |
 
 `POST /api/github/proof` also inserts into `proof_checks` when a session exists.
-Middleware `server/middleware/session.ts` resolves the cookie → `c.var.user` (or null); `requireUser` guard for protected routes. Every query filters by `c.var.user.id` (authorisation at the data layer, tested with two users).
+Middleware `backend/src/middleware/session.ts` resolves the cookie → `c.var.user` (or null); `requireUser` guard for protected routes. Every query filters by `c.var.user.id` (authorisation at the data layer, tested with two users).
 
-**Client:** `src/features/account/*` — sign-up (shows recovery code with copy + "I saved it" confirmation), login, logout, account menu. `src/store/sync.ts`: on login, if server profile missing → upload local; if both exist and differ → dialog "Keep account progress" / "Replace with this device" (default: keep account). Saves debounced 1.5 s; 409 → same dialog. Guest users see "Create an account to keep your progress across devices".
+**Client:** `frontend/src/features/account/*` — sign-up (shows recovery code with copy + "I saved it" confirmation), login, logout, account menu. `frontend/src/store/sync.ts`: on login, if server profile missing → upload local; if both exist and differ → dialog "Keep account progress" / "Replace with this device" (default: keep account). Saves debounced 1.5 s; 409 → same dialog. Guest users see "Create an account to keep your progress across devices".
 
 Without `DATABASE_URL`, auth routes return 503 `ACCOUNTS_UNAVAILABLE` and the UI hides account entry points (guest mode only).
 

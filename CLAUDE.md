@@ -31,19 +31,23 @@ Only public repositories are analysed.
 
 ## 3. Stack (fixed — do not swap without a DECISIONS.md entry)
 
+Monorepo with npm workspaces: `frontend` (React SPA), `backend` (Hono API service), `shared` (pure logic, schemas, data).
+Two **separate deployments**, both on the free Vercel Hobby plan. **No paid services, no GCP, no Next.js.**
+
 | Layer | Choice |
 |---|---|
-| Frontend | Vite 7 + React 19 + TypeScript strict, Tailwind CSS v4 (`@tailwindcss/vite`), Radix primitives, `wouter` router, `zustand` (persist) |
-| Graph | `@xyflow/react` (lazy-loaded route chunk) |
+| Frontend | **Vite 7 + React 19** + TypeScript strict, Tailwind CSS v4 (`@tailwindcss/vite`), Radix primitives, `wouter` router, `zustand` store |
+| Frontend → API | `frontend/vercel.json` rewrite `/api/(.*)` → `https://<api-project>.vercel.app/api/$1` (Vercel external rewrite = reverse proxy). Browser sees ONE origin: first-party cookies, no CORS. Locally Vite `server.proxy` does the same |
+| Graph | `@xyflow/react` (lazy route chunk) |
 | Resume | `pdfjs-dist` (dynamic import on file pick only) |
-| Backend | Hono (`hono`) — one app, two runtimes: Vercel function (`api/[[...route]].ts` via `hono/vercel`) and Node (`@hono/node-server`) for Docker |
-| Data | Neon Postgres (`@neondatabase/serverless`) + Drizzle ORM — optional; guest mode (localStorage) when `DATABASE_URL` is absent |
-| Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) — schemas in `shared/schemas` used by client AND server |
-| AI | `@google/genai` (Gemini), structured output via `responseMimeType: "application/json"` + `responseJsonSchema: z.toJSONSchema(schema)` |
-| Observability | Langfuse (`@langfuse/tracing` + `@langfuse/otel`) behind `server/observability/tracer.ts`; no-op when keys absent |
-| Tests | Vitest + Testing Library + `vitest-axe` + MSW; Playwright + `@axe-core/playwright`; `scripts/smoke.mjs` for the live URL |
+| Backend | **Hono** on Node 22. `scripts/build.mjs` bundles `backend/src/vercel.ts` with esbuild into one self-contained function `backend/api/index.js` (`hono/vercel` `handle`) — avoids monorepo module-resolution failures on Vercel. Same app runs via `@hono/node-server` (`backend/src/node.ts`) for local dev and the Dockerfile |
+| Data | Neon Postgres (free tier, `@neondatabase/serverless`) + Drizzle ORM — optional; guest mode (localStorage) when `DATABASE_URL` is absent |
+| Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) — schemas in `shared/schemas` used by frontend AND backend |
+| AI | `@google/genai` (Gemini free tier), structured output via `responseMimeType: "application/json"` + `responseJsonSchema: z.toJSONSchema(schema)` |
+| Observability | Langfuse (free cloud tier; `@langfuse/tracing` + `@langfuse/otel`) behind `backend/src/observability/tracer.ts`; no-op when keys absent |
+| Tests | Vitest (workspace projects) + Testing Library + `vitest-axe` + MSW; Playwright + `@axe-core/playwright`; `scripts/smoke.mjs` for live URLs |
 | Quality gates | ESLint flat config (type-checked) `--max-warnings 0`, Prettier, `knip`, `size-limit`, Lighthouse CI |
-| Hosting | Vercel (primary). Dockerfile kept for portability (Cloud Run compatible) |
+| Hosting | Vercel project `roleready` (root `frontend/`), Vercel project `roleready-api` (root `backend/`). Dockerfile (backend) for portability |
 
 Before using any third-party API, open its installed type definitions in `node_modules/<pkg>` and code
 against those, not memory. If an API differs from this file, follow the types and add a DECISIONS.md note.
@@ -51,18 +55,22 @@ against those, not memory. If an API differs from this file, follow the types an
 ## 4. Folder ownership (see docs/ARCHITECTURE.md for the diagram)
 
 ```
-shared/   pure, isomorphic: domain logic, zod schemas, static data, constants. NO I/O, NO React, NO Node APIs.
-server/   Hono app: routes → services → adapters. Only place with secrets, network I/O to GitHub/Gemini.
-api/      Vercel entry only (≤ 15 lines). Imports server/app.
-src/      React app: pages → features → components/ui. Talks to server only via src/lib/api-client.ts.
-tests/    e2e (Playwright), smoke, shared fixtures. Unit tests live next to code as *.test.ts(x).
-docs/     product + engineering docs (single source of truth per topic).
-devDocs/  contributor/agent docs: TASKS, STATE, CODEBASE_MAP, runbooks.
-research/ GITIGNORED. Never import from it, never reference it in code or public docs.
+shared/    workspace package `@roleready/shared`: domain/, schemas/, data/, constants/.
+           Pure and isomorphic: NO I/O, NO React, NO Node APIs.
+backend/   Hono API: src/{app.ts, node.ts, vercel.ts, config, middleware, routes, services, adapters, db, ai,
+           observability, lib}. The ONLY place with secrets and network I/O (GitHub, Gemini, Postgres).
+           api/index.js is a build artefact (gitignored). Own package.json, .env.example, vercel.json, Dockerfile.
+frontend/  React SPA: src/{main.tsx, app/, pages/, features/, components/ui/, lib/, store/, styles/}.
+           Talks to the backend only through src/lib/api-client.ts (relative /api). Own package.json,
+           .env.example (no secrets — only VITE_ public values), vercel.json (rewrites + security headers).
+tests/     cross-app e2e (Playwright), smoke, shared fixtures. Unit tests live next to code as *.test.ts(x).
+docs/      product + engineering docs (single source of truth per topic).
+devDocs/   contributor/agent docs: TASKS, STATE, CODEBASE_MAP, runbooks.
+research/  GITIGNORED. Never import from it, never reference it in code or public docs.
 ```
 
-Dependency direction is one-way: `src → shared`, `server → shared`, `api → server`. `shared` imports nothing
-from `src` or `server`. Enforced by ESLint `no-restricted-imports` and an architecture test.
+Dependency direction is one-way: `frontend → shared`, `backend → shared`. `shared` imports nothing from the apps;
+`frontend` never imports `backend` code. Enforced by ESLint `no-restricted-imports` and an architecture test.
 
 ## 5. Code rules (enforced by lint where possible)
 
@@ -70,9 +78,9 @@ from `src` or `server`. Enforced by ESLint `no-restricted-imports` and an archit
 - **Every file starts with a header JSDoc**: purpose, what it owns, what it must not do (UI: props/states/a11y notes).
 - **Every exported symbol has JSDoc** with `@param`/`@returns`. Add *why* comments for non-obvious choices.
 - No `any`, no `as` casts to silence types (allowed only for `as const`), no non-null `!`. `noUncheckedIndexedAccess` on.
-- No `console.*` — server uses `server/lib/logger.ts` (JSON, no PII); client shows errors in UI.
-- No magic numbers/strings: put them in `shared/constants/*` or `server/config/*` with a comment explaining the value.
-- One error type: `AppError` (`server/lib/app-error.ts`) mapped to HTTP by the error middleware. Never leak stack traces.
+- No `console.*` — server uses `backend/src/lib/logger.ts` (JSON, no PII); client shows errors in UI.
+- No magic numbers/strings: put them in `shared/constants/*` or `backend/src/config/*` with a comment explaining the value.
+- One error type: `AppError` (`backend/src/lib/app-error.ts`) mapped to HTTP by the error middleware. Never leak stack traces.
 - **Server relative imports use explicit `.js` extensions** (Node ESM on Vercel fails otherwise — `ERR_MODULE_NOT_FOUND`).
 - Render all user/GitHub/AI text as plain text. Never `dangerouslySetInnerHTML`. README text is never rendered as HTML.
 - Never execute, eval or install anything from a student's repository. Read metadata and bounded text only.

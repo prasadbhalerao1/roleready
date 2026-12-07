@@ -3,7 +3,7 @@
 ## Built-in, not bolted on
 
 - **Semantics:** `header`/`nav`/`main`/`footer` landmarks on every page, one `h1` per route, logical heading order, skip link to `#main`.
-- **Route changes:** focus moves to the new page `h1` and `document.title` updates (`src/app/use-route-focus.ts`).
+- **Route changes:** focus moves to the new page `h1` and `document.title` updates (`frontend/src/app/use-route-focus.ts`).
 - **Forms:** every input has a visible `<label>`; errors use `aria-invalid` + `aria-describedby` and clear when fixed; the first invalid field receives focus on submit.
 - **Live regions:** analysis progress, AI briefing, Proof Check results and toasts announce via `aria-live="polite"`; errors via `role="alert"`; loading regions set `aria-busy`.
 - **Keyboard:** all flows operable by keyboard. Radix primitives provide focus trapping, Escape-to-close and focus return to the opener for dialogs/drawers. React Flow graph nodes are focusable buttons; the **list view is a full equivalent** and the default on small screens.

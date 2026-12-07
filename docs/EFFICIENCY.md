@@ -29,7 +29,7 @@ Proof Check of one repo: 1 GraphQL + 1 tree (0 if cached).
 | API p95 (warm, cached) | < 300 ms | smoke script timing |
 
 Static assets: hashed filenames served with `Cache-Control: public, max-age=31536000, immutable`; `index.html` `no-cache`.
-Compression handled by Vercel (Brotli). Docker image: multistage, `npm ci --omit=dev`, compiled JS (`node dist-server/node.js`), no `tsx` at runtime.
+Compression handled by Vercel (Brotli). The backend ships as one esbuild bundle (no runtime TypeScript, tree-shaken, fast cold start); the optional Docker image is multistage with production dependencies only.
 
 ## Dependencies — each one justified
 

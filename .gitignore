@@ -24,3 +24,8 @@ research/
 Thumbs.db
 .idea/
 *.log
+
+# Build artefacts per workspace
+backend/api/
+backend/dist/
+frontend/dist/

@@ -11,37 +11,35 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 0 — Foundation & deploy skeleton
+## Phase 0 — Foundation & deploy skeleton (monorepo: shared / backend / frontend)
 
-### T-01 `build: scaffold Vite + React + TS strict with Hono API skeleton`
-- [ ] Install runtime deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces hono @hono/node-server @google/genai @neondatabase/serverless drizzle-orm`
-- [ ] Install dev deps: `vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/node tailwindcss @tailwindcss/vite vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli tsx esbuild drizzle-kit`
-- [ ] `tsconfig.json` (references) + `tsconfig.app.json` (src, shared; `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax`, jsx react-jsx) + `tsconfig.server.json` (server, shared, api; `module`/`moduleResolution` `NodeNext`).
-- [ ] `vite.config.ts`: react + tailwind plugins, `server.proxy['/api'] → http://localhost:8787`, `build.target es2022`, manualChunks none (rely on route lazy()).
-- [ ] `index.html` (lang en, meta description, theme-color both schemes, title "RoleReady — Know where you stand").
-- [ ] `server/app.ts` with `GET /api/health`; `server/node.ts` (serves `dist/` static + API on `PORT`); `api/[[...route]].ts` = `import { handle } from "hono/vercel"; import { app } from "../server/app.js"; export const GET = handle(app); export const POST = handle(app);`
-- [ ] Scripts: `dev` (runs `scripts/dev.mjs`: spawns `tsx watch server/node.ts` + `vite`), `build` (`tsc -b && vite build && node scripts/build-server.mjs` → esbuild bundles `server/node.ts` to `dist-server/node.js`), `start` (`node dist-server/node.js`), `typecheck`, `lint`, `format`, `test`, `coverage`, `test:e2e`, `knip`, `size`, `smoke`, `lighthouse`, `eval:ai`, `verify` (`lint && typecheck && knip && coverage && build && size`).
-- [ ] Minimal `src/main.tsx` rendering "RoleReady" so build works.
-- [ ] `.gitattributes` with `* text=auto eol=lf` (Windows machine; Prettier expects LF), then `git add --renormalize .`
-- Acceptance: `npm run build` and `npm run dev` work; `curl localhost:8787/api/health` returns ok.
+### T-01 `build: scaffold npm workspaces for shared, backend and frontend`
+- [ ] Root `package.json` (private, `workspaces: ["shared","backend","frontend"]`, engines node >=22), `tsconfig.base.json` (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax`, target ES2022), `.gitattributes` already exists.
+- [ ] `shared/package.json` (`@roleready/shared`, `type: module`, `exports` for `./schemas/*`, `./domain/*`, `./data/*`, `./constants/*` pointing at `.ts` source), `shared/tsconfig.json`. Deps: `zod`.
+- [ ] `backend/package.json` deps: `hono @hono/node-server @google/genai zod @neondatabase/serverless drizzle-orm @roleready/shared`; dev: `tsx esbuild drizzle-kit @types/node`. `backend/tsconfig.json` (`module`/`moduleResolution` `NodeNext`). `backend/src/app.ts` with `GET /api/health`; `backend/src/node.ts` (serve on `PORT`, graceful SIGTERM); `backend/src/vercel.ts` (`export default handle(app)` from `hono/vercel`); `backend/scripts/build.mjs` (esbuild: `src/vercel.ts` -> `api/index.js`, `bundle:true, platform:"node", format:"esm", target:"node22"`, only node builtins external; second entry `src/node.ts` -> `dist/node.js`); `backend/vercel.json` (`{"rewrites":[{"source":"/(.*)","destination":"/api"}],"functions":{"api/index.js":{"maxDuration":30}}}`).
+- [ ] `frontend/package.json` deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces @roleready/shared`; dev: `vite @vitejs/plugin-react tailwindcss @tailwindcss/vite @types/react @types/react-dom`. `frontend/vite.config.ts` (react + tailwind, `server.proxy['/api'] -> http://localhost:8787`, `build.target es2022`), `frontend/index.html` (lang en, meta description, theme-color both schemes, title "RoleReady — Know where you stand"), minimal `frontend/src/main.tsx`.
+- [ ] Root dev deps: `typescript vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli concurrently`.
+- [ ] Root scripts: `dev` (`concurrently -n api,web "npm:dev -w backend" "npm:dev -w frontend"`), `build` (backend then frontend), `typecheck`, `lint`, `format`, `test`, `coverage`, `test:e2e`, `knip`, `size`, `smoke`, `lighthouse`, `eval:ai`, `db:generate`, `db:migrate`, `verify` (`lint && typecheck && knip && coverage && build && size`). `vitest.workspace.ts` with projects shared (node), backend (node), frontend (jsdom).
+- Acceptance: `npm ci && npm run build` succeeds; `npm run dev` serves the web app on :5173 and `curl localhost:5173/api/health` returns JSON through the proxy.
 
 ### T-02 `chore: enforce code-quality gates (eslint, prettier, knip, size-limit)`
-- [ ] `eslint.config.js`: typescript-eslint `strictTypeChecked` + `stylisticTypeChecked`, react-hooks, jsx-a11y recommended, jsdoc (`require-jsdoc` publicOnly for functions/classes/arrow exports, `require-param`, `require-returns`), rules from playbook: `max-lines 200` (UI pages override 250), `max-lines-per-function 50`, `complexity 10`, `max-params 4`, `max-depth 3`, `no-console error`, `@typescript-eslint/no-explicit-any error`, `@typescript-eslint/consistent-type-assertions {assertionStyle:"never"}` (allow `as const` via override if needed), `react/no-danger` equivalent via `no-restricted-syntax` on `dangerouslySetInnerHTML`, `no-restricted-imports` for layer boundaries (CLAUDE.md §4). Test files: relax max-lines-per-function.
-- [ ] `.prettierrc` (printWidth 100, singleQuote false), `knip.json`, `.size-limit.json` (initial JS ≤ 150 KB gz).
-- Acceptance: `npm run lint` 0 warnings on the skeleton.
+- [ ] Root `eslint.config.js`: typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` (projectService), react-hooks + jsx-a11y for `frontend/**`, jsdoc (`require-jsdoc` publicOnly, `require-param`, `require-returns`), limits: `max-lines 200` (`frontend/src/pages/**` 250), `max-lines-per-function 50`, `complexity 10`, `max-params 4`, `max-depth 3`, `no-console error`, `@typescript-eslint/no-explicit-any error`, `@typescript-eslint/consistent-type-assertions {assertionStyle:"never"}` (allow `as const`), ban `dangerouslySetInnerHTML` via `no-restricted-syntax`, `no-restricted-imports` for layer boundaries (CLAUDE.md §4). Tests: relax function length.
+- [ ] `.prettierrc` (printWidth 100), `knip.json` (workspace-aware), `frontend/.size-limit.json` (initial JS <= 150 KB gz).
+- Acceptance: `npm run lint` -> 0 warnings.
 
-### T-03 `ci: add GitHub Actions pipeline and Vercel config with security headers`
-- [ ] `.github/workflows/ci.yml`: Node 22, `npm ci` → lint → typecheck → knip → coverage → build → size → `npm audit --audit-level=high`; Playwright job after build (install chromium only).
-- [ ] `vercel.json`: `buildCommand: "npm run build"`, `outputDirectory: "dist"`, rewrites `{ "source": "/((?!api/).*)", "destination": "/index.html" }`, headers for `/(.*)` (all headers from SECURITY.md) and `/assets/(.*)` immutable cache.
-- [ ] `Dockerfile` (node:22-alpine multistage; deps → build → runtime with `npm ci --omit=dev`, copy `dist` + `dist-server`, `USER node`, `EXPOSE 8787`, `HEALTHCHECK` hitting /api/health, `CMD ["node","dist-server/node.js"]`).
-- Acceptance: workflow YAML valid; `docker build` succeeds if Docker is available (skip silently if not installed — note in EVALUATION_EVIDENCE).
+### T-03 `ci: add GitHub Actions pipeline, Vercel configs and backend container`
+- [ ] `.github/workflows/ci.yml`: Node 22, `npm ci` -> lint -> typecheck -> knip -> coverage -> build -> size -> `npm audit --audit-level=high`; Playwright job after build (chromium only).
+- [ ] `frontend/vercel.json`: `outputDirectory: "dist"`, rewrites in order: `{ "source": "/api/(.*)", "destination": "https://roleready-api.vercel.app/api/$1" }`, then SPA fallback `{ "source": "/(.*)", "destination": "/index.html" }`; headers for `/(.*)` (all headers from SECURITY.md) and `/assets/(.*)` immutable cache. Vercel project Root Directory = `frontend` with "Include source files outside of the Root Directory" enabled so the workspace install works.
+- [ ] `backend/Dockerfile` (node:22-alpine multistage, repo-root build context: install workspaces -> build backend -> runtime with production deps of backend + shared, `USER node`, `EXPOSE 8787`, `HEALTHCHECK` /api/health, `CMD ["node","backend/dist/node.js"]`); review `.dockerignore` for the repo-root context.
+- Acceptance: workflow valid; `docker build -f backend/Dockerfile .` succeeds (Docker is installed).
 
-### T-04 `chore: deploy skeleton to Vercel and verify API routing`
+### T-04 `chore: deploy backend and frontend as separate Vercel projects`
 - [ ] GitHub remote `origin` already exists (private repo `roleready`). Do NOT change its visibility. Push `main` only.
-- [ ] `npx vercel link --yes` then `npx vercel --prod --yes`; set env vars with `npx vercel env add` only if present in `.env.local` (never echo values).
-- [ ] Verify deployed `/` and `/api/health`. If `/api/*` returns 404/ERR_MODULE_NOT_FOUND → apply Fallback F1.
-- [ ] Record the production URL in README and `devDocs/STATE.md`.
-- **Gate 0:** live URL serves the shell and `/api/health` returns JSON.
+- [ ] Backend: `cd backend && npx vercel link --yes --project roleready-api`; add env vars from `backend/.env.local` with `npx vercel env add <NAME> production` (value via stdin; never echo); `npx vercel --prod --yes`; verify `<api-url>/api/health`.
+- [ ] Frontend: put the real API URL into `frontend/vercel.json`; `cd frontend && npx vercel link --yes --project roleready`; `npx vercel --prod --yes`; verify `/` and `/api/health` through the frontend origin.
+- [ ] Add the frontend production origin to backend `ALLOWED_ORIGINS` and redeploy the backend.
+- [ ] Record both URLs in README and `devDocs/STATE.md`. If any step fails -> Fallback F1.
+- **Gate 0:** frontend URL serves the shell and `<frontend>/api/health` returns JSON via the rewrite.
 
 ---
 
@@ -81,15 +79,15 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 2 — Server (secure, tested)
 
 ### T-13 `feat(server): add env config, structured logger, AppError and security middleware`
-- [ ] `server/config/env.ts` (zod; derives `features: {github, ai, tracing}`), `server/lib/{logger,app-error,hash,lru-cache,rate-limiter}.ts`, `server/middleware/{request-id,security-headers,origin-check,body-limit,rate-limit,error-handler}.ts` (use Hono built-ins `secureHeaders`, `csrf`, `bodyLimit` where they fit; rate limiter = token bucket per IP with LRU capacity 5,000; IP from `x-forwarded-for` first hop on Vercel, else socket).
+- [ ] `backend/src/config/env.ts` (zod; derives `features: {github, ai, tracing}`), `backend/src/lib/{logger,app-error,hash,lru-cache,rate-limiter}.ts`, `backend/src/middleware/{request-id,security-headers,origin-check,body-limit,rate-limit,error-handler}.ts` (use Hono built-ins `secureHeaders`, `csrf`, `bodyLimit` where they fit; rate limiter = token bucket per IP with LRU capacity 5,000; IP from `x-forwarded-for` first hop on Vercel, else socket).
 - [ ] Tests via `app.request()`: headers present, bad origin → 403, wrong content-type → 415, oversize → 413, rate limit → 429 with `Retry-After`, unknown error → 500 without stack, requestId echoed.
 
 ### T-14 `feat(server): add GitHub adapter with batched GraphQL snapshots and REST trees`
-- [ ] `server/adapters/github/{http,graphql-client,rest-client,queries,map-snapshot}.ts` per §3.1 (timeouts, single retry on 5xx, error mapping, caps). Without `GITHUB_TOKEN`: GraphQL unavailable → use REST fallback path (repos list + contents for README/package.json + tree) limited to 5 repos and set `partial: true` with note.
+- [ ] `backend/src/adapters/github/{http,graphql-client,rest-client,queries,map-snapshot}.ts` per §3.1 (timeouts, single retry on 5xx, error mapping, caps). Without `GITHUB_TOKEN`: GraphQL unavailable → use REST fallback path (repos list + contents for README/package.json + tree) limited to 5 repos and set `partial: true` with note.
 - [ ] MSW tests: happy path, 404 user, 403 rate limit (reset time surfaced), 502 then success (retry), timeout, truncated tree, missing README, binary/oversize blobs.
 
 ### T-15 `feat(api): add repo listing, profile analysis and proof endpoints`
-- [ ] `server/services/{list-repos,analyze-profile,check-proof}.ts` (cache by `owner/name@pushedAt`; auto-select per §3.4), `server/routes/github.ts`. SSRF-safe `demoUrl` HEAD check in `server/lib/safe-head.ts` (https only, `dns.lookup` all addresses, block private/loopback/link-local/CGNAT ranges, 5 s, ≤ 2 redirects re-validated).
+- [ ] `backend/src/services/{list-repos,analyze-profile,check-proof}.ts` (cache by `owner/name@pushedAt`; auto-select per §3.4), `backend/src/routes/github.ts`. SSRF-safe `demoUrl` HEAD check in `backend/src/lib/safe-head.ts` (https only, `dns.lookup` all addresses, block private/loopback/link-local/CGNAT ranges, 5 s, ≤ 2 redirects re-validated).
 - [ ] Route tests: validation errors, guards → 422, cached second call makes 0 adapter calls, SSRF cases (127.0.0.1, 10.x, 169.254.x, ::1, http://).
 - **Gate 2:** all server tests green; deployed `/api/github/repos` works for a real public user (if token set).
 
@@ -98,15 +96,15 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 3 — AI orchestration & observability
 
 ### T-16 `feat(ai): add guarded Gemini orchestrator with schema validation and fallbacks`
-- [ ] `server/adapters/llm/gemini-client.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model}> }`), `server/ai/{orchestrator,budget,grounding}.ts`, `server/ai/prompts/{jd-extract.v1,briefing.v1}.ts` per AI_ORCHESTRATION.md.
+- [ ] `backend/src/adapters/llm/gemini-client.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model}> }`), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` per AI_ORCHESTRATION.md.
 - [ ] Tests with fake client: every outcome listed in AI_ORCHESTRATION §Evaluation.
 
 ### T-17 `feat(observability): trace AI calls to Langfuse behind a tracer interface`
-- [ ] `server/observability/{tracer,noop-tracer,langfuse-tracer}.ts`; install `@langfuse/tracing @langfuse/otel @opentelemetry/sdk-trace-node` (verify exact setup in installed types/README); lazy import; `forceFlush` before response; tests assert noop when keys absent and that no raw text goes into metadata.
+- [ ] `backend/src/observability/{tracer,noop-tracer,langfuse-tracer}.ts`; install `@langfuse/tracing @langfuse/otel @opentelemetry/sdk-trace-node` (verify exact setup in installed types/README); lazy import; `forceFlush` before response; tests assert noop when keys absent and that no raw text goes into metadata.
 
 ### T-18 `feat(api): add JD extraction and briefing endpoints`
-- [ ] `server/services/{extract-jd,write-briefing}.ts`, `server/routes/ai.ts`; template briefing generator in `shared/domain/briefing/template.ts` (pure, tested). Merge AI + keyword results (keyword wins ties).
-- [ ] `server/ai/__eval__/jd-cases.ts` (12 original JDs) + `scripts/eval-ai.mjs`.
+- [ ] `backend/src/services/{extract-jd,write-briefing}.ts`, `backend/src/routes/ai.ts`; template briefing generator in `shared/domain/briefing/template.ts` (pure, tested). Merge AI + keyword results (keyword wins ties).
+- [ ] `backend/src/ai/__eval__/jd-cases.ts` (12 original JDs) + `scripts/eval-ai.mjs`.
 - **Gate 3:** all AI tests green; with no key the endpoints return `mode:"keyword"/"template"`.
 
 ---
@@ -114,13 +112,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 4 — Frontend foundation (premium + accessible)
 
 ### T-19 `feat(ui): add design tokens, typography, themes and motion primitives`
-- [ ] `src/styles/{tokens.css,globals.css}`, Tailwind v4 `@theme` mapping to tokens, Fraunces import (latin subset only), `src/styles/motion.ts`, theme toggle hook, `tokens.test.ts` contrast test (implement WCAG relative luminance).
+- [ ] `frontend/src/styles/{tokens.css,globals.css}`, Tailwind v4 `@theme` mapping to tokens, Fraunces import (latin subset only), `frontend/src/styles/motion.ts`, theme toggle hook, `tokens.test.ts` contrast test (implement WCAG relative luminance).
 
 ### T-20 `feat(ui): add accessible component library`
-- [ ] `src/components/ui/`: Button (variants primary/secondary/ghost, loading state), Field (label, hint, error wiring), Select, TextArea, Card, StatusPill, EvidenceChip, Badge, Dialog/Drawer (Radix), Tabs (Radix), Skeleton, EmptyState, Alert, VisuallyHidden, SkipLink. Each with header comment + axe test.
+- [ ] `frontend/src/components/ui/`: Button (variants primary/secondary/ghost, loading state), Field (label, hint, error wiring), Select, TextArea, Card, StatusPill, EvidenceChip, Badge, Dialog/Drawer (Radix), Tabs (Radix), Skeleton, EmptyState, Alert, VisuallyHidden, SkipLink. Each with header comment + axe test.
 
 ### T-21 `feat(app): add app shell, routing, route focus and error boundary`
-- [ ] `src/app/{App,router,Layout,ErrorBoundary,use-route-focus}.tsx`, lazy routes, header/nav/footer (privacy + disclaimer), 404 page, `src/lib/api-client.ts` (typed, zod-parsed responses, `AbortController`, maps error codes to friendly messages), `src/store/profile-store.ts` (zustand persist, versioned zod schema, migration, reset, export JSON).
+- [ ] `frontend/src/app/{App,router,Layout,ErrorBoundary,use-route-focus}.tsx`, lazy routes, header/nav/footer (privacy + disclaimer), 404 page, `frontend/src/lib/api-client.ts` (typed, zod-parsed responses, `AbortController`, maps error codes to friendly messages), `frontend/src/store/profile-store.ts` (zustand persist, versioned zod schema, migration, reset, export JSON).
 - **Gate 4:** shell deployed; axe clean in both themes; 320 px OK.
 
 ---
@@ -128,26 +126,26 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 5 — Features (the product)
 
 ### T-22 `feat(onboarding): landing with role + GitHub entry and demo profile`
-- [ ] `src/pages/Landing.tsx` + `src/features/onboarding/*` per IMPLEMENTATION §7.1 & DESIGN. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.
+- [ ] `frontend/src/pages/Landing.tsx` + `frontend/src/features/onboarding/*` per IMPLEMENTATION §7.1 & DESIGN. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.
 
 ### T-23 `feat(analysis): repo picker, optional context and live analysis sequence`
-- [ ] `src/pages/Analyze.tsx`, `src/features/analysis/*`: repo list fetch, toggles (max 10), resume upload (pdf.js dynamic import, magic bytes, size, scanned-PDF fallback, paste box, confirm checkboxes), JD textarea → `/api/ai/jd` with unmapped terms shown, skills combobox, 3-stage progress with `aria-live`; errors (user not found, rate limited with reset time, partial analysis note).
+- [ ] `frontend/src/pages/Analyze.tsx`, `frontend/src/features/analysis/*`: repo list fetch, toggles (max 10), resume upload (pdf.js dynamic import, magic bytes, size, scanned-PDF fallback, paste box, confirm checkboxes), JD textarea → `/api/ai/jd` with unmapped terms shown, skills combobox, 3-stage progress with `aria-live`; errors (user not found, rate limited with reset time, partial analysis note).
 
 ### T-24 `feat(dashboard): next action, evidence summary, gaps, project and briefing`
-- [ ] **Evidence Map** (signature interaction, DESIGN.md §Signature): `src/features/evidence/EvidenceMap.tsx` (SVG, keyboard buttons, live region, table toggle) + tests (keyboard, axe, table equivalence).
-- [ ] `src/pages/Dashboard.tsx` + `src/features/{evidence,briefing}/*`: counts by level (no %), top gaps with reasons, recommended project card ("because…"), briefing panel (`/api/ai/briefing`, labelled mode, citations rendered as chips), repo cards with activity facts, reset + export.
+- [ ] **Evidence Map** (signature interaction, DESIGN.md §Signature): `frontend/src/features/evidence/EvidenceMap.tsx` (SVG, keyboard buttons, live region, table toggle) + tests (keyboard, axe, table equivalence).
+- [ ] `frontend/src/pages/Dashboard.tsx` + `frontend/src/features/{evidence,briefing}/*`: counts by level (no %), top gaps with reasons, recommended project card ("because…"), briefing panel (`/api/ai/briefing`, labelled mode, citations rendered as chips), repo cards with activity facts, reset + export.
 
 ### T-25 `feat(roadmap): mind-map canvas with timeline, list and detail panel`
-- [ ] Per IMPLEMENTATION §9: `src/pages/Roadmap.tsx` (lazy) + `src/features/roadmap/{MindMapView,TimelineView,ListView,DetailPanel,RoadmapToolbar,layout}.tsx`. Tree layout computed in `layout.ts` (pure, tested; no layout library). Tabs (Radix), zoom/fit/fullscreen controls, keyboard navigation, phase colour tokens + numbers, notes/tasks persisted, actions re-rank. Axe + keyboard tests for all three views.
+- [ ] Per IMPLEMENTATION §9: `frontend/src/pages/Roadmap.tsx` (lazy) + `frontend/src/features/roadmap/{MindMapView,TimelineView,ListView,DetailPanel,RoadmapToolbar,layout}.tsx`. Tree layout computed in `layout.ts` (pure, tested; no layout library). Tabs (Radix), zoom/fit/fullscreen controls, keyboard navigation, phase colour tokens + numbers, notes/tasks persisted, actions re-rank. Axe + keyboard tests for all three views.
 
 ### T-26 `feat(projects): project catalogue and workspace with milestones`
-- [ ] `src/pages/{Projects,ProjectWorkspace}.tsx` + `src/features/projects/*`: cards, recommended badge, brief, milestones (sequential unlock, persisted), acceptance criteria section separate from milestones, stretch goals.
+- [ ] `frontend/src/pages/{Projects,ProjectWorkspace}.tsx` + `frontend/src/features/projects/*`: cards, recommended badge, brief, milestones (sequential unlock, persisted), acceptance criteria section separate from milestones, stretch goals.
 
 ### T-27 `feat(proof): Proof Check flow that upgrades evidence and re-ranks the roadmap`
-- [ ] `src/features/proof/*`: form (repo URL prefilled `https://github.com/<username>/`, demo URL), call `/api/github/proof`, per-criterion results with citation chips, guard banners, summary "N of M signals found", store update → roadmap/dashboard re-rank, success announcement.
+- [ ] `frontend/src/features/proof/*`: form (repo URL prefilled `https://github.com/<username>/`, demo URL), call `/api/github/proof`, per-criterion results with citation chips, guard banners, summary "N of M signals found", store update → roadmap/dashboard re-rank, success announcement.
 
 ### T-28 `feat(receipt): shareable Proof Receipt`
-- [ ] `src/pages/Receipt.tsx` + "Share receipt" button (copies link; Web Share API when available). Read-only view, disclaimer, check date, invalid/tampered link → friendly error.
+- [ ] `frontend/src/pages/Receipt.tsx` + "Share receipt" button (copies link; Web Share API when available). Read-only view, disclaimer, check date, invalid/tampered link → friendly error.
 - **Gate 5:** full demo path works on the deployed URL (demo profile and a real username).
 
 ---
@@ -155,13 +153,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 5B — Accounts & server persistence (only after Gate 5; guest mode must keep working)
 
 ### T-36 `feat(db): add Postgres schema, migrations and repositories`
-- [ ] `server/db/{client,schema}.ts`, `drizzle.config.ts`, migration generated by drizzle-kit and applied to the Neon DB (`DATABASE_URL` from .env.local), repositories in `server/db/repositories/*` (every function takes `userId`). Tests run against a mocked repository interface (unit) and, if `DATABASE_URL_TEST` is set, against a Neon branch.
+- [ ] `backend/src/db/{client,schema}.ts`, `drizzle.config.ts`, migration generated by drizzle-kit and applied to the Neon DB (`DATABASE_URL` from .env.local), repositories in `backend/src/db/repositories/*` (every function takes `userId`). Tests run against a mocked repository interface (unit) and, if `DATABASE_URL_TEST` is set, against a Neon branch.
 
 ### T-37 `feat(auth): add username/password accounts with scrypt and revocable sessions`
-- [ ] `server/lib/password.ts` (scrypt, timing-safe, dummy hash), `server/lib/session-token.ts`, `server/middleware/session.ts`, `server/routes/auth.ts`, `server/services/auth/*` per IMPLEMENTATION §8 and D-019/D-020. Tests: signup validation, duplicate username, login success/failure (same message), timing path for unknown user, rate limits, logout revokes, recovery rotates code and revokes sessions, cookie attributes, cross-origin POST with cookie → 403.
+- [ ] `backend/src/lib/password.ts` (scrypt, timing-safe, dummy hash), `backend/src/lib/session-token.ts`, `backend/src/middleware/session.ts`, `backend/src/routes/auth.ts`, `backend/src/services/auth/*` per IMPLEMENTATION §8 and D-019/D-020. Tests: signup validation, duplicate username, login success/failure (same message), timing path for unknown user, rate limits, logout revokes, recovery rotates code and revokes sessions, cookie attributes, cross-origin POST with cookie → 403.
 
 ### T-38 `feat(profile): sync progress to the account with conflict-safe saves`
-- [ ] `server/routes/profile.ts`, proof-check history insert + list, `src/features/account/*` (sign-up with recovery code screen, login, menu), `src/store/sync.ts` (import guest data, debounced save, 409 dialog). Tests: two-user authorisation, version conflict, guest import never overwrites, history append-only.
+- [ ] `backend/src/routes/profile.ts`, proof-check history insert + list, `frontend/src/features/account/*` (sign-up with recovery code screen, login, menu), `frontend/src/store/sync.ts` (import guest data, debounced save, 409 dialog). Tests: two-user authorisation, version conflict, guest import never overwrites, history append-only.
 - **Gate 5B:** create account on production → complete a milestone → log in from a fresh browser → progress present; guest demo still works logged-out.
 
 ---
@@ -206,7 +204,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ## Fallbacks (use instead of stalling; log in DECISIONS.md)
 
-- **F1 Vercel API routing fails:** bundle the server with esbuild into `api/index.js` (`scripts/build-server.mjs` second entry, `platform: node`, `format: esm`) and set `vercel.json` `functions` + rewrite `/api/(.*)` → `/api`. If still failing, deploy the Docker image to Render/Fly is NOT allowed overnight (needs login) — instead keep Vercel static + mark API features as fallback and record clearly in STATE.md.
+- **F1 Vercel deploy of a workspace fails:** (a) if the backend function cannot resolve `@roleready/shared`, confirm esbuild bundles it (no `external`); (b) if Vercel cannot install from a subfolder, set the project Root Directory and enable "Include source files outside of the Root Directory" (Vercel dashboard/API); (c) last resort: deploy from repo root with `vercel.json` `functions` pointing at `backend/api/index.js`. Never switch to paid hosting. Record the outcome in DECISIONS.md and STATE.md.
 - **F2 No GITHUB_TOKEN:** REST fallback path (T-14), demo profile still full; note on UI.
 - **F3 No GEMINI_API_KEY:** keyword + template modes; all features still work.
 - **F4 Langfuse API differs from docs:** implement against installed types; if blocked > 20 min, keep NoopTracer + structured logs, record decision.
