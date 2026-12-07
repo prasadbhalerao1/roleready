@@ -8,7 +8,7 @@ binding; code must match them. If something must change, change this file in the
 ## 1. Domain model (`shared/domain`, `shared/schemas`)
 
 ```ts
-type RoleId = string; // slug from shared/knowledge/roles/*.json — validated against the loaded catalogue (no hard-coded union)
+type RoleId = string; // slug from shared/knowledge/roles/*.json - validated against the loaded catalogue (no hard-coded union)
 type SkillCategory = "foundations" | "language" | "backend" | "data" | "infra" | "quality" | "frontend" | "ai" | "ml" | "design";
 type Tier = "core" | "supporting" | "advanced";
 
@@ -40,7 +40,7 @@ projects: Record<ProjectId, ProjectProgress>, updatedAt }`.
 
 ---
 
-## 2. Knowledge base (`shared/knowledge/`) — curated content as code
+## 2. Knowledge base (`shared/knowledge/`) - curated content as code
 
 Source of truth for roles, skills, prerequisites, resources, projects and evidence rules. JSON files validated by zod
 schemas in `shared/schemas/knowledge.ts`; `shared/knowledge/index.ts` exposes typed loaders. **Adding a role = adding
@@ -59,11 +59,11 @@ shared/knowledge/
 ```
 
 **Initial content** is imported from the curated seed in `research/knowledge-seed/roleready_seed.json` (3 roles, 57 skills,
-58 prerequisite links, 31 resources, 16 projects — 6 backend, 5 AI engineer, 5 ML specialist — 32 evidence rules) by a
+58 prerequisite links, 31 resources, 16 projects - 6 backend, 5 AI engineer, 5 ML specialist - 32 evidence rules) by a
 one-off script `scripts/import-knowledge-seed.mjs` (committed for traceability; reads the local seed, writes the files
 above). The import must then be **reviewed and completed by hand**:
 - rewrite generic rationales ("Testing is used in this role.") into role-specific `why` sentences;
-- add `mongodb` and `websockets` skills (+ aliases, prerequisites, rules) if absent, and `phases` (4–6) per role;
+- add `mongodb` and `websockets` skills (+ aliases, prerequisites, rules) if absent, and `phases` (4-6) per role;
 - add 3 `tasks` per skill and `proofCriteria` (≥ 4) per industry project (practice projects: ≥ 2);
 - set `lastVerifiedAt` only for links actually checked (HEAD request in `scripts/verify-resources.mjs`); drop dead links.
 Role slugs: `backend-developer`, `ai-engineer`, `ml-specialist`.
@@ -83,8 +83,8 @@ via dynamic `import()` (one chunk per role), so first load carries no curriculum
 ## 3. GitHub analysis
 
 ### 3.1 Adapter (`backend/src/adapters/github`)
-- `listRepos(username)` — GraphQL `user(login){ repositories(first:30, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false, orderBy:{field:PUSHED_AT,direction:DESC}) { nodes { name pushedAt primaryLanguage{name} isArchived } } }`.
-- `fetchSnapshots(owner, names[≤10])` — ONE query with aliases `r0…r9`, each:
+- `listRepos(username)` - GraphQL `user(login){ repositories(first:30, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false, orderBy:{field:PUSHED_AT,direction:DESC}) { nodes { name pushedAt primaryLanguage{name} isArchived } } }`.
+- `fetchSnapshots(owner, names[≤10])` - ONE query with aliases `r0…r9`, each:
   `repository(owner,name){ name url pushedAt description isFork stargazerCount
   languages(first:8, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{name} } }
   readme: object(expression:"HEAD:README.md"){ ... on Blob { text byteSize } }
@@ -100,7 +100,7 @@ via dynamic `import()` (one chunk per role), so first load carries no curriculum
   `**/pyproject.toml`, `**/pom.xml`, `**/go.mod`; skip `node_modules`, `vendor`, `.venv`, `dist`, `build`, depth ≤ 3, max 4 per
   repo) and fetch them in **one more aliased GraphQL query** (`object(expression:"HEAD:backend/package.json")`). Total for
   10 monorepos stays ~13 requests. Each manifest is attributed by path, so citations read `repo / backend/package.json`.
-- `fetchTree(owner, name, oid)` — REST `GET /repos/{owner}/{name}/git/trees/{oid}?recursive=1`; keep `path`, `type`, `size`; respect `truncated`.
+- `fetchTree(owner, name, oid)` - REST `GET /repos/{owner}/{name}/git/trees/{oid}?recursive=1`; keep `path`, `type`, `size`; respect `truncated`.
 - All calls: `AbortSignal.timeout(8000)`, 1 retry on 5xx/network with 300 ms jitter, **no retry on 4xx**.
   Map 404 → `AppError("GITHUB_USER_NOT_FOUND")`, 403/429 with rate headers → `GITHUB_RATE_LIMITED` (include reset time), others → `GITHUB_UNAVAILABLE`.
 - Caps: README text truncated to 20 KB, manifest to 50 KB, tree to 5,000 entries; text never logged.
@@ -109,7 +109,7 @@ via dynamic `import()` (one chunk per role), so first load carries no curriculum
 `{ name, url, pushedAt, description, languages: {name, bytes}[], readme?: string, manifests: { npm?: string; pip?: string; pyproject?: string; maven?: string; go?: string },
 paths: {path, size}[], commitDates: string[], commitAuthors: string[], totalCommits, pullRequests, ownerLogin }`.
 
-### 3.3 Detectors — a generic rule engine over `evidence-rules.json`
+### 3.3 Detectors - a generic rule engine over `evidence-rules.json`
 
 `shared/domain/detectors/engine.ts` evaluates rules against a `RepoSnapshot`; no skill-specific code. Rule shape:
 ```ts
@@ -146,8 +146,8 @@ take top 10. The UI lets the student toggle repos before analysis; max 10 enforc
 Input: project, snapshot of the submitted repo, `githubUsername`. Output `ProofResult = { projectId, repo, checkedAt, criteria: ProofCriterionResult[], summary: {found, partial, missing}, guardFailures: string[] }`.
 
 Guards (any failure → result shows guard banner, no skill upgrades):
-- `guard.owner` — repo owner login equals the profile username (case-insensitive).
-- `guard.not-fork` — repo is not a fork.
+- `guard.owner` - repo owner login equals the profile username (case-insensitive).
+- `guard.not-fork` - repo is not a fork.
 
 Generic criteria (all projects): `proof.readme-sections` (README has ≥2 of headings: setup/installation, usage/api, design/architecture, testing),
 `proof.tests-present` (non-empty test files), `proof.ci` (workflow file), `proof.commit-spread` (commits on ≥ 3 distinct UTC days → found; 2 → partial),
@@ -171,7 +171,7 @@ When ≥ 70% of criteria are `found` and guards pass, every skill in `project.sk
 ## 5. Engine (`shared/domain/priority`, `roadmap`, `recommend`)
 
 Weights (`shared/constants/weights.ts`, each with a one-line rationale comment):
-`TIER = { core: 3, supporting: 2, advanced: 1 }` (× role `importance`/5 as a 0.2–1.0 fine-tuner), `JD_BOOST = { must: 0.5, mentioned: 0.25, none: 0 }`,
+`TIER = { core: 3, supporting: 2, advanced: 1 }` (× role `importance`/5 as a 0.2-1.0 fine-tuner), `JD_BOOST = { must: 0.5, mentioned: 0.25, none: 0 }`,
 `GAP = { "not-observed": 1, claimed: 0.85, dependency: 0.65, implementation: 0.3, tested: 0.1, "proof-checked": 0 }`.
 
 `priority(skill) = TIER[req.tier] × (req.importance / 5) × (1 + JD_BOOST[emphasis]) × GAP[effectiveLevel]`, rounded to 2 dp.
@@ -206,7 +206,7 @@ student confirms with checkboxes. Scanned/empty PDF (< 50 chars text) → friend
 
 | Route | Request | Response 200 | Errors |
 |---|---|---|---|
-| `GET /api/health` | – | `{ status:"ok", version, github:boolean, ai:boolean, db:boolean, tracing:boolean }` | – |
+| `GET /api/health` | - | `{ status:"ok", version, github:boolean, ai:boolean, db:boolean, tracing:boolean }` | - |
 | `POST /api/github/repos` | `{ username }` (`^[a-zA-Z0-9-]{1,39}$`, no leading/trailing/double hyphen) | `{ username, avatarUrl?, repos: {name, pushedAt, language?, archived, description}[], suggested: string[] }` (auto-selection §3.4) | 400, 404 user, 429, 503 |
 | `POST /api/github/analyze` (streams `application/x-ndjson`: `{type:"progress",stage,done,total}` lines, then `{type:"result",data}`; non-streaming clients get the final JSON with `Accept: application/json`) | `{ username, roleId, repoNames: string[1..10] }` (repo name `^[\w.-]{1,100}$`) | `AnalysisResult { username, analyzedAt, repos: RepoSummary[], evidence: Evidence[], partial: boolean, notes: string[] }` | same |
 | `POST /api/github/proof` | `{ username, projectId, repoUrl (https://github.com/<user>/<repo>), demoUrl? (https) }` | `ProofResult` (+ `upgradesSkills`, `upgradedSkillIds`; guard failures are reported inside the result, not as an error) | same |
@@ -217,30 +217,30 @@ Error body always `{ error: { code, message, requestId, retryAfterSeconds? } }`.
 
 ---
 
-## 7. Screens (`frontend/src/pages`) — see DESIGN.md for look
+## 7. Screens (`frontend/src/pages`) - see DESIGN.md for look
 
-1. **Landing `/`** — H1 "Know where you stand.", sub "Your code says more than a questionnaire.", role select, GitHub
+1. **Landing `/`** - H1 "Know where you stand.", sub "Your code says more than a questionnaire.", role select, GitHub
    username field (primary CTA "Analyse my GitHub"), secondary "Explore a demo profile". Below: 3-step "How it works"
    (Connect → See your evidence → Build the proof), a visual sample of an evidence card with file citation, privacy line.
-2. **Analyze `/analyze`** — repo picker (auto-selected 10, toggles), optional context accordion: resume upload / paste,
+2. **Analyze `/analyze`** - repo picker (auto-selected 10, toggles), optional context accordion: resume upload / paste,
    JD paste, "skills I know" combobox. CTA "Build my roadmap". Then the 3-stage progress sequence (Fetching repos →
    Reading your code → Mapping to {role}) with `aria-live` updates; skeletons sized like results.
-3. **Dashboard `/dashboard`** — **Evidence Map** (repos ↔ skills, DESIGN.md §Signature), next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not observed
-   — counts, no %), top 3 gaps with "why", recommended project card, AI briefing panel (labelled AI or template),
+3. **Dashboard `/dashboard`** - **Evidence Map** (repos ↔ skills, DESIGN.md §Signature), next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not observed
+   - counts, no %), top 3 gaps with "why", recommended project card, AI briefing panel (labelled AI or template),
    repo cards with activity facts, reset/export buttons.
-4. **Roadmap `/roadmap`** — React Flow DAG (lazy chunk) + list view toggle (list is default under 768 px), legend with
+4. **Roadmap `/roadmap`** - React Flow DAG (lazy chunk) + list view toggle (list is default under 768 px), legend with
    icons+text, filters (status, category), node click → skill drawer (Radix Dialog): what/why/why-for-you, prerequisites,
    effort, resources, evidence list with repo/path citations, actions "I know this" / "Start learning".
-5. **Projects `/projects`** — cards (role, difficulty, hours, skills covered, "Recommended because…").
-6. **Project workspace `/projects/:id`** — brief, milestones checklist (sequential unlock), acceptance criteria (separate
+5. **Projects `/projects`** - cards (role, difficulty, hours, skills covered, "Recommended because…").
+6. **Project workspace `/projects/:id`** - brief, milestones checklist (sequential unlock), acceptance criteria (separate
    from milestones), Proof Check form (repo URL, demo URL) → per-criterion results with citations, then skills updated.
-7. **Receipt `/receipt#r=…`** — read-only proof receipt; "Generated by RoleReady from public GitHub data on {date}.
+7. **Receipt `/receipt#r=…`** - read-only proof receipt; "Generated by RoleReady from public GitHub data on {date}.
    Signals, not a grade."
 8. **404** and an app-level error boundary with recovery.
 
 ---
 
-## 8. Accounts and persistence — "Sign in with GitHub" (guest mode remains)
+## 8. Accounts and persistence - "Sign in with GitHub" (guest mode remains)
 
 Identity: GitHub App **RoleReady Placement** (client ID in `GITHUB_CLIENT_ID`, secret in `GITHUB_CLIENT_SECRET`), callback
 URLs `https://roleready-web.vercel.app/api/auth/github/callback` and `http://localhost:5173/api/auth/github/callback`
@@ -252,7 +252,7 @@ Flow (`backend/src/services/auth/*`):
 1. `GET /api/auth/github/start?returnTo=/dashboard` → create `state` (32 random bytes) + PKCE `code_verifier`; store both in
    a short-lived `__Host-rr_oauth` cookie (HttpOnly, Secure, SameSite=Lax, 10 min, HMAC-signed with `SESSION_SECRET`);
    302 to `https://github.com/login/oauth/authorize?client_id&redirect_uri&state&code_challenge&code_challenge_method=S256`.
-   `returnTo` must be a same-site relative path (allowlist regex) — no open redirects.
+   `returnTo` must be a same-site relative path (allowlist regex) - no open redirects.
 2. `GET /api/auth/github/callback?code&state` → constant-time compare state with cookie; POST
    `https://github.com/login/oauth/access_token` (client id/secret, code, code_verifier, redirect_uri); `GET https://api.github.com/user`
    → upsert `users(github_id, login, name, avatar_url)`; discard the GitHub token; create session; clear oauth cookie;
@@ -262,8 +262,8 @@ Flow (`backend/src/services/auth/*`):
 **Tables** (`backend/src/db/schema.ts`, Drizzle; migrations in `backend/drizzle/`):
 - `users(id uuid pk, github_id bigint unique not null, login text not null, name text, avatar_url text, created_at, last_login_at)`
 - `sessions(token_hash text pk, user_id uuid fk→users on delete cascade, expires_at timestamptz, created_at)` + index `user_id`
-- `profiles(user_id uuid pk fk, data jsonb not null, version int not null default 1, updated_at)` — `data` zod-validated on read/write
-- `proof_checks(id uuid pk, user_id uuid fk, project_id text, repo text, result jsonb, created_at)` + index `(user_id, created_at desc)` — append-only
+- `profiles(user_id uuid pk fk, data jsonb not null, version int not null default 1, updated_at)` - `data` zod-validated on read/write
+- `proof_checks(id uuid pk, user_id uuid fk, project_id text, repo text, result jsonb, created_at)` + index `(user_id, created_at desc)` - append-only
 
 **Routes**
 
@@ -271,10 +271,10 @@ Flow (`backend/src/services/auth/*`):
 |---|---|---|---|
 | `GET /api/auth/github/start` | `?returnTo` | 302 to GitHub | 503 `ACCOUNTS_UNAVAILABLE` if DB or app credentials missing |
 | `GET /api/auth/github/callback` | `?code&state` | 302 | state + PKCE verified |
-| `POST /api/auth/logout` | – | 204 | deletes session, clears cookie |
-| `GET /api/auth/me` | – | `{user:{id,login,name,avatarUrl}}` or 401 | |
-| `DELETE /api/account` | – | 204 | deletes user + cascade (right to erasure) |
-| `GET /api/profile` | – | `{data, version}` or 404 | |
+| `POST /api/auth/logout` | - | 204 | deletes session, clears cookie |
+| `GET /api/auth/me` | - | `{user:{id,login,name,avatarUrl}}` or 401 | |
+| `DELETE /api/account` | - | 204 | deletes user + cascade (right to erasure) |
+| `GET /api/profile` | - | `{data, version}` or 404 | |
 | `PUT /api/profile` | `{data, version}` | `{version}` | `UPDATE … WHERE user_id=$1 AND version=$2`; 0 rows → 409 `{current}` |
 | `GET /api/proof-checks` | `?projectId` | `{items ≤ 50}` | own rows only |
 
@@ -282,22 +282,22 @@ Signed-in users: the analysed username is their GitHub `login` (ownership guard 
 username (fallback mode), progress in localStorage, Proof Check guard compares against the typed username and the UI
 labels results "unverified owner". `POST /api/github/proof` records history when a session exists.
 
-**Client:** `frontend/src/features/account/*` — "Sign in with GitHub" button (plain link to `/api/auth/github/start`),
+**Client:** `frontend/src/features/account/*` - "Sign in with GitHub" button (plain link to `/api/auth/github/start`),
 avatar menu (logout, delete account), `/login` page with error messages. `frontend/src/store/sync.ts`: on sign-in, if
 server profile missing → upload guest data; if both exist and differ → dialog "Keep account progress" / "Replace with this
 device" (default keep). Debounced saves (1.5 s); 409 → same dialog.
 
-## 9. Roadmaps — one graph, two lenses
+## 9. Roadmaps - one graph, two lenses
 
-**Data:** each role has `phases: {id, title, summary, skillIds}[]` (4–6) in `shared/data/roles.ts`; integrity test: every
+**Data:** each role has `phases: {id, title, summary, skillIds}[]` (4-6) in `shared/data/roles.ts`; integrity test: every
 required skill in exactly one phase, every prerequisite in the same or an earlier phase. Content is original.
 
-**Lens A — Role roadmap (generic):** the full curated graph of a role, identical for everyone. Public routes
+**Lens A - Role roadmap (generic):** the full curated graph of a role, identical for everyone. Public routes
 `/roadmaps/:roleId` and `/roadmaps/:roleId/:skillId`, prerendered to HTML (T-31B) for crawlers; no sign-in needed.
-**Lens B — My path (personalised):** the same nodes and positions with `buildRoadmap()` output overlaid: status per node,
+**Lens B - My path (personalised):** the same nodes and positions with `buildRoadmap()` output overlaid: status per node,
 "You are here" marker on the `next` skill, an ordered **path line** through the next ≤ 8 skills by priority, done nodes
 dimmed (still readable, ≥ 4.5:1), "From your JD" badge on JD-emphasised skills, unmapped JD terms listed beside the map.
-Same layout in both lenses so switching never moves nodes — only colour, opacity, badges and the path line change.
+Same layout in both lenses so switching never moves nodes - only colour, opacity, badges and the path line change.
 
 **Layout (`frontend/src/features/roadmap/layout.ts`, pure, tested, no layout library):** vertical spine of numbered
 phases top → bottom; each phase's skills branch alternately left/right in prerequisite order; bezier connectors coloured

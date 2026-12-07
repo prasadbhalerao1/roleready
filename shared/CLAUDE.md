@@ -1,9 +1,9 @@
-# shared/ — agent rules (read root CLAUDE.md first)
+# shared/ - agent rules (read root CLAUDE.md first)
 
 `@roleready/shared`: the deterministic heart of RoleReady, imported by both apps.
 
 ```
-schemas/    zod contracts (API bodies/responses, profile state, receipt) — z.strictObject, exported inferred types
+schemas/    zod contracts (API bodies/responses, profile state, receipt) - z.strictObject, exported inferred types
 domain/     pure decision logic: skills (alias matching), detectors, evidence, priority, roadmap (+phases, schedule),
             recommend, proof, receipt (codec), briefing (template)
 data/       typed curated content: skills, roles (+phases), resources, projects, demo-profile

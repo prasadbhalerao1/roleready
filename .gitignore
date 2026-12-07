@@ -11,7 +11,7 @@ playwright-report/
 test-results/
 .lighthouseci/
 
-# Secrets — only .env.example is committed
+# Secrets - only .env.example is committed
 .env
 .env.*
 !.env.example

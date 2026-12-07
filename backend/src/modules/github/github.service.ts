@@ -3,7 +3,7 @@
  * Owns: per-instance caches (repo lists 5 min; snapshots keyed `owner/name@pushedAt`), evidence assembly and
  * repository summaries, and progress events for the streamed UI.
  * Does not: speak HTTP (routes do) or decide levels itself (shared/domain detectors do).
- * Why: EFFICIENCY.md — unchanged repositories cost zero GitHub calls on a warm instance, and the same
+ * Why: EFFICIENCY.md - unchanged repositories cost zero GitHub calls on a warm instance, and the same
  * function serves streaming and plain-JSON clients.
  */
 import { distinctCommitDays } from "@roleready/shared/domain/detectors/activity";

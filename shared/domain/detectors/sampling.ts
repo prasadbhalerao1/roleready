@@ -2,7 +2,7 @@
  * @file Chooses which source files to fetch for content rules, within a fixed budget.
  * Owns: candidate filtering (size, binary, vendored folders) and round-robin selection across rules.
  * Does not: fetch files (the backend adapter does) or match content (content-match.ts does).
- * Why: IMPLEMENTATION §3.3 — at most 12 files of 30 KB per repo; round-robin gives every content rule a chance
+ * Why: IMPLEMENTATION §3.3 - at most 12 files of 30 KB per repo; round-robin gives every content rule a chance
  * at its most likely file instead of spending the budget on one rule's matches.
  */
 import type { EvidenceRule } from "../../schemas/knowledge.ts";

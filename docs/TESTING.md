@@ -7,7 +7,7 @@ E2E: `npm run test:e2e`. Live smoke: `npm run smoke -- https://<deployed-url>`.
 
 | Layer | Tool | Scope | Target |
 |---|---|---|---|
-| Domain unit | Vitest | `shared/domain/**` — detectors, matcher, priority, roadmap, recommend, proof, receipt codec | **100% lines/functions/statements, ≥ 95% branches** (enforced, D-045) |
+| Domain unit | Vitest | `shared/domain/**` - detectors, matcher, priority, roadmap, recommend, proof, receipt codec | **100% lines/functions/statements, ≥ 95% branches** (enforced, D-045) |
 | Data integrity | Vitest | every skill/project/resource ID resolves; prerequisites form a DAG; each role's skills exist; each project has 6 milestones and ≥ 4 proof criteria | must pass |
 | Server integration | Vitest + Hono `app.request()` + MSW | every route: happy path, malformed body, unknown keys, oversize body, bad origin (CSRF), rate limit, GitHub 404/403/5xx/timeout, AI fallback paths, cache hit | ≥ 90% |
 | AI safety | Vitest | injection fixtures, hallucinated quotes/citations, digits not in input, budget exhausted | must pass |

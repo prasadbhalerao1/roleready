@@ -12,7 +12,7 @@ const ORDER: Readonly<Record<Level, number>> = { debug: 10, info: 20, warn: 30, 
 const REDACTED_KEYS = /token|secret|password|authorization|cookie|key|text|body|resume|readme/i;
 
 /** Safe log fields. */
-export type LogFields = Record<string, string | number | boolean | null | undefined>;
+type LogFields = Record<string, string | number | boolean | null | undefined>;
 
 /** A logger bound to a minimum level and an output sink. */
 export interface Logger {

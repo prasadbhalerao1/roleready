@@ -189,10 +189,13 @@
     "description": "Choosing charts, distributions, comparisons, diagnostic plots and communicating uncertainty.",
     "category": "machine-learning",
     "aliases": [
+      "dashboards",
       "data visualization",
       "matplotlib",
       "plotly",
-      "seaborn"
+      "plots",
+      "seaborn",
+      "visualisation"
     ],
     "prerequisites": [
       {
@@ -373,6 +376,7 @@
     "description": "Univariate/bivariate analysis, data quality checks, target inspection, visual exploration and insight reporting.",
     "category": "machine-learning",
     "aliases": [
+      "data exploration",
       "eda",
       "exploratory data analysis"
     ],
@@ -439,6 +443,7 @@
     "category": "quality",
     "aliases": [
       "error handling",
+      "exception handling",
       "logging",
       "structured logging"
     ],
@@ -528,7 +533,9 @@
     "description": "Encoding, scaling, transformations, feature construction, categorical handling and preprocessing pipelines.",
     "category": "machine-learning",
     "aliases": [
+      "engineer features",
       "feature engineering",
+      "feature extraction",
       "feature selection",
       "preprocessing"
     ],
@@ -646,7 +653,9 @@
     "category": "machine-learning",
     "aliases": [
       "class imbalance",
+      "imbalanced",
       "imbalanced data",
+      "rare class",
       "smote"
     ],
     "prerequisites": [
@@ -708,8 +717,10 @@
     "category": "backend",
     "aliases": [
       "background jobs",
+      "background workers",
       "bullmq",
       "celery",
+      "message queue",
       "queues",
       "rabbitmq"
     ],
@@ -770,8 +781,11 @@
     "aliases": [
       "anthropic api",
       "gemini api",
+      "gemini apis",
       "llm api",
+      "llm apis",
       "llm integration",
+      "openai",
       "openai api"
     ],
     "prerequisites": [
@@ -811,8 +825,12 @@
     "description": "Golden datasets, retrieval metrics, answer relevance, groundedness, faithfulness, regression tests and human review.",
     "category": "ai-engineering",
     "aliases": [
+      "answer quality",
+      "eval set",
       "evals",
+      "evaluation set",
       "faithfulness",
+      "golden set",
       "llm evaluation",
       "ragas"
     ],
@@ -1009,7 +1027,9 @@
     "description": "Permutation importance, partial dependence, SHAP-style explanations and limitations of feature attribution.",
     "category": "machine-learning",
     "aliases": [
+      "explainability",
       "explainable ai",
+      "explanations",
       "lime",
       "shap",
       "xai"
@@ -1479,6 +1499,7 @@
       "cors",
       "csrf",
       "owasp",
+      "security best practices",
       "web security"
     ],
     "prerequisites": [
@@ -1685,7 +1706,9 @@
     "aliases": [
       "function calling",
       "function tools",
-      "tool calling"
+      "function-calling",
+      "tool calling",
+      "tool use"
     ],
     "prerequisites": [
       {
@@ -1711,6 +1734,7 @@
     "description": "Decision trees, random forests, gradient boosting, feature importance and model trade-offs.",
     "category": "machine-learning",
     "aliases": [
+      "catboost",
       "decision trees",
       "gradient boosting",
       "lightgbm",

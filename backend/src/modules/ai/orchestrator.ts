@@ -1,8 +1,8 @@
 /**
  * @file Guarded AI pipeline: guard → cache → prompt → call → parse → validate → ground → result or reason.
  * Owns: the daily budget, the JD cache, schema validation, grounding and tracing of every call.
- * Does not: fall back by itself — callers use the deterministic path when `ok` is false (AI_ORCHESTRATION.md).
- * Why: principle 1 — model output is untrusted; it reaches a student only after it is valid and grounded.
+ * Does not: fall back by itself - callers use the deterministic path when `ok` is false (AI_ORCHESTRATION.md).
+ * Why: principle 1 - model output is untrusted; it reaches a student only after it is valid and grounded.
  */
 import { z } from "zod";
 import {
@@ -141,7 +141,7 @@ export class AiOrchestrator {
     const request = {
       system: prompt.system,
       user,
-      jsonSchema: z.toJSONSchema(schema),
+      jsonSchema: z.toJSONSchema(prompt.modelSchema),
       maxOutputTokens: prompt.maxOutputTokens,
     };
     const reply = await pool

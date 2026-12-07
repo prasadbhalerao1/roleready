@@ -2,7 +2,7 @@
  * @file HTTP transport for the GitHub API: auth header, timeout, one retry and error mapping.
  * Owns: the retry policy (5xx/network only, jittered), rate-limit detection and AppError mapping.
  * Does not: build queries or interpret payloads; never logs response bodies.
- * Why: IMPLEMENTATION §3.1 — every GitHub call is bounded in time, retried at most once, and fails with a
+ * Why: IMPLEMENTATION §3.1 - every GitHub call is bounded in time, retried at most once, and fails with a
  * code the UI can explain (including when the rate limit resets).
  */
 import { AppError } from "../../../platform/lib/app-error.js";

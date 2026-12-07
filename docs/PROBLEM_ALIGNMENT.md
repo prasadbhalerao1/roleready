@@ -1,4 +1,4 @@
-# Problem alignment — requirement traceability
+# Problem alignment - requirement traceability
 
 Each requirement from the brief and our problem statement maps to a visible feature, the code that implements it,
 the tests that prove it, and where to see it in the 2-minute demo. Keep this table in sync with the code.

@@ -21,7 +21,7 @@ Docker Compose, GitHub Actions and Playwright appearing across them. Acceptance 
 
 Expected story for the Backend role: strong Node/Express/Mongo and real-time evidence; Kafka exposure; **PostgreSQL,
 automated testing depth and observability as the priority gaps** → recommended project likely *Background Job Processing
-Service* or *URL Shortener* (whichever the engine ranks — never hard-coded).
+Service* or *URL Shortener* (whichever the engine ranks - never hard-coded).
 
 ## Sample resume (`samples/resume-sample.pdf`)
 
@@ -49,9 +49,9 @@ project → Proof Check → receipt. Therefore:
 - **Persistence makes it instant:** for signed-in users the last `AnalysisResult` is stored in `profiles.data`; the dashboard
   renders from it immediately and offers "Re-analyse" (which uses the `@pushedAt` cache). Before the pitch, sign in once so the
   account already holds a fresh analysis.
-- **Proof Check on real repos** (no fake repo needed) — the engine scores these existing public repos against project criteria:
+- **Proof Check on real repos** (no fake repo needed) - the engine scores these existing public repos against project criteria:
   `interviewAI` → *API Rate Limiter* (`@upstash/redis`, `@upstash/ratelimit`), `High_Throughput_System` → *Background Job
-  Processing* (`kafkajs`, `docker-compose.yml`). The demo shows honest partial results (e.g. missing tests/CI) — that is the point.
+  Processing* (`kafkajs`, `docker-compose.yml`). The demo shows honest partial results (e.g. missing tests/CI) - that is the point.
 - **Failure rehearsal:** with Gemini keys removed the flow still completes (labelled template/keyword modes); with GitHub
   rate-limited, the stored analysis still renders.
 - **Guest path** (typed username, no sign-in) must produce the same analysis for `prasadbhalerao1`.
@@ -59,12 +59,12 @@ project → Proof Check → receipt. Therefore:
 ## Judge self-serve profile (secondary)
 
 "Explore a demo profile" stays for judges browsing on their own, using a dated snapshot produced by the real analyser
-(`scripts/snapshot-demo.mjs`) on the author's public repos — never hand-written data, never a live GitHub call.
+(`scripts/snapshot-demo.mjs`) on the author's public repos - never hand-written data, never a live GitHub call.
 
 ## Two-minute demo script (live)
 
 1. Landing (10 s) → "Sign in with GitHub" (already authorised → one click back).
-2. Dashboard: Evidence Map — focus `High_Throughput_System` (Kafka, WebSockets, Docker lines); click PostgreSQL → "Claimed" only.
+2. Dashboard: Evidence Map - focus `High_Throughput_System` (Kafka, WebSockets, Docker lines); click PostgreSQL → "Claimed" only.
 3. Next action + "why" (JD must-have, resume-only claim).
 4. Roadmap mind map → PostgreSQL node panel.
 5. Recommended project → acceptance criteria.

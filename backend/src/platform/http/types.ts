@@ -6,7 +6,7 @@
  */
 
 /** The signed-in user resolved from the session cookie. */
-export interface SessionUser {
+interface SessionUser {
   id: string;
   login: string;
   name: string | null;

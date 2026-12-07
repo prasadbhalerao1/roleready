@@ -2,7 +2,7 @@
  * @file Fallback F2: analysis without a server token (REST metadata + raw files, no commit history).
  * Owns: the limited, clearly-labelled snapshot path used when GITHUB_TOKEN is absent.
  * Does not: run in production when a token is configured.
- * Why: CLAUDE.md §8 — a missing secret must degrade the product honestly, not break it.
+ * Why: CLAUDE.md §8 - a missing secret must degrade the product honestly, not break it.
  */
 import { selectSampleFiles } from "@roleready/shared/domain/detectors/sampling";
 import type { RepoSnapshot } from "@roleready/shared/schemas/github";
@@ -18,7 +18,7 @@ import {
 } from "./rest-client.js";
 
 /** Repositories analysed per request without a token (60 requests/hour budget). */
-export const TOKENLESS_REPO_LIMIT = 5;
+const TOKENLESS_REPO_LIMIT = 5;
 
 /**
  * Builds a snapshot from REST metadata and raw file texts.
@@ -29,7 +29,7 @@ export const TOKENLESS_REPO_LIMIT = 5;
  * @param files - path → text for README, manifests and samples.
  * @returns Snapshot without commit history.
  */
-export function snapshotFromRaw(
+function snapshotFromRaw(
   repo: RestRepository,
   tree: { entries: TreeEntry[]; truncated: boolean },
   files: ReadonlyMap<string, string>,

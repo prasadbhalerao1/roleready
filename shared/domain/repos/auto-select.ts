@@ -17,7 +17,7 @@ export interface SelectableRepo {
 
 /** Days over which recency decays to zero. */
 const RECENCY_WINDOW_DAYS = 365;
-/** Weights (§3.4): recency 0–2, role language +2, archived −3. */
+/** Weights (§3.4): recency 0-2, role language +2, archived −3. */
 const RECENCY_WEIGHT = 2;
 const LANGUAGE_BONUS = 2;
 const ARCHIVED_PENALTY = 3;

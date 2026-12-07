@@ -2,12 +2,12 @@
  * @file GraphQL documents for the GitHub adapter, built with aliases so N repositories cost one request.
  * Owns: the owner/repo-list query, the batched repository "core" query and the batched blob query.
  * Does not: send requests or map results.
- * Why: EFFICIENCY.md — 10 repositories in ~12 requests instead of ~70. Every user-influenced value (login,
+ * Why: EFFICIENCY.md - 10 repositories in ~12 requests instead of ~70. Every user-influenced value (login,
  * repo names, file expressions) is passed as a GraphQL variable, never interpolated into the document.
  */
 
 /** Root manifests read in the core query; nested ones are fetched in the blob batch (monorepos). */
-export const ROOT_FILES = {
+const ROOT_FILES = {
   readme: "README.md",
   readmeLower: "readme.md",
   npm: "package.json",
@@ -43,7 +43,7 @@ const CORE_FIELDS = `name url pushedAt description isFork isArchived owner { log
 
 /**
  * Builds the batched core query for `count` repositories (aliases r0..rN, variables $n0..$nN).
- * @param count - Number of repositories (1–10).
+ * @param count - Number of repositories (1-10).
  * @returns GraphQL document.
  */
 export function coreQuery(count: number): string {

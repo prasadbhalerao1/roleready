@@ -7,7 +7,7 @@
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 
 /** Every error code the API can return, with its HTTP status and default user-facing message. */
-export const ERROR_CATALOGUE = {
+const ERROR_CATALOGUE = {
   VALIDATION_FAILED: [400, "Some of the information sent was not valid."],
   UNSUPPORTED_MEDIA_TYPE: [415, "Requests must be sent as JSON."],
   PAYLOAD_TOO_LARGE: [413, "That request is too large."],

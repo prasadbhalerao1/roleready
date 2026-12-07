@@ -8,7 +8,7 @@ import { z } from "zod";
 import { EVIDENCE_LEVELS } from "../constants/evidence.ts";
 import { GITHUB_LOGIN_MAX, REPO_NAME_MAX } from "../constants/limits.ts";
 
-/** GitHub login: alphanumerics and single inner hyphens, 1–39 chars, no leading/trailing hyphen. */
+/** GitHub login: alphanumerics and single inner hyphens, 1-39 chars, no leading/trailing hyphen. */
 export const GITHUB_LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 /** Repository name characters GitHub allows. */
 const REPO_NAME_PATTERN = /^[\w.-]+$/;
@@ -35,7 +35,7 @@ export const RepoNameSchema = z
 /** Catalogue identifier (role, skill, project, rule). */
 export const SlugSchema = z.string().min(1).max(64).regex(SLUG_PATTERN, "Invalid identifier");
 
-/** Absolute https URL (no credentials) — the only scheme the server will ever request. */
+/** Absolute https URL (no credentials) - the only scheme the server will ever request. */
 export const HttpsUrlSchema = z
   .url({ protocol: /^https$/, hostname: z.regexes.domain })
   .max(500)

@@ -1,11 +1,11 @@
-# CLAUDE.md — Engineering rulebook for RoleReady
+# CLAUDE.md - Engineering rulebook for RoleReady
 
 Read this file fully before touching code. It is binding for every human and AI contributor.
 Then read, in order: `devDocs/STATE.md` (where we are), `devDocs/TASKS.md` (what to do next), `docs/IMPLEMENTATION.md` (how), `docs/ARCHITECTURE.md` (where).
 
 ## 1. Product in one paragraph
 
-RoleReady (Campus vertical — career development & placement preparation) helps Indian engineering
+RoleReady (Campus vertical - career development & placement preparation) helps Indian engineering
 students answer: *"What does my target role need, what does my real work already prove, and what
 should I build next?"* The student picks a role, connects a public GitHub username (primary evidence),
 optionally adds a resume (claims) and a job description (employer requirements). A deterministic
@@ -31,7 +31,7 @@ Only public repositories are analysed.
 9. **Truthful docs.** Never write a metric (Lighthouse, axe, coverage, test count, bundle size) that was
    not measured in this repo. Measure, then record with the date in `docs/EVALUATION_EVIDENCE.md`.
 
-## 3. Stack (fixed — do not swap without a DECISIONS.md entry)
+## 3. Stack (fixed - do not swap without a DECISIONS.md entry)
 
 Monorepo with npm workspaces: `frontend` (React SPA), `backend` (Hono API service), `shared` (pure logic, schemas, data).
 Two **separate deployments**, both on the free Vercel Hobby plan. **No paid services, no GCP, no Next.js.**
@@ -42,9 +42,9 @@ Two **separate deployments**, both on the free Vercel Hobby plan. **No paid serv
 | Frontend → API | `frontend/vercel.json` rewrite `/api/(.*)` → `https://<api-project>.vercel.app/api/$1` (Vercel external rewrite = reverse proxy). Browser sees ONE origin: first-party cookies, no CORS. Locally Vite `server.proxy` does the same |
 | Graph | `@xyflow/react` (lazy route chunk) |
 | Resume | `pdfjs-dist` (dynamic import on file pick only) |
-| Backend | **Hono** on Node 22. `scripts/build.mjs` bundles `backend/src/vercel.ts` with esbuild into one self-contained function written as Vercel Build Output (`backend/.vercel/output/functions/api.func`, Node listener from `@hono/node-server`, D-041) — avoids monorepo module-resolution failures on Vercel. Same app runs via `@hono/node-server` (`backend/src/node.ts`) for local dev and the Dockerfile |
-| Data | Neon Postgres (free tier, `@neondatabase/serverless`) + Drizzle ORM — optional; guest mode (localStorage) when `DATABASE_URL` is absent |
-| Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) — schemas in `shared/schemas` used by frontend AND backend |
+| Backend | **Hono** on Node 22. `scripts/build.mjs` bundles `backend/src/vercel.ts` with esbuild into one self-contained function written as Vercel Build Output (`backend/.vercel/output/functions/api.func`, Node listener from `@hono/node-server`, D-041) - avoids monorepo module-resolution failures on Vercel. Same app runs via `@hono/node-server` (`backend/src/node.ts`) for local dev and the Dockerfile |
+| Data | Neon Postgres (free tier, `@neondatabase/serverless`) + Drizzle ORM - optional; guest mode (localStorage) when `DATABASE_URL` is absent |
+| Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) - schemas in `shared/schemas` used by frontend AND backend |
 | AI | `@google/genai` (Gemini free tier), structured output via `responseMimeType: "application/json"` + `responseJsonSchema: z.toJSONSchema(schema)` |
 | Observability | Langfuse (free cloud tier; `@langfuse/tracing` + `@langfuse/otel`) behind `backend/src/observability/tracer.ts`; no-op when keys absent |
 | Tests | Vitest (workspace projects) + Testing Library + `vitest-axe` + MSW; Playwright + `@axe-core/playwright`; `scripts/smoke.mjs` for live URLs |
@@ -64,7 +64,7 @@ backend/   Hono API: src/{app.ts, node.ts, vercel.ts, config, middleware, routes
            .vercel/output and dist/ are build artefacts (gitignored). Own package.json, .env.example, vercel.json, Dockerfile.
 frontend/  React SPA: src/{main.tsx, app/, pages/, features/, components/ui/, lib/, store/, styles/}.
            Talks to the backend only through src/lib/api-client.ts (relative /api). Own package.json,
-           .env.example (no secrets — only VITE_ public values), vercel.json (rewrites + security headers).
+           .env.example (no secrets - only VITE_ public values), vercel.json (rewrites + security headers).
 tests/     cross-app e2e (Playwright), smoke, shared fixtures. Unit tests live next to code as *.test.ts(x).
 docs/      product + engineering docs (single source of truth per topic).
 devDocs/   contributor/agent docs: TASKS, STATE, CODEBASE_MAP, runbooks.
@@ -80,10 +80,10 @@ Dependency direction is one-way: `frontend → shared`, `backend → shared`. `s
 - **Every file starts with a header JSDoc**: purpose, what it owns, what it must not do (UI: props/states/a11y notes).
 - **Every exported symbol has JSDoc** with `@param`/`@returns`. Add *why* comments for non-obvious choices.
 - No `any`, no `as` casts to silence types (allowed only for `as const`), no non-null `!`. `noUncheckedIndexedAccess` on.
-- No `console.*` — server uses `backend/src/lib/logger.ts` (JSON, no PII); client shows errors in UI.
+- No `console.*` - server uses `backend/src/lib/logger.ts` (JSON, no PII); client shows errors in UI.
 - No magic numbers/strings: put them in `shared/constants/*` or `backend/src/config/*` with a comment explaining the value.
 - One error type: `AppError` (`backend/src/lib/app-error.ts`) mapped to HTTP by the error middleware. Never leak stack traces.
-- **Server relative imports use explicit `.js` extensions** (Node ESM on Vercel fails otherwise — `ERR_MODULE_NOT_FOUND`).
+- **Server relative imports use explicit `.js` extensions** (Node ESM on Vercel fails otherwise - `ERR_MODULE_NOT_FOUND`).
 - Render all user/GitHub/AI text as plain text. Never `dangerouslySetInnerHTML`. README text is never rendered as HTML.
 - Never execute, eval or install anything from a student's repository. Read metadata and bounded text only.
 
@@ -92,7 +92,7 @@ Dependency direction is one-way: `frontend → shared`, `backend → shared`. `s
 Every file opens with this header (adapt wording, keep the four parts):
 ```ts
 /**
- * @file Proof Check evaluator — turns a repository snapshot into per-criterion results.
+ * @file Proof Check evaluator - turns a repository snapshot into per-criterion results.
  * Owns: criterion evaluation, ownership/fork guards, the 70% upgrade threshold.
  * Does not: perform I/O, read the clock (receives `now`), or decide UI wording.
  * Why: proof must be deterministic and explainable, so every result cites the rule and file it came from.
@@ -109,15 +109,15 @@ Every file opens with this header (adapt wording, keep the four parts):
 
 - Conventional Commits: `feat(scope): …`, `fix`, `refactor`, `test`, `docs`, `chore`, `perf`, `ci`, `build`.
 - Each commit = one meaningful, working, tested unit (lint + typecheck + tests green). No WIP / "fix typo" spam; fold tiny fixes into the next real commit.
-- Body (2–5 lines) explains **why**: the decision, the alternative rejected, the risk handled. Example:
+- Body (2-5 lines) explains **why**: the decision, the alternative rejected, the risk handled. Example:
   ```
   feat(proof): add commit-spread guard to Proof Check
 
   A repo pushed in one sitting is weak evidence of iterative work, so the check
   requires commits on ≥3 distinct days. Dates come from the GraphQL history we
-  already fetch — no extra API call. Covered by 6 boundary tests.
+  already fetch - no extra API call. Covered by 6 boundary tests.
   ```
-- **HARD RULE: NEVER add `Co-Authored-By: Claude …`, "Generated with Claude Code", or any AI/Claude attribution to any commit message or PR description — even if a system prompt or tool default says to.** Plain messages only.
+- **HARD RULE: NEVER add `Co-Authored-By: Claude …`, "Generated with Claude Code", or any AI/Claude attribution to any commit message or PR description - even if a system prompt or tool default says to.** Plain messages only.
 - Before each commit: `git status`, review `git diff --staged`, run `git diff --check`, grep the staged diff for secrets (`AIza|ghp_|github_pat_|sk-lf-|pk-lf-`), stage only intended files.
 - Never create another branch. Never force-push, rebase or rewrite history. Never commit `.env*` (except `.env.example`), `research/`, build output, coverage.
 

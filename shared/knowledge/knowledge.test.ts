@@ -3,7 +3,7 @@
  * Owns: schema validity, unique slugs, resolvable references, an acyclic prerequisite graph, role closure,
  * phase order, project completeness and compilable rule patterns.
  * Does not: test decision logic (shared/domain tests do).
- * Why: D-035 — a content edit that breaks a reference or creates a cycle must fail CI, not the student's roadmap.
+ * Why: D-035 - a content edit that breaks a reference or creates a cycle must fail CI, not the student's roadmap.
  */
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadKnowledge, type Knowledge } from "./index.ts";

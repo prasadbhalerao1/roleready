@@ -10,7 +10,7 @@ priorities, ordering, recommendations, proof results) are pure, deterministic, u
 
 ```mermaid
 flowchart LR
-  subgraph Browser["Browser — React SPA (frontend/, Vercel project roleready-web)"]
+  subgraph Browser["Browser - React SPA (frontend/, Vercel project roleready-web)"]
     UI[Pages & features] --> Store[(zustand store<br/>localStorage, zod-validated)]
     UI --> Engine[shared/domain engine<br/>priority · roadmap · recommend]
     UI --> Resume[Resume parser<br/>pdf.js, in-browser]
@@ -50,21 +50,21 @@ flowchart LR
   GM --> Gemini[(Gemini API)]
 ```
 
-## Request flow — "Analyse my GitHub"
+## Request flow - "Analyse my GitHub"
 
 1. Client posts `{ username, roleId, repoNames? }` (validated by `shared/schemas/github.ts`).
 2. Middleware: request id → origin check → body ≤ 16 KB → per-IP rate limit.
 3. `analyze-profile` lists public repos (1 GraphQL call), auto-selects ≤ 10 (most recently pushed, role
    languages first), then fetches **all selected repos in one aliased GraphQL query** (languages,
    README, manifests, commit dates, PR count) plus **one REST recursive tree per repo**.
-4. Each repo snapshot is cached under `owner/name@pushedAt` — unchanged repos cost zero calls.
+4. Each repo snapshot is cached under `owner/name@pushedAt` - unchanged repos cost zero calls.
 5. Pure detectors (`shared/domain/detectors/*`) turn snapshots into `Evidence[]`, each with `ruleId`, `repo`, `path`.
 6. Response: `AnalysisResult` (zod-validated on the way out). The browser runs the priority/roadmap
    engine locally, so re-prioritising after any user edit needs no network.
 
 Budget: ~11 GitHub requests for 10 repos (vs ~70 with naive REST). See EFFICIENCY.md.
 
-## Request flow — "Proof Check"
+## Request flow - "Proof Check"
 
 Same adapter + snapshot, then `shared/domain/proof/*` evaluates the project's criteria and guards
 (ownership, non-empty tests, commit spread). Output: per-criterion `{ status: found | missing | partial, evidence[] }`.
@@ -74,7 +74,7 @@ Same adapter + snapshot, then `shared/domain/proof/*` evaluates the project's cr
 File-level map: `devDocs/CODEBASE_MAP.md`. Summary:
 
 ```
-shared/    @roleready/shared — domain/, schemas/, data/, constants/   (pure, used by both apps)
+shared/    @roleready/shared - domain/, schemas/, data/, constants/   (pure, used by both apps)
 backend/   src/app.ts · routes/ · services/ · adapters/{github,llm}/ · db/ · ai/ · middleware/ · observability/ · lib/ · config/
            entries: src/vercel.ts (serverless) · src/node.ts (local dev / Docker)
 frontend/  src/main.tsx · app/ · pages/ · features/ · components/ui/ · lib/api-client.ts · store/ · styles/

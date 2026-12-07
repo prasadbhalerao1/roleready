@@ -1,6 +1,6 @@
 # Overnight runbook (autonomous build session)
 
-## Pre-flight (human, before leaving — ~5 minutes)
+## Pre-flight (human, before leaving - ~5 minutes)
 
 1. `backend/.env.local` exists (gitignored, no comments) with `GITHUB_TOKEN`, `DATABASE_URL`, `GEMINI_API_KEYS`,
    `GEMINI_MODELS`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`, `APP_URL`, `ALLOWED_ORIGINS`.
@@ -30,7 +30,7 @@ doc and add a DECISIONS.md entry.
 - Per task: implement to spec, check third-party APIs against node_modules types (never from memory), write tests
   (happy path, invalid input, edge cases), run lint, typecheck and the relevant tests, then commit.
   Run the full `npm run verify` at each phase gate.
-- One commit per finished task: the conventional message from TASKS.md plus a 2–5 line why-body (decision,
+- One commit per finished task: the conventional message from TASKS.md plus a 2-5 line why-body (decision,
   rejected alternative, risk handled). Tick the task and add one line to devDocs/STATE.md in the same commit.
   Push to main.
 - NEVER add Co-Authored-By, "Generated with Claude Code" or any AI attribution to commits. No WIP or typo commits.

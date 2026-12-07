@@ -2,7 +2,7 @@
  * @file CSRF defence for state-changing requests: Origin allowlist plus a JSON-only body rule.
  * Owns: rejecting non-GET requests from foreign origins (403) and non-JSON bodies (415).
  * Does not: handle CORS (none is emitted; the SPA reaches the API through a same-origin rewrite).
- * Why: SECURITY.md — SameSite=Lax cookies plus an Origin check; Hono's built-in csrf() only inspects form
+ * Why: SECURITY.md - SameSite=Lax cookies plus an Origin check; Hono's built-in csrf() only inspects form
  * content types, so a cross-site JSON POST would pass it.
  */
 import type { MiddlewareHandler } from "hono";

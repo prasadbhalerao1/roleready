@@ -2,7 +2,7 @@
  * @file Repository snapshot fixtures shaped like real GitHub data (trimmed).
  * Owns: representative repositories for detector, analysis and Proof Check tests.
  * Does not: describe any real user's repositories.
- * Why: detectors are judged on realistic shapes — monorepos, empty test files, malformed manifests — not toys.
+ * Why: detectors are judged on realistic shapes - monorepos, empty test files, malformed manifests - not toys.
  */
 import type { RepoSnapshot } from "../../shared/schemas/github.ts";
 

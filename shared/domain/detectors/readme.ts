@@ -1,7 +1,7 @@
 /**
  * @file Turns skill mentions in a README into "claimed" evidence.
  * Owns: README alias matching and the claimed-level findings it produces.
- * Does not: upgrade anything beyond "claimed" — writing about a skill is not building it (D-037).
+ * Does not: upgrade anything beyond "claimed" - writing about a skill is not building it (D-037).
  * Why: README text is useful context for the student ("you mention Redis but no code uses it yet") as long as
  * it stays at the weakest rung of the ladder.
  */

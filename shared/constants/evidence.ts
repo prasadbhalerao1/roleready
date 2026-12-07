@@ -2,7 +2,7 @@
  * @file The evidence ladder and its display order.
  * Owns: the ordered list of evidence levels and the comparison helpers derived from it.
  * Does not: decide which level a finding earns (detectors and merge do).
- * Why: D-037 — a dependency is weaker than an implementation, which is weaker than tested code; one ordered
+ * Why: D-037 - a dependency is weaker than an implementation, which is weaker than tested code; one ordered
  * list keeps every comparison in the engine and UI consistent.
  */
 

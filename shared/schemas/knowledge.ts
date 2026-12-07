@@ -2,7 +2,7 @@
  * @file Schemas for the curated knowledge base in `shared/knowledge/` (roles, skills, resources, rules, projects).
  * Owns: the shape every knowledge JSON file must satisfy.
  * Does not: load files (knowledge/index.ts) or check cross-references (knowledge.test.ts does).
- * Why: D-035 — curriculum is content-as-code; schemas make a bad edit fail CI instead of breaking the UI.
+ * Why: D-035 - curriculum is content-as-code; schemas make a bad edit fail CI instead of breaking the UI.
  */
 import { z } from "zod";
 import { SlugSchema } from "./common.ts";

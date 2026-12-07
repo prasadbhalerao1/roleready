@@ -1,9 +1,9 @@
 /**
  * @file GitHub client facade: repository lists and bounded repository snapshots.
  * Owns: the request plan (1 GraphQL core batch → parallel REST trees → 1 GraphQL blob batch) and the
- * token-less fallback (≤ 5 repos, partial, labelled — Fallback F2).
+ * token-less fallback (≤ 5 repos, partial, labelled - Fallback F2).
  * Does not: cache (the service does), decide evidence (shared/domain does) or log file contents.
- * Why: EFFICIENCY.md — ~12 requests for 10 repositories; every input is validated before use.
+ * Why: EFFICIENCY.md - ~12 requests for 10 repositories; every input is validated before use.
  */
 import { selectSampleFiles } from "@roleready/shared/domain/detectors/sampling";
 import type { RepoSnapshot } from "@roleready/shared/schemas/github";
@@ -97,7 +97,7 @@ export class GithubClient {
    * Trees start in parallel with the core queries (ref HEAD), then each repository's files are fetched in
    * parallel: more, smaller requests finish faster than one large batch (D-046).
    * @param owner - Repository owner (the student).
-   * @param names - Repository names (1–10, validated by the route).
+   * @param names - Repository names (1-10, validated by the route).
    * @param rules - Evidence rules (drive which source files are sampled).
    * @param onStage - Progress callback for streamed UI stages.
    * @returns Snapshots for repositories that exist, plus notes about anything skipped.

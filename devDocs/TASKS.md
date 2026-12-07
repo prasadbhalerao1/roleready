@@ -1,7 +1,7 @@
 # Build checklist (execution order is binding)
 
 Rules: work top to bottom. Do not start a phase before the previous phase's **Gate** passes. Each `### T-xx` is
-one commit (message given). Tick boxes in the same commit. Read CLAUDE.md §5–§8 first. Specs: docs/IMPLEMENTATION.md.
+one commit (message given). Tick boxes in the same commit. Read CLAUDE.md §5-§8 first. Specs: docs/IMPLEMENTATION.md.
 
 Status legend: `[ ]` NOT STARTED · `[x]` IMPLEMENTED + TESTED · `[~]` done with documented fallback (see DECISIONS.md) · `[!]` BLOCKED (reason in STATE.md).
 "VERIFIED IN PRODUCTION" is recorded only in docs/EVALUATION_EVIDENCE.md after a live check.
@@ -11,13 +11,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 0 — Foundation & deploy skeleton (monorepo: shared / backend / frontend)
+## Phase 0 - Foundation & deploy skeleton (monorepo: shared / backend / frontend)
 
 ### T-01 `build: scaffold npm workspaces for shared, backend and frontend`
 - [x] Root `package.json` (private, `workspaces: ["shared","backend","frontend"]`, engines node >=22), `tsconfig.base.json` (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax`, target ES2022), `.gitattributes` already exists.
 - [x] `shared/package.json` (`@roleready/shared`, `type: module`, `exports` for `./schemas/*`, `./domain/*`, `./data/*`, `./constants/*` pointing at `.ts` source), `shared/tsconfig.json`. Deps: `zod`.
 - [x] `backend/package.json` deps: `hono @hono/node-server @google/genai zod @neondatabase/serverless drizzle-orm @roleready/shared`; dev: `tsx esbuild drizzle-kit @types/node`. `backend/tsconfig.json` (`module`/`moduleResolution` `NodeNext`). `backend/src/app.ts` with `GET /api/health`; `backend/src/node.ts` (serve on `PORT`, graceful SIGTERM); `backend/src/vercel.ts` (`export default handle(app)` from `hono/vercel`); `backend/scripts/build.mjs` (esbuild: `src/vercel.ts` -> `api/index.js`, `bundle:true, platform:"node", format:"esm", target:"node22"`, only node builtins external; second entry `src/node.ts` -> `dist/node.js`); `backend/vercel.json` (`{"rewrites":[{"source":"/(.*)","destination":"/api"}],"functions":{"api/index.js":{"maxDuration":30}}}`).
-- [x] `frontend/package.json` deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces @roleready/shared`; dev: `vite @vitejs/plugin-react tailwindcss @tailwindcss/vite @types/react @types/react-dom`. `frontend/vite.config.ts` (react + tailwind, `server.proxy['/api'] -> http://localhost:8787`, `build.target es2022`), `frontend/index.html` (lang en, meta description, theme-color both schemes, title "RoleReady — Know where you stand"), minimal `frontend/src/main.tsx`.
+- [x] `frontend/package.json` deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces @roleready/shared`; dev: `vite @vitejs/plugin-react tailwindcss @tailwindcss/vite @types/react @types/react-dom`. `frontend/vite.config.ts` (react + tailwind, `server.proxy['/api'] -> http://localhost:8787`, `build.target es2022`), `frontend/index.html` (lang en, meta description, theme-color both schemes, title "RoleReady - Know where you stand"), minimal `frontend/src/main.tsx`.
 - [x] Root dev deps: `typescript vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli concurrently`.
 - [x] Root scripts: `dev` (`concurrently -n api,web "npm:dev -w backend" "npm:dev -w frontend"`), `build` (backend then frontend), `typecheck`, `lint`, `format`, `test`, `coverage`, `test:e2e`, `knip`, `size`, `smoke`, `lighthouse`, `eval:ai`, `db:generate`, `db:migrate`, `verify` (`lint && typecheck && knip && coverage && build && size`). `vitest.workspace.ts` with projects shared (node), backend (node), frontend (jsdom).
 - Acceptance: `npm ci && npm run build` succeeds; `npm run dev` serves the web app on :5173 and `curl localhost:5173/api/health` returns JSON through the proxy.
@@ -43,7 +43,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 1 — Shared domain (pure, 100% covered)
+## Phase 1 - Shared domain (pure, 100% covered)
 
 ### T-05 `feat(shared): add zod contracts and domain types`
 - [x] `shared/schemas/{common,github,ai,profile,proof,receipt}.ts` exactly per IMPLEMENTATION §1, §3.2, §6. Export inferred types. Username/repo/url regexes with tests (valid, invalid, boundary: 39 chars, leading hyphen, double hyphen, unicode, `../`).
@@ -53,13 +53,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] Hand-complete per §2: role-specific `why` for every requirement, `mongodb` + `websockets`, phases per role, 3 tasks per skill, last-verified resources (`scripts/verify-resources.mjs`).
 
 ### T-07 `feat(knowledge): complete 16 project briefs with milestones and proof criteria`
-- [x] Every industry project: 6 milestones with tasks + acceptance criteria, ≥ 4 `proofCriteria`, 2–3 stretch goals; practice projects ≥ 3 milestones, ≥ 2 proof criteria. Write like engineering tickets with concrete thresholds. Integrity tests extended.
+- [x] Every industry project: 6 milestones with tasks + acceptance criteria, ≥ 4 `proofCriteria`, 2-3 stretch goals; practice projects ≥ 3 milestones, ≥ 2 proof criteria. Write like engineering tickets with concrete thresholds. Integrity tests extended.
 
 ### T-08 `feat(domain): add alias matcher for JD and resume text`
 - [x] `shared/domain/skills/{normalize,match-aliases,match-jd}.ts` per §5. Tests: `Java` vs `JavaScript`, `Go` vs `Google`/`go-getter`, `Node.js`/`nodejs`/`node`, `C++`, `CI/CD`, `Postgres`→postgresql, must/mentioned emphasis by sentence, unmapped terms, empty/whitespace/12k-char inputs.
 
 ### T-09 `feat(domain): add data-driven evidence rule engine`
-- [x] `shared/domain/detectors/{engine,manifests,globs,content-match,languages,readme,activity}.ts` per IMPLEMENTATION §3.3 — generic interpreter of `evidence-rules.json`, no skill-specific branches; every finding carries `ruleId`, `path`, optional `line`, `caveat`.
+- [x] `shared/domain/detectors/{engine,manifests,globs,content-match,languages,readme,activity}.ts` per IMPLEMENTATION §3.3 - generic interpreter of `evidence-rules.json`, no skill-specific branches; every finding carries `ruleId`, `path`, optional `line`, `caveat`.
 - [x] Fixtures `tests/fixtures/snapshots/*.ts` (express+pg+jest API, React site, Python RAG, empty repo, repo with empty test files, **backend/+frontend/ monorepo with nested manifests**, express+mongoose+socket.io+kafkajs service).
 - [x] Tests per detector incl. malformed package.json (invalid JSON → no crash, note), huge path lists, empty tests ignored.
 
@@ -75,7 +75,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 2 — Server (secure, tested)
+## Phase 2 - Server (secure, tested)
 
 ### T-13 `feat(server): add env config, structured logger, AppError and security middleware`
 - [x] `backend/src/config/env.ts` (zod; derives `features: {github, ai, tracing}`), `backend/src/lib/{logger,app-error,hash,lru-cache,rate-limiter}.ts`, `backend/src/middleware/{request-id,security-headers,origin-check,body-limit,rate-limit,error-handler}.ts` (use Hono built-ins `secureHeaders`, `csrf`, `bodyLimit` where they fit; rate limiter = token bucket per IP with LRU capacity 5,000; IP from `x-forwarded-for` first hop on Vercel, else socket).
@@ -92,7 +92,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 3 — AI orchestration & observability
+## Phase 3 - AI orchestration & observability
 
 ### T-16 `feat(ai): add guarded Gemini orchestrator with schema validation and fallbacks`
 - [x] `backend/src/adapters/llm/{gemini-client,gemini-pool}.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model, keyIndex}> }`; key pool + model chain per AI_ORCHESTRATION step 4), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` copied verbatim from docs/PROMPTS.md, per AI_ORCHESTRATION.md.
@@ -102,13 +102,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [~] `backend/src/observability/{tracer,noop-tracer,langfuse-tracer}.ts`; install `@langfuse/tracing @langfuse/otel @opentelemetry/sdk-trace-node` (verify exact setup in installed types/README); lazy import; `forceFlush` before response; tests assert noop when keys absent and that no raw text goes into metadata.
 
 ### T-18 `feat(api): add JD extraction and briefing endpoints`
-- [ ] `backend/src/services/{extract-jd,write-briefing}.ts`, `backend/src/routes/ai.ts`; template briefing generator in `shared/domain/briefing/template.ts` (pure, tested). Merge AI + keyword results (keyword wins ties).
-- [ ] `backend/src/ai/__eval__/jd-cases.ts` (12 original JDs) + `scripts/eval-ai.mjs`.
+- [x] `backend/src/services/{extract-jd,write-briefing}.ts`, `backend/src/routes/ai.ts`; template briefing generator in `shared/domain/briefing/template.ts` (pure, tested). Merge AI + keyword results (keyword wins ties).
+- [x] `backend/src/ai/__eval__/jd-cases.ts` (12 original JDs) + `scripts/eval-ai.mjs`.
 - **Gate 3:** all AI tests green; with no key the endpoints return `mode:"keyword"/"template"`.
 
 ---
 
-## Phase 4 — Frontend foundation (premium + accessible)
+## Phase 4 - Frontend foundation (premium + accessible)
 
 ### T-19 `feat(ui): add design tokens, typography, themes and motion primitives`
 - [ ] `frontend/src/styles/{tokens.css,globals.css}`, Tailwind v4 `@theme` mapping to tokens, Fraunces import (latin subset only), `frontend/src/styles/motion.ts`, theme toggle hook, `tokens.test.ts` contrast test (implement WCAG relative luminance).
@@ -122,7 +122,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 5 — Features (the product)
+## Phase 5 - Features (the product)
 
 - [ ] Loading system per DESIGN.md §Loading & waiting: branded shell + critical CSS in `frontend/index.html`, `RouteProgress` (150 ms delay, stepped bar), `useDelayedFlag`, prefetch-on-hover for lazy routes, `StageProgress` component, `SlowRequestNotice` (Cancel / Continue with partial), optimistic save indicator. Tests: no full-page spinner exists (grep test), skeleton → content without layout shift, slow-request actions appear after 6 s (fake timers).
 
@@ -153,7 +153,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 5B — Accounts & server persistence (only after Gate 5; guest mode must keep working)
+## Phase 5B - Accounts & server persistence (only after Gate 5; guest mode must keep working)
 
 ### T-36 `feat(db): add Postgres schema, migrations and repositories`
 - [ ] `backend/src/db/{client,schema}.ts`, `drizzle.config.ts`, migration generated by drizzle-kit and applied to the Neon DB (`DATABASE_URL` from .env.local), repositories in `backend/src/db/repositories/*` (every function takes `userId`). Tests run against a mocked repository interface (unit) and, if `DATABASE_URL_TEST` is set, against a Neon branch.
@@ -167,7 +167,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 6 — Reliability, accessibility & performance verification
+## Phase 6 - Reliability, accessibility & performance verification
 
 ### T-29 `test(e2e): cover demo, onboarding, keyboard-only and mobile flows with axe`
 - [ ] `playwright.config.ts` (webServer = `npm run build && npm start`, API mocked via `page.route` with fixtures), `tests/e2e/*.spec.ts` (4 flows per TESTING.md, axe each page both themes).
@@ -177,7 +177,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ### T-30B `test(live): presenter-account acceptance and any-account robustness on production`
 - [ ] **Any-account robustness** (`tests/live/accounts.spec.ts`, `npm run smoke:accounts -- <url>`): analyse a fixed list of diverse
-  public accounts across all three roles — the presenter, a prolific backend/JS author, a prolific ML/Python researcher, an
+  public accounts across all three roles - the presenter, a prolific backend/JS author, a prolific ML/Python researcher, an
   account with only forks, a brand-new account with zero repos, and an organisation login (must return a clear "organisations
   are not supported yet" state). Assert: no 5xx, valid schema, every evidence item has ruleId + path, a recommendation or a
   clear empty state, < 6 s. Pick the concrete logins by checking them live with the API first; record the list in DEMO.md.
@@ -190,7 +190,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 7 — Documentation & submission readiness
+## Phase 7 - Documentation & submission readiness
 
 ### T-31B `feat(seo): crawlable pages, llms.txt, sitemap and structured data`
 - [ ] Build-time prerender of public routes (`/`, `/roadmaps/:roleId`, `/roadmaps/:roleId/:skillId`, `/projects`, `/projects/:id`, `/how-it-works`) to static HTML (`frontend/scripts/prerender.mjs` using `react-dom/server` `renderToString` + shared data; client hydrates) so crawlers and AI agents read real content without JS.
@@ -205,12 +205,12 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ---
 
-## Phase 8 — Fine-tuning pass (only after Gate 6; no new features)
+## Phase 8 - Fine-tuning pass (only after Gate 6; no new features)
 
 ### T-33 `refactor: polish pass across UI copy, empty/error states and micro-interactions`
 - [ ] Review every screen against DESIGN.md at 320 / 768 / 1280 px in both themes (Playwright screenshots into `test-results/`, not committed); tighten copy (short, human, specific); ensure every empty state has a sample-data action; signature analysis animation done; reduced-motion verified.
 
-### T-34 `refactor: code-quality audit — file sizes, docs headers, dead code`
+### T-34 `refactor: code-quality audit - file sizes, docs headers, dead code`
 - [ ] Script check (`scripts/check-headers.mjs`, run in CI): every source file starts with the §5A header containing `@file`, `Owns:`, `Does not:`, `Why:`; no file > limits, `knip` clean, no TODO/console. Split any oversized file. Re-run `npm run verify`.
 
 ### T-35 `chore: final verification and redeploy`

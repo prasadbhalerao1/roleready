@@ -1,4 +1,4 @@
-# frontend/ — agent rules (read root CLAUDE.md first; this file adds frontend specifics)
+# frontend/ - agent rules (read root CLAUDE.md first; this file adds frontend specifics)
 
 React 19 + Vite SPA for RoleReady. Deployed as its own Vercel project (`roleready`); `vercel.json` reverse-proxies
 `/api/*` to the backend project so the browser talks to a single origin. Holds **no secrets**: only `VITE_*` public values.
@@ -9,9 +9,9 @@ React 19 + Vite SPA for RoleReady. Deployed as its own Vercel project (`roleread
 src/main.tsx              mount, providers, theme bootstrap
 src/app/                  App, router (wouter, lazy routes), Layout (header/nav/footer, skip link), ErrorBoundary, use-route-focus
 src/pages/                one file per route: Landing, Analyze, Dashboard, Roadmap, Projects, ProjectWorkspace, Receipt,
-                          Login, Signup, NotFound — pages compose features, contain no business logic
+                          Login, Signup, NotFound - pages compose features, contain no business logic
 src/features/<name>/      onboarding, analysis, evidence (EvidenceMap), roadmap (MindMap/Timeline/List/DetailPanel),
-                          projects, proof, receipt, briefing, account — components + hooks for that feature
+                          projects, proof, receipt, briefing, account - components + hooks for that feature
 src/components/ui/        accessible primitives (Button, Field, Select, TextArea, Dialog/Drawer, Tabs, StatusPill,
                           EvidenceChip, Skeleton, EmptyState, Alert, VisuallyHidden, SkipLink)
 src/lib/api-client.ts     the ONLY place that calls /api: typed functions, zod-parsed responses, AbortController,

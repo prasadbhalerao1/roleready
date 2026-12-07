@@ -4,9 +4,9 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 
 ## Environment facts (set up 2026-12-07, verified)
 
-- Repo: github.com/prasadbhalerao1/roleready — **private** until submission (owner flips to public). Single branch `main`.
+- Repo: github.com/prasadbhalerao1/roleready - **private** until submission (owner flips to public). Single branch `main`.
 - Frontend Vercel project: `roleready-web` → https://roleready-web.vercel.app (placeholder page deployed to reserve the domain;
-  linked from a scratch folder — run `npx vercel link --yes --project roleready-web` inside `frontend/`).
+  linked from a scratch folder - run `npx vercel link --yes --project roleready-web` inside `frontend/`).
 - Backend Vercel project: `roleready-web-api` (created 2026-12-08, production env vars set from backend/.env.local; Langfuse keys empty → tracing off). Function region `sin1`.
 - Neon Postgres: project `roleready` (id `orange-block-97524923`), region `aws-ap-southeast-1`, database `roleready`, Postgres 18, free tier.
 - GitHub App "RoleReady Placement" (slug `roleready-placement`, zero permissions, webhook off, any account). Callbacks:
@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-18**
+- Current phase: next task **T-18B**
 
 ## Log
 
@@ -42,3 +42,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-15 | 2026-12-08 01:15 | GithubService (5-min list cache, owner/name@pushedAt snapshot cache, evidence + README claims + repo facts), NDJSON streaming analyze, ProofService (fresh list for just-pushed repos), SSRF-safe demo HEAD (DNS all addresses, private/CGNAT/link-local/v6 blocked, ≤2 re-validated redirects), auto-select in shared/domain. 61 backend tests. GATE 2 PASSED live: /api/github/repos for prasadbhalerao1 200 in 1.9 s via the frontend rewrite; foreign origin 403.
 - T-16 | 2026-12-08 01:21 | AI module: LlmTransport + GeminiTransport (lazy SDK import, JSON mode via responseJsonSchema), GeminiPool (key cooldowns on quota incl. daily → UTC midnight, model fallback on overload/timeout, auth keys parked, 12 s deadline), prompts P1/P2 verbatim with narrowed schemas + grounding, orchestrator (budget, JD cache, validate, ground, trace hash/length only). 22 tests with a fake transport. Note: root node_modules was deleted externally once; restored with npm ci.
 - T-17 | 2026-12-08 01:24 | [~] Langfuse via ingestion REST API (D-047) instead of @langfuse/otel SDK; log tracer when keys absent (prod: keys empty → log tracer). 4 tests incl. no-text guarantee and delivery failures.
+- T-18 | 2026-12-08 01:33 | /api/ai/jd (keyword + AI merge, keyword wins ties, unmapped union) and /api/ai/briefing (grounded AI or template, always labelled), template briefing in shared/domain, 12-case eval: keyword-only P 95.7/R 95.7, +AI P 95.8/R 100 after the injection filter and alias additions found by the eval. D-048 simple model schema after Gemini 400. GATE 3: without a key both endpoints return keyword/template. Repo-wide em/en dash cleanup (owner request).

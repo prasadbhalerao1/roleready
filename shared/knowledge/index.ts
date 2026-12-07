@@ -2,7 +2,7 @@
  * @file Typed, validated access to the curated knowledge base.
  * Owns: loading every knowledge JSON file once, validating it with zod and indexing it by slug.
  * Does not: decide anything about a student (shared/domain does) or fetch over the network.
- * Why: D-035 — content is data; loading through schemas means a bad edit fails loudly in tests, and dynamic
+ * Why: D-035 - content is data; loading through schemas means a bad edit fails loudly in tests, and dynamic
  * imports let the SPA keep curriculum out of the first page load (one chunk per file).
  */
 import { z } from "zod";

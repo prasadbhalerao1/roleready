@@ -1,7 +1,7 @@
 /**
  * @file Repository-level activity facts: distinct commit days and language shares.
  * Owns: counting UTC commit days and converting language bytes to rounded shares.
- * Does not: turn activity into a skill level — activity is context, never evidence of a skill (§3.3).
+ * Does not: turn activity into a skill level - activity is context, never evidence of a skill (§3.3).
  * Why: "commits on 3 distinct days" is a defensible, checkable fact; commit counts alone are easy to inflate.
  */
 import type { RepoSnapshot } from "../../schemas/github.ts";

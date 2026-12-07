@@ -6,17 +6,15 @@
  */
 import { randomUUID } from "node:crypto";
 import { Hono } from "hono";
-import { bodyLimit } from "hono/body-limit";
 import { requestId } from "hono/request-id";
 import { secureHeaders } from "hono/secure-headers";
 import type { HealthResponse } from "@roleready/shared/schemas/health";
 import { getConfig, type Config } from "./platform/config/env.js";
-import { BODY_LIMIT_BYTES } from "./platform/config/limits.js";
 import type { AppEnv } from "./platform/http/types.js";
-import { AppError } from "./platform/lib/app-error.js";
 import { createLogger, type Logger } from "./platform/lib/logger.js";
 import { errorHandler, notFoundHandler } from "./platform/middleware/error-handler.js";
 import { originCheck } from "./platform/middleware/origin-check.js";
+import { bodyLimits } from "./platform/middleware/body-limits.js";
 import { RateLimiter } from "./platform/lib/rate-limiter.js";
 import type { DemoReachability } from "./platform/lib/safe-head.js";
 import { GithubClient } from "./modules/github/adapter/github-client.js";
@@ -24,6 +22,13 @@ import { GithubService } from "./modules/github/github.service.js";
 import { githubRoutes } from "./modules/github/github.routes.js";
 import { ProofService } from "./modules/proof/proof.service.js";
 import { proofRoutes } from "./modules/proof/proof.routes.js";
+import { aiRoutes } from "./modules/ai/ai.routes.js";
+import { AiService } from "./modules/ai/ai.service.js";
+import { GeminiPool } from "./modules/ai/llm/gemini-pool.js";
+import { GeminiTransport, type LlmTransport } from "./modules/ai/llm/transport.js";
+import { AiOrchestrator } from "./modules/ai/orchestrator.js";
+import { LangfuseTracer, logTracer } from "./platform/observability/langfuse-tracer.js";
+import type { Tracer } from "./platform/observability/tracer.js";
 
 /** API version reported by the health check; bumped with breaking contract changes. */
 const API_VERSION = "0.2.0";
@@ -37,6 +42,38 @@ export interface AppDeps {
   githubClient?: GithubClient;
   /** Demo URL check; defaults to the SSRF-safe HEAD check. */
   demoCheck?: (url: string) => Promise<DemoReachability>;
+  /** LLM transport; defaults to Gemini. */
+  llmTransport?: LlmTransport;
+}
+
+/**
+ * Tracer for this deployment: Langfuse when both keys are set, otherwise structured logs.
+ * @param deps - App dependencies.
+ * @returns Tracer.
+ */
+function buildTracer(deps: AppDeps): Tracer {
+  const {
+    LANGFUSE_PUBLIC_KEY: publicKey,
+    LANGFUSE_SECRET_KEY: secretKey,
+    LANGFUSE_BASE_URL: baseUrl,
+  } = deps.config;
+  return publicKey && secretKey
+    ? new LangfuseTracer({ publicKey, secretKey, baseUrl }, deps.logger)
+    : logTracer(deps.logger);
+}
+
+/**
+ * The guarded AI pipeline for the server's own key pool (undefined pool → deterministic fallbacks).
+ * @param deps - App dependencies.
+ * @param tracer - Tracer.
+ * @returns Orchestrator.
+ */
+function buildOrchestrator(deps: AppDeps, tracer: Tracer): AiOrchestrator {
+  const { GEMINI_API_KEYS: keys, GEMINI_MODELS: models, AI_DAILY_CALL_LIMIT: limit } = deps.config;
+  const pool = keys.length
+    ? new GeminiPool(deps.llmTransport ?? new GeminiTransport(), keys, models, deps.now)
+    : undefined;
+  return new AiOrchestrator(pool, tracer, limit, deps.now);
 }
 
 /**
@@ -58,15 +95,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     }),
   );
   app.use("/api/*", originCheck(deps.config.allowedOrigins));
-  app.use(
-    "/api/*",
-    bodyLimit({
-      maxSize: BODY_LIMIT_BYTES,
-      onError: () => {
-        throw new AppError("PAYLOAD_TOO_LARGE");
-      },
-    }),
-  );
+  app.use("/api/*", bodyLimits());
 
   app.get("/api/health", (c) => {
     const { features } = deps.config;
@@ -92,6 +121,10 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     "/api/github",
     proofRoutes(new ProofService(github, deps.demoCheck, deps.now), githubLimiter),
   );
+
+  const tracer = buildTracer(deps);
+  const aiLimiter = new RateLimiter(deps.config.RATE_LIMIT_AI_PER_MIN, deps.now);
+  app.route("/api/ai", aiRoutes(new AiService(buildOrchestrator(deps, tracer)), aiLimiter, tracer));
 
   app.onError(errorHandler(deps.logger));
   app.notFound(notFoundHandler);

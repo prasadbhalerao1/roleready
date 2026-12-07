@@ -8,7 +8,7 @@
 import { z } from "zod";
 
 /** A Blob object (or null when the file does not exist). */
-export const BlobSchema = z
+const BlobSchema = z
   .object({ text: z.string().nullable(), byteSize: z.number(), isBinary: z.boolean().nullable() })
   .nullable()
   .optional();

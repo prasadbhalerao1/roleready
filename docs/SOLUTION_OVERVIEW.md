@@ -4,9 +4,9 @@
 
 A student chooses a target role and enters their GitHub username. RoleReady reads their public repositories
 (languages, dependency manifests, file structure, tests, CI configuration, README, commit history) and shows,
-skill by skill, what their own code demonstrates — each finding citing the repository and file it came from.
+skill by skill, what their own code demonstrates - each finding citing the repository and file it came from.
 An optional resume adds *claims*; an optional job description adds *employer emphasis*. The student then gets
-a prerequisite-ordered roadmap, one recommended industry-style project, and — once they build it — a Proof
+a prerequisite-ordered roadmap, one recommended industry-style project, and - once they build it - a Proof
 Check of that project's repository against its acceptance criteria.
 
 ## Core workflow
@@ -35,10 +35,10 @@ Choose role → Connect GitHub username → (optional) resume, job description
 
 ## Why this technical approach
 
-- **Deterministic core** — every decision is a pure function with tests; the same input always gives the same output, and the reasoning can be shown to the student.
-- **LLM only where language understanding helps** — extracting requirements from job-description prose and writing a readable briefing; both outputs are validated and grounded, both have deterministic fallbacks.
-- **Efficient GitHub access** — one batched GraphQL query for all selected repositories plus one file-tree call each, cached by last-push time.
-- **Minimal personal data** — the resume never leaves the browser; guests keep progress in local storage; optional "Sign in with GitHub" stores only GitHub id, login, name, avatar and progress (deletable at any time); receipts live in the URL fragment.
+- **Deterministic core** - every decision is a pure function with tests; the same input always gives the same output, and the reasoning can be shown to the student.
+- **LLM only where language understanding helps** - extracting requirements from job-description prose and writing a readable briefing; both outputs are validated and grounded, both have deterministic fallbacks.
+- **Efficient GitHub access** - one batched GraphQL query for all selected repositories plus one file-tree call each, cached by last-push time.
+- **Minimal personal data** - the resume never leaves the browser; guests keep progress in local storage; optional "Sign in with GitHub" stores only GitHub id, login, name, avatar and progress (deletable at any time); receipts live in the URL fragment.
 
 ## Outcomes it is designed to improve
 

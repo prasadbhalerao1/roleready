@@ -2,7 +2,7 @@
  * @file Contracts for the two AI-assisted endpoints: job-description extraction and the briefing.
  * Owns: request/response shapes, including the `mode` label that says whether AI or the fallback answered.
  * Does not: contain prompts (backend/src/ai/prompts) or grounding rules (backend/src/ai/grounding.ts).
- * Why: principle 1 — AI output is untrusted; the response always states its mode so the UI can label it honestly.
+ * Why: principle 1 - AI output is untrusted; the response always states its mode so the UI can label it honestly.
  */
 import { z } from "zod";
 import { EvidenceLevelSchema, SlugSchema } from "./common.ts";

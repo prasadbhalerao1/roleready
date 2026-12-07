@@ -1,8 +1,8 @@
 /**
  * @file Langfuse tracer using the public ingestion REST API, plus a log-backed tracer.
  * Owns: buffering generation records and flushing them to Langfuse before the response ends.
- * Does not: send prompt or user text — records carry ids, hashes, lengths, model, latency, usage and outcome.
- * Why: D-047 — the ingestion endpoint needs only `fetch`, so tracing adds no dependencies and no cold-start
+ * Does not: send prompt or user text - records carry ids, hashes, lengths, model, latency, usage and outcome.
+ * Why: D-047 - the ingestion endpoint needs only `fetch`, so tracing adds no dependencies and no cold-start
  * cost; when keys are absent the app uses the log tracer, which still records every outcome as JSON.
  */
 import { randomUUID } from "node:crypto";

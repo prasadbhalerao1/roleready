@@ -3,7 +3,7 @@
  * students in "Why is this next?".
  * Owns: tier weights, job-description boost and the evidence-gap factor.
  * Does not: compute priorities (domain/priority does).
- * Why: principle 1 — decisions come from visible, reviewable constants, not from a model.
+ * Why: principle 1 - decisions come from visible, reviewable constants, not from a model.
  */
 import type { EvidenceLevel } from "./evidence.ts";
 
@@ -34,7 +34,7 @@ export const GAP_FACTOR: Readonly<Record<EvidenceLevel, number>> = {
   "proof-checked": 0,
 };
 
-/** Role importance (1–5) is divided by this to give a 0.2–1.0 fine-tuner inside a tier. */
+/** Role importance (1-5) is divided by this to give a 0.2-1.0 fine-tuner inside a tier. */
 export const IMPORTANCE_SCALE = 5;
 
 /** A skill counts as done once the student has working code for it (D-037). */

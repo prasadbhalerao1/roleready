@@ -2,7 +2,7 @@
  * @file Proof Check guards: the repository must belong to the student and must not be a fork.
  * Owns: guard ids and their checks.
  * Does not: evaluate criteria or talk to GitHub.
- * Why: SECURITY.md (spoofing) — someone else's repository, or a fork of it, is not the student's proof.
+ * Why: SECURITY.md (spoofing) - someone else's repository, or a fork of it, is not the student's proof.
  */
 import type { RepoSnapshot } from "../../schemas/github.ts";
 

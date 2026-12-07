@@ -3,7 +3,7 @@
  * Owns: https-only, DNS resolution of every address, private/loopback/link-local/CGNAT blocking, HEAD only,
  * a 5 s budget and at most 2 redirects, each re-validated.
  * Does not: read response bodies or follow redirects to non-https or private hosts.
- * Why: SECURITY.md (SSRF) — the server must never become a proxy into internal networks or cloud metadata.
+ * Why: SECURITY.md (SSRF) - the server must never become a proxy into internal networks or cloud metadata.
  * Residual risk: DNS can change between our lookup and the request (rebinding); the request uses HEAD,
  * no credentials and no body, and the result is a boolean, which bounds the impact.
  */

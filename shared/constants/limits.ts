@@ -5,7 +5,7 @@
  * Why: the browser must validate with exactly the limits the server enforces, so they live in one place.
  */
 
-/** GitHub logins are 1–39 characters (GitHub's own limit). */
+/** GitHub logins are 1-39 characters (GitHub's own limit). */
 export const GITHUB_LOGIN_MAX = 39;
 /** GitHub repository names are at most 100 characters. */
 export const REPO_NAME_MAX = 100;

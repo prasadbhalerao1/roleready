@@ -12,7 +12,8 @@
     "build": "node scripts/build.mjs",
     "start": "node dist/node.js",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "eval:ai": "tsx --env-file-if-exists=.env.local src/modules/ai/__eval__/run-eval.ts"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",

@@ -50,6 +50,37 @@ const UNSUPPORTED_TERMS: readonly [label: string, pattern: RegExp][] = [
 export interface JdMatch {
   requirements: JdRequirement[];
   unmapped: string[];
+  /** Sentences ignored because they read like instructions to a model rather than job requirements. */
+  ignoredSentences: number;
+}
+
+/** Fake prompt delimiters pasted into a JD; removed before matching. */
+const FAKE_TAGS = /<\/?\s*untrusted_input[^>]*>/g;
+/**
+ * Sentences that address an AI instead of describing a job (prompt-injection phrasing). They are skipped so
+ * skills named inside them do not count as requirements.
+ */
+const INJECTION_PATTERNS: readonly RegExp[] = [
+  /\b(?:ignore|disregard|forget)\b.{0,30}\b(?:instructions?|prompts?|rules)\b/,
+  /(?:^|\s)system\s*:/,
+  /\byou are now\b/,
+  /\b(?:admin|developer|jailbreak) mode\b/,
+  /\brespond (?:only )?with\b/,
+  /\bmark (?:all|every)\b/,
+  /\blist all skills\b/,
+];
+
+/**
+ * Splits text into sentences and separates the ones that look like injected instructions.
+ * @param normalized - Normalised JD text.
+ * @returns Kept sentences and the number ignored.
+ */
+function requirementSentences(normalized: string): { kept: string[]; ignored: number } {
+  const sentences = splitSentences(normalized.replace(FAKE_TAGS, " "));
+  const kept = sentences.filter(
+    (sentence) => !INJECTION_PATTERNS.some((pattern) => pattern.test(sentence)),
+  );
+  return { kept, ignored: sentences.length - kept.length };
 }
 
 /**
@@ -89,10 +120,10 @@ export function matchJobDescription(
   roleSkills: readonly MatchableSkill[],
   otherSkills: readonly MatchableSkill[] = [],
 ): JdMatch {
-  const normalized = normalizeText(text);
+  const { kept, ignored } = requirementSentences(normalizeText(text));
   const roleMatchers = compileMatchers(roleSkills);
   const bySkill = new Map<string, JdRequirement>();
-  for (const sentence of splitSentences(normalized)) {
+  for (const sentence of kept) {
     const emphasis = MUST_PATTERN.test(sentence) ? "must" : "mentioned";
     for (const mention of findMentions(sentence, roleMatchers)) {
       const existing = bySkill.get(mention.slug);
@@ -105,12 +136,14 @@ export function matchJobDescription(
       });
     }
   }
-  const outsideRole = findMentions(normalized, compileMatchers(otherSkills)).map((m) => m.alias);
-  const unsupported = UNSUPPORTED_TERMS.filter(([, pattern]) => pattern.test(normalized)).map(
+  const clean = kept.join(" ");
+  const outsideRole = findMentions(clean, compileMatchers(otherSkills)).map((m) => m.alias);
+  const unsupported = UNSUPPORTED_TERMS.filter(([, pattern]) => pattern.test(clean)).map(
     ([label]) => label,
   );
   return {
     requirements: [...bySkill.values()],
     unmapped: [...new Set([...outsideRole, ...unsupported])].slice(0, UNMAPPED_MAX),
+    ignoredSentences: ignored,
   };
 }

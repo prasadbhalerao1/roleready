@@ -1,16 +1,16 @@
 # RoleReady
 
 **Know where you stand.** RoleReady reads the code you have already written on GitHub, shows which skills
-your target role needs and which of them your repositories actually prove — with the exact file as evidence —
+your target role needs and which of them your repositories actually prove (with the exact file as evidence),
 and tells you the one project to build next. Then it checks that project against real acceptance criteria.
 
 > Live application: **https://roleready-web.vercel.app** · API health: https://roleready-web.vercel.app/api/health
 
 | | |
 |---|---|
-| **Vertical** | Campus — career development & placement preparation |
+| **Vertical** | Campus - career development & placement preparation |
 | **Target users** | Engineering students and fresh graduates preparing for technical placements (Backend Developer, AI Engineer, ML Specialist) |
-| **Status** | In active development — see [devDocs/TASKS.md](devDocs/TASKS.md) |
+| **Status** | In active development - see [devDocs/TASKS.md](devDocs/TASKS.md) |
 
 ## Documentation
 
