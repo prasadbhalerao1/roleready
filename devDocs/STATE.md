@@ -20,9 +20,10 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: placeholder only
-- Current phase: next task **T-02**
+- Current phase: next task **T-03**
 
 ## Log
 
 - PLAN | 6957b15 | Planning docs, rulebook, checklist, prompts, demo plan committed.
 - T-01 | 2026-12-08 00:10 | npm workspaces, Hono /api/health, esbuild bundles, Vite SPA; dev proxy verified. Vite 8 instead of 7 (D-040).
+- T-02 | 2026-12-08 00:25 | ESLint strictTypeChecked + jsdoc + a11y + size/complexity limits + layer boundaries, Prettier, knip, size-limit (entry 67.65 KB gz of 150 KB). hono/vercel deprecated -> @hono/vercel.

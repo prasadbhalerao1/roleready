@@ -12,7 +12,7 @@ const DEFAULT_PORT = 8787;
 /** Upper bound for draining in-flight requests before exiting. */
 const SHUTDOWN_GRACE_MS = 10_000;
 
-const port = Number(process.env["PORT"] ?? DEFAULT_PORT);
+const port = Number(process.env.PORT ?? DEFAULT_PORT);
 const server = serve({ fetch: app.fetch, port });
 
 /** Stops accepting connections, then exits once in-flight requests finish or the grace period ends. */

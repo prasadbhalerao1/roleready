@@ -11,12 +11,21 @@ export default defineConfig({
     projects: [
       { test: { name: "shared", root: "shared", environment: "node" } },
       { test: { name: "backend", root: "backend", environment: "node" } },
-      { extends: "frontend/vite.config.ts", test: { name: "frontend", root: "frontend", environment: "jsdom" } },
+      {
+        extends: "frontend/vite.config.ts",
+        test: { name: "frontend", root: "frontend", environment: "jsdom" },
+      },
     ],
     coverage: {
       provider: "v8",
       include: ["shared/**/*.ts", "backend/src/**/*.ts", "frontend/src/**/*.{ts,tsx}"],
-      exclude: ["**/*.test.*", "**/*.d.ts", "backend/src/node.ts", "backend/src/vercel.ts", "frontend/src/main.tsx"],
+      exclude: [
+        "**/*.test.*",
+        "**/*.d.ts",
+        "backend/src/node.ts",
+        "backend/src/vercel.ts",
+        "frontend/src/main.tsx",
+      ],
       reporter: ["text-summary", "json-summary"],
     },
   },

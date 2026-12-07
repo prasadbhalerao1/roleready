@@ -10,10 +10,10 @@ import type { HealthResponse } from "@roleready/shared/schemas/health";
 /** API version reported by the health check; bumped with breaking contract changes. */
 const API_VERSION = "0.1.0";
 
-/** The RoleReady API. All routes live under `/api`. */
-export const app = new Hono().basePath("/api");
+/** The RoleReady API. Route modules are mounted under `/api`. */
+export const app = new Hono();
 
-app.get("/health", (c) => {
+app.get("/api/health", (c) => {
   const body: HealthResponse = {
     status: "ok",
     version: API_VERSION,

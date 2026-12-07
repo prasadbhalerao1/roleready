@@ -20,7 +20,9 @@ const common = {
   legalComments: "none",
   logLevel: "warning",
   // Some CommonJS dependencies call require() at runtime; give the ESM bundle a real require.
-  banner: { js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);" },
+  banner: {
+    js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);",
+  },
 };
 
 await build({ ...common, entryPoints: ["src/vercel.ts"], outfile: "api/index.js" });

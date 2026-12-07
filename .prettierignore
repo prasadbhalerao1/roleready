@@ -1,0 +1,10 @@
+*.md
+package-lock.json
+node_modules
+dist
+backend/api
+coverage
+research
+playwright-report
+test-results
+shared/knowledge/**/*.json

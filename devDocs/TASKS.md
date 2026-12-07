@@ -23,8 +23,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 - Acceptance: `npm ci && npm run build` succeeds; `npm run dev` serves the web app on :5173 and `curl localhost:5173/api/health` returns JSON through the proxy.
 
 ### T-02 `chore: enforce code-quality gates (eslint, prettier, knip, size-limit)`
-- [ ] Root `eslint.config.js`: typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` (projectService), react-hooks + jsx-a11y for `frontend/**`, jsdoc (`require-jsdoc` publicOnly, `require-param`, `require-returns`), limits: `max-lines 200` (`frontend/src/pages/**` 250), `max-lines-per-function 50`, `complexity 10`, `max-params 4`, `max-depth 3`, `no-console error`, `@typescript-eslint/no-explicit-any error`, `@typescript-eslint/consistent-type-assertions {assertionStyle:"never"}` (allow `as const`), ban `dangerouslySetInnerHTML` via `no-restricted-syntax`, `no-restricted-imports` for layer boundaries (CLAUDE.md §4). Tests: relax function length.
-- [ ] `.prettierrc` (printWidth 100), `knip.json` (workspace-aware), `frontend/.size-limit.json` (initial JS <= 150 KB gz).
+- [x] Root `eslint.config.js`: typescript-eslint `strictTypeChecked` + `stylisticTypeChecked` (projectService), react-hooks + jsx-a11y for `frontend/**`, jsdoc (`require-jsdoc` publicOnly, `require-param`, `require-returns`), limits: `max-lines 200` (`frontend/src/pages/**` 250), `max-lines-per-function 50`, `complexity 10`, `max-params 4`, `max-depth 3`, `no-console error`, `@typescript-eslint/no-explicit-any error`, `@typescript-eslint/consistent-type-assertions {assertionStyle:"never"}` (allow `as const`), ban `dangerouslySetInnerHTML` via `no-restricted-syntax`, `no-restricted-imports` for layer boundaries (CLAUDE.md §4). Tests: relax function length.
+- [x] `.prettierrc` (printWidth 100), `knip.json` (workspace-aware), `frontend/.size-limit.json` (initial JS <= 150 KB gz).
 - Acceptance: `npm run lint` -> 0 warnings.
 
 ### T-03 `ci: add GitHub Actions pipeline, Vercel configs and backend container`
