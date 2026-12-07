@@ -96,7 +96,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 3 — AI orchestration & observability
 
 ### T-16 `feat(ai): add guarded Gemini orchestrator with schema validation and fallbacks`
-- [ ] `backend/src/adapters/llm/gemini-client.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model}> }`), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` per AI_ORCHESTRATION.md.
+- [ ] `backend/src/adapters/llm/{gemini-client,gemini-pool}.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model, keyIndex}> }`; key pool + model chain per AI_ORCHESTRATION step 4), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` per AI_ORCHESTRATION.md.
 - [ ] Tests with fake client: every outcome listed in AI_ORCHESTRATION §Evaluation.
 
 ### T-17 `feat(observability): trace AI calls to Langfuse behind a tracer interface`
@@ -118,7 +118,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] `frontend/src/components/ui/`: Button (variants primary/secondary/ghost, loading state), Field (label, hint, error wiring), Select, TextArea, Card, StatusPill, EvidenceChip, Badge, Dialog/Drawer (Radix), Tabs (Radix), Skeleton, EmptyState, Alert, VisuallyHidden, SkipLink. Each with header comment + axe test.
 
 ### T-21 `feat(app): add app shell, routing, route focus and error boundary`
-- [ ] `frontend/src/app/{App,router,Layout,ErrorBoundary,use-route-focus}.tsx`, lazy routes, header/nav/footer (privacy + disclaimer), 404 page, `frontend/src/lib/api-client.ts` (typed, zod-parsed responses, `AbortController`, maps error codes to friendly messages), `frontend/src/store/profile-store.ts` (zustand persist, versioned zod schema, migration, reset, export JSON).
+- [ ] `frontend/src/app/{App,router,Layout,ErrorBoundary,use-route-focus}.tsx`, lazy routes, header/nav/footer (privacy + disclaimer). **Error pages** in `frontend/src/pages/errors/`: `NotFound` (404, suggests routes + search of skills/projects), `ServerError` (500 / boundary fallback with requestId + retry), `RateLimited` (429 with reset time), `Offline` (navigator.onLine + retry), `SessionExpired` (401 → sign-in or continue as guest), `ChunkLoadError` (stale deploy → reload). Global handlers: `window.onerror`/`unhandledrejection` → show toast + keep app usable, never log to console in production. Lazy-route import failures retried once, then ChunkLoadError page. `frontend/src/lib/api-client.ts` (typed, zod-parsed responses, `AbortController`, maps error codes to friendly messages), `frontend/src/store/profile-store.ts` (zustand persist, versioned zod schema, migration, reset, export JSON).
 - **Gate 4:** shell deployed; axe clean in both themes; 320 px OK.
 
 ---
@@ -179,6 +179,11 @@ The GitHub repo is **private** during development; it is made public only at sub
 ---
 
 ## Phase 7 — Documentation & submission readiness
+
+### T-31B `feat(seo): crawlable pages, llms.txt, sitemap and structured data`
+- [ ] Build-time prerender of public routes (`/`, `/projects`, `/projects/:id`, `/how-it-works`) to static HTML (`frontend/scripts/prerender.mjs` using `react-dom/server` `renderToString` + shared data; client hydrates) so crawlers and AI agents read real content without JS.
+- [ ] `frontend/public/robots.txt`, generated `sitemap.xml`, `llms.txt` (product summary, how it works, links to public pages and docs) and `llms-full.txt` (projects, skills, methodology), per-route `<title>`/meta description/canonical/Open Graph/Twitter tags (`frontend/src/app/seo.ts`), JSON-LD `WebApplication` + `Course`-like `ItemList` for projects. Private routes (`/dashboard`, `/roadmap`, `/receipt`) get `noindex`.
+- [ ] Tests: prerendered HTML contains h1 + description per route; sitemap lists only public routes; Lighthouse SEO 100.
 
 ### T-32 `docs: complete README with required sections and measured quality results`
 - [ ] README sections (exact order): Title + one-line pitch + **Live link**; Chosen vertical; Problem identified; Target audience & persona; Proposed solution; Approach and logic (workflows, decision rules, formula, evidence ladder, Proof Check, mermaid diagram link); How AI is used responsibly; Technology stack (table with why); How it works (features + 2-minute demo path + sample inputs/outputs); Security / Efficiency / Accessibility / Testing summaries (link docs, numbers only from EVALUATION_EVIDENCE); Running locally; Deployment (Vercel + Docker); Assumptions and limitations; Project structure; Documentation index; License (MIT) + `THIRD_PARTY_NOTICES.md`.

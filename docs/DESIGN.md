@@ -48,7 +48,7 @@ and focus vs bg (≥ 3:1). If a value fails, adjust lightness only, keep hue, an
 
 ## Motion (`frontend/src/styles/motion.ts`)
 
-- Durations 120 / 200 / 320 ms; easing `cubic-bezier(.2,.8,.2,1)`. Animate `transform`/`opacity` only.
+- **Hard rule: every animation and transition completes in ≤ 300 ms** (tokens: 120 / 200 / 280 ms; staggers count toward the total); easing `cubic-bezier(.2,.8,.2,1)`. Animate `transform`/`opacity` only.
 - Signature moment: the 3-stage analysis sequence — each stage line fills, then results cross-fade in; evidence counts tick up (skipped under reduced motion).
 - Page transitions via View Transitions API when supported; instant otherwise and under reduced motion.
 - First paint is always real content at full opacity.

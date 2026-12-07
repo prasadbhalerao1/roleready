@@ -26,7 +26,9 @@ Only public repositories are analysed.
 5. **No dead UI.** Every visible control works. No "coming soon", no TODOs, no stubs in `main`.
 6. **Premium UI is required.** Follow `docs/DESIGN.md`. Accessibility is achieved through how effects
    are built (tokens, reduced-motion, focus-visible), never by removing the design.
-7. **Truthful docs.** Never write a metric (Lighthouse, axe, coverage, test count, bundle size) that was
+7. **Motion ≤ 300 ms.** Every animation/transition (including staggers and the analysis sequence steps) finishes within 300 ms; durations come only from `frontend/src/styles/motion.ts` tokens.
+8. **Zero console errors or warnings** in the browser and zero unhandled rejections on the server, on every route and state. Every failure path shows a designed UI state.
+9. **Truthful docs.** Never write a metric (Lighthouse, axe, coverage, test count, bundle size) that was
    not measured in this repo. Measure, then record with the date in `docs/EVALUATION_EVIDENCE.md`.
 
 ## 3. Stack (fixed — do not swap without a DECISIONS.md entry)

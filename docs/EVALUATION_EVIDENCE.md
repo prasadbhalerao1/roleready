@@ -28,6 +28,8 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 | Testing | Unit, integration, AI safety, components, E2E, smoke | see TESTING.md | `npm run coverage`, `npm run test:e2e`, `npm run smoke` | NOT STARTED |
 | Accessibility | axe 0 violations, both themes | component + E2E axe suites | test output | NOT STARTED |
 | Accessibility | Keyboard, focus, reduced motion, 320 px | ACCESSIBILITY.md | E2E flows 3–4, manual checks | NOT STARTED |
+| Testing | No console errors on any route/state | Playwright console listener | E2E output | NOT STARTED |
+| Problem alignment | Crawlable public pages, llms.txt, SEO | `frontend/scripts/prerender.mjs`, `frontend/public/llms.txt` | prerender tests, Lighthouse SEO | NOT STARTED |
 | Deployment | Live URL, health, headers | `frontend/vercel.json`, `backend/vercel.json`, `backend/src/routes/health.ts` | `npm run smoke -- <url>` | NOT STARTED |
 
 ## Measurements (fill only from real runs)
