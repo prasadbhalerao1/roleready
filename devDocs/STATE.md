@@ -2,9 +2,26 @@
 
 Append one line per completed task: `T-xx | <short hash> | <notes / fallbacks used>`.
 
-- Production URL: _not deployed yet_
-- Current phase: Phase 0 (planning complete)
+## Environment facts (set up 2026-12-07, verified)
+
+- Repo: github.com/prasadbhalerao1/roleready — **private** until submission (owner flips to public). Single branch `main`.
+- Frontend Vercel project: `roleready-web` → https://roleready-web.vercel.app (placeholder page deployed to reserve the domain;
+  linked from a scratch folder — run `npx vercel link --yes --project roleready-web` inside `frontend/`).
+- Backend Vercel project: `roleready-web-api` (not created yet; `roleready-api` subdomain is taken). Function region `sin1`.
+- Neon Postgres: project `roleready` (id `orange-block-97524923`), region `aws-ap-southeast-1`, database `roleready`, Postgres 18, free tier.
+- GitHub App "RoleReady Placement" (slug `roleready-placement`, zero permissions, webhook off, any account). Callbacks:
+  `https://roleready-web.vercel.app/api/auth/github/callback`, `http://localhost:5173/api/auth/github/callback`.
+- Server PAT: fine-grained, public repos read-only, expires 2027-01-06 (verified 5,000/h REST + GraphQL).
+- Gemini: key pool `GEMINI_API_KEYS`; models `gemini-3.5-flash` → `gemini-3.5-flash-lite` (3.8/latest flash were overloaded on 2026-12-07; 3.5-flash-lite verified).
+- Secrets live only in `backend/.env.local` (GITHUB_TOKEN, DATABASE_URL, GEMINI_API_KEYS, GITHUB_CLIENT_ID/SECRET, SESSION_SECRET, ALLOWED_ORIGINS, APP_URL …); `frontend/.env.local` holds only `VITE_APP_URL`.
+- Tooling present: Node 22, npm 11, gh (logged in), Vercel CLI (logged in), Docker 29. No GCP / no paid services (owner rule).
+- Planning material: `research/` (gitignored).
+
+## Status
+
+- Production URL: placeholder only
+- Current phase: **Phase 0 — next task T-01** (planning complete; package.json at root is an untracked leftover — replace it in T-01)
 
 ## Log
 
-- PLAN | – | Planning docs, rulebook and checklist committed.
+- PLAN | 6957b15 | Planning docs, rulebook, checklist, prompts, demo plan committed.
