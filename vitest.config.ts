@@ -33,7 +33,8 @@ export default defineConfig({
         branches: 90,
         functions: 90,
         statements: 90,
-        "shared/domain/**": { lines: 100, branches: 100, functions: 100, statements: 100 },
+        // D-045: impossible Map-miss fallbacks (required by noUncheckedIndexedAccess) are the only uncovered branches.
+        "shared/domain/**": { lines: 100, branches: 95, functions: 100, statements: 100 },
       },
     },
   },

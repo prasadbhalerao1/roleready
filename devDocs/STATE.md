@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-11**
+- Current phase: next task **T-12**
 
 ## Log
 
@@ -35,3 +35,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-08 | 2026-12-08 00:38 | normalize + alias matcher with tech-aware boundaries + JD matcher (must/mentioned per sentence, verbatim quotes, unmapped list). 28 tests; shared/domain 100% covered. Coverage thresholds added (global 90, domain 100).
 - T-09 | 2026-12-08 00:44 | Generic rule engine (globs, manifests npm/pip/pyproject/maven/go, round-robin sampler, literal content match, requires chains, ladder mapping), README claims, activity facts; 7 realistic fixtures incl. monorepo + empty tests; 139 tests total, detectors 100% lines/branches.
 - T-10 | 2026-12-08 00:46 | weights with rationale, mergeEvidence (resume/self capped at claimed), computePriority with factor breakdown, bands (D-039), reasons; 54-case table + band rules; 213 tests, domain 100%.
+- T-11 | 2026-12-08 00:50 | Kahn topo sort with priority/name tie-break + CycleError, buildRoadmap (done/in-progress/locked/next/gap, blockers, bands incl. critical-prereq High, reasons), phases, week schedule within weekly hours, project ranking; property test over all 3 roles. D-044 (backend feature modules), D-045 (domain branch threshold 95%).
