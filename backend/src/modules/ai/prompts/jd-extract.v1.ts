@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import { normalizeText } from "@roleready/shared/domain/skills/normalize";
+import { requirementText } from "@roleready/shared/domain/skills/match-jd";
 import { sha256 } from "../../../platform/lib/hash.js";
 import type { PromptModule } from "./prompt-module.js";
 
@@ -69,7 +70,8 @@ export const jdExtractV1: PromptModule<JdExtractInput, JdExtractOutput> = {
     unmapped: z.array(z.string()),
   }),
   ground: (output, input) => {
-    const haystack = normalizeText(input.jdText);
+    // Quotes must come from real requirement text, never from sentences that read like injected instructions.
+    const haystack = requirementText(input.jdText);
     // Quotes the model invented (not present in the JD) are dropped, never shown.
     const requirements = output.requirements.filter((r) =>
       haystack.includes(normalizeText(r.quote)),
