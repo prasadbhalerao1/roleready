@@ -125,11 +125,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ## Phase 5 — Features (the product)
 
+- [ ] Loading system per DESIGN.md §Loading & waiting: branded shell + critical CSS in `frontend/index.html`, `RouteProgress` (150 ms delay, stepped bar), `useDelayedFlag`, prefetch-on-hover for lazy routes, `StageProgress` component, `SlowRequestNotice` (Cancel / Continue with partial), optimistic save indicator. Tests: no full-page spinner exists (grep test), skeleton → content without layout shift, slow-request actions appear after 6 s (fake timers).
+
 ### T-22 `feat(onboarding): landing with role + GitHub entry and demo profile`
 - [ ] `frontend/src/pages/Landing.tsx` + `frontend/src/features/landing/*` (one component per section: Hero, HeroEvidenceDemo, SourcesSection, EvidenceLadder, RoadmapPreview, ProofDemo, HonestyStrip, FinalCta) exactly per DESIGN.md §Landing; micro-interactions per §Micro-interaction catalogue. Tests: axe, reduced-motion shows final states, demo pause control, slider keyboard. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.
 
 ### T-23 `feat(analysis): repo picker, optional context and live analysis sequence`
-- [ ] `frontend/src/pages/Analyze.tsx`, `frontend/src/features/analysis/*`: repo list fetch, toggles (max 10), resume upload (pdf.js dynamic import, magic bytes, size, scanned-PDF fallback, paste box, confirm checkboxes), JD textarea → `/api/ai/jd` with unmapped terms shown, skills combobox, 3-stage progress with `aria-live`; errors (user not found, rate limited with reset time, partial analysis note).
+- [ ] `frontend/src/pages/Analyze.tsx`, `frontend/src/features/analysis/*`: repo list fetch, toggles (max 10), resume upload (pdf.js dynamic import, magic bytes, size, scanned-PDF fallback, paste box, confirm checkboxes), JD textarea → `/api/ai/jd` with unmapped terms shown, skills combobox, 3-stage progress driven by real API progress (analyze endpoint streams stage events via NDJSON: `{stage, done, total}`) with `aria-live`; errors (user not found, rate limited with reset time, partial analysis note).
 
 ### T-24 `feat(dashboard): next action, evidence summary, gaps, project and briefing`
 - [ ] **Evidence Map** (signature interaction, DESIGN.md §Signature): `frontend/src/features/evidence/EvidenceMap.tsx` (SVG, keyboard buttons, live region, table toggle) + tests (keyboard, axe, table equivalence).

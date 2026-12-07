@@ -116,6 +116,25 @@ Below-the-fold sections are separate lazy components; the hero demo SVG is inlin
 | Analysis stages | each stage line fills, check pops (scale 0.8→1) | 280 ms per stage |
 | Skeletons | static (no shimmer loops); replaced by content with a 160 ms fade | 160 ms |
 
+## Loading & waiting — the user must never feel stuck
+
+| Moment | What the user sees | Rule |
+|---|---|---|
+| First load (before JS) | Branded shell already in `index.html`: header wordmark, page background, hero headline text — inline critical CSS, no white flash | visible < 300 ms on 4G |
+| Any click / submit | Instant feedback: button enters pressed + loading state, label changes ("Analysing…"), input locked | ≤ 100 ms (Doherty threshold) |
+| Route change to a lazy chunk | Nothing for 150 ms (avoids flicker); then a 2 px top progress bar that advances in ≤ 280 ms steps toward 90 % and completes on load | chunks prefetched on hover/focus so most changes are instant |
+| Data the user already had | Shown immediately from the store/cache, refreshed in the background with a small "Updating…" tag | never blank a screen that had data |
+| Waiting for data the first time | Skeletons with the exact final layout (no layout shift) + a one-line status text | no generic full-page spinner anywhere |
+| GitHub analysis (2–5 s) | Determinate 3-stage checklist (Fetching repos → Reading your code → Mapping to role) with real progress from the API (`repos 4/10`), each stage ticks as it completes | stage text updates at least every 1 s |
+| Slow request (> 6 s) | Status adds "Still working — large repositories take longer" + **Cancel** and **Continue with what we have** (partial results) | user always has a next action |
+| AI briefing | Dashboard renders fully without it; briefing panel shows its own skeleton; on fallback swaps to template with a label | AI never blocks the page |
+| Saves | Optimistic: UI updates instantly; a quiet "Saved" / "Saving…" indicator; on failure a toast with Retry and nothing lost | no modal spinners for saves |
+| Failure | Designed error state with plain-language cause, what still works, and one primary action (Retry / Continue as guest / Go to dashboard) + requestId | never a dead end |
+
+Indeterminate animations are built from short steps (≤ 280 ms each), consistent with the 300 ms motion rule; under reduced
+motion the progress bar and stages update without movement. All waiting regions set `aria-busy` and announce stage changes
+through a polite live region.
+
 ## Screens — key visual notes
 
 - **Dashboard:** "Next action" card spans full width; below, a 3-column grid (evidence summary, top gaps, recommended project) collapsing to one column on mobile.
