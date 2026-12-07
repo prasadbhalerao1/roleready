@@ -1,26 +1,84 @@
 /**
- * @file Composes the Hono application: middleware order and route mounting.
- * Owns: the single `app` instance shared by the Vercel and Node entry points.
- * Does not: start a server, read secrets directly or contain business logic.
- * Why: one composition root keeps serverless and container deployments behaviourally identical.
+ * @file Composes the Hono application: middleware order and module routers.
+ * Owns: `createApp(deps)` (used by tests with injected config/clock) and the default `app` for the entry points.
+ * Does not: start a server, contain business logic or read secrets beyond passing config to modules.
+ * Why: one composition root keeps serverless and container deployments behaviourally identical (D-044).
  */
+import { randomUUID } from "node:crypto";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
+import { requestId } from "hono/request-id";
+import { secureHeaders } from "hono/secure-headers";
 import type { HealthResponse } from "@roleready/shared/schemas/health";
+import { getConfig, type Config } from "./platform/config/env.js";
+import { BODY_LIMIT_BYTES } from "./platform/config/limits.js";
+import type { AppEnv } from "./platform/http/types.js";
+import { AppError } from "./platform/lib/app-error.js";
+import { createLogger, type Logger } from "./platform/lib/logger.js";
+import { errorHandler, notFoundHandler } from "./platform/middleware/error-handler.js";
+import { originCheck } from "./platform/middleware/origin-check.js";
 
 /** API version reported by the health check; bumped with breaking contract changes. */
-const API_VERSION = "0.1.0";
+const API_VERSION = "0.2.0";
 
-/** The RoleReady API. Route modules are mounted under `/api`. */
-export const app = new Hono();
+/** Dependencies a test can replace. */
+export interface AppDeps {
+  config: Config;
+  logger: Logger;
+  now: () => number;
+}
 
-app.get("/api/health", (c) => {
-  const body: HealthResponse = {
-    status: "ok",
-    version: API_VERSION,
-    github: false,
-    ai: false,
-    db: false,
-    tracing: false,
-  };
-  return c.json(body);
+/**
+ * Builds the API.
+ * @param deps - Configuration, logger and clock.
+ * @returns A Hono app with every route under `/api`.
+ * @example createApp({ config: buildConfig({}), logger: createLogger("error"), now: Date.now })
+ */
+export function createApp(deps: AppDeps): Hono<AppEnv> {
+  const app = new Hono<AppEnv>();
+  app.use("*", requestId({ generator: () => randomUUID() }));
+  app.use(
+    "*",
+    secureHeaders({
+      // The API serves JSON only; nothing it returns should ever execute or be framed.
+      contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      strictTransportSecurity: "max-age=63072000; includeSubDomains; preload",
+      referrerPolicy: "strict-origin-when-cross-origin",
+    }),
+  );
+  app.use("/api/*", originCheck(deps.config.allowedOrigins));
+  app.use(
+    "/api/*",
+    bodyLimit({
+      maxSize: BODY_LIMIT_BYTES,
+      onError: () => {
+        throw new AppError("PAYLOAD_TOO_LARGE");
+      },
+    }),
+  );
+
+  app.get("/api/health", (c) => {
+    const { features } = deps.config;
+    const body: HealthResponse = {
+      status: "ok",
+      version: API_VERSION,
+      github: features.github,
+      ai: features.ai,
+      db: features.db,
+      tracing: features.tracing,
+    };
+    c.header("Cache-Control", "no-store");
+    return c.json(body);
+  });
+
+  app.onError(errorHandler(deps.logger));
+  app.notFound(notFoundHandler);
+  return app;
+}
+
+/** The production app, configured from `process.env`. */
+export const app = createApp({
+  config: getConfig(),
+  logger: createLogger(getConfig().LOG_LEVEL),
+  now: Date.now,
 });

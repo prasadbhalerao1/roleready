@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-13**
+- Current phase: next task **T-14**
 
 ## Log
 
@@ -37,3 +37,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-10 | 2026-12-08 00:46 | weights with rationale, mergeEvidence (resume/self capped at claimed), computePriority with factor breakdown, bands (D-039), reasons; 54-case table + band rules; 213 tests, domain 100%.
 - T-11 | 2026-12-08 00:50 | Kahn topo sort with priority/name tie-break + CycleError, buildRoadmap (done/in-progress/locked/next/gap, blockers, bands incl. critical-prereq High, reasons), phases, week schedule within weekly hours, project ranking; property test over all 3 roles. D-044 (backend feature modules), D-045 (domain branch threshold 95%).
 - T-12 | 2026-12-08 00:54 | Proof Check: owner/fork guards, 5 generic criteria (README sections, non-empty tests, CI, commit spread UTC, deployed), data matchers, 70% upgrade, proof evidence; receipt codec (URI-encoded JSON, zod, 4 KB cap). GATE 1 PASSED: 244 tests, lint 0, typecheck clean, domain coverage thresholds met.
+- T-13 | 2026-12-08 00:59 | platform layer (D-044 layout): zod env + feature flags, limits, AppError catalogue, redacting JSON logger, LRU+TTL, token-bucket limiter (bounded clients, hashed IP), origin+JSON guard (Hono csrf skips JSON), body limit, error mapping (Zod/SyntaxError→400, no stacks), createApp factory; 16 route-level tests.

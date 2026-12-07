@@ -78,8 +78,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 2 — Server (secure, tested)
 
 ### T-13 `feat(server): add env config, structured logger, AppError and security middleware`
-- [ ] `backend/src/config/env.ts` (zod; derives `features: {github, ai, tracing}`), `backend/src/lib/{logger,app-error,hash,lru-cache,rate-limiter}.ts`, `backend/src/middleware/{request-id,security-headers,origin-check,body-limit,rate-limit,error-handler}.ts` (use Hono built-ins `secureHeaders`, `csrf`, `bodyLimit` where they fit; rate limiter = token bucket per IP with LRU capacity 5,000; IP from `x-forwarded-for` first hop on Vercel, else socket).
-- [ ] Tests via `app.request()`: headers present, bad origin → 403, wrong content-type → 415, oversize → 413, rate limit → 429 with `Retry-After`, unknown error → 500 without stack, requestId echoed.
+- [x] `backend/src/config/env.ts` (zod; derives `features: {github, ai, tracing}`), `backend/src/lib/{logger,app-error,hash,lru-cache,rate-limiter}.ts`, `backend/src/middleware/{request-id,security-headers,origin-check,body-limit,rate-limit,error-handler}.ts` (use Hono built-ins `secureHeaders`, `csrf`, `bodyLimit` where they fit; rate limiter = token bucket per IP with LRU capacity 5,000; IP from `x-forwarded-for` first hop on Vercel, else socket).
+- [x] Tests via `app.request()`: headers present, bad origin → 403, wrong content-type → 415, oversize → 413, rate limit → 429 with `Retry-After`, unknown error → 500 without stack, requestId echoed.
 
 ### T-14 `feat(server): add GitHub adapter with batched GraphQL snapshots and REST trees`
 - [ ] `backend/src/adapters/github/{http,graphql-client,rest-client,queries,map-snapshot}.ts` per §3.1 (timeouts, single retry on 5xx, error mapping, caps). Without `GITHUB_TOKEN`: GraphQL unavailable → use REST fallback path (repos list + contents for README/package.json + tree) limited to 5 repos and set `partial: true` with note.
