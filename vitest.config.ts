@@ -24,6 +24,8 @@ export default defineConfig({
         "**/*.d.ts",
         "backend/src/node.ts",
         "backend/src/vercel.ts",
+        // Evaluation CLI: needs live provider keys, never runs in production.
+        "backend/src/**/__eval__/run-eval.ts",
         "frontend/src/main.tsx",
       ],
       reporter: ["text-summary", "json-summary"],

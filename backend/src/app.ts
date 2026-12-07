@@ -22,6 +22,7 @@ import { GithubService } from "./modules/github/github.service.js";
 import { githubRoutes } from "./modules/github/github.routes.js";
 import { ProofService } from "./modules/proof/proof.service.js";
 import { proofRoutes } from "./modules/proof/proof.routes.js";
+import { apiIndexRoutes, INDEX_STYLE_HASH } from "./modules/meta/api-index.js";
 import { aiRoutes } from "./modules/ai/ai.routes.js";
 import { AiService } from "./modules/ai/ai.service.js";
 import { GeminiPool } from "./modules/ai/llm/gemini-pool.js";
@@ -121,7 +122,13 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     "*",
     secureHeaders({
       // The API serves JSON only; nothing it returns should ever execute or be framed.
-      contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      contentSecurityPolicy: {
+        defaultSrc: ["'none'"],
+        styleSrc: [INDEX_STYLE_HASH],
+        frameAncestors: ["'none'"],
+        baseUri: ["'none'"],
+        formAction: ["'none'"],
+      },
       strictTransportSecurity: "max-age=63072000; includeSubDomains; preload",
       referrerPolicy: "strict-origin-when-cross-origin",
     }),
@@ -156,6 +163,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
 
   mountAi(app, deps);
 
+  app.route("/", apiIndexRoutes(deps.config.APP_URL));
   app.onError(errorHandler(deps.logger));
   app.notFound(notFoundHandler);
   return app;

@@ -67,4 +67,9 @@ export function errorHandler(logger: Logger): ErrorHandler<AppEnv> {
  * @returns JSON 404.
  */
 export const notFoundHandler: NotFoundHandler<AppEnv> = (c) =>
-  respond(c, new AppError("NOT_FOUND"));
+  respond(
+    c,
+    new AppError("NOT_FOUND", {
+      message: `No endpoint at ${c.req.method} ${c.req.path}. See /api for the list of endpoints.`,
+    }),
+  );
