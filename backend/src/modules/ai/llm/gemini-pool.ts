@@ -30,9 +30,17 @@ function untilUtcMidnight(now: number): number {
   return next.getTime() - now;
 }
 
+/** Time budget for one prompt run. */
+export interface PoolTimeouts {
+  totalMs: number;
+  attemptMs: number;
+}
+
 /** Rotates keys and models with cooldowns. */
 export class GeminiPool {
   private readonly coolUntil = new Map<string, number>();
+  /** Overrides the default budget (local models are slower; see providers.ts). */
+  timeouts: PoolTimeouts | undefined;
 
   /**
    * @param transport - Performs single calls.

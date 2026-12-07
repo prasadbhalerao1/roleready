@@ -27,8 +27,12 @@ import { AiService } from "./modules/ai/ai.service.js";
 import { GeminiPool } from "./modules/ai/llm/gemini-pool.js";
 import { GeminiTransport, type LlmTransport } from "./modules/ai/llm/transport.js";
 import { AiOrchestrator } from "./modules/ai/orchestrator.js";
+import { byokPool } from "./modules/ai/llm/providers.js";
 import { LangfuseTracer, logTracer } from "./platform/observability/langfuse-tracer.js";
 import type { Tracer } from "./platform/observability/tracer.js";
+
+/** Calls one BYOK request may make (one prompt; the student pays for their own key). */
+const BYOK_CALL_LIMIT = 2;
 
 /** API version reported by the health check; bumped with breaking contract changes. */
 const API_VERSION = "0.2.0";
@@ -77,6 +81,34 @@ function buildOrchestrator(deps: AppDeps, tracer: Tracer): AiOrchestrator {
 }
 
 /**
+ * Mounts the AI routes: the server's own Gemini pool, plus per-request bring-your-own-key services.
+ * @param app - App under construction.
+ * @param deps - App dependencies.
+ */
+function mountAi(app: Hono<AppEnv>, deps: AppDeps): void {
+  const tracer = buildTracer(deps);
+  const aiLimiter = new RateLimiter(deps.config.RATE_LIMIT_AI_PER_MIN, deps.now);
+  app.route(
+    "/api/ai",
+    aiRoutes({
+      service: new AiService(buildOrchestrator(deps, tracer)),
+      // A student's own key lives only for this request; Ollama is allowed only off production (local runs).
+      byokService: (byok) =>
+        new AiService(
+          new AiOrchestrator(
+            byokPool(byok, !deps.config.isProduction, deps.now),
+            tracer,
+            BYOK_CALL_LIMIT,
+            deps.now,
+          ),
+        ),
+      limiter: aiLimiter,
+      tracer,
+    }),
+  );
+}
+
+/**
  * Builds the API.
  * @param deps - Configuration, logger and clock.
  * @returns A Hono app with every route under `/api`.
@@ -122,9 +154,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     proofRoutes(new ProofService(github, deps.demoCheck, deps.now), githubLimiter),
   );
 
-  const tracer = buildTracer(deps);
-  const aiLimiter = new RateLimiter(deps.config.RATE_LIMIT_AI_PER_MIN, deps.now);
-  app.route("/api/ai", aiRoutes(new AiService(buildOrchestrator(deps, tracer)), aiLimiter, tracer));
+  mountAi(app, deps);
 
   app.onError(errorHandler(deps.logger));
   app.notFound(notFoundHandler);

@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-18B**
+- Current phase: next task **T-19**
 
 ## Log
 
@@ -43,3 +43,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-16 | 2026-12-08 01:21 | AI module: LlmTransport + GeminiTransport (lazy SDK import, JSON mode via responseJsonSchema), GeminiPool (key cooldowns on quota incl. daily → UTC midnight, model fallback on overload/timeout, auth keys parked, 12 s deadline), prompts P1/P2 verbatim with narrowed schemas + grounding, orchestrator (budget, JD cache, validate, ground, trace hash/length only). 22 tests with a fake transport. Note: root node_modules was deleted externally once; restored with npm ci.
 - T-17 | 2026-12-08 01:24 | [~] Langfuse via ingestion REST API (D-047) instead of @langfuse/otel SDK; log tracer when keys absent (prod: keys empty → log tracer). 4 tests incl. no-text guarantee and delivery failures.
 - T-18 | 2026-12-08 01:33 | /api/ai/jd (keyword + AI merge, keyword wins ties, unmapped union) and /api/ai/briefing (grounded AI or template, always labelled), template briefing in shared/domain, 12-case eval: keyword-only P 95.7/R 95.7, +AI P 95.8/R 100 after the injection filter and alias additions found by the eval. D-048 simple model schema after Gemini 400. GATE 3: without a key both endpoints return keyword/template. Repo-wide em/en dash cleanup (owner request).
+- T-18B | 2026-12-08 01:45 | BYOK: OpenAI-compatible (OpenAI, Groq, OpenRouter, Ollama) + Anthropic transports, fixed endpoint allowlist, x-llm-* headers, Ollama refused in production (90 s budget locally), eval runs on any provider (--provider). 11 tests. Ollama restarted with OLLAMA_MODELS=D:\AI\ollama\models (qwen2.5 1.5b/7b/7b-instruct, coder 7b). Live: /api/ai/jd answered mode=ai in production (2.4 s).

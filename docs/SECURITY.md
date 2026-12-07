@@ -9,6 +9,7 @@
 | Confirmed resume skill IDs | Browser localStorage | Until "Reset" |
 | Job description text | Browser; sent to server for extraction; to Gemini only if AI enabled | Not stored server-side; JD extraction cache keyed by hash, 24 h |
 | Secrets (GitHub token, Gemini key, Langfuse keys) | Server env only | - |
+| Student's own AI key (optional BYOK) | Browser tab memory; sent per request in the `x-llm-key` header over HTTPS to our API, which forwards it only to the chosen provider's allowlisted endpoint | Never stored, cached, logged or traced on the server (D-049) |
 
 Accounts are optional ("Sign in with GitHub"). Stored per user: GitHub id, login, name, avatar URL, profile JSON, proof-check history (Neon Postgres). **No passwords and no GitHub user tokens are stored.** Cookies: session cookie and a 10-minute OAuth state cookie. Users can delete their account and all data. The Proof Receipt travels in the URL fragment, which browsers never send to servers.
 

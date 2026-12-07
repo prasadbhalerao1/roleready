@@ -145,7 +145,11 @@ export class AiOrchestrator {
       maxOutputTokens: prompt.maxOutputTokens,
     };
     const reply = await pool
-      .call(request, AI_DEADLINE_MS, AI_ATTEMPT_TIMEOUT_MS)
+      .call(
+        request,
+        pool.timeouts?.totalMs ?? AI_DEADLINE_MS,
+        pool.timeouts?.attemptMs ?? AI_ATTEMPT_TIMEOUT_MS,
+      )
       .catch((error: unknown) =>
         error instanceof LlmFailure ? error : new LlmFailure("upstream"),
       );

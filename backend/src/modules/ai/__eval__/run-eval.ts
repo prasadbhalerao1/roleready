@@ -4,12 +4,15 @@
  * Does not: run in CI (needs a real key and spends quota); results are recorded by hand in EVALUATION_EVIDENCE.md.
  * Why: claims about AI quality must come from a measurement, not from a demo (CLAUDE.md principle 9).
  *
- * Usage: npm run eval:ai   (reads backend/.env.local)
+ * Usage: npm run eval:ai                                   (server Gemini pool, reads backend/.env.local)
+ *        npm run eval:ai -- --provider ollama --model qwen2.5:7b-instruct   (any BYOK provider; Ollama is local)
  */
 import { buildConfig } from "../../../platform/config/env.js";
 import { AiService } from "../ai.service.js";
 import { GeminiPool } from "../llm/gemini-pool.js";
 import { GeminiTransport } from "../llm/transport.js";
+import { byokPool } from "../llm/providers.js";
+import { ByokSchema } from "@roleready/shared/schemas/byok";
 import { AiOrchestrator } from "../orchestrator.js";
 import { noopTracer } from "../../../platform/observability/tracer.js";
 import { JD_CASES } from "./jd-cases.js";
@@ -34,12 +37,18 @@ function score(
 
 const config = buildConfig(process.env);
 const keywordOnly = new AiService(new AiOrchestrator(undefined, noopTracer, 0));
-const withAi = new AiService(
-  new AiOrchestrator(
-    new GeminiPool(new GeminiTransport(), config.GEMINI_API_KEYS, config.GEMINI_MODELS),
-    noopTracer,
-    100,
-  ),
+const arg = (name: string) => process.argv[process.argv.indexOf(`--${name}`) + 1];
+const provider = process.argv.includes("--provider") ? arg("provider") : undefined;
+const pool = provider
+  ? byokPool(
+      ByokSchema.parse({ provider, model: arg("model"), apiKey: process.env.BYOK_API_KEY }),
+      true,
+      Date.now,
+    )
+  : new GeminiPool(new GeminiTransport(), config.GEMINI_API_KEYS, config.GEMINI_MODELS);
+const withAi = new AiService(new AiOrchestrator(pool, noopTracer, 100));
+process.stdout.write(
+  `AI provider: ${provider ?? "gemini pool"}${provider ? ` / ${arg("model") ?? ""}` : ""}\n`,
 );
 const totals = { keyword: { tp: 0, p: 0, e: 0 }, ai: { tp: 0, p: 0, e: 0 } };
 for (const c of JD_CASES) {

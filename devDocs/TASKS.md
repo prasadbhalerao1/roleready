@@ -104,6 +104,9 @@ The GitHub repo is **private** during development; it is made public only at sub
 ### T-18 `feat(api): add JD extraction and briefing endpoints`
 - [x] `backend/src/services/{extract-jd,write-briefing}.ts`, `backend/src/routes/ai.ts`; template briefing generator in `shared/domain/briefing/template.ts` (pure, tested). Merge AI + keyword results (keyword wins ties).
 - [x] `backend/src/ai/__eval__/jd-cases.ts` (12 original JDs) + `scripts/eval-ai.mjs`.
+### T-18B `feat(ai): bring-your-own-key providers (Gemini, OpenAI, Claude, Groq, OpenRouter, local Ollama)`
+- [x] `shared/schemas/byok.ts` (providers, model/key validation, header names), `backend/src/modules/ai/llm/{http-transports,providers}.ts` (OpenAI-compatible + Anthropic transports, fixed endpoint allowlist, Ollama only off production with a 90 s budget), BYOK headers on `/api/ai/*`, eval runnable on any provider. Tests: transports via MSW, guards, routes. Settings UI ships with the dashboard (T-24).
+
 - **Gate 3:** all AI tests green; with no key the endpoints return `mode:"keyword"/"template"`.
 
 ---
