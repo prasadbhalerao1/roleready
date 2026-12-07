@@ -49,11 +49,11 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] `shared/schemas/{common,github,ai,profile,proof,receipt}.ts` exactly per IMPLEMENTATION §1, §3.2, §6. Export inferred types. Username/repo/url regexes with tests (valid, invalid, boundary: 39 chars, leading hyphen, double hyphen, unicode, `../`).
 
 ### T-06 `feat(knowledge): import and validate the curated knowledge base`
-- [ ] `shared/schemas/knowledge.ts`, `scripts/import-knowledge-seed.mjs` (reads `research/knowledge-seed/roleready_seed.json`, writes `shared/knowledge/**` per IMPLEMENTATION §2), `shared/knowledge/index.ts` typed loaders (sync for backend, dynamic per-role for frontend), `knowledge.test.ts` integrity suite.
-- [ ] Hand-complete per §2: role-specific `why` for every requirement, `mongodb` + `websockets`, phases per role, 3 tasks per skill, last-verified resources (`scripts/verify-resources.mjs`).
+- [x] `shared/schemas/knowledge.ts`, `scripts/import-knowledge-seed.mjs` (reads `research/knowledge-seed/roleready_seed.json`, writes `shared/knowledge/**` per IMPLEMENTATION §2), `shared/knowledge/index.ts` typed loaders (sync for backend, dynamic per-role for frontend), `knowledge.test.ts` integrity suite.
+- [x] Hand-complete per §2: role-specific `why` for every requirement, `mongodb` + `websockets`, phases per role, 3 tasks per skill, last-verified resources (`scripts/verify-resources.mjs`).
 
 ### T-07 `feat(knowledge): complete 16 project briefs with milestones and proof criteria`
-- [ ] Every industry project: 6 milestones with tasks + acceptance criteria, ≥ 4 `proofCriteria`, 2–3 stretch goals; practice projects ≥ 3 milestones, ≥ 2 proof criteria. Write like engineering tickets with concrete thresholds. Integrity tests extended.
+- [x] Every industry project: 6 milestones with tasks + acceptance criteria, ≥ 4 `proofCriteria`, 2–3 stretch goals; practice projects ≥ 3 milestones, ≥ 2 proof criteria. Write like engineering tickets with concrete thresholds. Integrity tests extended.
 
 ### T-08 `feat(domain): add alias matcher for JD and resume text`
 - [ ] `shared/domain/skills/{normalize,match-aliases,match-jd}.ts` per §5. Tests: `Java` vs `JavaScript`, `Go` vs `Google`/`go-getter`, `Node.js`/`nodejs`/`node`, `C++`, `CI/CD`, `Postgres`→postgresql, must/mentioned emphasis by sentence, unmapped terms, empty/whitespace/12k-char inputs.

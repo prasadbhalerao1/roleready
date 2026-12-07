@@ -1,0 +1,263 @@
+{
+  "slug": "be-api-rate-limiter",
+  "title": "Distributed API Rate Limiter",
+  "roleSlugs": [
+    "backend-developer"
+  ],
+  "type": "industry",
+  "difficulty": "intermediate",
+  "hours": 16,
+  "problem": "Build a Redis-backed rate limiter that enforces per-user or per-API-key quotas across multiple service instances.",
+  "outcome": "A reusable middleware/service with configurable algorithms, atomic counters and observable decisions.",
+  "scope": "Implement token bucket or sliding-window counter; Redis atomic operation; headers; 429/Retry-After; concurrency tests; failure policy; deploy and document trade-offs.",
+  "techSummary": "Node.js, Redis, HTTP, concurrency, testing, Docker",
+  "skills": [
+    {
+      "slug": "http",
+      "coverage": "primary"
+    },
+    {
+      "slug": "rest-api-design",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "nodejs",
+      "coverage": "primary"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "docker",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "redis",
+      "coverage": "primary"
+    },
+    {
+      "slug": "system-design",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "API skeleton",
+      "description": "A small HTTP API with two endpoints to protect, health check and config from env.",
+      "tasks": [
+        "Create the service with a router and a /health endpoint",
+        "Read limits and Redis URL from environment variables and fail fast if missing"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "/health returns 200 with a JSON body",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Starting without REDIS_URL fails with a clear message",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Token bucket in memory",
+      "description": "Implement the algorithm first without Redis so its logic is testable.",
+      "tasks": [
+        "Implement a token bucket with capacity and refill rate",
+        "Write unit tests with a fake clock for refill and burst"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Burst of capacity+1 requests gets exactly one rejection",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Refill after the configured interval allows requests again",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Redis-backed limiter",
+      "description": "Move bucket state to Redis with atomic updates so multiple instances share limits.",
+      "tasks": [
+        "Store bucket state in Redis using a Lua script or MULTI",
+        "Key buckets by API key or client IP"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Two app instances share one limit (integration test)",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "No race allows more than the limit under 50 concurrent requests",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "title": "HTTP behaviour",
+      "description": "Return correct responses and headers when a client is limited.",
+      "tasks": [
+        "Return 429 with Retry-After and RateLimit-* headers",
+        "Document limits per endpoint in the README"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Limited response is 429 with Retry-After in seconds",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "README lists limits and headers",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "title": "Failure modes",
+      "description": "Decide what happens when Redis is slow or down.",
+      "tasks": [
+        "Add a timeout around Redis calls",
+        "Choose fail-open or fail-closed per endpoint and explain why"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Redis down does not crash the API (test with stopped container)",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Choice of fail-open/closed is documented with reasoning",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "title": "Ship it",
+      "description": "Containerise, test in CI and deploy.",
+      "tasks": [
+        "Add Dockerfile and docker compose with Redis",
+        "Add GitHub Actions running tests on every push",
+        "Deploy to a free host and load-test with autocannon or k6"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "docker compose up starts API and Redis",
+          "verification": "demo"
+        },
+        {
+          "criterion": "CI is green on main",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Load test result (requests/s, % 429) recorded in README",
+          "verification": "metric"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Sliding-window log algorithm and a comparison with token bucket",
+    "Per-plan limits (free vs paid keys) loaded from config",
+    "Prometheus metrics for allowed vs rejected requests"
+  ],
+  "proofCriteria": [
+    {
+      "id": "redis-client",
+      "label": "Redis client used",
+      "skillSlugs": [
+        "redis"
+      ],
+      "anyOf": [
+        {
+          "dep": "redis"
+        },
+        {
+          "dep": "ioredis"
+        },
+        {
+          "dep": "@upstash/redis"
+        }
+      ]
+    },
+    {
+      "id": "limiter-code",
+      "label": "Rate-limit implementation file",
+      "skillSlugs": [
+        "system-design",
+        "redis"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*rate*limit*"
+        },
+        {
+          "path": "**/*limiter*"
+        },
+        {
+          "path": "**/*bucket*"
+        }
+      ]
+    },
+    {
+      "id": "documents-429",
+      "label": "README documents 429 behaviour",
+      "skillSlugs": [
+        "http"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "429"
+        },
+        {
+          "readmeTerm": "Retry-After"
+        }
+      ]
+    },
+    {
+      "id": "containerised",
+      "label": "Docker setup present",
+      "skillSlugs": [
+        "docker"
+      ],
+      "anyOf": [
+        {
+          "path": "**/Dockerfile"
+        },
+        {
+          "path": "**/docker-compose.y*ml"
+        },
+        {
+          "path": "**/compose.y*ml"
+        }
+      ]
+    },
+    {
+      "id": "load-test",
+      "label": "Load test script or results",
+      "skillSlugs": [
+        "testing"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*load*test*"
+        },
+        {
+          "path": "**/k6*"
+        },
+        {
+          "readmeTerm": "autocannon"
+        },
+        {
+          "readmeTerm": "requests per second"
+        }
+      ]
+    }
+  ]
+}

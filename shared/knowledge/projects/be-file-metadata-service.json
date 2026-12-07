@@ -1,0 +1,143 @@
+{
+  "slug": "be-file-metadata-service",
+  "title": "File Metadata Service",
+  "roleSlugs": [
+    "backend-developer"
+  ],
+  "type": "practice",
+  "difficulty": "intermediate",
+  "hours": 8,
+  "problem": "Build an API that accepts file metadata, validates upload constraints and stores metadata without executing uploaded files.",
+  "outcome": "A focused service demonstrating validation, storage metadata, error handling and safe boundaries.",
+  "scope": "Implement file metadata records, content-type/size checks, owner access control, tests and audit events.",
+  "techSummary": "REST, validation, database, security, testing",
+  "skills": [
+    {
+      "slug": "rest-api-design",
+      "coverage": "primary"
+    },
+    {
+      "slug": "api-validation",
+      "coverage": "primary"
+    },
+    {
+      "slug": "database-modelling",
+      "coverage": "primary"
+    },
+    {
+      "slug": "security-basics",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Upload endpoint",
+      "description": "Accept files safely and store metadata.",
+      "tasks": [
+        "Accept multipart uploads with size and type limits",
+        "Store metadata (name, size, hash, type) in a database"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Files over the limit are rejected with 413",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Validation and security",
+      "description": "Never trust the client.",
+      "tasks": [
+        "Check magic bytes, not just extension",
+        "Sanitise file names and store outside the web root"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "A renamed executable is rejected",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Query API",
+      "description": "Find files by metadata.",
+      "tasks": [
+        "List and filter by type and date",
+        "Return consistent error bodies"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Filtering covered by tests",
+          "verification": "automated-test"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Virus scan hook",
+    "Signed download URLs"
+  ],
+  "proofCriteria": [
+    {
+      "id": "upload",
+      "label": "Upload handling library",
+      "skillSlugs": [
+        "rest-api-design"
+      ],
+      "anyOf": [
+        {
+          "dep": "multer"
+        },
+        {
+          "dep": "busboy"
+        },
+        {
+          "dep": "python-multipart"
+        },
+        {
+          "dep": "formidable"
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "label": "Validation library",
+      "skillSlugs": [
+        "api-validation"
+      ],
+      "anyOf": [
+        {
+          "dep": "zod"
+        },
+        {
+          "dep": "joi"
+        },
+        {
+          "dep": "pydantic"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "label": "Tests present",
+      "skillSlugs": [
+        "testing"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*.test.*"
+        },
+        {
+          "path": "**/test_*.py"
+        }
+      ]
+    }
+  ]
+}

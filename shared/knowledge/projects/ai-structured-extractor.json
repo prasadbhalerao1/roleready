@@ -1,0 +1,134 @@
+{
+  "slug": "ai-structured-extractor",
+  "title": "Structured Information Extractor",
+  "roleSlugs": [
+    "ai-engineer"
+  ],
+  "type": "practice",
+  "difficulty": "beginner",
+  "hours": 8,
+  "problem": "Extract a predefined JSON schema from messy support messages or product descriptions and validate the result.",
+  "outcome": "A focused LLM integration with strong schema validation and failure handling.",
+  "scope": "Define schema, call model/provider adapter or deterministic mock, validate, retry boundedly, reject invalid outputs and test edge cases.",
+  "techSummary": "Python, LLM API, Pydantic, prompt design, testing",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "pydantic",
+      "coverage": "primary"
+    },
+    {
+      "slug": "llm-api-integration",
+      "coverage": "primary"
+    },
+    {
+      "slug": "prompt-design",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Schema",
+      "description": "Define what to extract.",
+      "tasks": [
+        "Write a Pydantic model for the target fields",
+        "Collect 20 sample documents"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Schema rejects invalid objects",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Extract",
+      "description": "LLM to validated JSON.",
+      "tasks": [
+        "Call the model with JSON output",
+        "Validate and retry once on failure"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Invalid output never reaches the caller",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Measure",
+      "description": "Field-level accuracy.",
+      "tasks": [
+        "Hand-label expected outputs",
+        "Report accuracy per field"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Per-field accuracy in README",
+          "verification": "metric"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Confidence flags per field",
+    "Batch CLI"
+  ],
+  "proofCriteria": [
+    {
+      "id": "pydantic",
+      "label": "Pydantic schemas",
+      "skillSlugs": [
+        "pydantic"
+      ],
+      "anyOf": [
+        {
+          "dep": "pydantic"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "label": "LLM SDK",
+      "skillSlugs": [
+        "llm-api-integration"
+      ],
+      "anyOf": [
+        {
+          "dep": "openai"
+        },
+        {
+          "dep": "google-genai"
+        },
+        {
+          "dep": "anthropic"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "label": "Tests",
+      "skillSlugs": [
+        "testing"
+      ],
+      "anyOf": [
+        {
+          "path": "**/test_*.py"
+        },
+        {
+          "path": "**/tests/**"
+        }
+      ]
+    }
+  ]
+}

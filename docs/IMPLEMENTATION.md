@@ -48,7 +48,7 @@ files, no code changes.**
 
 ```
 shared/knowledge/
-  catalog.json                 dataset version, generatedAt, list of role slugs
+  catalog.json                 dataset version, generatedAt, roles {slug,name,summary}[], project slugs[] (D-043)
   skills.json                  {slug, name, description, domain, aliases[], prerequisites:[{slug, strength:"required"|"recommended"}], estimatedHours:[min,max], detectable, tasks[3], resourceSlugs[]}
   resources.json               {slug, title, provider, type, url, costStatus, level, language, lastVerifiedAt, skillSlugs[], notes}
   evidence-rules.json          generic detector rules (see §3.3)

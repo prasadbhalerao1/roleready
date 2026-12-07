@@ -1,0 +1,120 @@
+{
+  "slug": "ml-churn-eda",
+  "title": "Customer Churn EDA and Baseline",
+  "roleSlugs": [
+    "ml-specialist"
+  ],
+  "type": "practice",
+  "difficulty": "beginner",
+  "hours": 8,
+  "problem": "Explore a public customer churn dataset, define the target and build a transparent baseline model.",
+  "outcome": "A first ML project emphasizing data understanding and honest evaluation.",
+  "scope": "Perform data quality/EDA; establish baseline; avoid leakage; report precision/recall/F1/ROC-AUC as appropriate; explain limitations.",
+  "techSummary": "Python, pandas, EDA, statistics, model evaluation",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "ml-data-wrangling",
+      "coverage": "primary"
+    },
+    {
+      "slug": "statistics",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "eda",
+      "coverage": "primary"
+    },
+    {
+      "slug": "model-evaluation",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Load and clean",
+      "description": "Prepare the churn dataset.",
+      "tasks": [
+        "Fix types and missing values",
+        "Document every cleaning step"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Cleaning steps listed in README",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Explore",
+      "description": "Find what relates to churn.",
+      "tasks": [
+        "Compare churn rate across segments",
+        "Test one hypothesis statistically"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "At least one hypothesis test with interpretation",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Communicate",
+      "description": "Explain findings.",
+      "tasks": [
+        "Five clear charts with titles and units",
+        "One-page summary of findings"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Summary readable by a non-technical person",
+          "verification": "manual-review"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Interactive dashboard",
+    "Survival analysis"
+  ],
+  "proofCriteria": [
+    {
+      "id": "notebook",
+      "label": "Analysis notebook",
+      "skillSlugs": [
+        "eda"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "libs",
+      "label": "Data and plotting libraries",
+      "skillSlugs": [
+        "ml-data-wrangling"
+      ],
+      "anyOf": [
+        {
+          "dep": "pandas"
+        },
+        {
+          "dep": "matplotlib"
+        },
+        {
+          "dep": "seaborn"
+        }
+      ]
+    }
+  ],
+  "datasetUrl": "https://www.kaggle.com/datasets/blastchar/telco-customer-churn"
+}

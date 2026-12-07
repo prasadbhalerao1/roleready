@@ -1,0 +1,253 @@
+{
+  "slug": "ml-serving-drift",
+  "title": "Model Serving and Drift Monitoring",
+  "roleSlugs": [
+    "ml-specialist"
+  ],
+  "type": "industry",
+  "difficulty": "advanced",
+  "hours": 24,
+  "problem": "Serve a trained model behind an API and monitor incoming feature distributions and prediction behaviour for drift.",
+  "outcome": "A small production ML system showing the gap between notebook training and deployed inference.",
+  "scope": "Load versioned pipeline; expose validated prediction endpoint; log safe prediction metadata; define reference/current data; compute drift metrics; create alert thresholds; document that performance drift needs labels.",
+  "techSummary": "FastAPI, model serving, Docker, drift monitoring, testing, MLOps",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "docker",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "ml-pipelines",
+      "coverage": "primary"
+    },
+    {
+      "slug": "model-serialization",
+      "coverage": "primary"
+    },
+    {
+      "slug": "model-serving",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "drift-monitoring",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "mlops",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Trained artefact",
+      "description": "Start from a reproducible trained pipeline.",
+      "tasks": [
+        "Train and save a scikit-learn pipeline with joblib",
+        "Record training data statistics as a reference profile"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Model loads in a fresh process and predicts a known input",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Reference statistics saved with the model",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Prediction API",
+      "description": "Serve the model behind a validated endpoint.",
+      "tasks": [
+        "FastAPI /predict with Pydantic input schema",
+        "Load the model once at startup"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Invalid input returns 422 with field errors",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "p95 latency under 100 ms locally",
+          "verification": "metric"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Container",
+      "description": "Package model and API together.",
+      "tasks": [
+        "Dockerfile with pinned dependencies",
+        "Health and readiness endpoints"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "docker run serves predictions",
+          "verification": "demo"
+        },
+        {
+          "criterion": "Image builds in CI",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "title": "Logging inputs",
+      "description": "Capture what the model sees in production.",
+      "tasks": [
+        "Log inputs and predictions (no personal data)",
+        "Store logs in a file or table for analysis"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Every prediction is logged with a timestamp and model version",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Personal fields are excluded",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "title": "Drift report",
+      "description": "Compare live inputs to the reference.",
+      "tasks": [
+        "Compute drift per feature with Evidently or PSI",
+        "Generate a scheduled report and an alert threshold"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Synthetic shifted data triggers the drift alert",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Report explains which features drifted",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "title": "Ship it",
+      "description": "Deploy, CI and runbook.",
+      "tasks": [
+        "Deploy to a free host",
+        "CI with tests",
+        "README runbook: what to do when drift is detected"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Live /predict endpoint responds",
+          "verification": "demo"
+        },
+        {
+          "criterion": "Runbook in README",
+          "verification": "manual-review"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Shadow deployment of a second model",
+    "Prometheus metrics",
+    "Automatic retraining job behind a manual approval"
+  ],
+  "proofCriteria": [
+    {
+      "id": "serving",
+      "label": "Serving framework and ML library",
+      "skillSlugs": [
+        "model-serving"
+      ],
+      "anyOf": [
+        {
+          "dep": "fastapi"
+        },
+        {
+          "dep": "flask"
+        },
+        {
+          "dep": "bentoml"
+        }
+      ]
+    },
+    {
+      "id": "model-lib",
+      "label": "Model library used",
+      "skillSlugs": [
+        "ml-pipelines"
+      ],
+      "anyOf": [
+        {
+          "dep": "scikit-learn"
+        },
+        {
+          "dep": "torch"
+        },
+        {
+          "dep": "onnxruntime"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Dockerfile present",
+      "skillSlugs": [
+        "docker"
+      ],
+      "anyOf": [
+        {
+          "path": "**/Dockerfile"
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "label": "Drift or monitoring documented",
+      "skillSlugs": [
+        "drift-monitoring"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "drift"
+        },
+        {
+          "readmeTerm": "monitoring"
+        },
+        {
+          "dep": "evidently"
+        }
+      ]
+    },
+    {
+      "id": "serialised",
+      "label": "Serialised model artefact handling",
+      "skillSlugs": [
+        "model-serialization"
+      ],
+      "anyOf": [
+        {
+          "dep": "joblib"
+        },
+        {
+          "path": "**/*.joblib"
+        }
+      ]
+    }
+  ]
+}

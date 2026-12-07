@@ -1,0 +1,39 @@
+{
+  "datasetVersion": "1.0.0",
+  "generatedAt": "2026-12-08",
+  "roles": [
+    {
+      "slug": "ai-engineer",
+      "name": "AI Engineer",
+      "summary": "Build reliable software products powered by LLMs, retrieval, tools and evaluated AI workflows."
+    },
+    {
+      "slug": "backend-developer",
+      "name": "Backend Developer",
+      "summary": "Build, test and operate reliable server-side applications and APIs."
+    },
+    {
+      "slug": "ml-specialist",
+      "name": "ML Specialist",
+      "summary": "Build reproducible data-to-model pipelines, evaluate models rigorously and serve/monitor them responsibly."
+    }
+  ],
+  "projects": [
+    "ai-citation-rag",
+    "ai-faq-rag-starter",
+    "ai-semantic-search",
+    "ai-structured-extractor",
+    "ai-ticket-triage",
+    "be-api-rate-limiter",
+    "be-background-jobs",
+    "be-file-metadata-service",
+    "be-http-log-analyzer",
+    "be-notes-api",
+    "be-url-shortener",
+    "ml-bike-demand",
+    "ml-churn-eda",
+    "ml-churn-pipeline",
+    "ml-review-classifier",
+    "ml-serving-drift"
+  ]
+}

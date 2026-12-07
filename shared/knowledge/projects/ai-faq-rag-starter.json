@@ -1,0 +1,123 @@
+{
+  "slug": "ai-faq-rag-starter",
+  "title": "FAQ Retrieval Assistant",
+  "roleSlugs": [
+    "ai-engineer"
+  ],
+  "type": "practice",
+  "difficulty": "intermediate",
+  "hours": 12,
+  "problem": "Answer questions from a small curated FAQ corpus and cite the source entry for each answer.",
+  "outcome": "A small RAG exercise focused on retrieval and grounding rather than agents.",
+  "scope": "Create corpus, chunk/index, retrieve top-k, produce answer with source IDs, test unanswerable questions and measure retrieval hit rate.",
+  "techSummary": "RAG, embeddings, vector search, evaluation",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "embeddings",
+      "coverage": "primary"
+    },
+    {
+      "slug": "vector-search",
+      "coverage": "primary"
+    },
+    {
+      "slug": "retrieval-rag",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "llm-evaluation",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Index FAQs",
+      "description": "Embed a FAQ set.",
+      "tasks": [
+        "Load 50+ FAQ pairs",
+        "Embed and store them in a vector store"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Index builds from one command",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Answer",
+      "description": "Retrieve and answer with the source FAQ.",
+      "tasks": [
+        "Retrieve top-3 and answer from them only",
+        "Show which FAQ was used"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Answers cite the FAQ id",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Evaluate",
+      "description": "Check retrieval works.",
+      "tasks": [
+        "Write 20 test questions with the expected FAQ",
+        "Report hit rate@3"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Hit rate reported in README",
+          "verification": "metric"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Refuse when no FAQ is close enough",
+    "Simple web UI"
+  ],
+  "proofCriteria": [
+    {
+      "id": "vector",
+      "label": "Vector store or embeddings",
+      "skillSlugs": [
+        "vector-search",
+        "embeddings"
+      ],
+      "anyOf": [
+        {
+          "dep": "chromadb"
+        },
+        {
+          "dep": "faiss-cpu"
+        },
+        {
+          "dep": "sentence-transformers"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation of retrieval",
+      "skillSlugs": [
+        "llm-evaluation"
+      ],
+      "anyOf": [
+        {
+          "path": "**/eval*"
+        },
+        {
+          "readmeTerm": "hit rate"
+        }
+      ]
+    }
+  ]
+}

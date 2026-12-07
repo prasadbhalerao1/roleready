@@ -1,0 +1,260 @@
+{
+  "slug": "be-background-jobs",
+  "title": "Background Job Processing Service",
+  "roleSlugs": [
+    "backend-developer"
+  ],
+  "type": "industry",
+  "difficulty": "advanced",
+  "hours": 22,
+  "problem": "Build a job service that accepts work asynchronously, processes it with workers and handles retries safely.",
+  "outcome": "A queue-backed service demonstrating reliability beyond request/response APIs.",
+  "scope": "Implement job states, retries with backoff, idempotency keys, worker concurrency, dead-letter handling, status endpoint and failure tests.",
+  "techSummary": "Node.js, queues, Redis, PostgreSQL, testing, observability",
+  "skills": [
+    {
+      "slug": "nodejs",
+      "coverage": "primary"
+    },
+    {
+      "slug": "postgresql",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "error-handling",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "redis",
+      "coverage": "primary"
+    },
+    {
+      "slug": "job-queues",
+      "coverage": "primary"
+    },
+    {
+      "slug": "system-design",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Job contract",
+      "description": "Define job types, payload schema, states and idempotency semantics.",
+      "tasks": [
+        "Define job states (queued, running, succeeded, failed, dead)",
+        "Validate payloads with a schema and require an idempotency key"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Duplicate idempotency key does not create duplicate work",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Invalid payloads are rejected",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Job state transitions are documented",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Enqueue API",
+      "description": "Accept work over HTTP and return immediately.",
+      "tasks": [
+        "POST /jobs enqueues and returns 202 with a job id",
+        "GET /jobs/:id returns state and result"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Enqueue responds in under 50 ms locally",
+          "verification": "metric"
+        },
+        {
+          "criterion": "Unknown job id returns 404",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Workers",
+      "description": "Process jobs concurrently outside the API process.",
+      "tasks": [
+        "Run a worker with BullMQ (or similar) and configurable concurrency",
+        "Store results and errors per job"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Two workers process jobs in parallel without double-processing",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Worker restarts resume pending jobs",
+          "verification": "demo"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "title": "Retries and dead letters",
+      "description": "Failures are retried safely, then parked.",
+      "tasks": [
+        "Exponential backoff with jitter and a max attempt count",
+        "Move exhausted jobs to a dead-letter queue with the last error"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "A job failing 3 times lands in the dead-letter queue",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Retry delays grow exponentially (test with fake timers)",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "title": "Observability",
+      "description": "See what the system is doing.",
+      "tasks": [
+        "Structured logs with job id and attempt",
+        "Endpoint or dashboard showing counts per state"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Every log line for a job carries its id",
+          "verification": "manual-review"
+        },
+        {
+          "criterion": "Counts per state are available via an endpoint",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "title": "Ship it",
+      "description": "Container, CI and docs.",
+      "tasks": [
+        "docker compose with API, worker, Redis and Postgres",
+        "CI running unit and integration tests",
+        "README with architecture diagram"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "docker compose up runs the full system",
+          "verification": "demo"
+        },
+        {
+          "criterion": "CI green on main",
+          "verification": "automated-test"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Scheduled (cron) jobs",
+    "Priority queues",
+    "Graceful shutdown that finishes in-flight jobs"
+  ],
+  "proofCriteria": [
+    {
+      "id": "queue-lib",
+      "label": "Queue library used",
+      "skillSlugs": [
+        "job-queues"
+      ],
+      "anyOf": [
+        {
+          "dep": "bullmq"
+        },
+        {
+          "dep": "bull"
+        },
+        {
+          "dep": "pg-boss"
+        },
+        {
+          "dep": "celery"
+        },
+        {
+          "dep": "agenda"
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "label": "Separate worker code",
+      "skillSlugs": [
+        "job-queues",
+        "nodejs"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*worker*"
+        },
+        {
+          "path": "**/workers/**"
+        },
+        {
+          "path": "**/jobs/**"
+        }
+      ]
+    },
+    {
+      "id": "retries",
+      "label": "README explains retries or backoff",
+      "skillSlugs": [
+        "error-handling"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "retry"
+        },
+        {
+          "readmeTerm": "backoff"
+        }
+      ]
+    },
+    {
+      "id": "idempotency",
+      "label": "Idempotency handled",
+      "skillSlugs": [
+        "system-design"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "idempoten"
+        },
+        {
+          "path": "**/*idempoten*"
+        }
+      ]
+    },
+    {
+      "id": "containerised",
+      "label": "Docker setup present",
+      "skillSlugs": [
+        "redis"
+      ],
+      "anyOf": [
+        {
+          "path": "**/Dockerfile"
+        },
+        {
+          "path": "**/docker-compose.y*ml"
+        }
+      ]
+    }
+  ]
+}

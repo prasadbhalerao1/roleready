@@ -1,0 +1,123 @@
+{
+  "slug": "ml-bike-demand",
+  "title": "Bike-Sharing Demand Forecast",
+  "roleSlugs": [
+    "ml-specialist"
+  ],
+  "type": "practice",
+  "difficulty": "intermediate",
+  "hours": 12,
+  "problem": "Predict bike rental demand from calendar and weather features.",
+  "outcome": "A tabular regression project that highlights temporal validation and feature reasoning.",
+  "scope": "Explore seasonality; create time-aware validation; engineer date/time features; compare baseline and tree model; report MAE/RMSE.",
+  "techSummary": "EDA, feature engineering, regression, model evaluation",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "ml-data-wrangling",
+      "coverage": "primary"
+    },
+    {
+      "slug": "eda",
+      "coverage": "primary"
+    },
+    {
+      "slug": "feature-engineering",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "data-leakage",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "model-evaluation",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Explore",
+      "description": "Understand demand patterns.",
+      "tasks": [
+        "Plot demand by hour, weekday and weather",
+        "Check for missing and anomalous rows"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Notebook states key patterns",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Features",
+      "description": "Time features without leakage.",
+      "tasks": [
+        "Create hour, weekday and holiday features",
+        "Use a time-based split"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "No future data in training (code review)",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Model",
+      "description": "Predict demand.",
+      "tasks": [
+        "Train a baseline and a gradient boosting model",
+        "Report RMSE/MAE on the time-split test set"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Model beats the baseline on test RMSE",
+          "verification": "metric"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Prediction intervals",
+    "Feature importance analysis"
+  ],
+  "proofCriteria": [
+    {
+      "id": "libs",
+      "label": "pandas and scikit-learn",
+      "skillSlugs": [
+        "ml-data-wrangling"
+      ],
+      "anyOf": [
+        {
+          "dep": "pandas"
+        },
+        {
+          "dep": "scikit-learn"
+        }
+      ]
+    },
+    {
+      "id": "time-split",
+      "label": "Time-aware validation",
+      "skillSlugs": [
+        "data-leakage"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "time"
+        },
+        {
+          "path": "**/*.ipynb"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "slug": "ai-engineer",
+  "name": "AI Engineer",
+  "summary": "Build reliable software products powered by LLMs, retrieval, tools and evaluated AI workflows.",
+  "languages": [
+    "Python",
+    "TypeScript",
+    "Jupyter Notebook"
+  ],
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "summary": "Python, version control and how services talk over HTTP.",
+      "skillSlugs": [
+        "programming-fundamentals",
+        "python",
+        "git",
+        "http"
+      ]
+    },
+    {
+      "id": "ai-services",
+      "title": "AI services",
+      "summary": "Typed APIs that call language models reliably.",
+      "skillSlugs": [
+        "rest-api-design",
+        "fastapi",
+        "pydantic",
+        "async-python",
+        "llm-api-integration",
+        "prompt-design"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "title": "Retrieval",
+      "summary": "Ingest documents, embed them and retrieve the right context.",
+      "skillSlugs": [
+        "embeddings",
+        "vector-search",
+        "document-ingestion",
+        "retrieval-rag",
+        "reranking"
+      ]
+    },
+    {
+      "id": "trustworthy",
+      "title": "Trustworthy AI",
+      "summary": "Tests, evaluation, safety and controlled tool use.",
+      "skillSlugs": [
+        "testing",
+        "llm-evaluation",
+        "llm-safety",
+        "security-basics",
+        "tool-calling"
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Production",
+      "summary": "Deploy, cache and queue AI workloads, and understand the models underneath.",
+      "skillSlugs": [
+        "docker",
+        "redis",
+        "job-queues",
+        "deep-learning"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "skillSlug": "testing",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Non-deterministic systems need more tests, not fewer: deterministic code around the model must be tested."
+    },
+    {
+      "skillSlug": "document-ingestion",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "RAG answers are only as good as the parsed and chunked documents behind them."
+    },
+    {
+      "skillSlug": "embeddings",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Embeddings power semantic search, retrieval and clustering in most AI products."
+    },
+    {
+      "skillSlug": "fastapi",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "The most common Python framework for serving AI features."
+    },
+    {
+      "skillSlug": "git",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Prompt, data and code changes all need review and history."
+    },
+    {
+      "skillSlug": "http",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "LLM providers and your own AI services are called over HTTP with timeouts and retries."
+    },
+    {
+      "skillSlug": "llm-api-integration",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "The core of the role: calling models reliably with timeouts, retries, fallbacks and validated output."
+    },
+    {
+      "skillSlug": "llm-evaluation",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Teams decide whether to ship an AI change based on evaluation results, not demos."
+    },
+    {
+      "skillSlug": "llm-safety",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Prompt injection and data leaks are real risks once an LLM touches user input or tools."
+    },
+    {
+      "skillSlug": "programming-fundamentals",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "AI engineers are software engineers first; coding rounds still come before AI questions."
+    },
+    {
+      "skillSlug": "prompt-design",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Clear, versioned prompts with explicit rules change output quality more than model choice."
+    },
+    {
+      "skillSlug": "pydantic",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Typed schemas validate both API input and structured LLM output."
+    },
+    {
+      "skillSlug": "python",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Python is the language of nearly every LLM SDK, retrieval library and evaluation tool."
+    },
+    {
+      "skillSlug": "rest-api-design",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "AI features ship as APIs that product teams call."
+    },
+    {
+      "skillSlug": "retrieval-rag",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Grounding answers in your own documents is the most common production LLM pattern."
+    },
+    {
+      "skillSlug": "vector-search",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Retrieval quality depends on how vectors are stored, filtered and ranked."
+    },
+    {
+      "skillSlug": "security-basics",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "AI services handle user data and API keys; basic security hygiene applies."
+    },
+    {
+      "skillSlug": "async-python",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "LLM calls are slow I/O; async code keeps services responsive under load."
+    },
+    {
+      "skillSlug": "docker",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "AI services and their dependencies are deployed as containers."
+    },
+    {
+      "skillSlug": "reranking",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Reranking improves retrieval precision when top-k results are noisy."
+    },
+    {
+      "skillSlug": "tool-calling",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Agents and assistants act through tools; safe tool use is a growing interview topic."
+    },
+    {
+      "skillSlug": "job-queues",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Long ingestion or batch evaluation jobs run in background workers."
+    },
+    {
+      "skillSlug": "deep-learning",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Understanding transformers helps debug model behaviour and choose models."
+    },
+    {
+      "skillSlug": "redis",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Caching LLM responses and embeddings cuts cost and latency."
+    }
+  ]
+}

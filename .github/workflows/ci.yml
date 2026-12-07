@@ -43,16 +43,21 @@ jobs:
 
   e2e:
     needs: verify
-    # Runs once the Playwright suite exists (T-29).
-    if: ${{ hashFiles('tests/e2e/**/*.spec.ts') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # The Playwright suite arrives in T-29; until then the job is a no-op instead of a failure.
+      - id: suite
+        run: echo "present=$([ -d tests/e2e ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.suite.outputs.present == 'yes'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - if: steps.suite.outputs.present == 'yes'
+        run: npm ci
+      - if: steps.suite.outputs.present == 'yes'
+        run: npx playwright install --with-deps chromium
+      - if: steps.suite.outputs.present == 'yes'
+        run: npm run test:e2e

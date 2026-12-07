@@ -1,0 +1,264 @@
+{
+  "slug": "ml-specialist",
+  "name": "ML Specialist",
+  "summary": "Build reproducible data-to-model pipelines, evaluate models rigorously and serve/monitor them responsibly.",
+  "languages": [
+    "Python",
+    "Jupyter Notebook"
+  ],
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "summary": "Programming, maths and SQL for data work.",
+      "skillSlugs": [
+        "programming-fundamentals",
+        "python",
+        "git",
+        "sql",
+        "probability",
+        "linear-algebra"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Understanding data",
+      "summary": "Wrangle, explore and visualise data with statistics.",
+      "skillSlugs": [
+        "statistics",
+        "ml-data-wrangling",
+        "eda",
+        "data-visualization"
+      ]
+    },
+    {
+      "id": "modelling",
+      "title": "Modelling",
+      "summary": "Features, leakage-safe training and the main model families.",
+      "skillSlugs": [
+        "feature-engineering",
+        "data-leakage",
+        "supervised-learning",
+        "tree-ensembles",
+        "unsupervised-learning"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "Rigorous evaluation",
+      "summary": "Metrics, tuning, imbalance, explanations and pipelines.",
+      "skillSlugs": [
+        "model-evaluation",
+        "hyperparameter-tuning",
+        "imbalanced-data",
+        "model-explainability",
+        "ml-pipelines",
+        "testing"
+      ]
+    },
+    {
+      "id": "deployment",
+      "title": "Deployment and MLOps",
+      "summary": "Save, serve, monitor and scale models.",
+      "skillSlugs": [
+        "model-serialization",
+        "docker",
+        "model-serving",
+        "drift-monitoring",
+        "mlops",
+        "deep-learning"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "skillSlug": "testing",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Data checks and pipeline tests catch silent errors that metrics hide."
+    },
+    {
+      "skillSlug": "data-leakage",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Leakage produces great offline scores and failed deployments; interviewers probe for it."
+    },
+    {
+      "skillSlug": "ml-data-wrangling",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Most ML time is spent cleaning and joining data."
+    },
+    {
+      "skillSlug": "eda",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "EDA finds data problems before they become model problems."
+    },
+    {
+      "skillSlug": "feature-engineering",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Good features often matter more than the choice of model on tabular data."
+    },
+    {
+      "skillSlug": "git",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Experiments must be traceable to the exact code that produced them."
+    },
+    {
+      "skillSlug": "linear-algebra",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Models are matrix operations; linear algebra explains what training does."
+    },
+    {
+      "skillSlug": "model-evaluation",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Choosing the right metric and validation scheme is what separates ML from model fitting."
+    },
+    {
+      "skillSlug": "probability",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Probability underlies model outputs, uncertainty and evaluation."
+    },
+    {
+      "skillSlug": "python",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "The language of the ML ecosystem: pandas, scikit-learn, PyTorch."
+    },
+    {
+      "skillSlug": "ml-pipelines",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Pipelines make preprocessing and training reproducible and leak-free."
+    },
+    {
+      "skillSlug": "sql",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Most training data lives in databases; ML interviews include SQL rounds."
+    },
+    {
+      "skillSlug": "statistics",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Statistics decides whether a metric change is real or noise."
+    },
+    {
+      "skillSlug": "supervised-learning",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Classification and regression are the bulk of applied ML work."
+    },
+    {
+      "skillSlug": "data-visualization",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Clear plots communicate findings to non-ML stakeholders."
+    },
+    {
+      "skillSlug": "hyperparameter-tuning",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Systematic tuning with proper validation avoids overfitting the test set."
+    },
+    {
+      "skillSlug": "imbalanced-data",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Fraud, churn and defects are imbalanced problems; accuracy misleads there."
+    },
+    {
+      "skillSlug": "model-explainability",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Stakeholders and regulators ask why a model made a decision."
+    },
+    {
+      "skillSlug": "model-serialization",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "A model is useful only if it can be saved, versioned and loaded elsewhere."
+    },
+    {
+      "skillSlug": "tree-ensembles",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Gradient boosting is the strongest default for tabular data."
+    },
+    {
+      "skillSlug": "unsupervised-learning",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Segmentation and anomaly detection use clustering and dimensionality reduction."
+    },
+    {
+      "skillSlug": "deep-learning",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Needed for images, text and large-scale problems."
+    },
+    {
+      "skillSlug": "docker",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Packaging models with their environment makes them deployable."
+    },
+    {
+      "skillSlug": "mlops",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Experiment tracking and reproducible training are expected in ML teams."
+    },
+    {
+      "skillSlug": "drift-monitoring",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Models degrade as data changes; monitoring catches it."
+    },
+    {
+      "skillSlug": "model-serving",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Models create value only when served behind an API."
+    },
+    {
+      "skillSlug": "programming-fundamentals",
+      "tier": "core",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "ML roles still start with coding rounds; clean code makes experiments reproducible."
+    }
+  ]
+}

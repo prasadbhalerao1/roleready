@@ -1,0 +1,118 @@
+{
+  "slug": "be-http-log-analyzer",
+  "title": "HTTP Log Analyzer",
+  "roleSlugs": [
+    "backend-developer"
+  ],
+  "type": "practice",
+  "difficulty": "beginner",
+  "hours": 5,
+  "problem": "Parse web server access logs, summarize status codes, endpoints, latency and suspicious patterns.",
+  "outcome": "A CLI tool that converts raw access logs into a useful operational report.",
+  "scope": "Build a parser, handle malformed lines, compute request/error/latency summaries, export JSON/CSV.",
+  "techSummary": "HTTP, parsing, CLI, testing",
+  "skills": [
+    {
+      "slug": "cli-linux",
+      "coverage": "primary"
+    },
+    {
+      "slug": "programming-fundamentals",
+      "coverage": "primary"
+    },
+    {
+      "slug": "http",
+      "coverage": "primary"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Parse",
+      "description": "Read an access log line by line.",
+      "tasks": [
+        "Parse common log format into records",
+        "Skip and count malformed lines"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Malformed lines do not crash the tool",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Summarise",
+      "description": "Answer real questions about traffic.",
+      "tasks": [
+        "Top paths, status code counts, p95 response size",
+        "Output as a table or JSON"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Output matches a hand-checked sample",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "CLI",
+      "description": "Make it a proper command-line tool.",
+      "tasks": [
+        "Arguments for file path and output format",
+        "Read from stdin when no file is given"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "--help documents every option",
+          "verification": "manual-review"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Stream very large files without loading them fully",
+    "Detect suspicious request bursts"
+  ],
+  "proofCriteria": [
+    {
+      "id": "cli",
+      "label": "CLI entry point",
+      "skillSlugs": [
+        "cli-linux"
+      ],
+      "anyOf": [
+        {
+          "path": "**/bin/**"
+        },
+        {
+          "path": "**/cli.*"
+        },
+        {
+          "readmeTerm": "usage"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "label": "Parser tests",
+      "skillSlugs": [
+        "testing"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*.test.*"
+        },
+        {
+          "path": "**/test_*.py"
+        }
+      ]
+    }
+  ]
+}

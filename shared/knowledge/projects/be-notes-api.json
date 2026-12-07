@@ -1,0 +1,149 @@
+{
+  "slug": "be-notes-api",
+  "title": "Personal Notes REST API",
+  "roleSlugs": [
+    "backend-developer"
+  ],
+  "type": "practice",
+  "difficulty": "beginner",
+  "hours": 8,
+  "problem": "Build a small authenticated API for private notes with CRUD, validation and pagination.",
+  "outcome": "A clean service demonstrating HTTP, API design, database modelling and tests.",
+  "scope": "Implement users/notes, validation, pagination, ownership checks, integration tests and API documentation.",
+  "techSummary": "REST, Express, SQL, PostgreSQL, auth, testing",
+  "skills": [
+    {
+      "slug": "rest-api-design",
+      "coverage": "primary"
+    },
+    {
+      "slug": "express",
+      "coverage": "primary"
+    },
+    {
+      "slug": "sql",
+      "coverage": "primary"
+    },
+    {
+      "slug": "postgresql",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "database-modelling",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "authentication",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "CRUD API",
+      "description": "Notes endpoints on Express with PostgreSQL.",
+      "tasks": [
+        "Create notes table with a migration",
+        "Implement create, list, update, delete endpoints"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "All four endpoints covered by integration tests",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Users and ownership",
+      "description": "Notes belong to users.",
+      "tasks": [
+        "Add sign-up/login with hashed passwords",
+        "Scope every query by the logged-in user"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "User A cannot read user B's notes (test)",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Polish",
+      "description": "Validation, errors and docs.",
+      "tasks": [
+        "Validate bodies with zod or Joi",
+        "README with API table and setup steps"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Invalid bodies return 400 with field errors",
+          "verification": "automated-test"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Full-text search over notes",
+    "Pagination with cursors"
+  ],
+  "proofCriteria": [
+    {
+      "id": "express-pg",
+      "label": "Express with PostgreSQL",
+      "skillSlugs": [
+        "express",
+        "postgresql"
+      ],
+      "anyOf": [
+        {
+          "dep": "pg"
+        },
+        {
+          "dep": "prisma"
+        },
+        {
+          "dep": "drizzle-orm"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "Password hashing or tokens",
+      "skillSlugs": [
+        "authentication"
+      ],
+      "anyOf": [
+        {
+          "dep": "bcrypt"
+        },
+        {
+          "dep": "bcryptjs"
+        },
+        {
+          "dep": "jsonwebtoken"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "label": "API tests",
+      "skillSlugs": [
+        "testing"
+      ],
+      "anyOf": [
+        {
+          "dep": "supertest"
+        },
+        {
+          "path": "**/*.test.*"
+        }
+      ]
+    }
+  ]
+}

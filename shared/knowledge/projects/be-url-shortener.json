@@ -1,0 +1,263 @@
+{
+  "slug": "be-url-shortener",
+  "title": "Production-Style URL Shortener",
+  "roleSlugs": [
+    "backend-developer"
+  ],
+  "type": "industry",
+  "difficulty": "intermediate",
+  "hours": 18,
+  "problem": "Build a URL shortener with user-owned links, custom aliases, expiry, analytics and abuse controls.",
+  "outcome": "A deployable service demonstrating data modelling, caching, redirects, rate limits and operational concerns.",
+  "scope": "Implement short-code generation, collision handling, redirects, expiry, click analytics, abuse/rate controls, integration tests and deployment.",
+  "techSummary": "REST, PostgreSQL, Redis, auth, testing, system design",
+  "skills": [
+    {
+      "slug": "rest-api-design",
+      "coverage": "primary"
+    },
+    {
+      "slug": "postgresql",
+      "coverage": "primary"
+    },
+    {
+      "slug": "authentication",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "redis",
+      "coverage": "primary"
+    },
+    {
+      "slug": "system-design",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Data model",
+      "description": "Design the links table and short-code scheme before writing endpoints.",
+      "tasks": [
+        "Create links table with code, target URL, owner, expiry and click count",
+        "Choose a code generator (base62 counter or random) and justify collisions handling"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Migration creates table with unique index on code",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Design note explains code length and collision odds",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Create and redirect",
+      "description": "The two core endpoints.",
+      "tasks": [
+        "POST /links validates URL and returns the short code",
+        "GET /:code issues a 301/302 redirect or 404"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Invalid or non-http(s) URLs are rejected with 400",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Unknown code returns 404",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Accounts",
+      "description": "Let users own and manage their links.",
+      "tasks": [
+        "Add sign-up/login with hashed passwords or OAuth",
+        "List and delete only your own links"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "A user cannot delete another user's link (test)",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Passwords are hashed with bcrypt/argon2",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "title": "Caching",
+      "description": "Serve hot redirects from Redis.",
+      "tasks": [
+        "Cache code→URL in Redis with a TTL",
+        "Invalidate cache on delete or update"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Second redirect for a code does not hit the database (test or log)",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Deleted link stops redirecting immediately",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "title": "Expiry and analytics",
+      "description": "Links can expire and count clicks without slowing redirects.",
+      "tasks": [
+        "Support expiry dates and return 410 for expired links",
+        "Count clicks asynchronously or in batches"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Expired link returns 410",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Redirect p95 stays under 50 ms locally with analytics on",
+          "verification": "metric"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "title": "Ship it",
+      "description": "Container, CI, deploy and document.",
+      "tasks": [
+        "Dockerfile and compose with Postgres and Redis",
+        "CI running tests",
+        "README with API table and design decisions"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Live URL creates and follows a short link",
+          "verification": "demo"
+        },
+        {
+          "criterion": "CI green on main",
+          "verification": "automated-test"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Custom aliases with reserved-word protection",
+    "Abuse protection: block known malicious domains and rate-limit creation",
+    "QR code endpoint for each link"
+  ],
+  "proofCriteria": [
+    {
+      "id": "database",
+      "label": "Relational database used",
+      "skillSlugs": [
+        "postgresql"
+      ],
+      "anyOf": [
+        {
+          "dep": "pg"
+        },
+        {
+          "dep": "prisma"
+        },
+        {
+          "dep": "drizzle-orm"
+        },
+        {
+          "dep": "psycopg"
+        },
+        {
+          "dep": "sqlalchemy"
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "label": "Redis cache used",
+      "skillSlugs": [
+        "redis"
+      ],
+      "anyOf": [
+        {
+          "dep": "redis"
+        },
+        {
+          "dep": "ioredis"
+        },
+        {
+          "dep": "@upstash/redis"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "Authentication implemented",
+      "skillSlugs": [
+        "authentication"
+      ],
+      "anyOf": [
+        {
+          "dep": "bcrypt"
+        },
+        {
+          "dep": "bcryptjs"
+        },
+        {
+          "dep": "argon2"
+        },
+        {
+          "dep": "jsonwebtoken"
+        },
+        {
+          "dep": "passport"
+        }
+      ]
+    },
+    {
+      "id": "expiry",
+      "label": "README explains expiry or TTL",
+      "skillSlugs": [
+        "system-design"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "expire"
+        },
+        {
+          "readmeTerm": "TTL"
+        }
+      ]
+    },
+    {
+      "id": "migrations",
+      "label": "Schema migrations committed",
+      "skillSlugs": [
+        "rest-api-design"
+      ],
+      "anyOf": [
+        {
+          "path": "**/migrations/**"
+        },
+        {
+          "path": "**/prisma/schema.prisma"
+        },
+        {
+          "path": "**/drizzle/**"
+        }
+      ]
+    }
+  ]
+}

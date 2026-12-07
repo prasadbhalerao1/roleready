@@ -1,0 +1,116 @@
+{
+  "slug": "ml-review-classifier",
+  "title": "Product Review Sentiment Classifier",
+  "roleSlugs": [
+    "ml-specialist"
+  ],
+  "type": "practice",
+  "difficulty": "intermediate",
+  "hours": 12,
+  "problem": "Train and evaluate a text classifier for positive/negative product reviews.",
+  "outcome": "A compact NLP project that teaches vectorization, baselines and error analysis.",
+  "scope": "Prepare text; use TF-IDF baseline; compare at least two models; stratified split; confusion matrix; inspect false positives/negatives.",
+  "techSummary": "Python, pandas, feature engineering, classification, model evaluation",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "ml-data-wrangling",
+      "coverage": "primary"
+    },
+    {
+      "slug": "feature-engineering",
+      "coverage": "primary"
+    },
+    {
+      "slug": "supervised-learning",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "model-evaluation",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Data",
+      "description": "Prepare labelled reviews.",
+      "tasks": [
+        "Clean text and split train/test",
+        "Check class balance"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Split done before any fitting",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Model",
+      "description": "Text classification baseline.",
+      "tasks": [
+        "TF-IDF + logistic regression in a Pipeline",
+        "Cross-validate"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Pipeline trains from one command",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Evaluate",
+      "description": "Honest metrics.",
+      "tasks": [
+        "Precision, recall, F1 per class",
+        "Inspect 10 misclassified reviews"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Error analysis in README",
+          "verification": "manual-review"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Fine-tune a small transformer",
+    "Serve via an API"
+  ],
+  "proofCriteria": [
+    {
+      "id": "sklearn",
+      "label": "scikit-learn used",
+      "skillSlugs": [
+        "supervised-learning"
+      ],
+      "anyOf": [
+        {
+          "dep": "scikit-learn"
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "Metrics reported",
+      "skillSlugs": [
+        "model-evaluation"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "F1"
+        },
+        {
+          "readmeTerm": "precision"
+        }
+      ]
+    }
+  ]
+}

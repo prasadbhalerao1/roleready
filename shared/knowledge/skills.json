@@ -1,0 +1,1834 @@
+[
+  {
+    "slug": "api-validation",
+    "name": "API validation and schemas",
+    "description": "Request validation, typed schemas, serialization, validation errors and boundary checks.",
+    "category": "backend",
+    "aliases": [
+      "joi",
+      "pydantic",
+      "zod",
+      "zod schemas"
+    ],
+    "prerequisites": [
+      {
+        "slug": "rest-api-design",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Validate every request body with a schema library (zod, Joi or Pydantic)",
+      "Return field-level validation errors in one consistent JSON shape",
+      "Reject unknown fields and oversize payloads and test both cases"
+    ],
+    "resourceSlugs": [
+      "pydantic"
+    ]
+  },
+  {
+    "slug": "async-python",
+    "name": "Async Python",
+    "description": "async/await, event loop, concurrency, async I/O, cancellation and bounded background work.",
+    "category": "backend",
+    "aliases": [
+      "async await",
+      "async python",
+      "asyncio"
+    ],
+    "prerequisites": [
+      {
+        "slug": "python",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Rewrite a sequential HTTP fetch loop with asyncio.gather and measure it",
+      "Use an async HTTP client with timeouts and cancellation",
+      "Avoid blocking calls inside async endpoints and test one"
+    ],
+    "resourceSlugs": [
+      "node-learn"
+    ]
+  },
+  {
+    "slug": "authentication",
+    "name": "Authentication and authorization",
+    "description": "Password hashing, sessions, JWT, OAuth/OIDC concepts, RBAC, authorization checks and token lifecycle.",
+    "category": "security",
+    "aliases": [
+      "auth",
+      "authentication",
+      "authorization",
+      "jwt",
+      "oauth",
+      "rbac"
+    ],
+    "prerequisites": [
+      {
+        "slug": "rest-api-design",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": true,
+    "tasks": [
+      "Hash passwords with bcrypt or argon2 and never log them",
+      "Issue short-lived tokens or sessions and implement logout that revokes them",
+      "Protect routes with authorisation checks and test access to another user's data"
+    ],
+    "resourceSlugs": [
+      "hitesh-backend"
+    ]
+  },
+  {
+    "slug": "ci-cd",
+    "name": "CI/CD",
+    "description": "Automated checks, build pipelines, test workflows, deployment gates, artifacts and environment separation.",
+    "category": "devops",
+    "aliases": [
+      "ci/cd",
+      "github actions"
+    ],
+    "prerequisites": [
+      {
+        "slug": "git",
+        "strength": "required"
+      },
+      {
+        "slug": "testing",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Add a GitHub Actions workflow that installs, lints and tests on every push",
+      "Fail the build on lint errors and failing tests",
+      "Deploy automatically from main after checks pass"
+    ],
+    "resourceSlugs": [
+      "docker-first"
+    ]
+  },
+  {
+    "slug": "cli-linux",
+    "name": "Command line and Linux",
+    "description": "Shell navigation, environment variables, processes, permissions, pipes, logs and basic Linux administration.",
+    "category": "foundations",
+    "aliases": [
+      "bash",
+      "cli",
+      "command line",
+      "linux",
+      "shell",
+      "terminal"
+    ],
+    "prerequisites": [],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": false,
+    "tasks": [
+      "Navigate, search (grep, find) and pipe commands to answer a question about a log file",
+      "Write a bash script that backs up a folder and exits non-zero on failure",
+      "Inspect running processes and ports, then stop one safely"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "data-leakage",
+    "name": "Data splitting and leakage prevention",
+    "description": "Train/validation/test separation, temporal splits, group splits, leakage detection and reproducible evaluation.",
+    "category": "machine-learning",
+    "aliases": [
+      "cross contamination",
+      "data leakage",
+      "train test split"
+    ],
+    "prerequisites": [
+      {
+        "slug": "feature-engineering",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      3,
+      6
+    ],
+    "detectable": true,
+    "tasks": [
+      "Split train/test before any fitting, including scalers and encoders",
+      "Use time-based splits for time-ordered data",
+      "Find and fix one leak in an existing notebook"
+    ],
+    "resourceSlugs": [
+      "sklearn-mooc",
+      "kaggle-iml"
+    ]
+  },
+  {
+    "slug": "data-visualization",
+    "name": "Data visualization",
+    "description": "Choosing charts, distributions, comparisons, diagnostic plots and communicating uncertainty.",
+    "category": "machine-learning",
+    "aliases": [
+      "data visualization",
+      "matplotlib",
+      "plotly",
+      "seaborn"
+    ],
+    "prerequisites": [
+      {
+        "slug": "ml-data-wrangling",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Choose chart types for comparisons, distributions and trends",
+      "Label axes and units and remove chart clutter",
+      "Build one figure that answers a specific question"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "database-modelling",
+    "name": "Database modelling",
+    "description": "Entities, relationships, normalization, keys, constraints, migrations and lifecycle of schema changes.",
+    "category": "data",
+    "aliases": [
+      "data modelling",
+      "database design",
+      "normalization",
+      "schema design"
+    ],
+    "prerequisites": [
+      {
+        "slug": "sql",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Draw an ER diagram for a small product and normalise it to 3NF",
+      "Choose primary keys, unique constraints and foreign keys with on-delete rules",
+      "Write migrations instead of editing the schema by hand"
+    ],
+    "resourceSlugs": [
+      "hitesh-backend",
+      "fullstackopen",
+      "postgres-tutorial"
+    ]
+  },
+  {
+    "slug": "deep-learning",
+    "name": "Deep learning foundations",
+    "description": "Neural networks, backpropagation, optimizers, regularization and training/validation loops.",
+    "category": "machine-learning",
+    "aliases": [
+      "deep learning",
+      "neural networks",
+      "pytorch",
+      "tensorflow"
+    ],
+    "prerequisites": [
+      {
+        "slug": "supervised-learning",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      15,
+      30
+    ],
+    "detectable": true,
+    "tasks": [
+      "Train a small neural network with PyTorch or Keras and plot loss curves",
+      "Use a pretrained model for transfer learning",
+      "Explain overfitting in your training run and apply one regularisation technique"
+    ],
+    "resourceSlugs": [
+      "hf-course",
+      "cs50ai",
+      "huggingface-nlp"
+    ]
+  },
+  {
+    "slug": "docker",
+    "name": "Docker and containers",
+    "description": "Images, containers, Dockerfiles, environment configuration, networking, volumes and compose-based local development.",
+    "category": "devops",
+    "aliases": [
+      "containers",
+      "docker",
+      "docker compose"
+    ],
+    "prerequisites": [
+      {
+        "slug": "cli-linux",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Write a Dockerfile with a multi-stage build and a non-root user",
+      "Run your app and its database with docker compose",
+      "Add a HEALTHCHECK and keep the image small"
+    ],
+    "resourceSlugs": [
+      "docker-first"
+    ]
+  },
+  {
+    "slug": "document-ingestion",
+    "name": "Document ingestion and chunking",
+    "description": "Parsing PDFs/HTML/DOCX, metadata extraction, chunking strategies, overlap and source provenance.",
+    "category": "ai-engineering",
+    "aliases": [
+      "chunking",
+      "document ingestion",
+      "document loaders",
+      "pdf parsing"
+    ],
+    "prerequisites": [
+      {
+        "slug": "python",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Load PDFs and HTML, extract clean text and keep source metadata",
+      "Chunk documents with overlap and test chunk sizes on real questions",
+      "Make ingestion idempotent so re-running does not duplicate chunks"
+    ],
+    "resourceSlugs": [
+      "langchain-rag"
+    ]
+  },
+  {
+    "slug": "drift-monitoring",
+    "name": "Model and data drift monitoring",
+    "description": "Input distribution shifts, prediction drift, performance monitoring when labels arrive and alert thresholds.",
+    "category": "mlops",
+    "aliases": [
+      "data drift",
+      "evidently",
+      "model drift"
+    ],
+    "prerequisites": [
+      {
+        "slug": "model-serving",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Compare live input distributions with training data",
+      "Compute a drift metric (PSI or a statistical test) on a schedule",
+      "Define what action a drift alert should trigger"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "eda",
+    "name": "Exploratory data analysis",
+    "description": "Univariate/bivariate analysis, data quality checks, target inspection, visual exploration and insight reporting.",
+    "category": "machine-learning",
+    "aliases": [
+      "eda",
+      "exploratory data analysis"
+    ],
+    "prerequisites": [
+      {
+        "slug": "ml-data-wrangling",
+        "strength": "required"
+      },
+      {
+        "slug": "statistics",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Profile a dataset: distributions, missing values, outliers",
+      "Plot relationships between features and the target",
+      "Write down three hypotheses EDA suggests and how to test them"
+    ],
+    "resourceSlugs": [
+      "campusx-100ml",
+      "kaggle-pandas"
+    ]
+  },
+  {
+    "slug": "embeddings",
+    "name": "Embeddings",
+    "description": "Embedding models, vector representations, similarity, normalization and model selection.",
+    "category": "ai-engineering",
+    "aliases": [
+      "embedding models",
+      "embeddings"
+    ],
+    "prerequisites": [
+      {
+        "slug": "llm-api-integration",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Embed a small document set and find nearest neighbours for a query",
+      "Compare two embedding models on 20 labelled query/document pairs",
+      "Cache embeddings so unchanged documents are not re-embedded"
+    ],
+    "resourceSlugs": [
+      "hf-course",
+      "huggingface-nlp",
+      "langchain-rag"
+    ]
+  },
+  {
+    "slug": "error-handling",
+    "name": "Error handling and observability basics",
+    "description": "Consistent error contracts, structured logs, correlation IDs and useful operational diagnostics.",
+    "category": "quality",
+    "aliases": [
+      "error handling",
+      "logging",
+      "structured logging"
+    ],
+    "prerequisites": [
+      {
+        "slug": "programming-fundamentals",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Add a central error handler that maps domain errors to HTTP status codes",
+      "Make every external call time out and handle the timeout path",
+      "Log errors with a request id and never return a stack trace to clients"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "express",
+    "name": "Express.js",
+    "description": "Routing, middleware, request lifecycle, error middleware, controller/service separation and server configuration.",
+    "category": "backend",
+    "aliases": [
+      "express",
+      "expressjs"
+    ],
+    "prerequisites": [
+      {
+        "slug": "nodejs",
+        "strength": "required"
+      },
+      {
+        "slug": "rest-api-design",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": true,
+    "tasks": [
+      "Build a router with separate route, controller and service layers",
+      "Write one middleware for request logging and one for authentication",
+      "Add a 404 handler and an error-handling middleware with tests"
+    ],
+    "resourceSlugs": [
+      "hitesh-backend"
+    ]
+  },
+  {
+    "slug": "fastapi",
+    "name": "FastAPI",
+    "description": "Typed endpoints, dependency injection, Pydantic schemas, async routes, OpenAPI and service organization.",
+    "category": "backend",
+    "aliases": [
+      "fastapi"
+    ],
+    "prerequisites": [
+      {
+        "slug": "python",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": true,
+    "tasks": [
+      "Build a FastAPI service with routers, dependencies and typed responses",
+      "Use Pydantic models for request and response validation",
+      "Write tests with TestClient covering success and validation errors"
+    ],
+    "resourceSlugs": [
+      "fastapi",
+      "fastapi-testing"
+    ]
+  },
+  {
+    "slug": "feature-engineering",
+    "name": "Feature engineering",
+    "description": "Encoding, scaling, transformations, feature construction, categorical handling and preprocessing pipelines.",
+    "category": "machine-learning",
+    "aliases": [
+      "feature engineering",
+      "feature selection",
+      "preprocessing"
+    ],
+    "prerequisites": [
+      {
+        "slug": "ml-data-wrangling",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Encode categorical features and scale numeric ones inside a pipeline",
+      "Create date and ratio features and measure their effect",
+      "Remove features that leak the target"
+    ],
+    "resourceSlugs": [
+      "campusx-100ml",
+      "google-mlcc",
+      "sklearn-mooc",
+      "kaggle-iml",
+      "kaggle-fe"
+    ]
+  },
+  {
+    "slug": "git",
+    "name": "Git and version control",
+    "description": "Version control fundamentals: commits, branches, merges, rebases, conflict resolution and collaborative workflows.",
+    "category": "foundations",
+    "aliases": [
+      "git",
+      "git cli",
+      "github",
+      "version control"
+    ],
+    "prerequisites": [],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Use feature branches and open a pull request on your own repository",
+      "Resolve a merge conflict deliberately created between two branches",
+      "Write five commits whose messages explain why, not what"
+    ],
+    "resourceSlugs": [
+      "github-rest",
+      "cs50x"
+    ]
+  },
+  {
+    "slug": "http",
+    "name": "HTTP and web fundamentals",
+    "description": "Request/response lifecycle, methods, status codes, headers, cookies, caching, TLS concepts and idempotency.",
+    "category": "web",
+    "aliases": [
+      "http",
+      "https",
+      "request response",
+      "status codes"
+    ],
+    "prerequisites": [],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Trace one request with curl -v and name every header in the response",
+      "Explain when to return 400, 401, 403, 404, 409, 422 and 429 with an example each",
+      "Implement conditional GET with ETag and verify a 304 response"
+    ],
+    "resourceSlugs": [
+      "mdn-http",
+      "mdn-status"
+    ]
+  },
+  {
+    "slug": "hyperparameter-tuning",
+    "name": "Hyperparameter tuning",
+    "description": "Search strategies, validation discipline, experiment tracking and avoiding overfitting to validation sets.",
+    "category": "machine-learning",
+    "aliases": [
+      "grid search",
+      "hyperparameter tuning",
+      "optuna",
+      "random search"
+    ],
+    "prerequisites": [
+      {
+        "slug": "model-evaluation",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Use grid or randomised search with cross-validation",
+      "Keep a final untouched test set for the tuned model",
+      "Record every run's parameters and score"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "imbalanced-data",
+    "name": "Imbalanced classification",
+    "description": "Class weights, resampling, threshold selection, PR curves and business-cost-aware evaluation.",
+    "category": "machine-learning",
+    "aliases": [
+      "class imbalance",
+      "imbalanced data",
+      "smote"
+    ],
+    "prerequisites": [
+      {
+        "slug": "model-evaluation",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Measure class balance and pick metrics robust to it",
+      "Compare class weights with resampling",
+      "Tune the decision threshold for recall at fixed precision"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "javascript-typescript",
+    "name": "JavaScript and TypeScript",
+    "description": "Modern JavaScript, async/await, promises, modules, types, runtime behaviour and error handling.",
+    "category": "programming",
+    "aliases": [
+      "es6",
+      "javascript",
+      "js",
+      "ts",
+      "typescript"
+    ],
+    "prerequisites": [
+      {
+        "slug": "programming-fundamentals",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      15,
+      30
+    ],
+    "detectable": true,
+    "tasks": [
+      "Convert a small JavaScript project to TypeScript with strict mode on",
+      "Write async code with async/await and handle rejected promises explicitly",
+      "Model an API response with TypeScript types and narrow a union safely"
+    ],
+    "resourceSlugs": [
+      "node-learn",
+      "fullstackopen",
+      "github-rest"
+    ]
+  },
+  {
+    "slug": "job-queues",
+    "name": "Background jobs and queues",
+    "description": "Job producers/consumers, retries, idempotency, delayed jobs, dead-letter handling and backpressure.",
+    "category": "backend",
+    "aliases": [
+      "background jobs",
+      "bullmq",
+      "celery",
+      "queues",
+      "rabbitmq"
+    ],
+    "prerequisites": [
+      {
+        "slug": "nodejs",
+        "strength": "recommended"
+      },
+      {
+        "slug": "redis",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": true,
+    "tasks": [
+      "Move a slow task out of the request path into a queue worker",
+      "Add retries with exponential backoff and a dead-letter queue",
+      "Make job handlers idempotent and test a duplicated job"
+    ],
+    "resourceSlugs": [
+      "redis-rate-limiter"
+    ]
+  },
+  {
+    "slug": "linear-algebra",
+    "name": "Linear algebra for ML",
+    "description": "Vectors, matrices, matrix multiplication, dot products, norms, eigen concepts and dimensionality intuition.",
+    "category": "machine-learning",
+    "aliases": [
+      "linear algebra",
+      "matrices",
+      "vectors"
+    ],
+    "prerequisites": [],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": false,
+    "tasks": [
+      "Implement vector and matrix operations with NumPy and check shapes",
+      "Explain dot products and projections geometrically",
+      "Use matrix factorisation (SVD or PCA) on a small dataset"
+    ],
+    "resourceSlugs": [
+      "andrew-mls"
+    ]
+  },
+  {
+    "slug": "llm-api-integration",
+    "name": "LLM API integration",
+    "description": "Model APIs, messages, token limits, streaming, retries, timeouts, structured responses and cost awareness.",
+    "category": "ai-engineering",
+    "aliases": [
+      "anthropic api",
+      "gemini api",
+      "llm api",
+      "llm integration",
+      "openai api"
+    ],
+    "prerequisites": [
+      {
+        "slug": "python",
+        "strength": "required"
+      },
+      {
+        "slug": "http",
+        "strength": "recommended"
+      },
+      {
+        "slug": "rest-api-design",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Call an LLM API with a timeout, retry on 5xx and a clear fallback",
+      "Request JSON output and validate it against a schema before using it",
+      "Track tokens and latency per call in logs"
+    ],
+    "resourceSlugs": [
+      "hf-course",
+      "campusx-langchain",
+      "huggingface-nlp",
+      "campusx-langchain-playlist"
+    ]
+  },
+  {
+    "slug": "llm-evaluation",
+    "name": "LLM application evaluation",
+    "description": "Golden datasets, retrieval metrics, answer relevance, groundedness, faithfulness, regression tests and human review.",
+    "category": "ai-engineering",
+    "aliases": [
+      "evals",
+      "faithfulness",
+      "llm evaluation",
+      "ragas"
+    ],
+    "prerequisites": [
+      {
+        "slug": "llm-api-integration",
+        "strength": "required"
+      },
+      {
+        "slug": "retrieval-rag",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Build a golden set of 20+ questions with expected answers or sources",
+      "Score faithfulness and retrieval recall automatically",
+      "Run the evaluation in CI and fail on regressions"
+    ],
+    "resourceSlugs": [
+      "langchain-rag"
+    ]
+  },
+  {
+    "slug": "llm-safety",
+    "name": "LLM security and safety",
+    "description": "Prompt injection, untrusted inputs, data leakage, tool authorization, output validation and abuse controls.",
+    "category": "ai-engineering",
+    "aliases": [
+      "guardrails",
+      "llm safety",
+      "llm security",
+      "prompt injection"
+    ],
+    "prerequisites": [
+      {
+        "slug": "llm-api-integration",
+        "strength": "required"
+      },
+      {
+        "slug": "retrieval-rag",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Write tests with prompt-injection strings and check the app ignores them",
+      "Treat model output as untrusted: validate before rendering or acting",
+      "Remove personal data before sending text to a model"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "ml-data-wrangling",
+    "name": "Data wrangling with NumPy and pandas",
+    "description": "Array operations, DataFrames, joins, missing values, type handling and reproducible transformations.",
+    "category": "machine-learning",
+    "aliases": [
+      "data wrangling",
+      "numpy",
+      "pandas"
+    ],
+    "prerequisites": [
+      {
+        "slug": "python",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": true,
+    "tasks": [
+      "Load a messy CSV with pandas, fix types and handle missing values",
+      "Join two tables and check row counts before and after",
+      "Write a reusable cleaning function with tests"
+    ],
+    "resourceSlugs": [
+      "sklearn-mooc",
+      "kaggle-pandas"
+    ]
+  },
+  {
+    "slug": "ml-pipelines",
+    "name": "Reproducible ML pipelines",
+    "description": "Composable preprocessing/model pipelines, configuration, reproducible runs, data versioning and artifact tracking.",
+    "category": "machine-learning",
+    "aliases": [
+      "ml pipeline",
+      "sklearn pipeline"
+    ],
+    "prerequisites": [
+      {
+        "slug": "model-evaluation",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Build a scikit-learn Pipeline with ColumnTransformer for preprocessing",
+      "Fit the whole pipeline inside cross-validation",
+      "Save and reload the full pipeline, not just the model"
+    ],
+    "resourceSlugs": [
+      "sklearn-mooc",
+      "kaggle-iml"
+    ]
+  },
+  {
+    "slug": "mlops",
+    "name": "MLOps fundamentals",
+    "description": "Experiment tracking, model registry concepts, CI for ML, data/model versioning and monitoring lifecycle.",
+    "category": "mlops",
+    "aliases": [
+      "dvc",
+      "mlflow",
+      "mlops",
+      "model registry"
+    ],
+    "prerequisites": [
+      {
+        "slug": "model-serving",
+        "strength": "required"
+      },
+      {
+        "slug": "deep-learning",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": true,
+    "tasks": [
+      "Track experiments with MLflow or Weights & Biases",
+      "Make training reproducible from one command with pinned versions",
+      "Automate retraining or evaluation in CI"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "model-evaluation",
+    "name": "Model evaluation and validation",
+    "description": "Metrics, confusion matrix, ROC-AUC, precision/recall, regression errors, calibration and cross-validation.",
+    "category": "machine-learning",
+    "aliases": [
+      "cross validation",
+      "f1 score",
+      "model evaluation",
+      "roc auc"
+    ],
+    "prerequisites": [
+      {
+        "slug": "supervised-learning",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Choose metrics that match the business cost of errors",
+      "Report precision, recall, F1 and ROC-AUC on a held-out set",
+      "Plot a confusion matrix and pick a decision threshold"
+    ],
+    "resourceSlugs": [
+      "campusx-100ml",
+      "andrew-mls",
+      "google-mlcc",
+      "sklearn-mooc",
+      "kaggle-iml",
+      "krish-ml"
+    ]
+  },
+  {
+    "slug": "model-explainability",
+    "name": "Model explainability",
+    "description": "Permutation importance, partial dependence, SHAP-style explanations and limitations of feature attribution.",
+    "category": "machine-learning",
+    "aliases": [
+      "explainable ai",
+      "lime",
+      "shap",
+      "xai"
+    ],
+    "prerequisites": [
+      {
+        "slug": "model-evaluation",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Explain a model with permutation importance or SHAP",
+      "Show a per-prediction explanation for two cases",
+      "State the limits of the explanation method you used"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "model-serialization",
+    "name": "Model serialization",
+    "description": "Persisting preprocessing and models together, artifact versioning and safe model loading.",
+    "category": "mlops",
+    "aliases": [
+      "joblib",
+      "model serialization",
+      "pickle"
+    ],
+    "prerequisites": [
+      {
+        "slug": "ml-pipelines",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      3,
+      6
+    ],
+    "detectable": true,
+    "tasks": [
+      "Save a trained pipeline with joblib and load it in a fresh process",
+      "Version model files with the training data and code commit",
+      "Validate the loaded model on a known input"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "model-serving",
+    "name": "Model serving",
+    "description": "Prediction API design, request validation, batching, latency, concurrency and health checks.",
+    "category": "mlops",
+    "aliases": [
+      "inference api",
+      "model deployment",
+      "model serving"
+    ],
+    "prerequisites": [
+      {
+        "slug": "docker",
+        "strength": "required"
+      },
+      {
+        "slug": "model-serialization",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Serve predictions over a FastAPI endpoint with input validation",
+      "Load the model once at startup, not per request",
+      "Add a health endpoint and measure latency"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "mongodb",
+    "name": "MongoDB",
+    "description": "Document database modelling, indexing, schema validation and queries from a backend service.",
+    "category": "data",
+    "aliases": [
+      "mongodb",
+      "mongo",
+      "mongoose"
+    ],
+    "prerequisites": [
+      {
+        "slug": "database-modelling",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Model one-to-many data with embedding and with references and compare them",
+      "Create indexes for your two most common queries and verify with explain()",
+      "Validate documents with a schema (Mongoose or JSON Schema)"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "nodejs",
+    "name": "Node.js runtime",
+    "description": "Event loop, asynchronous I/O, streams, buffers, modules, process lifecycle and runtime diagnostics.",
+    "category": "backend",
+    "aliases": [
+      "node",
+      "node.js",
+      "nodejs"
+    ],
+    "prerequisites": [
+      {
+        "slug": "javascript-typescript",
+        "strength": "required"
+      },
+      {
+        "slug": "git",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      12,
+      25
+    ],
+    "detectable": true,
+    "tasks": [
+      "Build an HTTP server with the node:http module before using a framework",
+      "Read configuration from environment variables and fail fast when one is missing",
+      "Handle SIGTERM gracefully so in-flight requests finish before exit"
+    ],
+    "resourceSlugs": [
+      "node-learn",
+      "hitesh-backend",
+      "redis-rate-limiter",
+      "node-test"
+    ]
+  },
+  {
+    "slug": "postgresql",
+    "name": "PostgreSQL",
+    "description": "Schema design, indexes, constraints, transactions, query plans, migrations and concurrency fundamentals.",
+    "category": "data",
+    "aliases": [
+      "postgres",
+      "postgresql",
+      "psql"
+    ],
+    "prerequisites": [
+      {
+        "slug": "sql",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      16
+    ],
+    "detectable": true,
+    "tasks": [
+      "Run PostgreSQL locally (or Neon free tier) and connect from your app with a pool",
+      "Use parameterised queries everywhere and test that injection input is harmless",
+      "Add a migration that creates a table with constraints and foreign keys"
+    ],
+    "resourceSlugs": [
+      "postgres-tutorial"
+    ]
+  },
+  {
+    "slug": "probability",
+    "name": "Probability for ML",
+    "description": "Conditional probability, Bayes rule, random variables, expectation, variance and common distributions.",
+    "category": "machine-learning",
+    "aliases": [
+      "bayes theorem",
+      "probability"
+    ],
+    "prerequisites": [],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": false,
+    "tasks": [
+      "Solve conditional probability problems including Bayes' rule",
+      "Simulate a random process and compare to the analytical answer",
+      "Explain common distributions and when each appears"
+    ],
+    "resourceSlugs": [
+      "campusx-100ml",
+      "andrew-mls"
+    ]
+  },
+  {
+    "slug": "programming-fundamentals",
+    "name": "Programming fundamentals",
+    "description": "Control flow, functions, data structures, modularity, debugging, complexity and problem decomposition.",
+    "category": "foundations",
+    "aliases": [
+      "algorithms",
+      "data structures",
+      "problem solving"
+    ],
+    "prerequisites": [],
+    "estimatedHours": [
+      20,
+      40
+    ],
+    "detectable": false,
+    "tasks": [
+      "Solve 15 problems that use loops, conditionals and functions without copying a solution",
+      "Implement a stack, queue and hash map from scratch and test each operation",
+      "Read a 200-line program you did not write and explain its control flow in comments"
+    ],
+    "resourceSlugs": [
+      "cs50p",
+      "cs50ai",
+      "cs50x"
+    ]
+  },
+  {
+    "slug": "prompt-design",
+    "name": "Prompt and task design",
+    "description": "Instructions, context boundaries, examples, structured output contracts and prompt versioning.",
+    "category": "ai-engineering",
+    "aliases": [
+      "prompt design",
+      "prompt engineering",
+      "system prompts"
+    ],
+    "prerequisites": [
+      {
+        "slug": "llm-api-integration",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": false,
+    "tasks": [
+      "Write a system prompt with explicit rules and test it on 10 varied inputs",
+      "Version prompts in files and compare two versions on the same cases",
+      "Separate instructions from untrusted user text with clear delimiters"
+    ],
+    "resourceSlugs": [
+      "campusx-langchain",
+      "campusx-langchain-playlist"
+    ]
+  },
+  {
+    "slug": "pydantic",
+    "name": "Pydantic and structured data",
+    "description": "Typed data models, validation, parsing, serialization and schema-constrained outputs.",
+    "category": "backend",
+    "aliases": [
+      "pydantic"
+    ],
+    "prerequisites": [
+      {
+        "slug": "python",
+        "strength": "required"
+      },
+      {
+        "slug": "fastapi",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      3,
+      6
+    ],
+    "detectable": true,
+    "tasks": [
+      "Model nested input with Pydantic and validate untrusted JSON",
+      "Add field validators and custom error messages",
+      "Generate a JSON Schema from a model and use it for an LLM structured output"
+    ],
+    "resourceSlugs": [
+      "fastapi",
+      "pydantic"
+    ]
+  },
+  {
+    "slug": "python",
+    "name": "Python programming",
+    "description": "Python language fundamentals, modules, exceptions, typing, virtual environments, packaging and debugging.",
+    "category": "programming",
+    "aliases": [
+      "python",
+      "python3"
+    ],
+    "prerequisites": [
+      {
+        "slug": "programming-fundamentals",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      15,
+      30
+    ],
+    "detectable": true,
+    "tasks": [
+      "Write a CLI script that parses arguments with argparse and handles bad input",
+      "Package a small module with functions, type hints and a pytest test file",
+      "Use list/dict comprehensions, generators and context managers in one real script"
+    ],
+    "resourceSlugs": [
+      "cs50p",
+      "fastapi",
+      "kaggle-python",
+      "cs50ai",
+      "pytest"
+    ]
+  },
+  {
+    "slug": "redis",
+    "name": "Redis and caching",
+    "description": "Key-value data structures, TTL, cache strategies, atomic operations, rate limiting and failure behaviour.",
+    "category": "backend",
+    "aliases": [
+      "caching",
+      "redis"
+    ],
+    "prerequisites": [
+      {
+        "slug": "postgresql",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Cache an expensive read with a TTL and measure the speed-up",
+      "Implement a fixed-window or token-bucket rate limiter with atomic operations",
+      "Handle Redis being unavailable without crashing the API"
+    ],
+    "resourceSlugs": [
+      "redis-rate-limiter"
+    ]
+  },
+  {
+    "slug": "reranking",
+    "name": "Reranking and retrieval quality",
+    "description": "Candidate generation, cross-encoders, hybrid retrieval, precision/recall at k and reranking evaluation.",
+    "category": "ai-engineering",
+    "aliases": [
+      "cross encoder",
+      "hybrid search",
+      "reranking"
+    ],
+    "prerequisites": [
+      {
+        "slug": "retrieval-rag",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      4,
+      8
+    ],
+    "detectable": true,
+    "tasks": [
+      "Add a reranker after vector search and compare answer quality",
+      "Measure latency added by reranking and set a budget",
+      "Rerank only the top-N candidates to bound cost"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "rest-api-design",
+    "name": "REST API design",
+    "description": "Resource modelling, route design, pagination, filtering, versioning, status codes and API contracts.",
+    "category": "backend",
+    "aliases": [
+      "api design",
+      "openapi",
+      "rest",
+      "rest api",
+      "swagger"
+    ],
+    "prerequisites": [
+      {
+        "slug": "http",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      15
+    ],
+    "detectable": true,
+    "tasks": [
+      "Design resource URLs and status codes for a small CRUD API before coding it",
+      "Add pagination, filtering and consistent error bodies to an existing endpoint",
+      "Document the API with an OpenAPI file and validate one request against it"
+    ],
+    "resourceSlugs": [
+      "mdn-http",
+      "mdn-status",
+      "hitesh-backend",
+      "fullstackopen",
+      "fastapi"
+    ]
+  },
+  {
+    "slug": "retrieval-rag",
+    "name": "Retrieval-augmented generation",
+    "description": "Retriever design, query transformation, context assembly, grounding, citations and retrieval failure analysis.",
+    "category": "ai-engineering",
+    "aliases": [
+      "rag",
+      "retrieval",
+      "retrieval augmented generation"
+    ],
+    "prerequisites": [
+      {
+        "slug": "document-ingestion",
+        "strength": "required"
+      },
+      {
+        "slug": "embeddings",
+        "strength": "required"
+      },
+      {
+        "slug": "vector-search",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      10,
+      20
+    ],
+    "detectable": true,
+    "tasks": [
+      "Build a RAG pipeline that answers only from retrieved context",
+      "Return citations with every answer and refuse when context is missing",
+      "Measure retrieval recall on a small golden set"
+    ],
+    "resourceSlugs": [
+      "campusx-langchain",
+      "langchain-rag",
+      "campusx-langchain-playlist"
+    ]
+  },
+  {
+    "slug": "security-basics",
+    "name": "Application and API security",
+    "description": "Input handling, secrets, CORS, CSRF, SSRF, injection risks, rate limiting, least privilege and safe error handling.",
+    "category": "security",
+    "aliases": [
+      "api security",
+      "cors",
+      "csrf",
+      "owasp",
+      "web security"
+    ],
+    "prerequisites": [
+      {
+        "slug": "http",
+        "strength": "required"
+      },
+      {
+        "slug": "authentication",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Go through the OWASP Top 10 and note which apply to your API",
+      "Add security headers, rate limiting and input size limits",
+      "Keep secrets in environment variables and add .env to .gitignore"
+    ],
+    "resourceSlugs": [
+      "node-learn"
+    ]
+  },
+  {
+    "slug": "sql",
+    "name": "SQL fundamentals",
+    "description": "Relational modelling, joins, grouping, subqueries, constraints, transactions and query reasoning.",
+    "category": "data",
+    "aliases": [
+      "sql",
+      "structured query language"
+    ],
+    "prerequisites": [
+      {
+        "slug": "programming-fundamentals",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      10,
+      20
+    ],
+    "detectable": true,
+    "tasks": [
+      "Write queries with JOIN, GROUP BY and HAVING against a sample schema",
+      "Use a transaction to move a balance between two rows safely",
+      "Read an EXPLAIN plan and add an index that changes it"
+    ],
+    "resourceSlugs": [
+      "fullstackopen",
+      "postgres-tutorial",
+      "cs50x"
+    ]
+  },
+  {
+    "slug": "statistics",
+    "name": "Statistics for ML",
+    "description": "Descriptive statistics, distributions, sampling, confidence intervals, hypothesis testing and correlation.",
+    "category": "machine-learning",
+    "aliases": [
+      "descriptive statistics",
+      "hypothesis testing",
+      "statistics"
+    ],
+    "prerequisites": [
+      {
+        "slug": "probability",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      10,
+      20
+    ],
+    "detectable": true,
+    "tasks": [
+      "Compute and interpret mean, median, variance and percentiles on a real dataset",
+      "Run a hypothesis test and state what the p-value does and does not mean",
+      "Build a bootstrap confidence interval for a metric"
+    ],
+    "resourceSlugs": [
+      "campusx-100ml",
+      "andrew-mls",
+      "google-mlcc"
+    ]
+  },
+  {
+    "slug": "supervised-learning",
+    "name": "Supervised learning",
+    "description": "Problem framing for regression/classification, baseline models, loss functions and generalization.",
+    "category": "machine-learning",
+    "aliases": [
+      "classification",
+      "regression",
+      "supervised learning"
+    ],
+    "prerequisites": [
+      {
+        "slug": "ml-data-wrangling",
+        "strength": "required"
+      },
+      {
+        "slug": "data-leakage",
+        "strength": "recommended"
+      },
+      {
+        "slug": "linear-algebra",
+        "strength": "recommended"
+      }
+    ],
+    "estimatedHours": [
+      12,
+      25
+    ],
+    "detectable": true,
+    "tasks": [
+      "Train a baseline model and a stronger model and compare them",
+      "Use cross-validation instead of a single split",
+      "Explain bias and variance with your own learning curves"
+    ],
+    "resourceSlugs": [
+      "campusx-100ml",
+      "andrew-mls",
+      "google-mlcc",
+      "krish-ml",
+      "cs50ai"
+    ]
+  },
+  {
+    "slug": "system-design",
+    "name": "Practical system design",
+    "description": "Boundaries, data flow, caching, scaling, consistency, failure modes, capacity estimation and trade-offs.",
+    "category": "architecture",
+    "aliases": [
+      "architecture",
+      "distributed systems",
+      "system design"
+    ],
+    "prerequisites": [
+      {
+        "slug": "rest-api-design",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      10,
+      20
+    ],
+    "detectable": false,
+    "tasks": [
+      "Write a one-page design for a URL shortener: API, data model, scaling",
+      "Identify the bottleneck in one of your projects and propose a cache or queue",
+      "Explain consistency vs availability trade-offs with one real example"
+    ],
+    "resourceSlugs": [
+      "redis-rate-limiter"
+    ]
+  },
+  {
+    "slug": "testing",
+    "name": "Automated testing",
+    "description": "Unit, integration and end-to-end testing; fixtures, mocks, assertions, test isolation and coverage interpretation.",
+    "category": "quality",
+    "aliases": [
+      "integration tests",
+      "jest",
+      "pytest",
+      "testing",
+      "unit tests",
+      "vitest"
+    ],
+    "prerequisites": [
+      {
+        "slug": "programming-fundamentals",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      8,
+      16
+    ],
+    "detectable": true,
+    "tasks": [
+      "Write unit tests for pure functions including invalid and boundary inputs",
+      "Write integration tests that call your API routes end to end",
+      "Run tests in CI and keep the suite under one minute"
+    ],
+    "resourceSlugs": [
+      "node-learn",
+      "fullstackopen",
+      "node-test",
+      "fastapi-testing",
+      "pytest"
+    ]
+  },
+  {
+    "slug": "tool-calling",
+    "name": "Tool/function calling",
+    "description": "Typed tool schemas, validation, authorization, bounded execution and deterministic tool results.",
+    "category": "ai-engineering",
+    "aliases": [
+      "function calling",
+      "function tools",
+      "tool calling"
+    ],
+    "prerequisites": [
+      {
+        "slug": "pydantic",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Expose two tools to an LLM with strict JSON schemas",
+      "Validate tool arguments before executing anything",
+      "Limit which tools can run without confirmation and log every call"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "tree-ensembles",
+    "name": "Tree models and ensembles",
+    "description": "Decision trees, random forests, gradient boosting, feature importance and model trade-offs.",
+    "category": "machine-learning",
+    "aliases": [
+      "decision trees",
+      "gradient boosting",
+      "lightgbm",
+      "random forest",
+      "xgboost"
+    ],
+    "prerequisites": [
+      {
+        "slug": "supervised-learning",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Train random forest and gradient boosting models on tabular data",
+      "Tune depth and learning rate with cross-validation",
+      "Read feature importances and say what they do not prove"
+    ],
+    "resourceSlugs": [
+      "campusx-100ml",
+      "krish-ml"
+    ]
+  },
+  {
+    "slug": "unsupervised-learning",
+    "name": "Unsupervised learning",
+    "description": "Clustering, dimensionality reduction, anomaly detection and interpreting unlabeled data.",
+    "category": "machine-learning",
+    "aliases": [
+      "clustering",
+      "dbscan",
+      "pca",
+      "unsupervised learning"
+    ],
+    "prerequisites": [
+      {
+        "slug": "supervised-learning",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      6,
+      12
+    ],
+    "detectable": true,
+    "tasks": [
+      "Cluster a dataset with k-means and choose k with a justified metric",
+      "Reduce dimensions with PCA and visualise the result",
+      "Describe each cluster in plain language"
+    ],
+    "resourceSlugs": [
+      "andrew-mls",
+      "krish-ml"
+    ]
+  },
+  {
+    "slug": "vector-search",
+    "name": "Vector search and vector databases",
+    "description": "Vector indexes, similarity metrics, metadata filters, hybrid search and retrieval trade-offs.",
+    "category": "ai-engineering",
+    "aliases": [
+      "chromadb",
+      "faiss",
+      "pgvector",
+      "pinecone",
+      "vector database",
+      "vector search"
+    ],
+    "prerequisites": [
+      {
+        "slug": "embeddings",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Store embeddings in a vector store (pgvector, Chroma or FAISS)",
+      "Tune top-k and a similarity threshold using a small labelled set",
+      "Filter results by metadata such as source or date"
+    ],
+    "resourceSlugs": []
+  },
+  {
+    "slug": "websockets",
+    "name": "WebSockets and realtime systems",
+    "description": "Persistent connections, events, reconnects, heartbeats, room/channel patterns and delivery semantics.",
+    "category": "backend",
+    "aliases": [
+      "realtime",
+      "socket.io",
+      "websocket",
+      "websockets",
+      "ws"
+    ],
+    "prerequisites": [
+      {
+        "slug": "http",
+        "strength": "required"
+      }
+    ],
+    "estimatedHours": [
+      5,
+      10
+    ],
+    "detectable": true,
+    "tasks": [
+      "Build a small real-time feature (chat or live counter) over WebSockets",
+      "Authenticate the socket connection and handle reconnects",
+      "Broadcast to rooms and test message ordering"
+    ],
+    "resourceSlugs": []
+  }
+]

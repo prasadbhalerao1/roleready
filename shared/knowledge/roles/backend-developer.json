@@ -1,0 +1,232 @@
+{
+  "slug": "backend-developer",
+  "name": "Backend Developer",
+  "summary": "Build, test and operate reliable server-side applications and APIs.",
+  "languages": [
+    "JavaScript",
+    "TypeScript"
+  ],
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "summary": "Programming, version control and the command line every backend task builds on.",
+      "skillSlugs": [
+        "programming-fundamentals",
+        "git",
+        "cli-linux",
+        "javascript-typescript"
+      ]
+    },
+    {
+      "id": "web-apis",
+      "title": "HTTP and APIs",
+      "summary": "How the web works and how to design APIs on Node.js.",
+      "skillSlugs": [
+        "http",
+        "nodejs",
+        "rest-api-design",
+        "express",
+        "api-validation",
+        "error-handling"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data",
+      "summary": "Relational modelling and queries, plus a document database.",
+      "skillSlugs": [
+        "sql",
+        "postgresql",
+        "database-modelling",
+        "mongodb"
+      ]
+    },
+    {
+      "id": "secure-tested",
+      "title": "Secure and tested",
+      "summary": "Authentication, security basics and automated tests.",
+      "skillSlugs": [
+        "authentication",
+        "security-basics",
+        "testing"
+      ]
+    },
+    {
+      "id": "ship-scale",
+      "title": "Ship and scale",
+      "summary": "Containers, CI/CD, caching, queues, real-time and design.",
+      "skillSlugs": [
+        "ci-cd",
+        "docker",
+        "redis",
+        "job-queues",
+        "websockets",
+        "system-design"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "skillSlug": "api-validation",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Unvalidated input is the root of most API bugs and security holes."
+    },
+    {
+      "skillSlug": "security-basics",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Backend developers own OWASP basics: injection, secrets, rate limits and headers."
+    },
+    {
+      "skillSlug": "authentication",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Almost every API needs login, sessions or tokens and per-user authorisation."
+    },
+    {
+      "skillSlug": "testing",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Teams merge only tested code; tests show you can change a system without breaking it."
+    },
+    {
+      "skillSlug": "cli-linux",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Servers run Linux; you will read logs, inspect processes and run scripts from a terminal."
+    },
+    {
+      "skillSlug": "database-modelling",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "A bad schema is the most expensive backend mistake to undo; modelling shows design maturity."
+    },
+    {
+      "skillSlug": "error-handling",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Production services must fail predictably with clear errors and logs, not crash."
+    },
+    {
+      "skillSlug": "express",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "The most common Node.js framework in Indian product companies and startups."
+    },
+    {
+      "skillSlug": "git",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Every backend team works through branches and pull requests; reviewers read your commit history."
+    },
+    {
+      "skillSlug": "http",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Every backend API is HTTP: status codes, headers and caching decide how clients and proxies behave."
+    },
+    {
+      "skillSlug": "javascript-typescript",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Node.js backends are written in JavaScript or TypeScript; typed code is now the norm in production teams."
+    },
+    {
+      "skillSlug": "nodejs",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "The runtime behind most JavaScript backends; interviewers ask about the event loop and async I/O."
+    },
+    {
+      "skillSlug": "postgresql",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "The default production relational database for new services; transactions and indexes matter at scale."
+    },
+    {
+      "skillSlug": "programming-fundamentals",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Online assessments in backend placement drives test data structures and problem solving before any framework question."
+    },
+    {
+      "skillSlug": "rest-api-design",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Most backend work is designing and changing APIs that other teams depend on."
+    },
+    {
+      "skillSlug": "sql",
+      "tier": "core",
+      "importance": 5,
+      "targetLevel": "working",
+      "why": "Backend services read and write relational data; SQL is asked in almost every backend interview."
+    },
+    {
+      "skillSlug": "ci-cd",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Automated checks and deploys are expected even in small teams."
+    },
+    {
+      "skillSlug": "docker",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Services ship as containers; Docker is the common local and deploy format."
+    },
+    {
+      "skillSlug": "system-design",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Interviews for backend roles include a design round on scaling a service."
+    },
+    {
+      "skillSlug": "redis",
+      "tier": "supporting",
+      "importance": 4,
+      "targetLevel": "working",
+      "why": "Caching and rate limiting with Redis are standard answers to scale questions."
+    },
+    {
+      "skillSlug": "job-queues",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Slow work (emails, reports) moves to background workers in real systems."
+    },
+    {
+      "skillSlug": "websockets",
+      "tier": "advanced",
+      "importance": 3,
+      "targetLevel": "awareness",
+      "why": "Real-time features such as chat and live updates need persistent connections."
+    },
+    {
+      "skillSlug": "mongodb",
+      "tier": "supporting",
+      "importance": 3,
+      "targetLevel": "working",
+      "why": "Many startup stacks (MERN) use MongoDB; knowing when documents fit is useful."
+    }
+  ]
+}

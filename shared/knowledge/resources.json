@@ -1,0 +1,506 @@
+[
+  {
+    "slug": "andrew-mls",
+    "title": "Machine Learning Specialization",
+    "provider": "Andrew Ng / DeepLearning.AI / Stanford Online",
+    "type": "course",
+    "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+    "costStatus": "audit-or-paid",
+    "level": "beginner",
+    "notes": "Structured theory-to-practice sequence across supervised learning, advanced algorithms and unsupervised learning. Certificate/graded access may cost; audit availability can vary.",
+    "skillSlugs": [
+      "supervised-learning",
+      "model-evaluation",
+      "statistics",
+      "probability",
+      "linear-algebra",
+      "unsupervised-learning"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "campusx-100ml",
+    "title": "100 Days of Machine Learning",
+    "provider": "CampusX",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Structured Hindi playlist covering ML foundations, data processing, feature engineering and classical algorithms.",
+    "skillSlugs": [
+      "statistics",
+      "probability",
+      "eda",
+      "feature-engineering",
+      "supervised-learning",
+      "tree-ensembles",
+      "model-evaluation"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "campusx-langchain-playlist",
+    "title": "Generative AI using LangChain",
+    "provider": "CampusX",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Hindi playlist for practical LangChain/GenAI learning; verify framework versions against current official documentation.",
+    "skillSlugs": [
+      "llm-api-integration",
+      "prompt-design",
+      "retrieval-rag"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "campusx-langchain",
+    "title": "Generative AI using LangChain â€” introductory session",
+    "provider": "CampusX",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=_3ezSpJw2E8",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Hindi introduction to LangChain and its learning path; use alongside current official docs because libraries evolve.",
+    "skillSlugs": [
+      "retrieval-rag",
+      "llm-api-integration",
+      "prompt-design"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "docker-first",
+    "title": "Run your first container",
+    "provider": "Docker",
+    "type": "interactive",
+    "url": "https://docs.docker.com/learn/content/run-your-first-container/",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Official interactive intro to image/container commands, ports, env vars and lifecycle.",
+    "skillSlugs": [
+      "docker",
+      "ci-cd"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "fastapi-testing",
+    "title": "FastAPI Testing",
+    "provider": "FastAPI",
+    "type": "documentation",
+    "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Official TestClient/pytest testing patterns.",
+    "skillSlugs": [
+      "testing",
+      "fastapi"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "fastapi",
+    "title": "FastAPI Tutorial",
+    "provider": "FastAPI",
+    "type": "documentation",
+    "url": "https://fastapi.tiangolo.com/tutorial/",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Official step-by-step API tutorial; typed endpoints, validation, dependency injection and OpenAPI.",
+    "skillSlugs": [
+      "fastapi",
+      "pydantic",
+      "python",
+      "rest-api-design"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "github-rest",
+    "title": "GitHub REST API documentation",
+    "provider": "GitHub",
+    "type": "documentation",
+    "url": "https://docs.github.com/en/rest",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Reference for repository metadata, contents, trees, commits, pull requests and rate limits.",
+    "skillSlugs": [
+      "git",
+      "javascript-typescript"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "google-mlcc",
+    "title": "Machine Learning Crash Course",
+    "provider": "Google for Developers",
+    "type": "course",
+    "url": "https://developers.google.com/machine-learning/crash-course",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Practical, interactive ML foundations with modules that can be taken selectively.",
+    "skillSlugs": [
+      "supervised-learning",
+      "model-evaluation",
+      "feature-engineering",
+      "statistics"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "cs50ai",
+    "title": "CS50 Introduction to Artificial Intelligence with Python",
+    "provider": "Harvard CS50",
+    "type": "course",
+    "url": "https://cs50.harvard.edu/ai/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Theory and projects covering search, knowledge, uncertainty, optimization, ML, neural networks and language; requires CS50x or Python experience.",
+    "skillSlugs": [
+      "programming-fundamentals",
+      "python",
+      "supervised-learning",
+      "deep-learning"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "cs50x",
+    "title": "CS50 Introduction to Computer Science",
+    "provider": "Harvard CS50",
+    "type": "course",
+    "url": "https://cs50.harvard.edu/x/",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Broad computer science foundations: algorithms, data structures, programming, SQL, security and software engineering.",
+    "skillSlugs": [
+      "programming-fundamentals",
+      "git",
+      "sql"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "cs50p",
+    "title": "CS50 Introduction to Programming with Python",
+    "provider": "Harvard CS50",
+    "type": "course",
+    "url": "https://cs50.harvard.edu/python/",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Python foundations, problem sets and final project. Useful for AI Engineer and ML Specialist when Python fundamentals are weak.",
+    "skillSlugs": [
+      "python",
+      "programming-fundamentals"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "hitesh-backend",
+    "title": "Chai aur Backend series",
+    "provider": "Hitesh Choudhary / Chai aur Code",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLu71SKxNbfoBGh_8p_NS-ZAh6v7HhYqHW",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Practical Node/Express backend build with MongoDB/Mongoose, JWT, bcrypt, uploads and API workflow. Supplement PostgreSQL separately.",
+    "skillSlugs": [
+      "nodejs",
+      "express",
+      "authentication",
+      "database-modelling",
+      "rest-api-design"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "hf-course",
+    "title": "Hugging Face LLM Course",
+    "provider": "Hugging Face",
+    "type": "course",
+    "url": "https://huggingface.co/learn/llm-course/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Transformers, tokenizers, datasets and model ecosystem. Best after Python and basic ML foundations.",
+    "skillSlugs": [
+      "embeddings",
+      "llm-api-integration",
+      "deep-learning"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "huggingface-nlp",
+    "title": "Hugging Face NLP/Transformers Course",
+    "provider": "Hugging Face",
+    "type": "course",
+    "url": "https://huggingface.co/learn/nlp-course/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Transformers, tokenizers, datasets and model workflows. Use when AI Engineer track includes open model tooling.",
+    "skillSlugs": [
+      "llm-api-integration",
+      "embeddings",
+      "deep-learning"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "sklearn-mooc",
+    "title": "Machine Learning in Python with scikit-learn MOOC",
+    "provider": "INRIA / scikit-learn contributors",
+    "type": "course",
+    "url": "https://inria.github.io/scikit-learn-mooc/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Hands-on course focused on scikit-learn, preprocessing pipelines, modelling and evaluation; material is CC-BY.",
+    "skillSlugs": [
+      "ml-data-wrangling",
+      "feature-engineering",
+      "ml-pipelines",
+      "model-evaluation",
+      "data-leakage"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "kaggle-fe",
+    "title": "Feature Engineering",
+    "provider": "Kaggle Learn",
+    "type": "course",
+    "url": "https://www.kaggle.com/learn/feature-engineering",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Practical feature construction and transformations.",
+    "skillSlugs": [
+      "feature-engineering"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "kaggle-iml",
+    "title": "Intermediate Machine Learning",
+    "provider": "Kaggle Learn",
+    "type": "course",
+    "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Missing values, categorical variables, pipelines, validation and leakage-aware modelling.",
+    "skillSlugs": [
+      "data-leakage",
+      "feature-engineering",
+      "ml-pipelines",
+      "model-evaluation"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "kaggle-pandas",
+    "title": "Pandas",
+    "provider": "Kaggle Learn",
+    "type": "course",
+    "url": "https://www.kaggle.com/learn/pandas",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Hands-on DataFrame manipulation and data wrangling.",
+    "skillSlugs": [
+      "ml-data-wrangling",
+      "eda"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "kaggle-python",
+    "title": "Python",
+    "provider": "Kaggle Learn",
+    "type": "course",
+    "url": "https://www.kaggle.com/learn/python",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Short interactive Python exercises; useful as a quick prerequisite, not a replacement for deeper programming practice.",
+    "skillSlugs": [
+      "python"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "krish-ml",
+    "title": "Complete Machine Learning in 6 Hours",
+    "provider": "Krish Naik",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=JxgmHe2NyeY",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Broad Hindi/English-accessible overview of regression, classification, trees, ensembles and clustering; use as overview/revision, not the only resource.",
+    "skillSlugs": [
+      "supervised-learning",
+      "tree-ensembles",
+      "unsupervised-learning",
+      "model-evaluation"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "langchain-rag",
+    "title": "RAG and retrieval tutorials",
+    "provider": "LangChain",
+    "type": "tutorial",
+    "url": "https://docs.langchain.com/oss/python/langchain/rag",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Current official documentation for RAG patterns. Check version-specific APIs; use concepts and tested docs rather than old tutorial snippets.",
+    "skillSlugs": [
+      "retrieval-rag",
+      "embeddings",
+      "document-ingestion",
+      "llm-evaluation"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "mdn-http",
+    "title": "HTTP overview",
+    "provider": "MDN",
+    "type": "documentation",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Authoritative conceptual reference for HTTP request/response fundamentals.",
+    "skillSlugs": [
+      "http",
+      "rest-api-design"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "mdn-status",
+    "title": "HTTP status codes and methods",
+    "provider": "MDN",
+    "type": "documentation",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Use as a lookup for semantics; do not memorize status codes without API exercises.",
+    "skillSlugs": [
+      "http",
+      "rest-api-design"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "node-learn",
+    "title": "Learn Node.js",
+    "provider": "Node.js project",
+    "type": "documentation",
+    "url": "https://nodejs.org/en/learn",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Official Node.js learning guides: async work, HTTP, testing, diagnostics and security.",
+    "skillSlugs": [
+      "nodejs",
+      "javascript-typescript",
+      "async-python",
+      "testing",
+      "security-basics"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "node-test",
+    "title": "Node.js test runner",
+    "provider": "Node.js project",
+    "type": "documentation",
+    "url": "https://nodejs.org/learn/test-runner/using-test-runner",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Official built-in test runner guide for Node.js.",
+    "skillSlugs": [
+      "testing",
+      "nodejs"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "postgres-tutorial",
+    "title": "PostgreSQL Tutorial",
+    "provider": "PostgreSQL Global Development Group",
+    "type": "documentation",
+    "url": "https://www.postgresql.org/docs/current/tutorial.html",
+    "costStatus": "free",
+    "level": "beginner",
+    "notes": "Official hands-on relational database and SQL introduction.",
+    "skillSlugs": [
+      "sql",
+      "postgresql",
+      "database-modelling"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "pydantic",
+    "title": "Pydantic validation docs",
+    "provider": "Pydantic",
+    "type": "documentation",
+    "url": "https://docs.pydantic.dev/latest/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Typed data validation, serialization and JSON Schema for Python applications.",
+    "skillSlugs": [
+      "pydantic",
+      "api-validation"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "redis-rate-limiter",
+    "title": "Token bucket rate limiter with Redis and Node.js",
+    "provider": "Redis",
+    "type": "tutorial",
+    "url": "https://redis.io/docs/latest/develop/use-cases/rate-limiter/nodejs/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Practical token bucket implementation using Redis Lua scripts; excellent anchor for API Rate Limiter project.",
+    "skillSlugs": [
+      "redis",
+      "job-queues",
+      "system-design",
+      "nodejs"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "fullstackopen",
+    "title": "Full Stack Open",
+    "provider": "University of Helsinki",
+    "type": "course",
+    "url": "https://fullstackopen.com/en/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Free course centered on React and REST APIs with Node.js; includes testing, databases, configuration and deployment topics.",
+    "skillSlugs": [
+      "javascript-typescript",
+      "rest-api-design",
+      "testing",
+      "database-modelling",
+      "sql"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  },
+  {
+    "slug": "pytest",
+    "title": "pytest documentation",
+    "provider": "pytest project",
+    "type": "documentation",
+    "url": "https://docs.pytest.org/en/stable/",
+    "costStatus": "free",
+    "level": "intermediate",
+    "notes": "Fixtures, parametrization, assertions, mocks and test organization.",
+    "skillSlugs": [
+      "testing",
+      "python"
+    ],
+    "lastVerifiedAt": "2026-12-07"
+  }
+]

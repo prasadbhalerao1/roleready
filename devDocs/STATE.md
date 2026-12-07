@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-06**
+- Current phase: next task **T-08**
 
 ## Log
 
@@ -30,3 +30,5 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-03 | 2026-12-08 00:20 | CI (verify + audit, e2e gated on specs), frontend vercel.json headers/rewrites, backend Build Output API (D-041), Dockerfile verified: image builds, runs as node, /api/health 200.
 - T-04 | 2026-12-08 00:21 | Gate 0 passed: https://roleready-web.vercel.app serves the shell with CSP/HSTS; /api/health via rewrite 200 (API direct 0.45 s). Node pinned 22.x via engines (project default 26.x is rejected by Vercel).
 - T-05 | 2026-12-08 00:24 | zod contracts (common, evidence, github incl. NDJSON events, ai, proof, receipt, profile) + limits/evidence constants; 61 shared tests (boundaries, hostile inputs).
+- T-06 | 2026-12-08 00:34 | Knowledge base: 3 roles (role-specific why, 5 phases each), 58 skills (3 tasks, hours, detectability), 86 evidence rules, 31 resources (31/31 links verified), integrity suite. Seed corrections D-042, loader D-043.
+- T-07 | 2026-12-08 00:34 | 16 project briefs: 7 industry (6 milestones, 4-6 proof criteria, stretch goals), 9 practice (3 milestones, 2-3 proof criteria). Same commit as T-06: base seed projects fail the schema, so the import is only green with the briefs.

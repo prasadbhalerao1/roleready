@@ -1,0 +1,304 @@
+{
+  "slug": "ai-citation-rag",
+  "title": "Citation-Grounded RAG Assistant",
+  "roleSlugs": [
+    "ai-engineer"
+  ],
+  "type": "industry",
+  "difficulty": "intermediate",
+  "hours": 20,
+  "problem": "Build a document assistant that answers questions from a controlled knowledge base and shows verifiable citations to exact source passages.",
+  "outcome": "A reliable RAG service with ingestion, retrieval, grounded responses, abstention and a repeatable evaluation set.",
+  "scope": "Implement PDF/HTML ingestion; metadata-aware chunking; vector/hybrid retrieval; optional reranking; citation spans; abstain when evidence is weak; golden Q&A evaluation; access controls; deployment.",
+  "techSummary": "FastAPI, embeddings, vector search, RAG, reranking, LLM evaluation, security",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "docker",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "fastapi",
+      "coverage": "primary"
+    },
+    {
+      "slug": "pydantic",
+      "coverage": "primary"
+    },
+    {
+      "slug": "embeddings",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "vector-search",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "document-ingestion",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "retrieval-rag",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "reranking",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "llm-evaluation",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "llm-safety",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Corpus and ingestion",
+      "description": "Load a document set and keep where every chunk came from.",
+      "tasks": [
+        "Ingest 20+ PDFs or pages with source and page metadata",
+        "Chunk with overlap and store chunk ids"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Re-running ingestion creates no duplicate chunks",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Every chunk has source and page metadata",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Embeddings and vector store",
+      "description": "Index chunks for semantic search.",
+      "tasks": [
+        "Embed chunks and store them in pgvector, Chroma or FAISS",
+        "Expose a /search endpoint returning top-k chunks with scores"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Search returns relevant chunks for 5 sample queries",
+          "verification": "manual-review"
+        },
+        {
+          "criterion": "Index build is cached for unchanged documents",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Answer with citations",
+      "description": "Generate answers only from retrieved context.",
+      "tasks": [
+        "Prompt the model to answer from context and cite chunk ids",
+        "Validate output with Pydantic; reject citations not in context"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Every answer cites at least one retrieved source",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Model citations that were not retrieved are rejected",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "title": "Refusal and safety",
+      "description": "Say 'not in the documents' and resist injection.",
+      "tasks": [
+        "Refuse when retrieval confidence is low",
+        "Fence document text as untrusted and test injection strings"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Out-of-scope question returns a refusal, not a guess",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Injected instructions in a document do not change behaviour",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "title": "Evaluation",
+      "description": "Measure quality before claiming it.",
+      "tasks": [
+        "Build a golden set of 25 questions with expected sources",
+        "Report retrieval recall@k and answer faithfulness"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Evaluation script runs from one command",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Recall@5 and faithfulness are reported in the README",
+          "verification": "metric"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "title": "Ship it",
+      "description": "API, container, CI.",
+      "tasks": [
+        "FastAPI service with /ask and /health",
+        "Dockerfile and CI running tests and a small eval",
+        "README with architecture and limitations"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Live demo answers a question with citations",
+          "verification": "demo"
+        },
+        {
+          "criterion": "CI green on main",
+          "verification": "automated-test"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Add a reranker and compare recall@5",
+    "Hybrid search (BM25 + vectors)",
+    "Streaming answers"
+  ],
+  "proofCriteria": [
+    {
+      "id": "llm",
+      "label": "LLM SDK used",
+      "skillSlugs": [
+        "llm-api-integration"
+      ],
+      "anyOf": [
+        {
+          "dep": "openai"
+        },
+        {
+          "dep": "google-genai"
+        },
+        {
+          "dep": "@google/genai"
+        },
+        {
+          "dep": "anthropic"
+        },
+        {
+          "dep": "langchain"
+        }
+      ]
+    },
+    {
+      "id": "vector",
+      "label": "Vector store used",
+      "skillSlugs": [
+        "vector-search",
+        "embeddings"
+      ],
+      "anyOf": [
+        {
+          "dep": "chromadb"
+        },
+        {
+          "dep": "faiss-cpu"
+        },
+        {
+          "dep": "pgvector"
+        },
+        {
+          "dep": "qdrant-client"
+        },
+        {
+          "dep": "lancedb"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation set or script",
+      "skillSlugs": [
+        "llm-evaluation"
+      ],
+      "anyOf": [
+        {
+          "path": "**/eval*"
+        },
+        {
+          "readmeTerm": "evaluation"
+        },
+        {
+          "readmeTerm": "recall"
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "label": "README describes citations",
+      "skillSlugs": [
+        "retrieval-rag"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "citation"
+        },
+        {
+          "readmeTerm": "source"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "Served as an API",
+      "skillSlugs": [
+        "fastapi",
+        "pydantic"
+      ],
+      "anyOf": [
+        {
+          "dep": "fastapi"
+        },
+        {
+          "dep": "flask"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "Injection or refusal tests",
+      "skillSlugs": [
+        "llm-safety"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "prompt injection"
+        },
+        {
+          "path": "**/*injection*"
+        },
+        {
+          "readmeTerm": "refus"
+        }
+      ]
+    }
+  ]
+}

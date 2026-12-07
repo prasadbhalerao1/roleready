@@ -1,0 +1,121 @@
+{
+  "slug": "ai-semantic-search",
+  "title": "Semantic Search over Personal Documents",
+  "roleSlugs": [
+    "ai-engineer"
+  ],
+  "type": "practice",
+  "difficulty": "beginner",
+  "hours": 8,
+  "problem": "Index a small set of documents and retrieve relevant passages using embeddings.",
+  "outcome": "A first retrieval system that makes embedding and similarity concepts tangible.",
+  "scope": "Ingest text/PDF; chunk with metadata; embed; vector search; display source passages; compare keyword vs semantic retrieval.",
+  "techSummary": "Python, embeddings, vector search, document ingestion",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "embeddings",
+      "coverage": "primary"
+    },
+    {
+      "slug": "vector-search",
+      "coverage": "primary"
+    },
+    {
+      "slug": "document-ingestion",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Ingest",
+      "description": "Load and chunk documents.",
+      "tasks": [
+        "Parse a document folder into chunks with metadata",
+        "Make ingestion idempotent"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Re-ingesting creates no duplicates",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Search",
+      "description": "Semantic search endpoint.",
+      "tasks": [
+        "Embed chunks and query",
+        "Return snippets with scores and sources"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Top result is relevant for 5 sample queries",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Compare",
+      "description": "Show why embeddings help.",
+      "tasks": [
+        "Compare with keyword search on 10 queries",
+        "Write up where each wins"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Comparison table in README",
+          "verification": "metric"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Metadata filters",
+    "Hybrid ranking"
+  ],
+  "proofCriteria": [
+    {
+      "id": "embeddings",
+      "label": "Embedding model used",
+      "skillSlugs": [
+        "embeddings"
+      ],
+      "anyOf": [
+        {
+          "dep": "sentence-transformers"
+        },
+        {
+          "dep": "openai"
+        },
+        {
+          "dep": "google-genai"
+        }
+      ]
+    },
+    {
+      "id": "vector",
+      "label": "Vector index",
+      "skillSlugs": [
+        "vector-search"
+      ],
+      "anyOf": [
+        {
+          "dep": "chromadb"
+        },
+        {
+          "dep": "faiss-cpu"
+        },
+        {
+          "dep": "lancedb"
+        }
+      ]
+    }
+  ]
+}

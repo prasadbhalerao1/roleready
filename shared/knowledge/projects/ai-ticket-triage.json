@@ -1,0 +1,261 @@
+{
+  "slug": "ai-ticket-triage",
+  "title": "Support-Ticket Triage Service",
+  "roleSlugs": [
+    "ai-engineer"
+  ],
+  "type": "industry",
+  "difficulty": "advanced",
+  "hours": 22,
+  "problem": "Classify inbound support tickets, identify urgency and route them to a team with evidence and confidence.",
+  "outcome": "An operational AI workflow combining classification, structured extraction, retrieval and human review.",
+  "scope": "Define taxonomy; classify with structured output; retrieve relevant policy/KB; route by deterministic rules; add confidence thresholds, human override, audit trail and evaluation dataset.",
+  "techSummary": "LLM API, tool calling, RAG, evaluation, FastAPI, testing",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "fastapi",
+      "coverage": "primary"
+    },
+    {
+      "slug": "pydantic",
+      "coverage": "primary"
+    },
+    {
+      "slug": "llm-api-integration",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "tool-calling",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "retrieval-rag",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "llm-evaluation",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "llm-safety",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Dataset and labels",
+      "description": "Collect tickets and define the routing labels.",
+      "tasks": [
+        "Create or source 200 support tickets with team and priority labels",
+        "Split into dev and test sets"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Label definitions are documented with examples",
+          "verification": "manual-review"
+        },
+        {
+          "criterion": "Test set is never used for prompt tuning",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Structured extraction",
+      "description": "Turn a ticket into a typed triage object.",
+      "tasks": [
+        "Define a Pydantic schema: category, priority, summary, entities",
+        "Call the LLM with JSON output and validate it"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Invalid model output is retried once then falls back",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "All fields validated; unknown categories rejected",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Routing rules",
+      "description": "Combine model output with deterministic rules.",
+      "tasks": [
+        "Route by category with explicit rules",
+        "Escalate low-confidence or high-priority tickets to a human queue"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Rules are unit tested for every category",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Low-confidence tickets are never auto-routed",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "title": "Tools",
+      "description": "Let the model look up context safely.",
+      "tasks": [
+        "Expose a read-only tool to fetch customer plan or past tickets",
+        "Validate tool arguments before running"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Tool calls with invalid arguments are refused",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "Every tool call is logged",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "title": "Evaluation",
+      "description": "Measure routing quality.",
+      "tasks": [
+        "Compute precision and recall per category on the test set",
+        "Compare against a keyword baseline"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Per-category precision/recall table in README",
+          "verification": "metric"
+        },
+        {
+          "criterion": "LLM approach beats the baseline or the README says it does not",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "title": "Ship it",
+      "description": "API, container, CI.",
+      "tasks": [
+        "FastAPI /triage endpoint",
+        "Dockerfile and CI with tests",
+        "README with costs and latency"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Live endpoint triages a sample ticket",
+          "verification": "demo"
+        },
+        {
+          "criterion": "CI green on main",
+          "verification": "automated-test"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "Active-learning loop for misrouted tickets",
+    "PII redaction before the model call",
+    "Cost dashboard per 1,000 tickets"
+  ],
+  "proofCriteria": [
+    {
+      "id": "llm",
+      "label": "LLM SDK used",
+      "skillSlugs": [
+        "llm-api-integration"
+      ],
+      "anyOf": [
+        {
+          "dep": "openai"
+        },
+        {
+          "dep": "google-genai"
+        },
+        {
+          "dep": "anthropic"
+        },
+        {
+          "dep": "langchain"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "API framework used",
+      "skillSlugs": [
+        "fastapi",
+        "pydantic"
+      ],
+      "anyOf": [
+        {
+          "dep": "fastapi"
+        },
+        {
+          "dep": "pydantic"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation with precision/recall",
+      "skillSlugs": [
+        "llm-evaluation"
+      ],
+      "anyOf": [
+        {
+          "path": "**/eval*"
+        },
+        {
+          "readmeTerm": "precision"
+        },
+        {
+          "readmeTerm": "recall"
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "label": "README explains routing or triage",
+      "skillSlugs": [
+        "tool-calling"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "routing"
+        },
+        {
+          "readmeTerm": "triage"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "label": "Rule tests present",
+      "skillSlugs": [
+        "testing"
+      ],
+      "anyOf": [
+        {
+          "path": "**/test_*.py"
+        },
+        {
+          "path": "**/tests/**"
+        }
+      ]
+    }
+  ]
+}

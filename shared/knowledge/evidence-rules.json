@@ -1,0 +1,1867 @@
+[
+  {
+    "key": "async-code",
+    "skill": "async-python",
+    "label": "async/await Python code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py"
+    ],
+    "contentPatterns": [
+      "async def ",
+      "await ",
+      "asyncio.gather"
+    ],
+    "caveat": "Check for blocking calls inside async functions."
+  },
+  {
+    "key": "auth-code",
+    "skill": "authentication",
+    "label": "Authentication implementation signals found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "auth/**",
+      "backend/**",
+      "lib/**",
+      "middleware/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "bcrypt",
+      "argon2",
+      "jwt.sign",
+      "jwt.verify",
+      "session",
+      "OAuth"
+    ],
+    "caveat": "Inspect password hashing, token expiry, session handling and authorization separately."
+  },
+  {
+    "key": "ci-workflow",
+    "skill": "ci-cd",
+    "label": "CI workflow found",
+    "evidenceType": "workflow",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      ".github/workflows/*.yml",
+      ".github/workflows/*.yaml",
+      ".gitlab-ci.yml"
+    ],
+    "contentPatterns": [
+      "npm test",
+      "npm run test",
+      "pytest",
+      "pnpm test",
+      "npm run lint",
+      "go test",
+      "vitest",
+      "jest"
+    ],
+    "caveat": "Workflow file is configuration evidence; verify recent successful runs separately."
+  },
+  {
+    "key": "citation-flow",
+    "skill": "retrieval-rag",
+    "label": "Source citation logic found",
+    "evidenceType": "implementation",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "rag/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "source_documents",
+      "page_content",
+      "metadata[",
+      "citation",
+      "source_id"
+    ],
+    "caveat": "Verify citations actually map to retrieved chunks and not invented strings."
+  },
+  {
+    "key": "dep-async",
+    "skill": "async-python",
+    "label": "Async HTTP client listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "httpx",
+      "aiohttp",
+      "anyio",
+      "trio"
+    ],
+    "caveat": "Listed only; look for async code."
+  },
+  {
+    "key": "dep-auth",
+    "skill": "authentication",
+    "label": "Authentication library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "bcrypt",
+      "bcryptjs",
+      "argon2",
+      "jsonwebtoken",
+      "jose",
+      "passport",
+      "next-auth",
+      "@auth/core",
+      "lucia",
+      "better-auth",
+      "python-jose",
+      "passlib",
+      "pyjwt"
+    ],
+    "caveat": "Listed only; inspect hashing, expiry and authorisation."
+  },
+  {
+    "key": "dep-dl",
+    "skill": "deep-learning",
+    "label": "Deep learning framework listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "torch",
+      "tensorflow",
+      "keras",
+      "jax",
+      "pytorch-lightning",
+      "transformers"
+    ],
+    "caveat": "Listed only; look for training loops."
+  },
+  {
+    "key": "dep-drift",
+    "skill": "drift-monitoring",
+    "label": "Monitoring library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "evidently",
+      "whylogs",
+      "alibi-detect",
+      "nannyml"
+    ],
+    "caveat": "Listed only."
+  },
+  {
+    "key": "dep-embeddings",
+    "skill": "embeddings",
+    "label": "Embedding library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "sentence-transformers",
+      "@xenova/transformers",
+      "@huggingface/transformers",
+      "fastembed",
+      "voyageai"
+    ],
+    "caveat": "Listed only; look for embed calls."
+  },
+  {
+    "key": "dep-ensembles",
+    "skill": "tree-ensembles",
+    "label": "Gradient boosting library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "xgboost",
+      "lightgbm",
+      "catboost"
+    ],
+    "caveat": "Listed only; look for training and tuning."
+  },
+  {
+    "key": "dep-explain",
+    "skill": "model-explainability",
+    "label": "Explainability library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "shap",
+      "lime",
+      "interpret",
+      "eli5"
+    ],
+    "caveat": "Listed only."
+  },
+  {
+    "key": "dep-express",
+    "skill": "express",
+    "label": "Express listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "express"
+    ],
+    "caveat": "Listed only; look for routes and middleware."
+  },
+  {
+    "key": "dep-fastapi",
+    "skill": "fastapi",
+    "label": "FastAPI listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "fastapi"
+    ],
+    "caveat": "Listed only; look for routers and tests."
+  },
+  {
+    "key": "dep-imbalanced",
+    "skill": "imbalanced-data",
+    "label": "imbalanced-learn listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "imbalanced-learn",
+      "imblearn"
+    ],
+    "caveat": "Listed only."
+  },
+  {
+    "key": "dep-ingestion",
+    "skill": "document-ingestion",
+    "label": "Document loader listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "pypdf",
+      "pymupdf",
+      "pdfplumber",
+      "unstructured",
+      "pdf-parse",
+      "pdfjs-dist",
+      "langchain-community",
+      "llama-index",
+      "docx2txt",
+      "beautifulsoup4"
+    ],
+    "caveat": "Look for chunking and metadata handling."
+  },
+  {
+    "key": "dep-llm-sdk",
+    "skill": "llm-api-integration",
+    "label": "LLM SDK listed as a dependency",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "openai",
+      "@google/genai",
+      "google-genai",
+      "google-generativeai",
+      "@anthropic-ai/sdk",
+      "anthropic",
+      "langchain",
+      "@langchain/core",
+      "langchain-openai",
+      "ai",
+      "groq",
+      "groq-sdk",
+      "ollama"
+    ],
+    "caveat": "A listed SDK does not show how prompts, errors or outputs are handled."
+  },
+  {
+    "key": "dep-mlops",
+    "skill": "mlops",
+    "label": "Experiment tracking listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "mlflow",
+      "wandb",
+      "dvc",
+      "clearml",
+      "bentoml",
+      "zenml",
+      "prefect"
+    ],
+    "caveat": "Listed only; look for tracked runs."
+  },
+  {
+    "key": "dep-mongodb",
+    "skill": "mongodb",
+    "label": "MongoDB driver listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "mongodb",
+      "mongoose",
+      "pymongo",
+      "motor"
+    ],
+    "caveat": "Listed only; look for schemas and queries."
+  },
+  {
+    "key": "dep-node-ts",
+    "skill": "javascript-typescript",
+    "label": "TypeScript toolchain listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "typescript",
+      "ts-node",
+      "tsx"
+    ],
+    "caveat": "Language bytes are a stronger signal."
+  },
+  {
+    "key": "dep-pandas",
+    "skill": "ml-data-wrangling",
+    "label": "pandas/NumPy listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "pandas",
+      "numpy",
+      "polars"
+    ],
+    "caveat": "Listed only; look for cleaning code."
+  },
+  {
+    "key": "dep-postgres",
+    "skill": "postgresql",
+    "label": "PostgreSQL driver or ORM listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "pg",
+      "postgres",
+      "psycopg",
+      "psycopg2",
+      "psycopg2-binary",
+      "asyncpg",
+      "@neondatabase/serverless",
+      "drizzle-orm",
+      "prisma",
+      "@prisma/client",
+      "sequelize",
+      "typeorm",
+      "sqlalchemy",
+      "knex"
+    ],
+    "caveat": "Some ORMs also support other databases; check the connection string or provider."
+  },
+  {
+    "key": "dep-pydantic",
+    "skill": "pydantic",
+    "label": "Pydantic listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "pydantic",
+      "pydantic-settings"
+    ],
+    "caveat": "Often pulled in by other libraries."
+  },
+  {
+    "key": "dep-queue",
+    "skill": "job-queues",
+    "label": "Queue library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "bullmq",
+      "bull",
+      "bee-queue",
+      "agenda",
+      "celery",
+      "rq",
+      "dramatiq",
+      "kafkajs",
+      "amqplib",
+      "pg-boss"
+    ],
+    "caveat": "A queue dependency alone does not show retries or idempotency."
+  },
+  {
+    "key": "dep-redis",
+    "skill": "redis",
+    "label": "Redis client listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "redis",
+      "ioredis",
+      "@upstash/redis",
+      "@upstash/ratelimit",
+      "aioredis"
+    ],
+    "caveat": "Listed is not used; look for caching or rate-limit code."
+  },
+  {
+    "key": "dep-rerank",
+    "skill": "reranking",
+    "label": "Reranker listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "cohere",
+      "rerankers",
+      "flashrank",
+      "cross-encoder"
+    ],
+    "caveat": "Check that reranking is applied after retrieval."
+  },
+  {
+    "key": "dep-security",
+    "skill": "security-basics",
+    "label": "Security middleware listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "helmet",
+      "express-rate-limit",
+      "cors",
+      "csurf",
+      "hpp",
+      "slowapi",
+      "secure"
+    ],
+    "caveat": "Middleware must be configured, not just installed."
+  },
+  {
+    "key": "dep-serving",
+    "skill": "model-serving",
+    "label": "Serving framework listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "bentoml",
+      "onnxruntime",
+      "torchserve",
+      "ray[serve]",
+      "uvicorn"
+    ],
+    "caveat": "uvicorn alone may serve a non-ML API."
+  },
+  {
+    "key": "dep-sklearn",
+    "skill": "supervised-learning",
+    "label": "scikit-learn listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "scikit-learn",
+      "sklearn"
+    ],
+    "caveat": "Listed only; look for training code."
+  },
+  {
+    "key": "dep-stats",
+    "skill": "statistics",
+    "label": "Statistics library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "scipy",
+      "statsmodels",
+      "pingouin"
+    ],
+    "caveat": "Listed only."
+  },
+  {
+    "key": "dep-test",
+    "skill": "testing",
+    "label": "Test framework listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "jest",
+      "vitest",
+      "mocha",
+      "supertest",
+      "@playwright/test",
+      "pytest",
+      "ava",
+      "tap",
+      "cypress",
+      "@testing-library/react"
+    ],
+    "caveat": "A test framework without test files proves nothing."
+  },
+  {
+    "key": "dep-tuning",
+    "skill": "hyperparameter-tuning",
+    "label": "Tuning library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "optuna",
+      "hyperopt",
+      "ray[tune]",
+      "scikit-optimize"
+    ],
+    "caveat": "Listed only."
+  },
+  {
+    "key": "dep-validation",
+    "skill": "api-validation",
+    "label": "Validation library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "zod",
+      "joi",
+      "yup",
+      "express-validator",
+      "class-validator",
+      "valibot",
+      "ajv",
+      "marshmallow"
+    ],
+    "caveat": "Check that every request body is actually validated."
+  },
+  {
+    "key": "dep-vector",
+    "skill": "vector-search",
+    "label": "Vector store client listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "chromadb",
+      "faiss-cpu",
+      "faiss-gpu",
+      "pgvector",
+      "@pinecone-database/pinecone",
+      "pinecone-client",
+      "qdrant-client",
+      "weaviate-client",
+      "lancedb",
+      "@qdrant/js-client-rest"
+    ],
+    "caveat": "Listed only; look for similarity queries."
+  },
+  {
+    "key": "dep-viz",
+    "skill": "data-visualization",
+    "label": "Plotting library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "matplotlib",
+      "seaborn",
+      "plotly",
+      "altair",
+      "bokeh"
+    ],
+    "caveat": "Listed only; look at the figures."
+  },
+  {
+    "key": "dep-websocket",
+    "skill": "websockets",
+    "label": "WebSocket library listed",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "dependencies": [
+      "ws",
+      "socket.io",
+      "socket.io-client",
+      "websockets",
+      "@nestjs/websockets",
+      "uWebSockets.js"
+    ],
+    "caveat": "Listed only; look for connection handling code."
+  },
+  {
+    "key": "dl-code",
+    "skill": "deep-learning",
+    "label": "Neural network training code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "nn.Module",
+      "optimizer.step()",
+      "model.compile(",
+      "keras.Sequential",
+      "loss.backward()",
+      "Trainer("
+    ],
+    "caveat": "Check training curves and evaluation."
+  },
+  {
+    "key": "dockerfile",
+    "skill": "docker",
+    "label": "Docker configuration found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/Dockerfile",
+      "**/Dockerfile.*",
+      "**/docker-compose.yml",
+      "**/docker-compose.yaml",
+      "**/compose.yaml",
+      "**/compose.yml"
+    ],
+    "contentPatterns": [
+      "FROM ",
+      "HEALTHCHECK",
+      "EXPOSE "
+    ],
+    "caveat": "A Dockerfile is evidence of configuration, not proof of secure or reproducible images."
+  },
+  {
+    "key": "drift-tool",
+    "skill": "drift-monitoring",
+    "label": "Drift monitoring implementation found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.ipynb",
+      "**/*.py",
+      "*.py",
+      "monitoring/**",
+      "reports/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "evidently",
+      "drift",
+      "PSI",
+      "Population Stability Index",
+      "reference_data"
+    ],
+    "caveat": "A drift report is not proof of degraded model performance; delayed labels are needed."
+  },
+  {
+    "key": "embedding-code",
+    "skill": "embeddings",
+    "label": "Embedding generation found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "ingestion/**",
+      "lib/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "embed_documents",
+      "embed_query",
+      "embeddings.create",
+      "encode("
+    ],
+    "caveat": "A model import is not proof; inspect actual document/query embedding flow."
+  },
+  {
+    "key": "ensemble-code",
+    "skill": "tree-ensembles",
+    "label": "Tree ensemble training",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "RandomForestClassifier",
+      "RandomForestRegressor",
+      "GradientBoosting",
+      "XGBClassifier",
+      "LGBMClassifier",
+      "CatBoost"
+    ],
+    "caveat": "Check tuning and validation."
+  },
+  {
+    "key": "error-middleware",
+    "skill": "error-handling",
+    "label": "Central error handling found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/middleware/**",
+      "**/errors/**",
+      "**/*.ts",
+      "**/*.js",
+      "**/*.py"
+    ],
+    "contentPatterns": [
+      "err, req, res, next",
+      "app.onError",
+      "exception_handler",
+      "class AppError",
+      "extends Error",
+      "HTTPException("
+    ],
+    "caveat": "Check that errors are logged and never leak stack traces."
+  },
+  {
+    "key": "eval-dataset",
+    "skill": "llm-evaluation",
+    "label": "LLM evaluation dataset or tests found",
+    "evidenceType": "testing",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/eval/**",
+      "**/evals/**",
+      "**/evaluation/**",
+      "**/golden*",
+      "datasets/**",
+      "evals/**",
+      "evaluation/**",
+      "tests/**"
+    ],
+    "contentPatterns": [
+      "golden",
+      "expected_answer",
+      "faithfulness",
+      "retrieval_recall",
+      "precision_at_k"
+    ],
+    "caveat": "Presence of dataset does not prove quality; verify metrics and review examples."
+  },
+  {
+    "key": "experiment-tracking",
+    "skill": "mlops",
+    "label": "Experiment tracking configuration found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.ipynb",
+      "**/*.py",
+      "*.py",
+      "configs/**",
+      "mlruns/**"
+    ],
+    "contentPatterns": [
+      "mlflow.start_run",
+      "log_metric",
+      "log_param",
+      "wandb.init"
+    ],
+    "caveat": "Inspect whether run configuration, data and model artifacts are linked."
+  },
+  {
+    "key": "explain-code",
+    "skill": "model-explainability",
+    "label": "Model explanation code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "shap.",
+      "TreeExplainer",
+      "permutation_importance",
+      "LimeTabularExplainer"
+    ],
+    "caveat": "Check limits of the explanation are stated."
+  },
+  {
+    "key": "express-middleware",
+    "skill": "express",
+    "label": "Express middleware pattern found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/app.*",
+      "**/index.*",
+      "**/middleware/**",
+      "**/server.*",
+      "app.*",
+      "middleware/**",
+      "server.*",
+      "src/middleware/**"
+    ],
+    "contentPatterns": [
+      "app.use(",
+      "router.use(",
+      "next("
+    ],
+    "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
+  },
+  {
+    "key": "express-routes",
+    "skill": "rest-api-design",
+    "label": "HTTP route handlers found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/controllers/**",
+      "**/router*",
+      "**/routes/**",
+      "app/api/**",
+      "controllers/**",
+      "routes/**",
+      "src/controllers/**",
+      "src/routes/**"
+    ],
+    "contentPatterns": [
+      "router.get",
+      "router.post",
+      "app.get",
+      "app.post",
+      "router.put",
+      "router.delete"
+    ],
+    "caveat": "Routes need inspection for correct semantics, validation and authorization."
+  },
+  {
+    "key": "fastapi-routes",
+    "skill": "fastapi",
+    "label": "FastAPI routes found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "main.py",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "FastAPI(",
+      "@app.get",
+      "@app.post",
+      "APIRouter("
+    ],
+    "caveat": "Inspect dependency handling, auth and response models."
+  },
+  {
+    "key": "fastapi-tests",
+    "skill": "testing",
+    "label": "API tests with a test client",
+    "evidenceType": "testing",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/tests/**",
+      "**/test/**",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/test_*.py"
+    ],
+    "contentPatterns": [
+      "TestClient(",
+      "supertest",
+      "request(app)",
+      "app.request(",
+      "httpx.AsyncClient"
+    ],
+    "caveat": "Check failure paths are tested too."
+  },
+  {
+    "key": "feature-code",
+    "skill": "feature-engineering",
+    "label": "Feature preprocessing code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "OneHotEncoder",
+      "StandardScaler",
+      "get_dummies(",
+      "OrdinalEncoder",
+      "SimpleImputer",
+      "PolynomialFeatures"
+    ],
+    "caveat": "Check that transforms are fitted on training data only."
+  },
+  {
+    "key": "git-history",
+    "skill": "git",
+    "label": "Commit history on several days",
+    "evidenceType": "workflow",
+    "strength": "weak",
+    "weight": 1,
+    "pathPatterns": [
+      ".gitignore",
+      "**/.gitignore"
+    ],
+    "caveat": "Shows version control use; not branching or review practice."
+  },
+  {
+    "key": "http-status-handling",
+    "skill": "http",
+    "label": "Explicit HTTP status codes in handlers",
+    "evidenceType": "implementation",
+    "strength": "weak",
+    "weight": 1,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "server/**",
+      "api/**",
+      "**/routes/**",
+      "**/*.py",
+      "**/*.ts",
+      "**/*.js"
+    ],
+    "contentPatterns": [
+      "res.status(4",
+      "res.status(201",
+      "status_code=4",
+      "status_code=201",
+      "HTTPException(",
+      "StatusCodes."
+    ],
+    "caveat": "Shows status codes are set deliberately; not caching or header handling."
+  },
+  {
+    "key": "imbalance-code",
+    "skill": "imbalanced-data",
+    "label": "Class imbalance handling",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "class_weight=",
+      "SMOTE(",
+      "RandomUnderSampler",
+      "scale_pos_weight",
+      "precision_recall_curve"
+    ],
+    "caveat": "Check metrics fit the imbalance."
+  },
+  {
+    "key": "ingestion-code",
+    "skill": "document-ingestion",
+    "label": "Document loading and chunking code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/ingest*",
+      "**/loaders/**",
+      "**/*.py"
+    ],
+    "contentPatterns": [
+      "RecursiveCharacterTextSplitter",
+      "chunk_size",
+      "chunk_overlap",
+      "PyPDFLoader",
+      "split_documents",
+      "TextSplitter"
+    ],
+    "caveat": "Check metadata is preserved per chunk."
+  },
+  {
+    "key": "lang-js-ts",
+    "skill": "javascript-typescript",
+    "label": "JavaScript or TypeScript code in the repository",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.jsx"
+    ],
+    "caveat": "Language share shows use, not depth."
+  },
+  {
+    "key": "lang-python",
+    "skill": "python",
+    "label": "Python code in the repository",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py"
+    ],
+    "caveat": "Language share shows use, not depth."
+  },
+  {
+    "key": "leakage-guard",
+    "skill": "data-leakage",
+    "label": "Split-before-fit or time-based validation",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "TimeSeriesSplit",
+      "GroupKFold",
+      "train_test_split(",
+      "Pipeline("
+    ],
+    "caveat": "A split alone does not prove no leakage; check where transforms are fitted."
+  },
+  {
+    "key": "llm-sdk",
+    "skill": "llm-api-integration",
+    "label": "LLM SDK called from source code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/*.py"
+    ],
+    "contentPatterns": [
+      "ChatOpenAI",
+      "genai.Client",
+      "client.chat.completions",
+      "messages.create",
+      "generateContent",
+      "GoogleGenAI"
+    ],
+    "caveat": "Dependency-only is weak; look for bounded calls, timeout/retry and schema validation."
+  },
+  {
+    "key": "manifest-express",
+    "skill": "express",
+    "label": "Express dependency found",
+    "evidenceType": "dependency",
+    "strength": "weak",
+    "weight": 1,
+    "caveat": "Dependency proves declared usage only; inspect route/middleware call sites.",
+    "dependencies": [
+      "express"
+    ]
+  },
+  {
+    "key": "metrics",
+    "skill": "model-evaluation",
+    "label": "Evaluation metrics found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.ipynb",
+      "**/*.py",
+      "*.py",
+      "notebooks/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "classification_report",
+      "roc_auc_score",
+      "mean_squared_error",
+      "precision_score",
+      "recall_score"
+    ],
+    "caveat": "Check metric appropriateness, leakage and per-class results."
+  },
+  {
+    "key": "model-api",
+    "skill": "model-serving",
+    "label": "Model inference API found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "main.py",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "@app.post",
+      "predict(",
+      "model.predict",
+      "FastAPI("
+    ],
+    "caveat": "Check request schema, model version, latency and input parity."
+  },
+  {
+    "key": "model-training",
+    "skill": "supervised-learning",
+    "label": "Model training code found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.ipynb",
+      "**/*.py",
+      "*.py",
+      "notebooks/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      ".fit(",
+      "train_test_split",
+      "cross_val_score",
+      "fit_predict("
+    ],
+    "caveat": "Check split discipline, target definition and baseline comparisons."
+  },
+  {
+    "key": "mongo-code",
+    "skill": "mongodb",
+    "label": "MongoDB schema or query code found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/models/**",
+      "**/*.ts",
+      "**/*.js",
+      "**/*.py"
+    ],
+    "contentPatterns": [
+      "mongoose.Schema",
+      "new Schema(",
+      "mongoose.connect",
+      "MongoClient",
+      ".aggregate(",
+      "collection.find"
+    ],
+    "caveat": "Check indexes and validation."
+  },
+  {
+    "key": "node-entrypoint",
+    "skill": "nodejs",
+    "label": "Node application entrypoint found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "index.*",
+      "lib/**",
+      "server.*",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "createServer",
+      "process.env",
+      "require(",
+      "from 'node:",
+      "express()"
+    ],
+    "caveat": "Entrypoint presence is not a code-quality judgement."
+  },
+  {
+    "key": "notebook-analysis",
+    "skill": "eda",
+    "label": "EDA notebooks found",
+    "evidenceType": "artifact",
+    "strength": "weak",
+    "weight": 1,
+    "pathPatterns": [
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "value_counts",
+      "describe(",
+      "histplot",
+      "scatterplot",
+      "corr(",
+      "plt."
+    ],
+    "caveat": "Notebook presence is weak; inspect narrative, quality checks and reproducibility."
+  },
+  {
+    "key": "pandas-numpy",
+    "skill": "ml-data-wrangling",
+    "label": "NumPy/pandas usage found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.ipynb",
+      "**/*.py",
+      "*.py",
+      "notebooks/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "import pandas",
+      "pd.read_csv",
+      "import numpy",
+      "np.asarray"
+    ],
+    "caveat": "Library imports are not skill proof; inspect transformations and validation."
+  },
+  {
+    "key": "postgres-usage",
+    "skill": "postgresql",
+    "label": "PostgreSQL connection code found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/*.py",
+      "db/**",
+      "**/*.ts",
+      "**/*.js"
+    ],
+    "contentPatterns": [
+      "postgresql://",
+      "postgres://",
+      "new Pool(",
+      "createPool",
+      "psycopg.connect",
+      "asyncpg.connect",
+      "neon(",
+      "drizzle("
+    ],
+    "caveat": "A client dependency is weak; require connection/query usage for implementation evidence."
+  },
+  {
+    "key": "prompt-injection-tests",
+    "skill": "llm-safety",
+    "label": "Prompt-injection/security tests found",
+    "evidenceType": "testing",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.test.*",
+      "**/test_*.py",
+      "**/tests/**",
+      "evals/**",
+      "security/**",
+      "tests/**"
+    ],
+    "contentPatterns": [
+      "prompt injection",
+      "ignore previous instructions",
+      "untrusted",
+      "tool authorization"
+    ],
+    "caveat": "Test fixtures indicate attention, but review actual isolation and authorization."
+  },
+  {
+    "key": "pydantic-model",
+    "skill": "pydantic",
+    "label": "Pydantic schemas found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "models/**",
+      "schemas/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "BaseModel",
+      "Field(",
+      "model_validate",
+      "model_json_schema"
+    ],
+    "caveat": "Check whether validation happens at trust boundaries."
+  },
+  {
+    "key": "queue-code",
+    "skill": "job-queues",
+    "label": "Queue/worker implementation found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "jobs/**",
+      "lib/**",
+      "queues/**",
+      "server/**",
+      "services/**",
+      "src/**",
+      "workers/**"
+    ],
+    "contentPatterns": [
+      "BullMQ",
+      "Queue(",
+      "Worker(",
+      "Celery",
+      "@task",
+      "processJob"
+    ],
+    "caveat": "Queue package alone is not evidence of retry/idempotency handling."
+  },
+  {
+    "key": "rag-flow",
+    "skill": "retrieval-rag",
+    "label": "Retrieval-and-generation flow found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "rag/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "retriever.invoke",
+      "similarity_search",
+      "context =",
+      "source_documents",
+      "retrieved_docs"
+    ],
+    "caveat": "Require both retrieval and grounded context use; a prompt mentioning RAG is insufficient."
+  },
+  {
+    "key": "redis-code",
+    "skill": "redis",
+    "label": "Redis usage found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "server/**",
+      "services/**",
+      "src/**",
+      "workers/**"
+    ],
+    "contentPatterns": [
+      "createClient",
+      "redis.get",
+      "redis.set",
+      "ioredis",
+      "Redis("
+    ],
+    "caveat": "Check actual read/write operations, TTL, atomicity and failure handling."
+  },
+  {
+    "key": "rerank-code",
+    "skill": "reranking",
+    "label": "Reranking step in code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/*.py",
+      "**/*.ts"
+    ],
+    "contentPatterns": [
+      "rerank(",
+      "CrossEncoder(",
+      "Reranker",
+      "cohere.rerank"
+    ],
+    "caveat": "Measure whether reranking improved results."
+  },
+  {
+    "key": "schema-migrations",
+    "skill": "database-modelling",
+    "label": "Database schema or migration files found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/drizzle/**",
+      "**/migrations/**",
+      "**/models/**",
+      "**/prisma/schema.prisma",
+      "**/schema.sql",
+      "alembic/**",
+      "db/migrations/**",
+      "drizzle/schema.*",
+      "migrations/**",
+      "prisma/schema.prisma"
+    ],
+    "contentPatterns": [
+      "CREATE TABLE",
+      "model ",
+      "references",
+      "FOREIGN KEY"
+    ],
+    "caveat": "Inspect schema quality, constraints and migrations; filenames alone are weak."
+  },
+  {
+    "key": "security-middleware",
+    "skill": "security-basics",
+    "label": "Security middleware configured",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/app.*",
+      "**/server.*",
+      "**/index.*",
+      "**/middleware/**"
+    ],
+    "contentPatterns": [
+      "helmet(",
+      "rateLimit(",
+      "secureHeaders",
+      "csrf(",
+      "Limiter("
+    ],
+    "caveat": "Configuration still needs review."
+  },
+  {
+    "key": "serialization",
+    "skill": "model-serialization",
+    "label": "Model artifact serialization found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.ipynb",
+      "**/*.py",
+      "*.py",
+      "models/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "joblib.dump",
+      "joblib.load",
+      "pickle.dump",
+      "pickle.load"
+    ],
+    "caveat": "Verify the complete preprocessing pipeline is packaged and artifact versioning is clear."
+  },
+  {
+    "key": "sklearn-pipeline",
+    "skill": "ml-pipelines",
+    "label": "scikit-learn Pipeline usage found",
+    "evidenceType": "implementation",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.ipynb",
+      "**/*.py",
+      "*.py",
+      "notebooks/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "Pipeline(",
+      "ColumnTransformer(",
+      "make_pipeline("
+    ],
+    "caveat": "Verify preprocessing is fitted inside each training fold to prevent leakage."
+  },
+  {
+    "key": "sql-queries",
+    "skill": "sql",
+    "label": "SQL queries or ORM operations found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "db/**",
+      "lib/**",
+      "repositories/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "SELECT ",
+      "INSERT ",
+      "UPDATE ",
+      "DELETE ",
+      "select(",
+      "insert(",
+      "update(",
+      "delete("
+    ],
+    "caveat": "ORM calls indicate data access patterns, not deep SQL proficiency."
+  },
+  {
+    "key": "stats-code",
+    "skill": "statistics",
+    "label": "Statistical tests or intervals",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "ttest_",
+      "chi2_contingency",
+      "mannwhitneyu",
+      "bootstrap",
+      "confidence interval",
+      "scipy.stats"
+    ],
+    "caveat": "Check interpretation, not just calls."
+  },
+  {
+    "key": "test-suite",
+    "skill": "testing",
+    "label": "Automated test files found",
+    "evidenceType": "testing",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/test/**",
+      "**/tests/**",
+      "**/__tests__/**",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/test_*.py",
+      "**/*_test.py",
+      "**/*_test.go"
+    ],
+    "contentPatterns": [
+      "describe(",
+      "it(",
+      "test(",
+      "assert",
+      "pytest"
+    ],
+    "caveat": "Test files are not proof that tests pass; inspect assertions and execution results."
+  },
+  {
+    "key": "tool-calling-code",
+    "skill": "tool-calling",
+    "label": "LLM tool/function calling in code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/tools/**",
+      "**/agents/**",
+      "**/*.py",
+      "**/*.ts"
+    ],
+    "contentPatterns": [
+      "tool_calls",
+      "function_call",
+      "bind_tools(",
+      "functionDeclarations",
+      "@tool",
+      "tools=["
+    ],
+    "caveat": "Check arguments are validated before execution."
+  },
+  {
+    "key": "tuning-code",
+    "skill": "hyperparameter-tuning",
+    "label": "Hyperparameter search code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "GridSearchCV",
+      "RandomizedSearchCV",
+      "optuna.create_study",
+      "BayesSearchCV"
+    ],
+    "caveat": "Check a final untouched test set is kept."
+  },
+  {
+    "key": "unsupervised-code",
+    "skill": "unsupervised-learning",
+    "label": "Clustering or dimensionality reduction",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "KMeans(",
+      "DBSCAN(",
+      "PCA(",
+      "TSNE(",
+      "AgglomerativeClustering",
+      "silhouette_score"
+    ],
+    "caveat": "Check how clusters were interpreted."
+  },
+  {
+    "key": "validation-code",
+    "skill": "api-validation",
+    "label": "Request validation in code",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "src/**",
+      "app/**",
+      "lib/**",
+      "server/**",
+      "api/**",
+      "backend/**",
+      "services/**",
+      "**/routes/**",
+      "**/schemas/**",
+      "**/validators/**",
+      "**/*.ts",
+      "**/*.js"
+    ],
+    "contentPatterns": [
+      "z.object(",
+      "safeParse(",
+      "Joi.object(",
+      "celebrate(",
+      "validationResult(",
+      "body("
+    ],
+    "caveat": "Check every route, not just one."
+  },
+  {
+    "key": "vector-store",
+    "skill": "vector-search",
+    "label": "Vector database or index usage found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "db/**",
+      "lib/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "similarity_search",
+      "query_vectors",
+      "collection.query",
+      "pgvector",
+      "FAISS",
+      "Chroma"
+    ],
+    "caveat": "Inspect index creation, metadata filters and retrieval correctness."
+  },
+  {
+    "key": "viz-code",
+    "skill": "data-visualization",
+    "label": "Plotting code",
+    "evidenceType": "implementation",
+    "strength": "weak",
+    "weight": 1,
+    "pathPatterns": [
+      "**/*.py",
+      "**/*.ipynb"
+    ],
+    "contentPatterns": [
+      "plt.",
+      "sns.",
+      "px.",
+      "fig.add_trace",
+      "alt.Chart"
+    ],
+    "caveat": "Quality of charts is not assessed."
+  },
+  {
+    "key": "websocket-code",
+    "skill": "websockets",
+    "label": "WebSocket implementation found",
+    "evidenceType": "implementation",
+    "strength": "medium",
+    "weight": 2,
+    "pathPatterns": [
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "routes/**",
+      "server/**",
+      "services/**",
+      "src/**"
+    ],
+    "contentPatterns": [
+      "WebSocketServer",
+      "socket.io",
+      "io.on(",
+      "@WebSocketGateway"
+    ],
+    "caveat": "Inspect reconnect, auth and message lifecycle."
+  }
+]

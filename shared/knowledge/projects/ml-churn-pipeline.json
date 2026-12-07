@@ -1,0 +1,281 @@
+{
+  "slug": "ml-churn-pipeline",
+  "title": "Reproducible Churn-Prediction Pipeline",
+  "roleSlugs": [
+    "ml-specialist"
+  ],
+  "type": "industry",
+  "difficulty": "intermediate",
+  "hours": 20,
+  "problem": "Build a reproducible end-to-end churn modelling pipeline from raw dataset to versioned model artifact and evaluation report.",
+  "outcome": "An auditable ML pipeline with preprocessing, leakage-safe validation, experiment configuration and reproducible outputs.",
+  "scope": "Use train/validation/test strategy; preprocessing pipeline; compare baseline and tree ensemble; handle imbalance; tune threshold; serialize full pipeline; record config/metrics; write tests.",
+  "techSummary": "Pandas, feature engineering, data leakage, sklearn pipeline, model evaluation, serialization",
+  "skills": [
+    {
+      "slug": "python",
+      "coverage": "primary"
+    },
+    {
+      "slug": "testing",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "ml-data-wrangling",
+      "coverage": "primary"
+    },
+    {
+      "slug": "statistics",
+      "coverage": "primary"
+    },
+    {
+      "slug": "eda",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "feature-engineering",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "data-leakage",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "supervised-learning",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "tree-ensembles",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "model-evaluation",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "hyperparameter-tuning",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "imbalanced-data",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "ml-pipelines",
+      "coverage": "supporting"
+    },
+    {
+      "slug": "model-serialization",
+      "coverage": "supporting"
+    }
+  ],
+  "milestones": [
+    {
+      "seq": 1,
+      "title": "Problem framing",
+      "description": "Define churn, the prediction moment and the cost of errors.",
+      "tasks": [
+        "Write the target definition and prediction window",
+        "Decide the business metric (cost of a missed churner vs a false alarm)"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Target definition avoids future information",
+          "verification": "manual-review"
+        },
+        {
+          "criterion": "Chosen metric is justified in the README",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "title": "Data checks and EDA",
+      "description": "Understand the data before modelling.",
+      "tasks": [
+        "Profile missing values, distributions and class balance",
+        "Write data validation checks that fail on bad input"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Data checks run as tests",
+          "verification": "automated-test"
+        },
+        {
+          "criterion": "EDA notebook states three findings",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "title": "Leak-free pipeline",
+      "description": "Preprocessing and model in one scikit-learn Pipeline.",
+      "tasks": [
+        "Build ColumnTransformer for numeric and categorical features",
+        "Split before fitting; use stratified cross-validation"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "No transform is fitted on the test set (code review)",
+          "verification": "manual-review"
+        },
+        {
+          "criterion": "Pipeline trains from one command",
+          "verification": "automated-test"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "title": "Models and tuning",
+      "description": "Compare a baseline with tuned ensembles.",
+      "tasks": [
+        "Train logistic regression baseline and gradient boosting",
+        "Tune with cross-validation and handle imbalance"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Tuned model beats baseline on the chosen metric",
+          "verification": "metric"
+        },
+        {
+          "criterion": "Final test set used exactly once",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "title": "Evaluation and explanation",
+      "description": "Report results honestly.",
+      "tasks": [
+        "Report ROC-AUC, PR-AUC, F1 and a confusion matrix at the chosen threshold",
+        "Explain top features with SHAP or permutation importance"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Metrics table with test-set results in README",
+          "verification": "metric"
+        },
+        {
+          "criterion": "Explanation limits are stated",
+          "verification": "manual-review"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "title": "Reproducibility",
+      "description": "Anyone can rerun it.",
+      "tasks": [
+        "Pin dependencies and set random seeds",
+        "Save the pipeline with joblib and write a data card"
+      ],
+      "acceptanceCriteria": [
+        {
+          "criterion": "Fresh clone reproduces metrics within 1%",
+          "verification": "demo"
+        },
+        {
+          "criterion": "Data card documents source, licence and known biases",
+          "verification": "manual-review"
+        }
+      ]
+    }
+  ],
+  "stretchGoals": [
+    "MLflow experiment tracking",
+    "Calibration curve and calibrated probabilities",
+    "Batch scoring script with input validation"
+  ],
+  "proofCriteria": [
+    {
+      "id": "libs",
+      "label": "scikit-learn and pandas used",
+      "skillSlugs": [
+        "supervised-learning",
+        "ml-data-wrangling"
+      ],
+      "anyOf": [
+        {
+          "dep": "scikit-learn"
+        },
+        {
+          "dep": "pandas"
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "label": "Training pipeline code",
+      "skillSlugs": [
+        "ml-pipelines"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*train*"
+        },
+        {
+          "path": "**/*pipeline*"
+        }
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "Evaluation reported",
+      "skillSlugs": [
+        "model-evaluation"
+      ],
+      "anyOf": [
+        {
+          "path": "**/*eval*"
+        },
+        {
+          "path": "**/*metric*"
+        },
+        {
+          "readmeTerm": "ROC"
+        },
+        {
+          "readmeTerm": "F1"
+        }
+      ]
+    },
+    {
+      "id": "data-card",
+      "label": "Data card or reproducibility notes",
+      "skillSlugs": [
+        "data-leakage"
+      ],
+      "anyOf": [
+        {
+          "readmeTerm": "data card"
+        },
+        {
+          "readmeTerm": "reproduc"
+        }
+      ]
+    },
+    {
+      "id": "saved-model",
+      "label": "Model saved for reuse",
+      "skillSlugs": [
+        "model-serialization"
+      ],
+      "anyOf": [
+        {
+          "dep": "joblib"
+        },
+        {
+          "path": "**/*.joblib"
+        },
+        {
+          "path": "**/*.pkl"
+        }
+      ]
+    }
+  ],
+  "datasetUrl": "https://www.kaggle.com/datasets/blastchar/telco-customer-churn"
+}
