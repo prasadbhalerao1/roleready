@@ -207,13 +207,13 @@ student confirms with checkboxes. Scanned/empty PDF (< 50 chars text) → friend
 | Route | Request | Response 200 | Errors |
 |---|---|---|---|
 | `GET /api/health` | – | `{ status:"ok", version, github:boolean, ai:boolean, db:boolean, tracing:boolean }` | – |
-| `POST /api/github/repos` | `{ username }` (`^[a-zA-Z0-9-]{1,39}$`, no leading/trailing/double hyphen) | `{ repos: {name, pushedAt, language?, archived}[] }` | 400, 404 user, 429, 503 |
+| `POST /api/github/repos` | `{ username }` (`^[a-zA-Z0-9-]{1,39}$`, no leading/trailing/double hyphen) | `{ username, avatarUrl?, repos: {name, pushedAt, language?, archived, description}[], suggested: string[] }` (auto-selection §3.4) | 400, 404 user, 429, 503 |
 | `POST /api/github/analyze` (streams `application/x-ndjson`: `{type:"progress",stage,done,total}` lines, then `{type:"result",data}`; non-streaming clients get the final JSON with `Accept: application/json`) | `{ username, roleId, repoNames: string[1..10] }` (repo name `^[\w.-]{1,100}$`) | `AnalysisResult { username, analyzedAt, repos: RepoSummary[], evidence: Evidence[], partial: boolean, notes: string[] }` | same |
-| `POST /api/github/proof` | `{ username, projectId, repoUrl (https://github.com/<user>/<repo>), demoUrl? (https) }` | `ProofResult` | same + 422 guard |
+| `POST /api/github/proof` | `{ username, projectId, repoUrl (https://github.com/<user>/<repo>), demoUrl? (https) }` | `ProofResult` (+ `upgradesSkills`, `upgradedSkillIds`; guard failures are reported inside the result, not as an error) | same |
 | `POST /api/ai/jd` | `{ roleId, text (40..12000 chars) }` | `{ requirements: JdRequirement[], unmapped: string[], mode:"ai"|"keyword", note? }` | 400, 429 |
-| `POST /api/ai/briefing` | `{ roleId, topGaps: {skillId, priority, reasons[]}[≤5], strengths: {skillId, level, evidenceId}[≤8], recommendedProjectId }` | `{ paragraphs: string[1..4], citations: string[], mode:"ai"|"template" }` | 400, 429 |
+| `POST /api/ai/briefing` | `{ roleId, weeklyHours, topGaps: {skillId, band, reasons[]}[≤5], strengths: {skillId, level, evidenceId}[≤8], nextSkillId?, recommendedProjectId? }` | `{ paragraphs: string[1..4], citations: string[], mode:"ai"|"template" }` | 400, 429 |
 
-Error body always `{ error: { code, message, requestId } }`. Codes listed in `backend/src/lib/app-error.ts`.
+Error body always `{ error: { code, message, requestId, retryAfterSeconds? } }`. All contracts live in `shared/schemas/{common,evidence,github,ai,proof,receipt,profile}.ts`. Codes listed in `backend/src/lib/app-error.ts`.
 
 ---
 

@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-05**
+- Current phase: next task **T-06**
 
 ## Log
 
@@ -29,3 +29,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-02 | 2026-12-08 00:06 | ESLint strictTypeChecked + jsdoc + a11y + size/complexity limits + layer boundaries, Prettier, knip, size-limit (entry 67.65 KB gz of 150 KB). hono/vercel deprecated -> @hono/vercel.
 - T-03 | 2026-12-08 00:20 | CI (verify + audit, e2e gated on specs), frontend vercel.json headers/rewrites, backend Build Output API (D-041), Dockerfile verified: image builds, runs as node, /api/health 200.
 - T-04 | 2026-12-08 00:21 | Gate 0 passed: https://roleready-web.vercel.app serves the shell with CSP/HSTS; /api/health via rewrite 200 (API direct 0.45 s). Node pinned 22.x via engines (project default 26.x is rejected by Vercel).
+- T-05 | 2026-12-08 00:24 | zod contracts (common, evidence, github incl. NDJSON events, ai, proof, receipt, profile) + limits/evidence constants; 61 shared tests (boundaries, hostile inputs).

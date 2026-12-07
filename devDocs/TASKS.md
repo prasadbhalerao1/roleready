@@ -46,7 +46,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 1 — Shared domain (pure, 100% covered)
 
 ### T-05 `feat(shared): add zod contracts and domain types`
-- [ ] `shared/schemas/{common,github,ai,profile,proof,receipt}.ts` exactly per IMPLEMENTATION §1, §3.2, §6. Export inferred types. Username/repo/url regexes with tests (valid, invalid, boundary: 39 chars, leading hyphen, double hyphen, unicode, `../`).
+- [x] `shared/schemas/{common,github,ai,profile,proof,receipt}.ts` exactly per IMPLEMENTATION §1, §3.2, §6. Export inferred types. Username/repo/url regexes with tests (valid, invalid, boundary: 39 chars, leading hyphen, double hyphen, unicode, `../`).
 
 ### T-06 `feat(knowledge): import and validate the curated knowledge base`
 - [ ] `shared/schemas/knowledge.ts`, `scripts/import-knowledge-seed.mjs` (reads `research/knowledge-seed/roleready_seed.json`, writes `shared/knowledge/**` per IMPLEMENTATION §2), `shared/knowledge/index.ts` typed loaders (sync for backend, dynamic per-role for frontend), `knowledge.test.ts` integrity suite.
