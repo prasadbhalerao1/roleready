@@ -32,7 +32,7 @@ export default tseslint.config(
     ignores: [
       "**/node_modules/**",
       "**/dist/**",
-      "backend/api/**",
+      "**/.vercel/**",
       "coverage/**",
       "research/**",
       "**/*.d.ts",

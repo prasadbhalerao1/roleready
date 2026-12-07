@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "RoleReady React SPA: evidence map, two-lens roadmap, projects, Proof Check and receipts.",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

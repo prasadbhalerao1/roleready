@@ -13,7 +13,7 @@ npm run dev                                       # API on :8787 + web on :5173 
 | Root script | What it does |
 |---|---|
 | `npm run dev` | backend (tsx watch) + frontend (vite) together |
-| `npm run build` | build shared checks, backend bundle (`backend/api/index.js`), frontend (`frontend/dist`) |
+| `npm run build` | build shared checks, backend bundle (`backend/.vercel/output`, `backend/dist/node.js`), frontend (`frontend/dist`) |
 | `npm run lint` · `typecheck` · `knip` · `format` | static checks across workspaces |
 | `npm run test` · `coverage` | Vitest across workspaces |
 | `npm run test:e2e` | Playwright against production builds with mocked GitHub/Gemini |

@@ -12,7 +12,7 @@ Planned paths come from docs/IMPLEMENTATION.md; mark rows ✅ once the file exis
 | Constants | `shared/constants/*` | weights (with rationale), limits |
 | Decision logic | `shared/domain/{skills,detectors,evidence,priority,roadmap,recommend,proof,receipt,briefing}` | pure, 100% covered |
 | API composition | `backend/src/app.ts` | request-id → security headers → origin check → body limit → rate limit → session → routes → error handler |
-| API entries | `backend/src/vercel.ts` (→ `api/index.js` via esbuild), `backend/src/node.ts` (dev + Docker, graceful shutdown) | |
+| API entries | `backend/src/vercel.ts` (→ `.vercel/output/functions/api.func/index.js` via esbuild), `backend/src/node.ts` (dev + Docker, graceful shutdown) | |
 | Env & flags | `backend/src/config/env.ts` | zod-validated |
 | Middleware | `backend/src/middleware/*` | one concern per file |
 | Routes | `backend/src/routes/{health,github,ai,auth,profile}.ts` | parse → service → respond |

@@ -1,0 +1,58 @@
+# Quality gate for every push and pull request to main: the same checks as `npm run verify`,
+# plus a dependency audit and the Playwright end-to-end suite once it exists.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run knip
+      - run: npm run coverage
+      - run: npm run build
+      - run: npm run size
+      - run: npm audit --audit-level=high --omit=dev
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            frontend/dist
+            backend/dist
+          retention-days: 3
+
+  e2e:
+    needs: verify
+    # Runs once the Playwright suite exists (T-29).
+    if: ${{ hashFiles('tests/e2e/**/*.spec.ts') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

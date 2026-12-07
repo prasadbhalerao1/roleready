@@ -8,3 +8,4 @@ research
 playwright-report
 test-results
 shared/knowledge/**/*.json
+**/.vercel

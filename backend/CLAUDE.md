@@ -8,7 +8,7 @@ network I/O (GitHub, Gemini, Postgres, Langfuse).
 
 ```
 src/app.ts              compose: request-id → secureHeaders → origin check → body limit → rate limit → session → routes → error handler
-src/vercel.ts           export default handle(app)          (bundled to api/index.js — gitignored build artefact)
+src/vercel.ts           export default getRequestListener(app.fetch)  (bundled to .vercel/output/functions/api.func — D-041)
 src/node.ts             serve(app) on PORT, graceful SIGTERM (stop accepting, drain ≤10 s, exit)
 src/config/env.ts       zod-parsed process.env → typed config + feature flags {github, ai, db, tracing}
 src/middleware/*        one concern per file

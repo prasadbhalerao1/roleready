@@ -28,9 +28,9 @@ The GitHub repo is **private** during development; it is made public only at sub
 - Acceptance: `npm run lint` -> 0 warnings.
 
 ### T-03 `ci: add GitHub Actions pipeline, Vercel configs and backend container`
-- [ ] `.github/workflows/ci.yml`: Node 22, `npm ci` -> lint -> typecheck -> knip -> coverage -> build -> size -> `npm audit --audit-level=high`; Playwright job after build (chromium only).
-- [ ] `frontend/vercel.json`: `outputDirectory: "dist"`, rewrites in order: `{ "source": "/api/(.*)", "destination": "https://roleready-web-api.vercel.app/api/$1" }`, then SPA fallback `{ "source": "/(.*)", "destination": "/index.html" }`; headers for `/(.*)` (all headers from SECURITY.md) and `/assets/(.*)` immutable cache. Vercel project Root Directory = `frontend` with "Include source files outside of the Root Directory" enabled so the workspace install works.
-- [ ] `backend/Dockerfile` (node:22-alpine multistage, repo-root build context: install workspaces -> build backend -> runtime with production deps of backend + shared, `USER node`, `EXPOSE 8787`, `HEALTHCHECK` /api/health, `CMD ["node","backend/dist/node.js"]`); review `.dockerignore` for the repo-root context.
+- [x] `.github/workflows/ci.yml`: Node 22, `npm ci` -> lint -> typecheck -> knip -> coverage -> build -> size -> `npm audit --audit-level=high`; Playwright job after build (chromium only).
+- [x] `frontend/vercel.json`: `outputDirectory: "dist"`, rewrites in order: `{ "source": "/api/(.*)", "destination": "https://roleready-web-api.vercel.app/api/$1" }`, then SPA fallback `{ "source": "/(.*)", "destination": "/index.html" }`; headers for `/(.*)` (all headers from SECURITY.md) and `/assets/(.*)` immutable cache. Vercel project Root Directory = `frontend` with "Include source files outside of the Root Directory" enabled so the workspace install works.
+- [x] `backend/Dockerfile` (node:22-alpine multistage, repo-root build context: install workspaces -> build backend -> runtime with production deps of backend + shared, `USER node`, `EXPOSE 8787`, `HEALTHCHECK` /api/health, `CMD ["node","backend/dist/node.js"]`); review `.dockerignore` for the repo-root context.
 - Acceptance: workflow valid; `docker build -f backend/Dockerfile .` succeeds (Docker is installed).
 
 ### T-04 `chore: deploy backend and frontend as separate Vercel projects`

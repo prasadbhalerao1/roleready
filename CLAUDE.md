@@ -42,7 +42,7 @@ Two **separate deployments**, both on the free Vercel Hobby plan. **No paid serv
 | Frontend → API | `frontend/vercel.json` rewrite `/api/(.*)` → `https://<api-project>.vercel.app/api/$1` (Vercel external rewrite = reverse proxy). Browser sees ONE origin: first-party cookies, no CORS. Locally Vite `server.proxy` does the same |
 | Graph | `@xyflow/react` (lazy route chunk) |
 | Resume | `pdfjs-dist` (dynamic import on file pick only) |
-| Backend | **Hono** on Node 22. `scripts/build.mjs` bundles `backend/src/vercel.ts` with esbuild into one self-contained function `backend/api/index.js` (`hono/vercel` `handle`) — avoids monorepo module-resolution failures on Vercel. Same app runs via `@hono/node-server` (`backend/src/node.ts`) for local dev and the Dockerfile |
+| Backend | **Hono** on Node 22. `scripts/build.mjs` bundles `backend/src/vercel.ts` with esbuild into one self-contained function written as Vercel Build Output (`backend/.vercel/output/functions/api.func`, Node listener from `@hono/node-server`, D-041) — avoids monorepo module-resolution failures on Vercel. Same app runs via `@hono/node-server` (`backend/src/node.ts`) for local dev and the Dockerfile |
 | Data | Neon Postgres (free tier, `@neondatabase/serverless`) + Drizzle ORM — optional; guest mode (localStorage) when `DATABASE_URL` is absent |
 | Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) — schemas in `shared/schemas` used by frontend AND backend |
 | AI | `@google/genai` (Gemini free tier), structured output via `responseMimeType: "application/json"` + `responseJsonSchema: z.toJSONSchema(schema)` |
@@ -61,7 +61,7 @@ shared/    workspace package `@roleready/shared`: domain/, schemas/, data/, cons
            Pure and isomorphic: NO I/O, NO React, NO Node APIs.
 backend/   Hono API: src/{app.ts, node.ts, vercel.ts, config, middleware, routes, services, adapters, db, ai,
            observability, lib}. The ONLY place with secrets and network I/O (GitHub, Gemini, Postgres).
-           api/index.js is a build artefact (gitignored). Own package.json, .env.example, vercel.json, Dockerfile.
+           .vercel/output and dist/ are build artefacts (gitignored). Own package.json, .env.example, vercel.json, Dockerfile.
 frontend/  React SPA: src/{main.tsx, app/, pages/, features/, components/ui/, lib/, store/, styles/}.
            Talks to the backend only through src/lib/api-client.ts (relative /api). Own package.json,
            .env.example (no secrets — only VITE_ public values), vercel.json (rewrites + security headers).
