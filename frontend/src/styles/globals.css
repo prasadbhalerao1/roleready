@@ -109,6 +109,54 @@ a {
   }
 }
 
+/*
+ * Overlay keyframes (DESIGN.md §Motion): transform and opacity only, entries ≤ 240 ms, exits shorter (150 ms)
+ * so dismissal feels instant. Tailwind v4 positions with the `translate` property, so animating `transform`
+ * never fights the centring offsets.
+ */
+@keyframes rr-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rr-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes rr-sink {
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+@keyframes rr-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes rr-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes rr-panel {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes rr-panel-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

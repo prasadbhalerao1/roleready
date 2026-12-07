@@ -85,6 +85,15 @@ export default tseslint.config(
     },
   },
   {
+    // React components document their props on the exported props type; requiring an @param per destructured
+    // prop would duplicate that and drift. The `props` parameter itself still needs an @param.
+    files: ["frontend/**/*.tsx"],
+    rules: {
+      "jsdoc/require-param": ["error", { checkDestructured: false }],
+      "jsdoc/check-param-names": ["error", { checkDestructured: false }],
+    },
+  },
+  {
     files: ["shared/**/*.ts"],
     rules: { "no-restricted-imports": ["error", sharedBoundary] },
   },

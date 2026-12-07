@@ -3,7 +3,7 @@
   "workspaces": {
     ".": {
       "entry": ["scripts/*.mjs!", "tests/**/*.ts!"],
-      "ignoreDependencies": ["@axe-core/playwright", "@testing-library/user-event"]
+      "ignoreDependencies": ["@axe-core/playwright"]
     },
     "shared": {},
     "backend": {
@@ -13,12 +13,8 @@
     "frontend": {
       "entry": ["src/main.tsx"],
       "ignoreDependencies": [
-        "@radix-ui/react-dialog",
-        "@radix-ui/react-tabs",
         "@radix-ui/react-tooltip",
-        "@roleready/shared",
         "@xyflow/react",
-        "lucide-react",
         "pdfjs-dist",
         "wouter",
         "zod",
