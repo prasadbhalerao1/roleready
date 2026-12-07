@@ -176,6 +176,9 @@ The GitHub repo is **private** during development; it is made public only at sub
 ### T-30 `test(smoke): add live deployment smoke and Lighthouse CI config`
 - [ ] `scripts/smoke.mjs` (checks + timings, exit code), `lighthouserc.json` (mobile+desktop, assertions per TESTING.md), run against production; fix anything below target before continuing.
 
+### T-30B `test(live): presenter-account acceptance on production`
+- [ ] Per docs/DEMO.md §Live demo: `tests/live/presenter-account.spec.ts` + `npm run smoke:presenter -- <url>`; store last analysis in the signed-in profile; verify Proof Check results for `interviewAI` and `High_Throughput_System`; fix any detector gaps found. Run after every production deploy from Gate 5 onward.
+
 ### T-31 `perf: verify bundle budgets, lazy chunks and caching headers`
 - [ ] Run `npm run size`, inspect `dist/assets`; confirm graph and pdf.js are separate chunks; fix regressions.
 - **Gate 6:** Lighthouse A11y 100 & BP 100 on prod, axe 0, E2E green, smoke green.
