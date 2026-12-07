@@ -82,8 +82,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] Tests via `app.request()`: headers present, bad origin → 403, wrong content-type → 415, oversize → 413, rate limit → 429 with `Retry-After`, unknown error → 500 without stack, requestId echoed.
 
 ### T-14 `feat(server): add GitHub adapter with batched GraphQL snapshots and REST trees`
-- [ ] `backend/src/adapters/github/{http,graphql-client,rest-client,queries,map-snapshot}.ts` per §3.1 (timeouts, single retry on 5xx, error mapping, caps). Without `GITHUB_TOKEN`: GraphQL unavailable → use REST fallback path (repos list + contents for README/package.json + tree) limited to 5 repos and set `partial: true` with note.
-- [ ] MSW tests: happy path, 404 user, 403 rate limit (reset time surfaced), 502 then success (retry), timeout, truncated tree, missing README, binary/oversize blobs.
+- [x] `backend/src/adapters/github/{http,graphql-client,rest-client,queries,map-snapshot}.ts` per §3.1 (timeouts, single retry on 5xx, error mapping, caps). Without `GITHUB_TOKEN`: GraphQL unavailable → use REST fallback path (repos list + contents for README/package.json + tree) limited to 5 repos and set `partial: true` with note.
+- [x] MSW tests: happy path, 404 user, 403 rate limit (reset time surfaced), 502 then success (retry), timeout, truncated tree, missing README, binary/oversize blobs.
 
 ### T-15 `feat(api): add repo listing, profile analysis and proof endpoints`
 - [ ] `backend/src/services/{list-repos,analyze-profile,check-proof}.ts` (cache by `owner/name@pushedAt`; auto-select per §3.4), `backend/src/routes/github.ts`. SSRF-safe `demoUrl` HEAD check in `backend/src/lib/safe-head.ts` (https only, `dns.lookup` all addresses, block private/loopback/link-local/CGNAT ranges, 5 s, ≤ 2 redirects re-validated).

@@ -1,0 +1,223 @@
+/**
+ * @file GitHub client facade: repository lists and bounded repository snapshots.
+ * Owns: the request plan (1 GraphQL core batch → parallel REST trees → 1 GraphQL blob batch) and the
+ * token-less fallback (≤ 5 repos, partial, labelled — Fallback F2).
+ * Does not: cache (the service does), decide evidence (shared/domain does) or log file contents.
+ * Why: EFFICIENCY.md — ~12 requests for 10 repositories; every input is validated before use.
+ */
+import { selectSampleFiles } from "@roleready/shared/domain/detectors/sampling";
+import type { RepoSnapshot } from "@roleready/shared/schemas/github";
+import type { EvidenceRule } from "@roleready/shared/schemas/knowledge";
+import { AppError } from "../../../platform/lib/app-error.js";
+import { graphqlRequest } from "./graphql-client.js";
+import { blobText, mapSnapshot, nestedManifestPaths } from "./map-snapshot.js";
+import { BlobBatchPayload, RepoCorePayload, RepoListPayload, type RepoCore } from "./payloads.js";
+import { blobQuery, coreQuery, LIST_QUERY } from "./queries.js";
+import { fetchTree, restListRepos, type TreeEntry } from "./rest-client.js";
+import { loadWithoutToken } from "./tokenless.js";
+
+/** Repositories per core GraphQL request: small chunks run in parallel and keep each request fast (D-046). */
+const CORE_CHUNK = 2;
+/** Tree used when a repository is empty or its tree is unavailable. */
+const EMPTY_TREE = { entries: [], truncated: false } as const satisfies {
+  entries: TreeEntry[];
+  truncated: boolean;
+};
+
+/** A repository in the picker. */
+export interface ListedRepo {
+  name: string;
+  pushedAt: string;
+  description: string | null;
+  archived: boolean;
+  language: string | undefined;
+  empty: boolean;
+}
+
+/** GitHub access for one server token (or none). */
+export class GithubClient {
+  /**
+   * @param token - Server PAT with public read-only access, or undefined (fallback mode).
+   */
+  constructor(private readonly token: string | undefined) {}
+
+  /**
+   * Whether requests use the server token (full mode).
+   * @returns True when a token is configured.
+   */
+  get authenticated(): boolean {
+    return this.token !== undefined;
+  }
+
+  /**
+   * Lists a user's own public, non-fork repositories, most recently pushed first.
+   * @param login - GitHub username.
+   * @returns Avatar URL and repositories.
+   * @throws {AppError} GITHUB_USER_NOT_FOUND, GITHUB_ORG_NOT_SUPPORTED, GITHUB_RATE_LIMITED, GITHUB_UNAVAILABLE.
+   */
+  async listRepos(login: string): Promise<{ avatarUrl: string | undefined; repos: ListedRepo[] }> {
+    if (!this.token) {
+      const { avatarUrl, repos } = await restListRepos(login);
+      const own = repos.filter((r) => !r.fork);
+      return {
+        avatarUrl,
+        repos: own.map((r) => ({
+          name: r.name,
+          pushedAt: r.pushed_at ?? new Date(0).toISOString(),
+          description: r.description,
+          archived: r.archived,
+          language: r.language ?? undefined,
+          empty: r.size === 0,
+        })),
+      };
+    }
+    const parsed = RepoListPayload.safeParse(
+      await graphqlRequest(LIST_QUERY, { login }, this.token),
+    );
+    if (!parsed.success) throw new AppError("GITHUB_UNAVAILABLE");
+    const owner = parsed.data.repositoryOwner;
+    if (!owner) throw new AppError("GITHUB_USER_NOT_FOUND");
+    if (owner.__typename !== "User") throw new AppError("GITHUB_ORG_NOT_SUPPORTED");
+    const nodes = owner.repositories?.nodes ?? [];
+    return {
+      avatarUrl: owner.avatarUrl,
+      repos: nodes.map((n) => ({
+        name: n.name,
+        pushedAt: n.pushedAt ?? new Date(0).toISOString(),
+        description: n.description,
+        archived: n.isArchived,
+        language: n.primaryLanguage?.name,
+        empty: (n.diskUsage ?? 0) === 0,
+      })),
+    };
+  }
+
+  /**
+   * Loads bounded snapshots for the named repositories.
+   * Trees start in parallel with the core queries (ref HEAD), then each repository's files are fetched in
+   * parallel: more, smaller requests finish faster than one large batch (D-046).
+   * @param owner - Repository owner (the student).
+   * @param names - Repository names (1–10, validated by the route).
+   * @param rules - Evidence rules (drive which source files are sampled).
+   * @param onStage - Progress callback for streamed UI stages.
+   * @returns Snapshots for repositories that exist, plus notes about anything skipped.
+   */
+  async loadSnapshots(
+    owner: string,
+    names: readonly string[],
+    rules: readonly EvidenceRule[],
+    onStage: (stage: "fetching" | "reading", done: number, total: number) => void = () => undefined,
+  ): Promise<{ snapshots: RepoSnapshot[]; notes: string[]; partial: boolean }> {
+    const token = this.token;
+    if (!token) return loadWithoutToken(owner, names, rules);
+    let fetched = 0;
+    onStage("fetching", 0, names.length);
+    const [cores, trees] = await Promise.all([
+      this.fetchCores(owner, names, token),
+      Promise.all(
+        names.map(async (name) => {
+          const tree = await fetchTree(owner, name, "HEAD", token).catch(() => EMPTY_TREE);
+          onStage("fetching", (fetched += 1), names.length);
+          return [name.toLowerCase(), tree] as const;
+        }),
+      ),
+    ]);
+    const treeOf = new Map(trees);
+    let read = 0;
+    onStage("reading", 0, cores.length);
+    const snapshots = await Promise.all(
+      cores.map(async (core) => {
+        const tree = treeOf.get(core.name.toLowerCase()) ?? EMPTY_TREE;
+        const wanted = [
+          ...nestedManifestPaths(tree.entries),
+          ...selectSampleFiles(tree.entries, rules),
+        ];
+        const files = await this.fetchBlobs(owner, core.name, wanted, token);
+        onStage("reading", (read += 1), cores.length);
+        return mapSnapshot({ core, entries: tree.entries, truncated: tree.truncated, files });
+      }),
+    );
+    const missing = names.filter(
+      (n) => !cores.some((c) => c.name.toLowerCase() === n.toLowerCase()),
+    );
+    const notes = missing.map((n) => `${n} was not found or is not public, so it was skipped.`);
+    if (snapshots.some((s) => s.treeTruncated))
+      notes.push("Some very large repositories were only partly listed by GitHub.");
+    return { snapshots, notes, partial: missing.length > 0 };
+  }
+
+  /**
+   * Core fields for all repositories, in parallel chunks of CORE_CHUNK.
+   * @param owner - Owner login.
+   * @param names - Repository names.
+   * @param token - Server token.
+   * @returns Validated cores of repositories that exist (missing ones are dropped).
+   */
+  private async fetchCores(
+    owner: string,
+    names: readonly string[],
+    token: string,
+  ): Promise<RepoCore[]> {
+    const chunks = Array.from({ length: Math.ceil(names.length / CORE_CHUNK) }, (_, i) =>
+      names.slice(i * CORE_CHUNK, (i + 1) * CORE_CHUNK),
+    );
+    const results = await Promise.all(
+      chunks.map(async (chunk) => {
+        const variables: Record<string, string> = { owner };
+        chunk.forEach((name, i) => (variables[`n${i}`] = name));
+        const data = await graphqlRequest(coreQuery(chunk.length), variables, token).catch(
+          (error: unknown) => {
+            // A chunk containing only unknown repositories comes back without data; others still count.
+            if (error instanceof AppError && error.code === "GITHUB_REPO_NOT_FOUND") return {};
+            throw error;
+          },
+        );
+        return typeof data === "object" && data !== null ? Object.values(data) : [];
+      }),
+    );
+    return results.flat().flatMap((value) => {
+      const parsed = RepoCorePayload.safeParse(value);
+      return parsed.success ? [parsed.data] : [];
+    });
+  }
+
+  /**
+   * One GraphQL request for one repository's wanted files.
+   * @param owner - Owner login.
+   * @param repo - Repository name.
+   * @param paths - Paths to fetch.
+   * @param token - Server token.
+   * @returns path → text (binary/missing files omitted).
+   */
+  private async fetchBlobs(
+    owner: string,
+    repo: string,
+    paths: readonly string[],
+    token: string,
+  ): Promise<Map<string, string>> {
+    if (paths.length === 0) return new Map();
+    const variables: Record<string, string> = { owner, n0: repo };
+    paths.forEach((path, j) => (variables[`e0_${j}`] = `HEAD:${path}`));
+    const data = await graphqlRequest(blobQuery([paths.length]), variables, token);
+    return readBlobs(data, 0, paths);
+  }
+}
+
+/**
+ * Extracts fetched blob texts for repository alias `r{index}`.
+ * @param data - GraphQL data.
+ * @param index - Repository index.
+ * @param paths - Requested paths (alias f{j} ↔ paths[j]).
+ * @returns path → text (binary and missing files omitted).
+ */
+function readBlobs(data: unknown, index: number, paths: readonly string[]): Map<string, string> {
+  const parsed = BlobBatchPayload.safeParse(data);
+  const repo = parsed.success ? parsed.data[`r${index}`] : undefined;
+  const out = new Map<string, string>();
+  for (const [alias, blob] of Object.entries(repo ?? {})) {
+    const path = paths[Number(alias.slice(1))];
+    const text = blobText(blob, Number.MAX_SAFE_INTEGER);
+    if (path !== undefined && text !== undefined) out.set(path, text);
+  }
+  return out;
+}

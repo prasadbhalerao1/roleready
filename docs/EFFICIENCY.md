@@ -5,7 +5,7 @@
 | Approach | Requests for 10 repos |
 |---|---|
 | Naive REST (repo, languages, readme, package.json, commits, pulls, tree × 10) | ~70 |
-| **RoleReady: 1 repo list + 1 batched GraphQL snapshot + 10 REST trees** | **~12** |
+| **RoleReady: 1 repo list + 5 parallel core queries (2 repos each) + 10 parallel REST trees + 10 parallel blob queries** (D-046) | **~26, in 3 parallel waves** |
 | RoleReady, repos unchanged since last analysis (cache key `owner/name@pushedAt`) | **1** (list only) |
 
 Proof Check of one repo: 1 GraphQL + 1 tree (0 if cached).

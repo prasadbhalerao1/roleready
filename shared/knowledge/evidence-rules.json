@@ -55,8 +55,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      ".github/workflows/*.yml",
       ".github/workflows/*.yaml",
+      ".github/workflows/*.yml",
       ".gitlab-ci.yml"
     ],
     "contentPatterns": [
@@ -627,8 +627,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "nn.Module",
@@ -650,10 +650,10 @@
     "pathPatterns": [
       "**/Dockerfile",
       "**/Dockerfile.*",
-      "**/docker-compose.yml",
-      "**/docker-compose.yaml",
       "**/compose.yaml",
-      "**/compose.yml"
+      "**/compose.yml",
+      "**/docker-compose.yaml",
+      "**/docker-compose.yml"
     ],
     "contentPatterns": [
       "FROM ",
@@ -722,8 +722,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "RandomForestClassifier",
@@ -743,18 +743,18 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "**/errors/**",
+      "**/middleware/**",
+      "api/**",
       "app/**",
+      "backend/**",
       "lib/**",
       "server/**",
-      "api/**",
-      "backend/**",
       "services/**",
-      "**/middleware/**",
-      "**/errors/**",
-      "**/*.ts",
-      "**/*.js",
-      "**/*.py"
+      "src/**"
     ],
     "contentPatterns": [
       "err, req, res, next",
@@ -822,8 +822,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "shap.",
@@ -920,11 +920,11 @@
     "strength": "strong",
     "weight": 3,
     "pathPatterns": [
-      "**/tests/**",
-      "**/test/**",
-      "**/*.test.*",
       "**/*.spec.*",
-      "**/test_*.py"
+      "**/*.test.*",
+      "**/test/**",
+      "**/test_*.py",
+      "**/tests/**"
     ],
     "contentPatterns": [
       "TestClient(",
@@ -943,8 +943,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "OneHotEncoder",
@@ -964,8 +964,8 @@
     "strength": "weak",
     "weight": 1,
     "pathPatterns": [
-      ".gitignore",
-      "**/.gitignore"
+      "**/.gitignore",
+      ".gitignore"
     ],
     "caveat": "Shows version control use; not branching or review practice."
   },
@@ -977,14 +977,14 @@
     "strength": "weak",
     "weight": 1,
     "pathPatterns": [
-      "src/**",
-      "app/**",
-      "server/**",
-      "api/**",
-      "**/routes/**",
+      "**/*.js",
       "**/*.py",
       "**/*.ts",
-      "**/*.js"
+      "**/routes/**",
+      "api/**",
+      "app/**",
+      "server/**",
+      "src/**"
     ],
     "contentPatterns": [
       "res.status(4",
@@ -1004,8 +1004,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "class_weight=",
@@ -1024,16 +1024,16 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
-      "app/**",
-      "lib/**",
-      "server/**",
-      "api/**",
-      "backend/**",
-      "services/**",
+      "**/*.py",
       "**/ingest*",
       "**/loaders/**",
-      "**/*.py"
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "server/**",
+      "services/**",
+      "src/**"
     ],
     "contentPatterns": [
       "RecursiveCharacterTextSplitter",
@@ -1053,11 +1053,11 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.ts",
-      "**/*.tsx",
       "**/*.js",
+      "**/*.jsx",
       "**/*.mjs",
-      "**/*.jsx"
+      "**/*.ts",
+      "**/*.tsx"
     ],
     "caveat": "Language share shows use, not depth."
   },
@@ -1081,8 +1081,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "TimeSeriesSplit",
@@ -1100,14 +1100,14 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
+      "**/*.py",
+      "api/**",
       "app/**",
+      "backend/**",
       "lib/**",
       "server/**",
-      "api/**",
-      "backend/**",
       "services/**",
-      "**/*.py"
+      "src/**"
     ],
     "contentPatterns": [
       "ChatOpenAI",
@@ -1212,17 +1212,17 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "**/models/**",
+      "api/**",
       "app/**",
+      "backend/**",
       "lib/**",
       "server/**",
-      "api/**",
-      "backend/**",
       "services/**",
-      "**/models/**",
-      "**/*.ts",
-      "**/*.js",
-      "**/*.py"
+      "src/**"
     ],
     "contentPatterns": [
       "mongoose.Schema",
@@ -1314,17 +1314,17 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
+      "**/*.js",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
       "app/**",
+      "backend/**",
+      "db/**",
       "lib/**",
       "server/**",
-      "api/**",
-      "backend/**",
       "services/**",
-      "**/*.py",
-      "db/**",
-      "**/*.ts",
-      "**/*.js"
+      "src/**"
     ],
     "contentPatterns": [
       "postgresql://",
@@ -1488,15 +1488,15 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
+      "**/*.py",
+      "**/*.ts",
+      "api/**",
       "app/**",
+      "backend/**",
       "lib/**",
       "server/**",
-      "api/**",
-      "backend/**",
       "services/**",
-      "**/*.py",
-      "**/*.ts"
+      "src/**"
     ],
     "contentPatterns": [
       "rerank(",
@@ -1541,17 +1541,17 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
+      "**/app.*",
+      "**/index.*",
+      "**/middleware/**",
+      "**/server.*",
+      "api/**",
       "app/**",
+      "backend/**",
       "lib/**",
       "server/**",
-      "api/**",
-      "backend/**",
       "services/**",
-      "**/app.*",
-      "**/server.*",
-      "**/index.*",
-      "**/middleware/**"
+      "src/**"
     ],
     "contentPatterns": [
       "helmet(",
@@ -1613,9 +1613,11 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.js",
       "**/*.py",
-      "**/*.ts",
+      "**/*.sql",
+      "**/db/**",
+      "**/models/**",
+      "**/repositories/**",
       "api/**",
       "app/**",
       "backend/**",
@@ -1627,14 +1629,18 @@
       "src/**"
     ],
     "contentPatterns": [
-      "SELECT ",
-      "INSERT ",
+      "SELECT * FROM",
+      "SELECT id",
+      "INSERT INTO",
       "UPDATE ",
-      "DELETE ",
-      "select(",
-      "insert(",
-      "update(",
-      "delete("
+      "CREATE TABLE",
+      "pool.query(",
+      "db.query(",
+      "client.query(",
+      "sql`",
+      "cursor.execute(",
+      "$queryRaw",
+      "text(\"SELECT"
     ],
     "caveat": "ORM calls indicate data access patterns, not deep SQL proficiency."
   },
@@ -1646,8 +1652,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "ttest_",
@@ -1667,14 +1673,14 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/test/**",
-      "**/tests/**",
-      "**/__tests__/**",
-      "**/*.test.*",
       "**/*.spec.*",
-      "**/test_*.py",
+      "**/*.test.*",
+      "**/*_test.go",
       "**/*_test.py",
-      "**/*_test.go"
+      "**/__tests__/**",
+      "**/test/**",
+      "**/test_*.py",
+      "**/tests/**"
     ],
     "contentPatterns": [
       "describe(",
@@ -1693,17 +1699,17 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
+      "**/*.py",
+      "**/*.ts",
+      "**/agents/**",
+      "**/tools/**",
+      "api/**",
       "app/**",
+      "backend/**",
       "lib/**",
       "server/**",
-      "api/**",
-      "backend/**",
       "services/**",
-      "**/tools/**",
-      "**/agents/**",
-      "**/*.py",
-      "**/*.ts"
+      "src/**"
     ],
     "contentPatterns": [
       "tool_calls",
@@ -1723,8 +1729,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "GridSearchCV",
@@ -1742,8 +1748,8 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "KMeans(",
@@ -1763,18 +1769,18 @@
     "strength": "medium",
     "weight": 2,
     "pathPatterns": [
-      "src/**",
-      "app/**",
-      "lib/**",
-      "server/**",
-      "api/**",
-      "backend/**",
-      "services/**",
+      "**/*.js",
+      "**/*.ts",
       "**/routes/**",
       "**/schemas/**",
       "**/validators/**",
-      "**/*.ts",
-      "**/*.js"
+      "api/**",
+      "app/**",
+      "backend/**",
+      "lib/**",
+      "server/**",
+      "services/**",
+      "src/**"
     ],
     "contentPatterns": [
       "z.object(",
@@ -1824,8 +1830,8 @@
     "strength": "weak",
     "weight": 1,
     "pathPatterns": [
-      "**/*.py",
-      "**/*.ipynb"
+      "**/*.ipynb",
+      "**/*.py"
     ],
     "contentPatterns": [
       "plt.",

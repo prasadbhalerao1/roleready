@@ -166,7 +166,7 @@ describe("platform libraries", () => {
     const out: string[] = [];
     const log = createLogger("info", (l) => out.push(l));
     log.debug("hidden");
-    log.warn("visible", { token: "ghp_x", repos: 3, readmeText: "x" });
+    log.warn("visible", { token: "fake-token-value", repos: 3, readmeText: "x" });
     expect(out).toHaveLength(1);
     expect(JSON.parse(out[0] ?? "{}")).toMatchObject({
       level: "warn",
