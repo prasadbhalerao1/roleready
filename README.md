@@ -1,0 +1,30 @@
+# RoleReady
+
+**Know where you stand.** RoleReady reads the code you have already written on GitHub, shows which skills
+your target role needs and which of them your repositories actually prove — with the exact file as evidence —
+and tells you the one project to build next. Then it checks that project against real acceptance criteria.
+
+> Live application: _link added after first deployment_
+
+| | |
+|---|---|
+| **Vertical** | Campus — career development & placement preparation |
+| **Target users** | Engineering students and fresh graduates preparing for technical placements (Backend, Full-Stack, AI Engineer) |
+| **Status** | In active development — see [docs/dev/TASKS.md](docs/dev/TASKS.md) |
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Problem statement](docs/PROBLEM_STATEMENT.md) | User, problem, why existing approaches fail, our solution |
+| [Problem alignment](docs/PROBLEM_ALIGNMENT.md) | Requirement → feature → file → test traceability |
+| [Architecture](docs/ARCHITECTURE.md) | System diagram, request flows, module boundaries |
+| [Implementation spec](docs/IMPLEMENTATION.md) | Domain model, data, detectors, formulas, API contracts, screens |
+| [Decisions](docs/DECISIONS.md) | Every significant choice with alternatives and reasoning |
+| [AI orchestration](docs/AI_ORCHESTRATION.md) | Where AI is (and is not) used, pipeline, grounding, observability |
+| [Security](docs/SECURITY.md) | Data handling, threat model, controls, responsible AI |
+| [Efficiency](docs/EFFICIENCY.md) | Request budgets, caching, bundle budgets, dependency rationale |
+| [Accessibility](docs/ACCESSIBILITY.md) | WCAG 2.2 AA approach and verification |
+| [Testing](docs/TESTING.md) | Test layers, coverage thresholds, E2E and live smoke |
+| [Design](docs/DESIGN.md) | Tokens, type, motion, components |
+| [Quality report](docs/QUALITY_REPORT.md) | Measured results only |

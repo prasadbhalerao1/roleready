@@ -1,0 +1,102 @@
+# CLAUDE.md — Engineering rulebook for RoleReady
+
+Read this file fully before touching code. It is binding for every human and AI contributor.
+Then read, in order: `docs/dev/TASKS.md` (what to do next), `docs/IMPLEMENTATION.md` (how), `docs/ARCHITECTURE.md` (where).
+
+## 1. Product in one paragraph
+
+RoleReady (Campus vertical — career development & placement preparation) helps Indian engineering
+students answer: *"What does my target role need, what does my real work already prove, and what
+should I build next?"* The student picks a role, connects a public GitHub username (primary evidence),
+optionally adds a resume (claims) and a job description (employer requirements). A deterministic
+engine reconciles the three sources into an evidence profile where **every finding links to the repo
+and file that produced it**, builds a prerequisite-ordered roadmap, recommends an industry-style
+project, and later runs a **Proof Check** of the student's project repo against that project's
+acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); code decides.
+
+## 2. Non-negotiable principles
+
+1. **AI reads and explains. Code decides. The student confirms.** No number, status, priority or
+   evidence level may come from an LLM. LLM output is untrusted, schema-validated and grounded.
+2. **Every claim is traceable.** Each evidence item carries `{source, repo?, path?, ruleId}`.
+3. **No fake certainty.** Never show "job-ready %", hiring odds or "verified". Use "signals found".
+4. **Honest fallbacks.** If GitHub or Gemini fails, the app still works and says what was skipped.
+5. **No dead UI.** Every visible control works. No "coming soon", no TODOs, no stubs in `main`.
+6. **Premium UI is required.** Follow `docs/DESIGN.md`. Accessibility is achieved through how effects
+   are built (tokens, reduced-motion, focus-visible), never by removing the design.
+7. **Truthful docs.** Never write a metric (Lighthouse, axe, coverage, test count, bundle size) that was
+   not measured in this repo. Measure, then record with the date in `docs/QUALITY_REPORT.md`.
+
+## 3. Stack (fixed — do not swap without a DECISIONS.md entry)
+
+| Layer | Choice |
+|---|---|
+| Frontend | Vite 7 + React 19 + TypeScript strict, Tailwind CSS v4 (`@tailwindcss/vite`), Radix primitives, `wouter` router, `zustand` (persist) |
+| Graph | `@xyflow/react` (lazy-loaded route chunk) |
+| Resume | `pdfjs-dist` (dynamic import on file pick only) |
+| Backend | Hono (`hono`) — one app, two runtimes: Vercel function (`api/[[...route]].ts` via `hono/vercel`) and Node (`@hono/node-server`) for Docker |
+| Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) — schemas in `shared/schemas` used by client AND server |
+| AI | `@google/genai` (Gemini), structured output via `responseMimeType: "application/json"` + `responseJsonSchema: z.toJSONSchema(schema)` |
+| Observability | Langfuse (`@langfuse/tracing` + `@langfuse/otel`) behind `server/observability/tracer.ts`; no-op when keys absent |
+| Tests | Vitest + Testing Library + `vitest-axe` + MSW; Playwright + `@axe-core/playwright`; `scripts/smoke.mjs` for the live URL |
+| Quality gates | ESLint flat config (type-checked) `--max-warnings 0`, Prettier, `knip`, `size-limit`, Lighthouse CI |
+| Hosting | Vercel (primary). Dockerfile kept for portability (Cloud Run compatible) |
+
+Before using any third-party API, open its installed type definitions in `node_modules/<pkg>` and code
+against those, not memory. If an API differs from this file, follow the types and add a DECISIONS.md note.
+
+## 4. Folder ownership (see docs/ARCHITECTURE.md for the diagram)
+
+```
+shared/   pure, isomorphic: domain logic, zod schemas, static data, constants. NO I/O, NO React, NO Node APIs.
+server/   Hono app: routes → services → adapters. Only place with secrets, network I/O to GitHub/Gemini.
+api/      Vercel entry only (≤ 15 lines). Imports server/app.
+src/      React app: pages → features → components/ui. Talks to server only via src/lib/api-client.ts.
+tests/    e2e (Playwright), smoke, shared fixtures. Unit tests live next to code as *.test.ts(x).
+docs/     product + engineering docs. docs/dev = contributor/agent docs.
+research/ GITIGNORED. Never import from it, never reference it in code or public docs.
+```
+
+Dependency direction is one-way: `src → shared`, `server → shared`, `api → server`. `shared` imports nothing
+from `src` or `server`. Enforced by ESLint `no-restricted-imports` and an architecture test.
+
+## 5. Code rules (enforced by lint where possible)
+
+- File ≤ 200 lines (UI screens ≤ 250); function ≤ 50 lines; complexity ≤ 10; params ≤ 4 (use an options object); depth ≤ 3.
+- **Every file starts with a header JSDoc**: purpose, what it owns, what it must not do (UI: props/states/a11y notes).
+- **Every exported symbol has JSDoc** with `@param`/`@returns`. Add *why* comments for non-obvious choices.
+- No `any`, no `as` casts to silence types (allowed only for `as const`), no non-null `!`. `noUncheckedIndexedAccess` on.
+- No `console.*` — server uses `server/lib/logger.ts` (JSON, no PII); client shows errors in UI.
+- No magic numbers/strings: put them in `shared/constants/*` or `server/config/*` with a comment explaining the value.
+- One error type: `AppError` (`server/lib/app-error.ts`) mapped to HTTP by the error middleware. Never leak stack traces.
+- **Server relative imports use explicit `.js` extensions** (Node ESM on Vercel fails otherwise — `ERR_MODULE_NOT_FOUND`).
+- Render all user/GitHub/AI text as plain text. Never `dangerouslySetInnerHTML`. README text is never rendered as HTML.
+- Never execute, eval or install anything from a student's repository. Read metadata and bounded text only.
+
+## 6. Commits (single branch `main`, push after every commit)
+
+- Conventional Commits: `feat(scope): …`, `fix`, `refactor`, `test`, `docs`, `chore`, `perf`, `ci`, `build`.
+- Each commit = one meaningful, working, tested unit (lint + typecheck + tests green). No WIP / "fix typo" spam; fold tiny fixes into the next real commit.
+- Body (2–5 lines) explains **why**: the decision, the alternative rejected, the risk handled. Example:
+  ```
+  feat(proof): add commit-spread guard to Proof Check
+
+  A repo pushed in one sitting is weak evidence of iterative work, so the check
+  requires commits on ≥3 distinct days. Dates come from the GraphQL history we
+  already fetch — no extra API call. Covered by 6 boundary tests.
+  ```
+- **Never** add `Co-Authored-By`, "Generated with", or any AI attribution lines to commits or PRs.
+- Never create another branch. Never force-push. Never commit `.env*` (except `.env.example`), `research/`, build output, coverage.
+
+## 7. Definition of done for any task
+
+1. Code + tests written; `npm run verify` passes (lint, typecheck, knip, test with coverage thresholds, build).
+2. UI tasks: keyboard path works, axe test added, both themes checked, 320px layout checked.
+3. Docs touched where behaviour changed (API.md, PROBLEM_ALIGNMENT table, DECISIONS.md if a choice was made).
+4. Committed with a why-body and pushed. Task ticked in `docs/dev/TASKS.md` in the same commit.
+
+## 8. When blocked
+
+Do not stall and do not invent. Pick the documented fallback in `docs/dev/TASKS.md` → "Fallbacks", record it in
+`docs/DECISIONS.md`, and continue with the next task. If a secret is missing (GITHUB_TOKEN / GEMINI_API_KEY),
+the code must still work via its documented fallback path; keep building.

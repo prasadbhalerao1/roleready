@@ -1,0 +1,247 @@
+# Implementation specification
+
+This is the single source of truth for *what* to build. Names, IDs, formulas and contracts here are
+binding; code must match them. If something must change, change this file in the same commit.
+
+---
+
+## 1. Domain model (`shared/domain`, `shared/schemas`)
+
+```ts
+type RoleId = "backend" | "fullstack" | "ai-engineer";
+type SkillCategory = "foundations" | "language" | "backend" | "data" | "infra" | "quality" | "frontend" | "ai" | "design";
+type Importance = "core" | "important" | "optional";
+
+interface Skill { id: SkillId; name: string; aliases: string[]; category: SkillCategory;
+  description: string; prerequisiteIds: SkillId[]; estimatedHours: [min: number, max: number];
+  detectable: boolean;            // false → "Can't be detected from code" (e.g. system-design)
+  resourceIds: ResourceId[]; projectIds: ProjectId[]; }
+interface RoleRequirement { skillId: SkillId; importance: Importance; why: string }  // why = one sentence, role-specific
+interface Role { id: RoleId; name: string; summary: string; languages: string[]; requirements: RoleRequirement[] }
+
+type EvidenceLevel = "not-seen" | "claimed" | "used" | "built" | "proof-checked";   // ordered ladder (D-004)
+type EvidenceSource = "github" | "resume" | "self" | "proof-check";
+interface Evidence { skillId: SkillId; level: EvidenceLevel; source: EvidenceSource; ruleId: string;
+  repo?: string; path?: string; detail: string }   // detail: human sentence, e.g. "redis listed in package.json dependencies"
+
+type JdEmphasis = "must" | "mentioned" | "none";
+interface JdRequirement { skillId: SkillId; emphasis: JdEmphasis; quote: string; origin: "keyword" | "ai" }
+
+type RoadmapStatus = "done" | "next" | "gap" | "locked" | "in-progress";
+interface RoadmapItem { skillId: SkillId; status: RoadmapStatus; priority: number; order: number;
+  reasons: string[]; blockedBy: SkillId[] }
+```
+
+Student state (`src/store`, persisted, schema `shared/schemas/profile.ts`, `version: 1`):
+`{ version, roleId, githubUsername?, analysis?: AnalysisResult, resumeSkillIds: SkillId[], selfSkillIds: SkillId[],
+jd?: { text: string; requirements: JdRequirement[]; unmapped: string[] }, skillOverrides: Record<SkillId,"in-progress"|"known">,
+projects: Record<ProjectId, ProjectProgress>, updatedAt }`.
+`ProjectProgress = { status: "not-started"|"in-progress"|"proof-checked"; milestonesDone: string[]; repoUrl?; demoUrl?; lastCheck?: ProofResult }`.
+
+---
+
+## 2. Static content (`shared/data/*.ts`) — exact IDs
+
+**Skills (29).** Prerequisites in brackets. `detectable:false` marked ✱.
+
+| ID | Name | Category | Prereqs |
+|---|---|---|---|
+| git | Git & GitHub | foundations | – |
+| programming-fundamentals | Programming fundamentals | foundations | – |
+| http | HTTP & the web | foundations | – |
+| javascript | JavaScript | language | programming-fundamentals |
+| typescript | TypeScript | language | javascript |
+| python | Python | language | programming-fundamentals |
+| nodejs | Node.js runtime | backend | javascript |
+| rest-apis | REST API design | backend | http |
+| express | Express / Fastify / Hono | backend | nodejs, rest-apis |
+| sql | SQL | data | programming-fundamentals |
+| postgresql | PostgreSQL | data | sql |
+| orm | ORMs & data modelling | data | sql |
+| authentication | Authentication & authorisation | backend | rest-apis |
+| api-security | API security (validation, OWASP) | backend | authentication |
+| caching-redis | Caching with Redis | data | rest-apis |
+| message-queues | Queues & background jobs | backend | nodejs, caching-redis |
+| rate-limiting | Rate limiting | backend | caching-redis |
+| testing | Automated testing | quality | programming-fundamentals |
+| ci-cd | CI/CD pipelines | infra | git, testing |
+| docker | Docker & containers | infra | – |
+| deployment | Cloud deployment | infra | docker |
+| observability | Logging & observability | infra | deployment |
+| system-design ✱ | System design fundamentals | design | rest-apis, postgresql, caching-redis |
+| react | React | frontend | javascript |
+| nextjs | Next.js | frontend | react, nodejs |
+| accessibility | Web accessibility | frontend | react |
+| llm-apis | LLM APIs & prompting | ai | python |
+| embeddings-vector-db | Embeddings & vector search | ai | llm-apis |
+| rag | Retrieval-augmented generation | ai | embeddings-vector-db |
+| ai-evaluation ✱ | LLM evaluation | ai | rag, testing |
+
+(30 rows incl. ai-evaluation; keep all.) Each skill: 2–3 aliases, 1–2 sentence original description,
+2–3 resources (official docs preferred: MDN, nodejs.org, postgresql.org/docs, redis.io/docs,
+docs.docker.com, docs.github.com/actions, react.dev, nextjs.org/docs, ai.google.dev, owasp.org).
+
+**Role requirements.**
+- backend (deepest): core = git, http, rest-apis, nodejs, express, sql, postgresql, testing, authentication;
+  important = typescript, orm, caching-redis, docker, api-security, ci-cd, message-queues, rate-limiting, deployment, system-design;
+  optional = observability. Languages: JavaScript, TypeScript, Python, Java, Go.
+- fullstack: core = git, http, javascript, react, rest-apis, nodejs, sql, testing; important = typescript, nextjs,
+  postgresql, authentication, accessibility, deployment, ci-cd, orm; optional = docker, caching-redis. Languages: TypeScript, JavaScript.
+- ai-engineer: core = git, python, http, rest-apis, llm-apis, embeddings-vector-db, rag, testing; important = ai-evaluation,
+  docker, deployment, sql, api-security; optional = observability, caching-redis. Languages: Python, TypeScript.
+
+**Projects (5)** — each has: id, title, roleIds, difficulty, hours range, problem (2 sentences, realistic product
+context), skillIds, requirements[], milestones[6] (`{id, title, tasks[3], deliverable}`), acceptanceCriteria
+(grouped: functional / reliability / quality), stretchGoals[2–3], proofCriteria[] (see §4).
+
+| ID | Title | Roles | Skills covered |
+|---|---|---|---|
+| api-rate-limiter | API Rate Limiter Service | backend | rest-apis, express, caching-redis, rate-limiting, testing, ci-cd, docker |
+| url-shortener | Production URL Shortener | backend, fullstack | rest-apis, postgresql, orm, caching-redis, authentication, testing, deployment |
+| job-queue | Background Job Processing Service | backend | message-queues, caching-redis, postgresql, testing, observability, docker |
+| event-registration | Event Registration & Capacity Manager | fullstack | react, nextjs, authentication, postgresql, accessibility, testing |
+| rag-assistant | Citation-Grounded RAG Assistant | ai-engineer | llm-apis, embeddings-vector-db, rag, ai-evaluation, python, testing |
+
+**Demo profile** (`shared/data/demo-profile.ts`): role backend, username `demo-student`, a realistic JD (original
+text, ~180 words, mentions Node.js, PostgreSQL, Redis "must have", Docker, "nice to have" Kafka → unmapped term),
+a **pre-computed `AnalysisResult` fixture** (3 repos: `campus-canteen-api` with express+pg+jest tests,
+`portfolio-site` React, `dsa-practice` Python) and the rate-limiter project in progress with 2 milestones done.
+The demo never calls GitHub.
+
+---
+
+## 3. GitHub analysis
+
+### 3.1 Adapter (`server/adapters/github`)
+- `listRepos(username)` — GraphQL `user(login){ repositories(first:30, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false, orderBy:{field:PUSHED_AT,direction:DESC}) { nodes { name pushedAt primaryLanguage{name} isArchived } } }`.
+- `fetchSnapshots(owner, names[≤10])` — ONE query with aliases `r0…r9`, each:
+  `repository(owner,name){ name url pushedAt description isFork stargazerCount
+  languages(first:8, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{name} } }
+  readme: object(expression:"HEAD:README.md"){ ... on Blob { text byteSize } }
+  pkg: object(expression:"HEAD:package.json"){ ... on Blob { text } }
+  req: object(expression:"HEAD:requirements.txt"){ ... on Blob { text } }
+  pyproject: object(expression:"HEAD:pyproject.toml"){ ... on Blob { text } }
+  pom: object(expression:"HEAD:pom.xml"){ ... on Blob { text } }
+  gomod: object(expression:"HEAD:go.mod"){ ... on Blob { text } }
+  defaultBranchRef{ name target{ ... on Commit { oid history(first:100){ totalCount nodes{ committedDate author{ user{ login } } } } } } }
+  pullRequests{ totalCount } }`.
+  Also try `readme.md` lowercase only if `README.md` is null (second tiny query, same batch pattern).
+- `fetchTree(owner, name, oid)` — REST `GET /repos/{owner}/{name}/git/trees/{oid}?recursive=1`; keep `path`, `type`, `size`; respect `truncated`.
+- All calls: `AbortSignal.timeout(8000)`, 1 retry on 5xx/network with 300 ms jitter, **no retry on 4xx**.
+  Map 404 → `AppError("GITHUB_USER_NOT_FOUND")`, 403/429 with rate headers → `GITHUB_RATE_LIMITED` (include reset time), others → `GITHUB_UNAVAILABLE`.
+- Caps: README text truncated to 20 KB, manifest to 50 KB, tree to 5,000 entries; text never logged.
+
+### 3.2 Snapshot (`shared/schemas/github.ts` → `RepoSnapshot`)
+`{ name, url, pushedAt, description, languages: {name, bytes}[], readme?: string, manifests: { npm?: string; pip?: string; pyproject?: string; maven?: string; go?: string },
+paths: {path, size}[], commitDates: string[], commitAuthors: string[], totalCommits, pullRequests, ownerLogin }`.
+
+### 3.3 Detectors (`shared/domain/detectors`) — pure `(snapshot) => Evidence[]`
+Rule IDs are stable and shown in the UI. Highest level per skill wins; all evidence items are kept for citations.
+
+| Detector | Rule examples (ruleId → skill, level) |
+|---|---|
+| languages | `lang.<name>` → javascript/typescript/python … `used` if ≥ 5% of repo bytes |
+| npm-deps | parse package.json deps+devDeps: `express|fastify|hono|koa`→express `used`; `pg|postgres|@prisma/client|drizzle-orm|typeorm|sequelize`→postgresql/orm `used`; `redis|ioredis`→caching-redis `used`; `bullmq|bull|amqplib|kafkajs`→message-queues `used`; `jest|vitest|mocha|supertest|@playwright/test`→testing `used`; `jsonwebtoken|passport|bcrypt|next-auth|@auth/core`→authentication `used`; `express-rate-limit|rate-limiter-flexible`→rate-limiting `used`; `react`→react `used`; `next`→nextjs `used`; `zod|joi|helmet`→api-security `used`; `pino|winston|@opentelemetry/api`→observability `used` |
+| python-deps | requirements/pyproject: `fastapi|flask|django`→rest-apis `used`; `openai|google-genai|anthropic|langchain`→llm-apis `used`; `chromadb|faiss-cpu|pinecone|qdrant-client|pgvector`→embeddings-vector-db `used`; `pytest`→testing `used`; `psycopg|sqlalchemy`→postgresql/orm `used` |
+| structure | paths: `routes/|controllers/|api/` + server dep → rest-apis `built`; `prisma/schema.prisma` containing provider postgresql, `migrations/`, `*.sql` → postgresql `built`; `Dockerfile`, `docker-compose.y*ml` → docker `built`; `.github/workflows/*.y*ml` → ci-cd `built`; `middleware/auth*`, `auth/` → authentication `built`; `queue|worker|jobs/` dirs + queue dep → message-queues `built`; `components/*.tsx|jsx` + react → react `built`; `app/**/page.tsx` → nextjs `built`; `*rag*|*retriev*|*embed*` + vector dep → rag `built` |
+| tests | test files `**/*.test.*`, `**/*.spec.*`, `tests/**`, `test_*.py` with **size ≥ 200 bytes** (empty files ignored) → testing `built`; if also CI workflow present → testing evidence detail notes "runs in CI" |
+| readme | README mentions of skill aliases (word-boundary match) → `claimed` with source github (weak); README length < 300 chars adds a "thin README" note, no level |
+| activity | not a skill: produces repo-level facts (distinct commit days, first/last commit, PR count) shown on the repo card |
+
+### 3.4 Repo auto-selection
+Score = `recency (days since push, newer better) + 2 × (primaryLanguage ∈ role.languages) − 3 × isArchived`; exclude forks;
+take top 10. The UI lets the student toggle repos before analysis; max 10 enforced by schema.
+
+---
+
+## 4. Proof Check (`shared/domain/proof`)
+
+Input: project, snapshot of the submitted repo, `githubUsername`. Output `ProofResult = { projectId, repo, checkedAt, criteria: ProofCriterionResult[], summary: {found, partial, missing}, guardFailures: string[] }`.
+
+Guards (any failure → result shows guard banner, no skill upgrades):
+- `guard.owner` — repo owner login equals the profile username (case-insensitive).
+- `guard.not-fork` — repo is not a fork.
+
+Generic criteria (all projects): `proof.readme-sections` (README has ≥2 of headings: setup/installation, usage/api, design/architecture, testing),
+`proof.tests-present` (non-empty test files), `proof.ci` (workflow file), `proof.commit-spread` (commits on ≥ 3 distinct UTC days → found; 2 → partial),
+`proof.deployed` (demoUrl given and the server's HEAD request returns 2xx/3xx within 5 s → found; not given → missing; failing → partial).
+
+Project-specific (`proofCriteria` in data, each = `{ id, label, skillIds, anyOf: Matcher[] }`, Matcher = `{dep}` | `{path}` | `{readmeTerm}`):
+- api-rate-limiter: redis dep; rate-limit implementation path (`*rate*limit*`, `*limiter*`, `*token*bucket*`); README mentions `429`; docker file.
+- url-shortener: db dep (pg/prisma/drizzle); redis dep; auth dep; README mentions `expire` or `ttl`.
+- job-queue: queue dep; worker path; retry term in README (`retry`/`backoff`); docker.
+- event-registration: next dep; auth dep; db dep; README mentions `capacity` or `waitlist`.
+- rag-assistant: llm dep; vector dep; eval path (`eval*`) or README term `evaluation`; README mentions `citation`.
+
+When ≥ 70% of criteria are `found` and guards pass, every skill in `project.skillIds` with a found criterion gets an
+`Evidence{level:"proof-checked", source:"proof-check", ruleId:criterion.id, path}`. Below 70%: shown as progress, no upgrade.
+`deployed` uses a HEAD request only to the student-supplied https URL; block private/loopback IPs (SSRF guard, see SECURITY.md).
+
+---
+
+## 5. Engine (`shared/domain/priority`, `roadmap`, `recommend`)
+
+Weights (`shared/constants/weights.ts`, each with a one-line rationale comment):
+`IMPORTANCE = { core: 3, important: 2, optional: 1 }`, `JD_BOOST = { must: 0.5, mentioned: 0.25, none: 0 }`,
+`GAP = { "not-seen": 1, claimed: 0.85, used: 0.6, built: 0.25, "proof-checked": 0 }`.
+
+`priority(skill) = IMPORTANCE[req.importance] × (1 + JD_BOOST[emphasis]) × GAP[effectiveLevel]`, rounded to 2 dp.
+`effectiveLevel` = highest evidence level; user override "known" ⇒ treat as `claimed` (self-report never exceeds claimed).
+
+Roadmap: Kahn topological sort over the role's required skills (+ transitive prerequisites marked "prerequisite");
+ties broken by priority desc, then name. Status: `done` if level ≥ built; `in-progress` if override; `locked` if any
+prerequisite is below `used` and not done; `next` = the single highest-priority unlocked non-done skill; else `gap`.
+`reasons[]` are generated strings, e.g. "Core for Backend", "JD says must have (\"Redis\")", "Only claimed on resume".
+Cycle in data ⇒ throw in tests (data test guarantees DAG).
+
+Recommendation: for each project of the role, `score = Σ priority(s) for s in project.skillIds where level < built`
+minus `0.5 × count(prerequisites of project skills that are locked)`; pick max; tie → fewer hours. Return
+`{ projectId, score, covers: SkillId[], because: string }`.
+
+JD keyword matcher (`shared/domain/skills/match-jd.ts`): normalise text (lowercase, unicode NFKC, collapse spaces),
+word-boundary regex per alias (escape regex chars; treat `c++`, `node.js`, `ci/cd` correctly; `go` only as `golang` or
+`go (language)` to avoid "go-getter"), emphasis `must` if within the same sentence as `must|required|mandatory|strong`,
+`mentioned` otherwise. Unmapped: capitalised tech-like tokens and known-but-unsupported terms (`kafka`, `kubernetes`,
+`graphql`, `aws`, `gcp`) not in taxonomy → `unmapped[]`.
+
+Resume extraction (`src/features/onboarding/resume`): pdf.js text → same alias matcher → `claimed` suggestions the
+student confirms with checkboxes. Scanned/empty PDF (< 50 chars text) → friendly message + paste box. Max 5 MB, MIME
+`application/pdf` and magic bytes `%PDF-`.
+
+---
+
+## 6. API contracts (`shared/schemas`, all `z.strictObject`)
+
+| Route | Request | Response 200 | Errors |
+|---|---|---|---|
+| `GET /api/health` | – | `{ status:"ok", version, github:boolean, ai:boolean, tracing:boolean }` | – |
+| `POST /api/github/repos` | `{ username }` (`^[a-zA-Z0-9-]{1,39}$`, no leading/trailing/double hyphen) | `{ repos: {name, pushedAt, language?, archived}[] }` | 400, 404 user, 429, 503 |
+| `POST /api/github/analyze` | `{ username, roleId, repoNames: string[1..10] }` (repo name `^[\w.-]{1,100}$`) | `AnalysisResult { username, analyzedAt, repos: RepoSummary[], evidence: Evidence[], partial: boolean, notes: string[] }` | same |
+| `POST /api/github/proof` | `{ username, projectId, repoUrl (https://github.com/<user>/<repo>), demoUrl? (https) }` | `ProofResult` | same + 422 guard |
+| `POST /api/ai/jd` | `{ roleId, text (40..12000 chars) }` | `{ requirements: JdRequirement[], unmapped: string[], mode:"ai"|"keyword", note? }` | 400, 429 |
+| `POST /api/ai/briefing` | `{ roleId, topGaps: {skillId, priority, reasons[]}[≤5], strengths: {skillId, level, evidenceId}[≤8], recommendedProjectId }` | `{ paragraphs: string[1..4], citations: string[], mode:"ai"|"template" }` | 400, 429 |
+
+Error body always `{ error: { code, message, requestId } }`. Codes listed in `server/lib/app-error.ts`.
+
+---
+
+## 7. Screens (`src/pages`) — see DESIGN.md for look
+
+1. **Landing `/`** — H1 "Know where you stand.", sub "Your code says more than a questionnaire.", role select, GitHub
+   username field (primary CTA "Analyse my GitHub"), secondary "Explore a demo profile". Below: 3-step "How it works"
+   (Connect → See your evidence → Build the proof), a visual sample of an evidence card with file citation, privacy line.
+2. **Analyze `/analyze`** — repo picker (auto-selected 10, toggles), optional context accordion: resume upload / paste,
+   JD paste, "skills I know" combobox. CTA "Build my roadmap". Then the 3-stage progress sequence (Fetching repos →
+   Reading your code → Mapping to {role}) with `aria-live` updates; skeletons sized like results.
+3. **Dashboard `/dashboard`** — next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not seen
+   — counts, no %), top 3 gaps with "why", recommended project card, AI briefing panel (labelled AI or template),
+   repo cards with activity facts, reset/export buttons.
+4. **Roadmap `/roadmap`** — React Flow DAG (lazy chunk) + list view toggle (list is default under 768 px), legend with
+   icons+text, filters (status, category), node click → skill drawer (Radix Dialog): what/why/why-for-you, prerequisites,
+   effort, resources, evidence list with repo/path citations, actions "I know this" / "Start learning".
+5. **Projects `/projects`** — cards (role, difficulty, hours, skills covered, "Recommended because…").
+6. **Project workspace `/projects/:id`** — brief, milestones checklist (sequential unlock), acceptance criteria (separate
+   from milestones), Proof Check form (repo URL, demo URL) → per-criterion results with citations, then skills updated.
+7. **Receipt `/receipt#r=…`** — read-only proof receipt; "Generated by RoleReady from public GitHub data on {date}.
+   Signals, not a grade."
+8. **404** and an app-level error boundary with recovery.

@@ -1,0 +1,193 @@
+# Build checklist (execution order is binding)
+
+Rules: work top to bottom. Do not start a phase before the previous phase's **Gate** passes. Each `### T-xx` is
+one commit (message given). Tick boxes in the same commit. Read CLAUDE.md §5–§8 first. Specs: docs/IMPLEMENTATION.md.
+
+Status legend: `[ ]` todo · `[x]` done · `[~]` done with documented fallback (see DECISIONS.md).
+
+---
+
+## Phase 0 — Foundation & deploy skeleton
+
+### T-01 `build: scaffold Vite + React + TS strict with Hono API skeleton`
+- [ ] Install runtime deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces hono @hono/node-server @google/genai`
+- [ ] Install dev deps: `vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/node tailwindcss @tailwindcss/vite vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli tsx esbuild`
+- [ ] `tsconfig.json` (references) + `tsconfig.app.json` (src, shared; `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax`, jsx react-jsx) + `tsconfig.server.json` (server, shared, api; `module`/`moduleResolution` `NodeNext`).
+- [ ] `vite.config.ts`: react + tailwind plugins, `server.proxy['/api'] → http://localhost:8787`, `build.target es2022`, manualChunks none (rely on route lazy()).
+- [ ] `index.html` (lang en, meta description, theme-color both schemes, title "RoleReady — Know where you stand").
+- [ ] `server/app.ts` with `GET /api/health`; `server/node.ts` (serves `dist/` static + API on `PORT`); `api/[[...route]].ts` = `import { handle } from "hono/vercel"; import { app } from "../server/app.js"; export const GET = handle(app); export const POST = handle(app);`
+- [ ] Scripts: `dev` (runs `scripts/dev.mjs`: spawns `tsx watch server/node.ts` + `vite`), `build` (`tsc -b && vite build && node scripts/build-server.mjs` → esbuild bundles `server/node.ts` to `dist-server/node.js`), `start` (`node dist-server/node.js`), `typecheck`, `lint`, `format`, `test`, `coverage`, `test:e2e`, `knip`, `size`, `smoke`, `lighthouse`, `eval:ai`, `verify` (`lint && typecheck && knip && coverage && build && size`).
+- [ ] Minimal `src/main.tsx` rendering "RoleReady" so build works.
+- Acceptance: `npm run build` and `npm run dev` work; `curl localhost:8787/api/health` returns ok.
+
+### T-02 `chore: enforce code-quality gates (eslint, prettier, knip, size-limit)`
+- [ ] `eslint.config.js`: typescript-eslint `strictTypeChecked` + `stylisticTypeChecked`, react-hooks, jsx-a11y recommended, jsdoc (`require-jsdoc` publicOnly for functions/classes/arrow exports, `require-param`, `require-returns`), rules from playbook: `max-lines 200` (UI pages override 250), `max-lines-per-function 50`, `complexity 10`, `max-params 4`, `max-depth 3`, `no-console error`, `@typescript-eslint/no-explicit-any error`, `@typescript-eslint/consistent-type-assertions {assertionStyle:"never"}` (allow `as const` via override if needed), `react/no-danger` equivalent via `no-restricted-syntax` on `dangerouslySetInnerHTML`, `no-restricted-imports` for layer boundaries (CLAUDE.md §4). Test files: relax max-lines-per-function.
+- [ ] `.prettierrc` (printWidth 100, singleQuote false), `knip.json`, `.size-limit.json` (initial JS ≤ 150 KB gz).
+- Acceptance: `npm run lint` 0 warnings on the skeleton.
+
+### T-03 `ci: add GitHub Actions pipeline and Vercel config with security headers`
+- [ ] `.github/workflows/ci.yml`: Node 22, `npm ci` → lint → typecheck → knip → coverage → build → size → `npm audit --audit-level=high`; Playwright job after build (install chromium only).
+- [ ] `vercel.json`: `buildCommand: "npm run build"`, `outputDirectory: "dist"`, rewrites `{ "source": "/((?!api/).*)", "destination": "/index.html" }`, headers for `/(.*)` (all headers from SECURITY.md) and `/assets/(.*)` immutable cache.
+- [ ] `Dockerfile` (node:22-alpine multistage; deps → build → runtime with `npm ci --omit=dev`, copy `dist` + `dist-server`, `USER node`, `EXPOSE 8787`, `HEALTHCHECK` hitting /api/health, `CMD ["node","dist-server/node.js"]`).
+- Acceptance: workflow YAML valid; `docker build` succeeds if Docker is available (skip silently if not installed — note in QUALITY_REPORT).
+
+### T-04 `chore: deploy skeleton to Vercel and verify API routing`
+- [ ] Create GitHub repo if missing: `gh repo create roleready --public --source . --remote origin --push` (single branch `main`).
+- [ ] `npx vercel link --yes` then `npx vercel --prod --yes`; set env vars with `npx vercel env add` only if present in `.env.local` (never echo values).
+- [ ] Verify deployed `/` and `/api/health`. If `/api/*` returns 404/ERR_MODULE_NOT_FOUND → apply Fallback F1.
+- [ ] Record the production URL in README and `docs/dev/STATE.md`.
+- **Gate 0:** live URL serves the shell and `/api/health` returns JSON.
+
+---
+
+## Phase 1 — Shared domain (pure, 100% covered)
+
+### T-05 `feat(shared): add zod contracts and domain types`
+- [ ] `shared/schemas/{common,github,ai,profile,proof,receipt}.ts` exactly per IMPLEMENTATION §1, §3.2, §6. Export inferred types. Username/repo/url regexes with tests (valid, invalid, boundary: 39 chars, leading hyphen, double hyphen, unicode, `../`).
+
+### T-06 `feat(data): add skill taxonomy, role templates and curated resources`
+- [ ] `shared/data/skills.ts`, `roles.ts`, `resources.ts` per IMPLEMENTATION §2 (original descriptions, official-doc resources).
+- [ ] `shared/data/data-integrity.test.ts`: zod-validate all data, IDs unique, every reference resolves, prerequisite graph acyclic, every role requirement has a `why`.
+
+### T-07 `feat(data): add five industry-style project briefs with proof criteria`
+- [ ] `shared/data/projects.ts` — 5 projects, each 6 milestones × 3 tasks, grouped acceptance criteria, stretch goals, `proofCriteria` per IMPLEMENTATION §4. Write like real engineering tickets (concrete numbers: "returns 429 with Retry-After", "p95 < 50 ms for cache hits").
+- [ ] Integrity test extended (6 milestones, ≥ 4 proof criteria, skillIds valid).
+
+### T-08 `feat(domain): add alias matcher for JD and resume text`
+- [ ] `shared/domain/skills/{normalize,match-aliases,match-jd}.ts` per §5. Tests: `Java` vs `JavaScript`, `Go` vs `Google`/`go-getter`, `Node.js`/`nodejs`/`node`, `C++`, `CI/CD`, `Postgres`→postgresql, must/mentioned emphasis by sentence, unmapped terms, empty/whitespace/12k-char inputs.
+
+### T-09 `feat(domain): add repository detectors with rule-cited evidence`
+- [ ] `shared/domain/detectors/{languages,npm-deps,python-deps,structure,tests,readme,activity,index}.ts` per §3.3; each rule has a stable `ruleId` and human `detail`.
+- [ ] Fixtures `tests/fixtures/snapshots/*.ts` (express+pg+jest API, React site, Python RAG, empty repo, repo with empty test files, monorepo-ish).
+- [ ] Tests per detector incl. malformed package.json (invalid JSON → no crash, note), huge path lists, empty tests ignored.
+
+### T-10 `feat(domain): merge evidence and compute transparent priorities`
+- [ ] `shared/constants/weights.ts` (rationale comments), `shared/domain/evidence/merge.ts` (highest level per skill, keep citations, self/resume capped at claimed), `shared/domain/priority/compute.ts` + `reasons.ts`. Table-driven tests for every importance × emphasis × level combination (45 cases).
+
+### T-11 `feat(domain): build prerequisite-ordered roadmap and project recommender`
+- [ ] `shared/domain/roadmap/{topo-sort,build-roadmap}.ts`, `shared/domain/recommend/recommend-project.ts`. Tests: prerequisites always before dependents (property-style over all roles), single `next`, locked logic, overrides, cycle detection throws, tie-breaks deterministic.
+
+### T-12 `feat(domain): add Proof Check evaluator with ownership and activity guards`
+- [ ] `shared/domain/proof/{guards,criteria,evaluate}.ts` and `shared/domain/receipt/codec.ts` (base64url JSON in fragment, zod on decode, size cap 4 KB). Tests: owner mismatch, fork, 70% threshold boundary (69/70/71), partial states, commit spread 1/2/3 days across timezones (UTC), tampered/oversize receipt.
+- **Gate 1:** `npm run coverage` → shared/domain 100%. Lint clean.
+
+---
+
+## Phase 2 — Server (secure, tested)
+
+### T-13 `feat(server): add env config, structured logger, AppError and security middleware`
+- [ ] `server/config/env.ts` (zod; derives `features: {github, ai, tracing}`), `server/lib/{logger,app-error,hash,lru-cache,rate-limiter}.ts`, `server/middleware/{request-id,security-headers,origin-check,body-limit,rate-limit,error-handler}.ts` (use Hono built-ins `secureHeaders`, `csrf`, `bodyLimit` where they fit; rate limiter = token bucket per IP with LRU capacity 5,000; IP from `x-forwarded-for` first hop on Vercel, else socket).
+- [ ] Tests via `app.request()`: headers present, bad origin → 403, wrong content-type → 415, oversize → 413, rate limit → 429 with `Retry-After`, unknown error → 500 without stack, requestId echoed.
+
+### T-14 `feat(server): add GitHub adapter with batched GraphQL snapshots and REST trees`
+- [ ] `server/adapters/github/{http,graphql-client,rest-client,queries,map-snapshot}.ts` per §3.1 (timeouts, single retry on 5xx, error mapping, caps). Without `GITHUB_TOKEN`: GraphQL unavailable → use REST fallback path (repos list + contents for README/package.json + tree) limited to 5 repos and set `partial: true` with note.
+- [ ] MSW tests: happy path, 404 user, 403 rate limit (reset time surfaced), 502 then success (retry), timeout, truncated tree, missing README, binary/oversize blobs.
+
+### T-15 `feat(api): add repo listing, profile analysis and proof endpoints`
+- [ ] `server/services/{list-repos,analyze-profile,check-proof}.ts` (cache by `owner/name@pushedAt`; auto-select per §3.4), `server/routes/github.ts`. SSRF-safe `demoUrl` HEAD check in `server/lib/safe-head.ts` (https only, `dns.lookup` all addresses, block private/loopback/link-local/CGNAT ranges, 5 s, ≤ 2 redirects re-validated).
+- [ ] Route tests: validation errors, guards → 422, cached second call makes 0 adapter calls, SSRF cases (127.0.0.1, 10.x, 169.254.x, ::1, http://).
+- **Gate 2:** all server tests green; deployed `/api/github/repos` works for a real public user (if token set).
+
+---
+
+## Phase 3 — AI orchestration & observability
+
+### T-16 `feat(ai): add guarded Gemini orchestrator with schema validation and fallbacks`
+- [ ] `server/adapters/llm/gemini-client.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model}> }`), `server/ai/{orchestrator,budget,grounding}.ts`, `server/ai/prompts/{jd-extract.v1,briefing.v1}.ts` per AI_ORCHESTRATION.md.
+- [ ] Tests with fake client: every outcome listed in AI_ORCHESTRATION §Evaluation.
+
+### T-17 `feat(observability): trace AI calls to Langfuse behind a tracer interface`
+- [ ] `server/observability/{tracer,noop-tracer,langfuse-tracer}.ts`; install `@langfuse/tracing @langfuse/otel @opentelemetry/sdk-trace-node` (verify exact setup in installed types/README); lazy import; `forceFlush` before response; tests assert noop when keys absent and that no raw text goes into metadata.
+
+### T-18 `feat(api): add JD extraction and briefing endpoints`
+- [ ] `server/services/{extract-jd,write-briefing}.ts`, `server/routes/ai.ts`; template briefing generator in `shared/domain/briefing/template.ts` (pure, tested). Merge AI + keyword results (keyword wins ties).
+- [ ] `server/ai/__eval__/jd-cases.ts` (12 original JDs) + `scripts/eval-ai.mjs`.
+- **Gate 3:** all AI tests green; with no key the endpoints return `mode:"keyword"/"template"`.
+
+---
+
+## Phase 4 — Frontend foundation (premium + accessible)
+
+### T-19 `feat(ui): add design tokens, typography, themes and motion primitives`
+- [ ] `src/styles/{tokens.css,globals.css}`, Tailwind v4 `@theme` mapping to tokens, Fraunces import (latin subset only), `src/styles/motion.ts`, theme toggle hook, `tokens.test.ts` contrast test (implement WCAG relative luminance).
+
+### T-20 `feat(ui): add accessible component library`
+- [ ] `src/components/ui/`: Button (variants primary/secondary/ghost, loading state), Field (label, hint, error wiring), Select, TextArea, Card, StatusPill, EvidenceChip, Badge, Dialog/Drawer (Radix), Tabs (Radix), Skeleton, EmptyState, Alert, VisuallyHidden, SkipLink. Each with header comment + axe test.
+
+### T-21 `feat(app): add app shell, routing, route focus and error boundary`
+- [ ] `src/app/{App,router,Layout,ErrorBoundary,use-route-focus}.tsx`, lazy routes, header/nav/footer (privacy + disclaimer), 404 page, `src/lib/api-client.ts` (typed, zod-parsed responses, `AbortController`, maps error codes to friendly messages), `src/store/profile-store.ts` (zustand persist, versioned zod schema, migration, reset, export JSON).
+- **Gate 4:** shell deployed; axe clean in both themes; 320 px OK.
+
+---
+
+## Phase 5 — Features (the product)
+
+### T-22 `feat(onboarding): landing with role + GitHub entry and demo profile`
+- [ ] `src/pages/Landing.tsx` + `src/features/onboarding/*` per IMPLEMENTATION §7.1 & DESIGN. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.
+
+### T-23 `feat(analysis): repo picker, optional context and live analysis sequence`
+- [ ] `src/pages/Analyze.tsx`, `src/features/analysis/*`: repo list fetch, toggles (max 10), resume upload (pdf.js dynamic import, magic bytes, size, scanned-PDF fallback, paste box, confirm checkboxes), JD textarea → `/api/ai/jd` with unmapped terms shown, skills combobox, 3-stage progress with `aria-live`; errors (user not found, rate limited with reset time, partial analysis note).
+
+### T-24 `feat(dashboard): next action, evidence summary, gaps, project and briefing`
+- [ ] `src/pages/Dashboard.tsx` + `src/features/{evidence,briefing}/*`: counts by level (no %), top gaps with reasons, recommended project card ("because…"), briefing panel (`/api/ai/briefing`, labelled mode, citations rendered as chips), repo cards with activity facts, reset + export.
+
+### T-25 `feat(roadmap): interactive prerequisite graph with list view and skill drawer`
+- [ ] `src/pages/Roadmap.tsx` (lazy) + `src/features/roadmap/*`: React Flow layered layout (compute layers from topo depth — no extra layout lib), keyboard-focusable nodes, legend, filters, list view default < 768 px, skill drawer with evidence citations and actions (I know this / Start learning → store → re-rank).
+
+### T-26 `feat(projects): project catalogue and workspace with milestones`
+- [ ] `src/pages/{Projects,ProjectWorkspace}.tsx` + `src/features/projects/*`: cards, recommended badge, brief, milestones (sequential unlock, persisted), acceptance criteria section separate from milestones, stretch goals.
+
+### T-27 `feat(proof): Proof Check flow that upgrades evidence and re-ranks the roadmap`
+- [ ] `src/features/proof/*`: form (repo URL prefilled `https://github.com/<username>/`, demo URL), call `/api/github/proof`, per-criterion results with citation chips, guard banners, summary "N of M signals found", store update → roadmap/dashboard re-rank, success announcement.
+
+### T-28 `feat(receipt): shareable Proof Receipt`
+- [ ] `src/pages/Receipt.tsx` + "Share receipt" button (copies link; Web Share API when available). Read-only view, disclaimer, check date, invalid/tampered link → friendly error.
+- **Gate 5:** full demo path works on the deployed URL (demo profile and a real username).
+
+---
+
+## Phase 6 — Reliability, accessibility & performance verification
+
+### T-29 `test(e2e): cover demo, onboarding, keyboard-only and mobile flows with axe`
+- [ ] `playwright.config.ts` (webServer = `npm run build && npm start`, API mocked via `page.route` with fixtures), `tests/e2e/*.spec.ts` (4 flows per TESTING.md, axe each page both themes).
+
+### T-30 `test(smoke): add live deployment smoke and Lighthouse CI config`
+- [ ] `scripts/smoke.mjs` (checks + timings, exit code), `lighthouserc.json` (mobile+desktop, assertions per TESTING.md), run against production; fix anything below target before continuing.
+
+### T-31 `perf: verify bundle budgets, lazy chunks and caching headers`
+- [ ] Run `npm run size`, inspect `dist/assets`; confirm graph and pdf.js are separate chunks; fix regressions.
+- **Gate 6:** Lighthouse A11y 100 & BP 100 on prod, axe 0, E2E green, smoke green.
+
+---
+
+## Phase 7 — Documentation & submission readiness
+
+### T-32 `docs: complete README with required sections and measured quality results`
+- [ ] README sections (exact order): Title + one-line pitch + **Live link**; Chosen vertical; Problem identified; Target audience & persona; Proposed solution; Approach and logic (workflows, decision rules, formula, evidence ladder, Proof Check, mermaid diagram link); How AI is used responsibly; Technology stack (table with why); How it works (features + 2-minute demo path + sample inputs/outputs); Security / Efficiency / Accessibility / Testing summaries (link docs, numbers only from QUALITY_REPORT); Running locally; Deployment (Vercel + Docker); Assumptions and limitations; Project structure; Documentation index; License (MIT) + `THIRD_PARTY_NOTICES.md`.
+- [ ] Fill `docs/QUALITY_REPORT.md` with real measured values and dates. Update PROBLEM_ALIGNMENT file paths to actual paths.
+- [ ] Verify: `git branch -a` → only main; `git count-objects -vH` < 10 MB; no secrets (`git log -p | grep -iE "AIza|ghp_|github_pat_|sk-lf-"` empty).
+
+---
+
+## Phase 8 — Fine-tuning pass (only after Gate 6; no new features)
+
+### T-33 `refactor: polish pass across UI copy, empty/error states and micro-interactions`
+- [ ] Review every screen against DESIGN.md at 320 / 768 / 1280 px in both themes (Playwright screenshots into `test-results/`, not committed); tighten copy (short, human, specific); ensure every empty state has a sample-data action; signature analysis animation done; reduced-motion verified.
+
+### T-34 `refactor: code-quality audit — file sizes, docs headers, dead code`
+- [ ] Script check: every file has header JSDoc, no file > limits, `knip` clean, no TODO/console. Split any oversized file. Re-run `npm run verify`.
+
+### T-35 `chore: final verification and redeploy`
+- [ ] Full gate (TASKS Gate 6 + Phase 7 checks), redeploy prod, smoke, update QUALITY_REPORT dates, update `docs/dev/STATE.md` with "READY FOR SUBMISSION" and the live URL.
+
+---
+
+## Fallbacks (use instead of stalling; log in DECISIONS.md)
+
+- **F1 Vercel API routing fails:** bundle the server with esbuild into `api/index.js` (`scripts/build-server.mjs` second entry, `platform: node`, `format: esm`) and set `vercel.json` `functions` + rewrite `/api/(.*)` → `/api`. If still failing, deploy the Docker image to Render/Fly is NOT allowed overnight (needs login) — instead keep Vercel static + mark API features as fallback and record clearly in STATE.md.
+- **F2 No GITHUB_TOKEN:** REST fallback path (T-14), demo profile still full; note on UI.
+- **F3 No GEMINI_API_KEY:** keyword + template modes; all features still work.
+- **F4 Langfuse API differs from docs:** implement against installed types; if blocked > 20 min, keep NoopTracer + structured logs, record decision.
+- **F5 React Flow layout trouble:** ship list view + a simple SVG layered graph; never leave the roadmap broken.
+- **F6 pdf.js worker/CSP issue:** use `pdfjs-dist/legacy` with worker via `new URL(..., import.meta.url)`; if still broken, paste-text only with an honest note.
+- **F7 Test flake in E2E:** fix the cause (await visible states); never skip or delete a test to go green.
