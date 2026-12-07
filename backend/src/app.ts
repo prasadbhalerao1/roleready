@@ -17,6 +17,13 @@ import { AppError } from "./platform/lib/app-error.js";
 import { createLogger, type Logger } from "./platform/lib/logger.js";
 import { errorHandler, notFoundHandler } from "./platform/middleware/error-handler.js";
 import { originCheck } from "./platform/middleware/origin-check.js";
+import { RateLimiter } from "./platform/lib/rate-limiter.js";
+import type { DemoReachability } from "./platform/lib/safe-head.js";
+import { GithubClient } from "./modules/github/adapter/github-client.js";
+import { GithubService } from "./modules/github/github.service.js";
+import { githubRoutes } from "./modules/github/github.routes.js";
+import { ProofService } from "./modules/proof/proof.service.js";
+import { proofRoutes } from "./modules/proof/proof.routes.js";
 
 /** API version reported by the health check; bumped with breaking contract changes. */
 const API_VERSION = "0.2.0";
@@ -26,6 +33,10 @@ export interface AppDeps {
   config: Config;
   logger: Logger;
   now: () => number;
+  /** GitHub adapter; defaults to one built from GITHUB_TOKEN. */
+  githubClient?: GithubClient;
+  /** Demo URL check; defaults to the SSRF-safe HEAD check. */
+  demoCheck?: (url: string) => Promise<DemoReachability>;
 }
 
 /**
@@ -70,6 +81,17 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     c.header("Cache-Control", "no-store");
     return c.json(body);
   });
+
+  const github = new GithubService(
+    deps.githubClient ?? new GithubClient(deps.config.GITHUB_TOKEN),
+    deps.now,
+  );
+  const githubLimiter = new RateLimiter(deps.config.RATE_LIMIT_GITHUB_PER_MIN, deps.now);
+  app.route("/api/github", githubRoutes(github, githubLimiter));
+  app.route(
+    "/api/github",
+    proofRoutes(new ProofService(github, deps.demoCheck, deps.now), githubLimiter),
+  );
 
   app.onError(errorHandler(deps.logger));
   app.notFound(notFoundHandler);

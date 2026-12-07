@@ -50,6 +50,14 @@ export class LruCache<V> {
   }
 
   /**
+   * Removes an entry.
+   * @param key - Cache key.
+   */
+  delete(key: string): void {
+    this.entries.delete(key);
+  }
+
+  /**
    * Number of stored entries (including expired ones not yet touched).
    * @returns Entry count.
    */

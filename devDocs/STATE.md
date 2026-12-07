@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-15**
+- Current phase: next task **T-16**
 
 ## Log
 
@@ -39,3 +39,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-12 | 2026-12-08 00:54 | Proof Check: owner/fork guards, 5 generic criteria (README sections, non-empty tests, CI, commit spread UTC, deployed), data matchers, 70% upgrade, proof evidence; receipt codec (URI-encoded JSON, zod, 4 KB cap). GATE 1 PASSED: 244 tests, lint 0, typecheck clean, domain coverage thresholds met.
 - T-13 | 2026-12-08 00:59 | platform layer (D-044 layout): zod env + feature flags, limits, AppError catalogue, redacting JSON logger, LRU+TTL, token-bucket limiter (bounded clients, hashed IP), origin+JSON guard (Hono csrf skips JSON), body limit, error mapping (Zod/SyntaxError→400, no stacks), createApp factory; 16 route-level tests.
 - T-14 | 2026-12-08 01:09 | GitHub adapter (module github/adapter): transport (8 s timeout, 1 retry on 5xx/network, 403/429 → reset time), GraphQL client, variable-only queries, zod payloads, REST trees, map-snapshot (caps, monorepo manifests), token-less F2. Live: 3 accounts OK; presenter 10 repos 3.1 s warm / 8.5 s cold after D-046. SQL rule false positive fixed.
+- T-15 | 2026-12-08 01:15 | GithubService (5-min list cache, owner/name@pushedAt snapshot cache, evidence + README claims + repo facts), NDJSON streaming analyze, ProofService (fresh list for just-pushed repos), SSRF-safe demo HEAD (DNS all addresses, private/CGNAT/link-local/v6 blocked, ≤2 re-validated redirects), auto-select in shared/domain. 61 backend tests. GATE 2 PASSED live: /api/github/repos for prasadbhalerao1 200 in 1.9 s via the frontend rewrite; foreign origin 403.

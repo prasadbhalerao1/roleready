@@ -86,8 +86,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] MSW tests: happy path, 404 user, 403 rate limit (reset time surfaced), 502 then success (retry), timeout, truncated tree, missing README, binary/oversize blobs.
 
 ### T-15 `feat(api): add repo listing, profile analysis and proof endpoints`
-- [ ] `backend/src/services/{list-repos,analyze-profile,check-proof}.ts` (cache by `owner/name@pushedAt`; auto-select per §3.4), `backend/src/routes/github.ts`. SSRF-safe `demoUrl` HEAD check in `backend/src/lib/safe-head.ts` (https only, `dns.lookup` all addresses, block private/loopback/link-local/CGNAT ranges, 5 s, ≤ 2 redirects re-validated).
-- [ ] Route tests: validation errors, guards → 422, cached second call makes 0 adapter calls, SSRF cases (127.0.0.1, 10.x, 169.254.x, ::1, http://).
+- [x] `backend/src/services/{list-repos,analyze-profile,check-proof}.ts` (cache by `owner/name@pushedAt`; auto-select per §3.4), `backend/src/routes/github.ts`. SSRF-safe `demoUrl` HEAD check in `backend/src/lib/safe-head.ts` (https only, `dns.lookup` all addresses, block private/loopback/link-local/CGNAT ranges, 5 s, ≤ 2 redirects re-validated).
+- [x] Route tests: validation errors, guards → 422, cached second call makes 0 adapter calls, SSRF cases (127.0.0.1, 10.x, 169.254.x, ::1, http://).
 - **Gate 2:** all server tests green; deployed `/api/github/repos` works for a real public user (if token set).
 
 ---

@@ -21,8 +21,12 @@ beforeAll(async () => {
   server.listen({ onUnhandledFrame: "error" });
   rules = (await loadKnowledge()).rules;
 });
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+afterEach(() => {
+  server.resetHandlers();
+});
+afterAll(() => {
+  server.close();
+});
 
 const blob = (text: string) => ({ text, byteSize: text.length, isBinary: false });
 const core = (name: string, extra: Record<string, unknown> = {}) => ({
@@ -57,7 +61,11 @@ const core = (name: string, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
-/** Routes GraphQL requests by operation name. */
+/**
+ * Routes GraphQL requests by operation name.
+ * @param responses - Payload per operation name.
+ * @returns MSW handler.
+ */
 function graphqlHandler(responses: Record<string, unknown>) {
   return http.post(GQL, async ({ request }) => {
     const body: unknown = await request.json();
@@ -151,9 +159,8 @@ describe("listRepos", () => {
     const error: unknown = await new GithubClient("t").listRepos("x").catch((e: unknown) => e);
     expect(error).toBeInstanceOf(AppError);
     expect(error).toMatchObject({ code: "GITHUB_RATE_LIMITED" });
-    expect((error instanceof AppError && error.options.retryAfterSeconds) || 0).toBeGreaterThan(
-      100,
-    );
+    const retry = error instanceof AppError ? error.options.retryAfterSeconds : undefined;
+    expect(retry ?? 0).toBeGreaterThan(100);
   });
 
   it("retries once after a 502 and then succeeds", async () => {

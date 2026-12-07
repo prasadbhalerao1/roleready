@@ -172,7 +172,9 @@ export class GithubClient {
             throw error;
           },
         );
-        return typeof data === "object" && data !== null ? Object.values(data) : [];
+        const values: unknown[] =
+          typeof data === "object" && data !== null ? Object.values(data) : [];
+        return values;
       }),
     );
     return results.flat().flatMap((value) => {

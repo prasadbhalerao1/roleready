@@ -49,8 +49,11 @@ export const RepoSummarySchema = z.strictObject({
   evidenceCount: z.number().int().nonnegative(),
 });
 
-/** `POST /api/github/repos` body. */
-export const ReposRequestSchema = z.strictObject({ username: GithubLoginSchema });
+/** `POST /api/github/repos` body; `roleId` tunes the default selection to the role's languages. */
+export const ReposRequestSchema = z.strictObject({
+  username: GithubLoginSchema,
+  roleId: SlugSchema.optional(),
+});
 
 /** One selectable repository in the picker. */
 export const RepoListItemSchema = z.strictObject({
