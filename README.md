@@ -10,7 +10,7 @@ and tells you the one project to build next. Then it checks that project against
 |---|---|
 | **Vertical** | Campus — career development & placement preparation |
 | **Target users** | Engineering students and fresh graduates preparing for technical placements (Backend, Full-Stack, AI Engineer) |
-| **Status** | In active development — see [docs/dev/TASKS.md](docs/dev/TASKS.md) |
+| **Status** | In active development — see [devDocs/TASKS.md](devDocs/TASKS.md) |
 
 ## Documentation
 
@@ -27,4 +27,8 @@ and tells you the one project to build next. Then it checks that project against
 | [Accessibility](docs/ACCESSIBILITY.md) | WCAG 2.2 AA approach and verification |
 | [Testing](docs/TESTING.md) | Test layers, coverage thresholds, E2E and live smoke |
 | [Design](docs/DESIGN.md) | Tokens, type, motion, components |
-| [Quality report](docs/QUALITY_REPORT.md) | Measured results only |
+| [Solution overview](docs/SOLUTION_OVERVIEW.md) | Workflow, capabilities, why this approach |
+| [Deployment](docs/DEPLOYMENT.md) | Vercel and container deployment, release checklist |
+| [Observability](docs/OBSERVABILITY.md) | Logs, request IDs, AI traces, health |
+| [Evaluation evidence](docs/EVALUATION_EVIDENCE.md) | Each criterion mapped to code, tests and measured results |
+| [Developer docs](devDocs/README.md) | Build checklist, codebase map, local setup, runbooks |

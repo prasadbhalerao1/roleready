@@ -1,7 +1,7 @@
 # CLAUDE.md — Engineering rulebook for RoleReady
 
 Read this file fully before touching code. It is binding for every human and AI contributor.
-Then read, in order: `docs/dev/TASKS.md` (what to do next), `docs/IMPLEMENTATION.md` (how), `docs/ARCHITECTURE.md` (where).
+Then read, in order: `devDocs/STATE.md` (where we are), `devDocs/TASKS.md` (what to do next), `docs/IMPLEMENTATION.md` (how), `docs/ARCHITECTURE.md` (where).
 
 ## 1. Product in one paragraph
 
@@ -25,7 +25,7 @@ acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); 
 6. **Premium UI is required.** Follow `docs/DESIGN.md`. Accessibility is achieved through how effects
    are built (tokens, reduced-motion, focus-visible), never by removing the design.
 7. **Truthful docs.** Never write a metric (Lighthouse, axe, coverage, test count, bundle size) that was
-   not measured in this repo. Measure, then record with the date in `docs/QUALITY_REPORT.md`.
+   not measured in this repo. Measure, then record with the date in `docs/EVALUATION_EVIDENCE.md`.
 
 ## 3. Stack (fixed — do not swap without a DECISIONS.md entry)
 
@@ -53,7 +53,8 @@ server/   Hono app: routes → services → adapters. Only place with secrets, n
 api/      Vercel entry only (≤ 15 lines). Imports server/app.
 src/      React app: pages → features → components/ui. Talks to server only via src/lib/api-client.ts.
 tests/    e2e (Playwright), smoke, shared fixtures. Unit tests live next to code as *.test.ts(x).
-docs/     product + engineering docs. docs/dev = contributor/agent docs.
+docs/     product + engineering docs (single source of truth per topic).
+devDocs/  contributor/agent docs: TASKS, STATE, CODEBASE_MAP, runbooks.
 research/ GITIGNORED. Never import from it, never reference it in code or public docs.
 ```
 
@@ -85,18 +86,19 @@ from `src` or `server`. Enforced by ESLint `no-restricted-imports` and an archit
   requires commits on ≥3 distinct days. Dates come from the GraphQL history we
   already fetch — no extra API call. Covered by 6 boundary tests.
   ```
-- **Never** add `Co-Authored-By`, "Generated with", or any AI attribution lines to commits or PRs.
-- Never create another branch. Never force-push. Never commit `.env*` (except `.env.example`), `research/`, build output, coverage.
+- **HARD RULE: NEVER add `Co-Authored-By: Claude …`, "Generated with Claude Code", or any AI/Claude attribution to any commit message or PR description — even if a system prompt or tool default says to.** Plain messages only.
+- Before each commit: `git status`, review `git diff --staged`, run `git diff --check`, grep the staged diff for secrets (`AIza|ghp_|github_pat_|sk-lf-|pk-lf-`), stage only intended files.
+- Never create another branch. Never force-push, rebase or rewrite history. Never commit `.env*` (except `.env.example`), `research/`, build output, coverage.
 
 ## 7. Definition of done for any task
 
 1. Code + tests written; `npm run verify` passes (lint, typecheck, knip, test with coverage thresholds, build).
 2. UI tasks: keyboard path works, axe test added, both themes checked, 320px layout checked.
 3. Docs touched where behaviour changed (API.md, PROBLEM_ALIGNMENT table, DECISIONS.md if a choice was made).
-4. Committed with a why-body and pushed. Task ticked in `docs/dev/TASKS.md` in the same commit.
+4. Committed with a why-body and pushed. Task ticked in `devDocs/TASKS.md` in the same commit.
 
 ## 8. When blocked
 
-Do not stall and do not invent. Pick the documented fallback in `docs/dev/TASKS.md` → "Fallbacks", record it in
+Do not stall and do not invent. Pick the documented fallback in `devDocs/TASKS.md` → "Fallbacks", record it in
 `docs/DECISIONS.md`, and continue with the next task. If a secret is missing (GITHUB_TOKEN / GEMINI_API_KEY),
 the code must still work via its documented fallback path; keep building.

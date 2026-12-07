@@ -48,6 +48,6 @@ every step emits a span to the tracer (Langfuse when configured, no-op otherwise
 ## Evaluation
 
 `server/ai/__eval__/jd-cases.ts`: 12 labelled JDs (original text) with expected skill IDs. `npm run eval:ai` (needs key)
-prints precision/recall for keyword-only vs keyword+AI and writes the result into `docs/QUALITY_REPORT.md`. Unit tests
+prints precision/recall for keyword-only vs keyword+AI and writes the result into `docs/EVALUATION_EVIDENCE.md`. Unit tests
 run the orchestrator with a mocked client covering: valid output, invalid JSON, schema violation, hallucinated quote,
 hallucinated citation, injected instruction in JD, timeout → fallback model, budget exhausted, missing key.

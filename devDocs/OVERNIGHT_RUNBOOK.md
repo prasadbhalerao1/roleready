@@ -13,11 +13,11 @@
 ## Start prompt (paste exactly)
 
 ```
-You are the sole engineer finishing RoleReady overnight. Read CLAUDE.md, then docs/dev/STATE.md,
-then docs/dev/TASKS.md. Execute TASKS.md in order, starting at the first unticked task. For each task:
+You are the sole engineer finishing RoleReady overnight. Read CLAUDE.md, then devDocs/STATE.md,
+then devDocs/TASKS.md. Execute TASKS.md in order, starting at the first unticked task. For each task:
 implement exactly per docs/IMPLEMENTATION.md, write the tests, run `npm run verify` (or the subset that
 exists so far), commit with the given conventional message plus a 2–5 line "why" body (no AI
-attribution lines), push to main, tick the box, and append one line to docs/dev/STATE.md
+attribution lines), push to main, tick the box, and append one line to devDocs/STATE.md
 (task id, commit hash, notes). Never stop to ask questions: when blocked use the Fallbacks section,
 record the decision in docs/DECISIONS.md, and continue. Never fabricate metrics; only record measured
 numbers. Do not repeat already-passing checks in loops; move forward. When all tasks are done, run
@@ -26,7 +26,7 @@ the final verification (T-35) once and write "READY FOR SUBMISSION" with the liv
 
 ## Rules for the session
 
-- Progress is tracked only in `docs/dev/STATE.md` and the ticks in TASKS.md — a resumed session continues from there.
+- Progress is tracked only in `devDocs/STATE.md` and the ticks in TASKS.md — a resumed session continues from there.
 - Never re-run the full test suite more than once per task unless something changed.
 - Never delete or skip a failing test to make a gate pass; fix the code.
 - Never create branches, force-push, or commit secrets/research.

@@ -233,7 +233,7 @@ Error body always `{ error: { code, message, requestId } }`. Codes listed in `se
 2. **Analyze `/analyze`** — repo picker (auto-selected 10, toggles), optional context accordion: resume upload / paste,
    JD paste, "skills I know" combobox. CTA "Build my roadmap". Then the 3-stage progress sequence (Fetching repos →
    Reading your code → Mapping to {role}) with `aria-live` updates; skeletons sized like results.
-3. **Dashboard `/dashboard`** — next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not seen
+3. **Dashboard `/dashboard`** — **Evidence Map** (repos ↔ skills, DESIGN.md §Signature), next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not seen
    — counts, no %), top 3 gaps with "why", recommended project card, AI briefing panel (labelled AI or template),
    repo cards with activity facts, reset/export buttons.
 4. **Roadmap `/roadmap`** — React Flow DAG (lazy chunk) + list view toggle (list is default under 768 px), legend with

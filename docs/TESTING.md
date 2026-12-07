@@ -17,7 +17,7 @@ E2E: `npm run test:e2e`. Live smoke: `npm run smoke -- https://<deployed-url>`.
 | Architecture | Vitest | import-direction rules; no external `fetch` outside adapters; no `dangerouslySetInnerHTML`; no secrets in `dist/` | must pass |
 | E2E | Playwright + `@axe-core/playwright` | (1) demo profile → dashboard → roadmap → skill drawer → project → proof result (mocked API); (2) fresh onboarding with mocked GitHub; (3) keyboard-only run of flow 1; (4) 320 px viewport no horizontal scroll | must pass |
 | Deployed reliability | `scripts/smoke.mjs` | live URL: `/` 200 + CSP header present, `/api/health` ok, `/api/github/repos` real call for a known user, `/api/ai/jd` returns `mode` | run before each submission |
-| Lighthouse | `@lhci/cli` | deployed URL, mobile + desktop: Performance ≥ 95, Accessibility = 100, Best Practices = 100, SEO = 100 | recorded in QUALITY_REPORT.md |
+| Lighthouse | `@lhci/cli` | deployed URL, mobile + desktop: Performance ≥ 95, Accessibility = 100, Best Practices = 100, SEO = 100 | recorded in EVALUATION_EVIDENCE.md |
 
 ## Conventions
 

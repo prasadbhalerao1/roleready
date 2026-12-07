@@ -52,6 +52,22 @@ and focus vs bg (≥ 3:1). If a value fails, adjust lightness only, keep hue, an
 - Page transitions via View Transitions API when supported; instant otherwise and under reduced motion.
 - First paint is always real content at full opacity.
 
+## Signature interaction — the Evidence Map
+
+The product's distinctive visual: an interactive SVG on the dashboard that draws **repositories on the left and
+role skills on the right, connected by lines whose weight shows evidence depth** (dashed = used, solid = built,
+double = proof-checked). Hover or focus a repo → its skill links light up and others dim; focus a skill → the repos
+that prove it light up and the citation chips appear beside it. Skills with no links sit in a "gaps" column, so the
+picture literally shows *what your code proves and what it doesn't*.
+
+- Built with plain SVG + CSS transitions (no chart library); lines animate in with `stroke-dashoffset` once, skipped under reduced motion.
+- Accessibility: repos and skills are real `<button>`s in DOM order (Tab/arrow keys move through them), `aria-pressed` for the active item, live-region sentence ("campus-canteen-api provides evidence for 5 skills: …"). A "View as table" toggle shows the identical data as a `<table>`; on < 640 px the table is the default.
+- Performance: ≤ 10 repos × ≤ 25 skills — computed once per analysis, memoised.
+
+Information density: prefer compact, information-rich rows over large decorative cards; whitespace separates
+groups, it is not filler. Avoid repeated identical card grids — vary composition per screen (editorial hero, map,
+ranked list, checklist).
+
 ## Screens — key visual notes
 
 - **Landing:** left-aligned editorial hero, large Fraunces H1, a single input row (role select + GitHub username + CTA). Right/below: a live-looking sample evidence card (static SVG/HTML, not an image) showing a citation chip. Subtle paper grain via tiny inline SVG noise at 3% opacity.

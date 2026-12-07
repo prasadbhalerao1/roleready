@@ -19,5 +19,5 @@
 ## Verification
 
 Automated: `vitest-axe` on every page/feature in both themes, `@axe-core/playwright` on the E2E path, Lighthouse
-Accessibility on the deployed URL. Manual (recorded in QUALITY_REPORT.md): keyboard-only demo run, 320 px, 200% zoom,
+Accessibility on the deployed URL. Manual (recorded in EVALUATION_EVIDENCE.md): keyboard-only demo run, 320 px, 200% zoom,
 screen-reader spot check (NVDA) of onboarding and Proof Check.

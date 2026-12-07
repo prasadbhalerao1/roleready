@@ -36,4 +36,4 @@ Compression handled by Vercel (Brotli). Docker image: multistage, `npm ci --omit
 Runtime (client): react, react-dom, wouter, zustand, zod, @xyflow/react (lazy), pdfjs-dist (lazy), lucide-react, Radix primitives used (dialog, tabs, tooltip), one variable font package.
 Runtime (server): hono, @hono/node-server (container only), @google/genai, @langfuse/tracing + @langfuse/otel (lazy, only when keys set), zod.
 Everything else is a devDependency. `knip` in CI fails on unused files, exports or dependencies.
-Measured numbers live in QUALITY_REPORT.md.
+Measured numbers live in EVALUATION_EVIDENCE.md.

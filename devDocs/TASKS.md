@@ -3,7 +3,11 @@
 Rules: work top to bottom. Do not start a phase before the previous phase's **Gate** passes. Each `### T-xx` is
 one commit (message given). Tick boxes in the same commit. Read CLAUDE.md §5–§8 first. Specs: docs/IMPLEMENTATION.md.
 
-Status legend: `[ ]` todo · `[x]` done · `[~]` done with documented fallback (see DECISIONS.md).
+Status legend: `[ ]` NOT STARTED · `[x]` IMPLEMENTED + TESTED · `[~]` done with documented fallback (see DECISIONS.md) · `[!]` BLOCKED (reason in STATE.md).
+"VERIFIED IN PRODUCTION" is recorded only in docs/EVALUATION_EVIDENCE.md after a live check.
+
+**HARD RULE: no `Co-Authored-By` / "Generated with Claude" / AI attribution in any commit. Plain messages only.**
+The GitHub repo is **private** during development; it is made public only at submission time by the owner (see T-35).
 
 ---
 
@@ -18,6 +22,7 @@ Status legend: `[ ]` todo · `[x]` done · `[~]` done with documented fallback (
 - [ ] `server/app.ts` with `GET /api/health`; `server/node.ts` (serves `dist/` static + API on `PORT`); `api/[[...route]].ts` = `import { handle } from "hono/vercel"; import { app } from "../server/app.js"; export const GET = handle(app); export const POST = handle(app);`
 - [ ] Scripts: `dev` (runs `scripts/dev.mjs`: spawns `tsx watch server/node.ts` + `vite`), `build` (`tsc -b && vite build && node scripts/build-server.mjs` → esbuild bundles `server/node.ts` to `dist-server/node.js`), `start` (`node dist-server/node.js`), `typecheck`, `lint`, `format`, `test`, `coverage`, `test:e2e`, `knip`, `size`, `smoke`, `lighthouse`, `eval:ai`, `verify` (`lint && typecheck && knip && coverage && build && size`).
 - [ ] Minimal `src/main.tsx` rendering "RoleReady" so build works.
+- [ ] `.gitattributes` with `* text=auto eol=lf` (Windows machine; Prettier expects LF), then `git add --renormalize .`
 - Acceptance: `npm run build` and `npm run dev` work; `curl localhost:8787/api/health` returns ok.
 
 ### T-02 `chore: enforce code-quality gates (eslint, prettier, knip, size-limit)`
@@ -29,13 +34,13 @@ Status legend: `[ ]` todo · `[x]` done · `[~]` done with documented fallback (
 - [ ] `.github/workflows/ci.yml`: Node 22, `npm ci` → lint → typecheck → knip → coverage → build → size → `npm audit --audit-level=high`; Playwright job after build (install chromium only).
 - [ ] `vercel.json`: `buildCommand: "npm run build"`, `outputDirectory: "dist"`, rewrites `{ "source": "/((?!api/).*)", "destination": "/index.html" }`, headers for `/(.*)` (all headers from SECURITY.md) and `/assets/(.*)` immutable cache.
 - [ ] `Dockerfile` (node:22-alpine multistage; deps → build → runtime with `npm ci --omit=dev`, copy `dist` + `dist-server`, `USER node`, `EXPOSE 8787`, `HEALTHCHECK` hitting /api/health, `CMD ["node","dist-server/node.js"]`).
-- Acceptance: workflow YAML valid; `docker build` succeeds if Docker is available (skip silently if not installed — note in QUALITY_REPORT).
+- Acceptance: workflow YAML valid; `docker build` succeeds if Docker is available (skip silently if not installed — note in EVALUATION_EVIDENCE).
 
 ### T-04 `chore: deploy skeleton to Vercel and verify API routing`
-- [ ] Create GitHub repo if missing: `gh repo create roleready --public --source . --remote origin --push` (single branch `main`).
+- [ ] GitHub remote `origin` already exists (private repo `roleready`). Do NOT change its visibility. Push `main` only.
 - [ ] `npx vercel link --yes` then `npx vercel --prod --yes`; set env vars with `npx vercel env add` only if present in `.env.local` (never echo values).
 - [ ] Verify deployed `/` and `/api/health`. If `/api/*` returns 404/ERR_MODULE_NOT_FOUND → apply Fallback F1.
-- [ ] Record the production URL in README and `docs/dev/STATE.md`.
+- [ ] Record the production URL in README and `devDocs/STATE.md`.
 - **Gate 0:** live URL serves the shell and `/api/health` returns JSON.
 
 ---
@@ -129,6 +134,7 @@ Status legend: `[ ]` todo · `[x]` done · `[~]` done with documented fallback (
 - [ ] `src/pages/Analyze.tsx`, `src/features/analysis/*`: repo list fetch, toggles (max 10), resume upload (pdf.js dynamic import, magic bytes, size, scanned-PDF fallback, paste box, confirm checkboxes), JD textarea → `/api/ai/jd` with unmapped terms shown, skills combobox, 3-stage progress with `aria-live`; errors (user not found, rate limited with reset time, partial analysis note).
 
 ### T-24 `feat(dashboard): next action, evidence summary, gaps, project and briefing`
+- [ ] **Evidence Map** (signature interaction, DESIGN.md §Signature): `src/features/evidence/EvidenceMap.tsx` (SVG, keyboard buttons, live region, table toggle) + tests (keyboard, axe, table equivalence).
 - [ ] `src/pages/Dashboard.tsx` + `src/features/{evidence,briefing}/*`: counts by level (no %), top gaps with reasons, recommended project card ("because…"), briefing panel (`/api/ai/briefing`, labelled mode, citations rendered as chips), repo cards with activity facts, reset + export.
 
 ### T-25 `feat(roadmap): interactive prerequisite graph with list view and skill drawer`
@@ -163,8 +169,8 @@ Status legend: `[ ]` todo · `[x]` done · `[~]` done with documented fallback (
 ## Phase 7 — Documentation & submission readiness
 
 ### T-32 `docs: complete README with required sections and measured quality results`
-- [ ] README sections (exact order): Title + one-line pitch + **Live link**; Chosen vertical; Problem identified; Target audience & persona; Proposed solution; Approach and logic (workflows, decision rules, formula, evidence ladder, Proof Check, mermaid diagram link); How AI is used responsibly; Technology stack (table with why); How it works (features + 2-minute demo path + sample inputs/outputs); Security / Efficiency / Accessibility / Testing summaries (link docs, numbers only from QUALITY_REPORT); Running locally; Deployment (Vercel + Docker); Assumptions and limitations; Project structure; Documentation index; License (MIT) + `THIRD_PARTY_NOTICES.md`.
-- [ ] Fill `docs/QUALITY_REPORT.md` with real measured values and dates. Update PROBLEM_ALIGNMENT file paths to actual paths.
+- [ ] README sections (exact order): Title + one-line pitch + **Live link**; Chosen vertical; Problem identified; Target audience & persona; Proposed solution; Approach and logic (workflows, decision rules, formula, evidence ladder, Proof Check, mermaid diagram link); How AI is used responsibly; Technology stack (table with why); How it works (features + 2-minute demo path + sample inputs/outputs); Security / Efficiency / Accessibility / Testing summaries (link docs, numbers only from EVALUATION_EVIDENCE); Running locally; Deployment (Vercel + Docker); Assumptions and limitations; Project structure; Documentation index; License (MIT) + `THIRD_PARTY_NOTICES.md`.
+- [ ] Fill `docs/EVALUATION_EVIDENCE.md` with real measured values and dates. Update PROBLEM_ALIGNMENT file paths to actual paths.
 - [ ] Verify: `git branch -a` → only main; `git count-objects -vH` < 10 MB; no secrets (`git log -p | grep -iE "AIza|ghp_|github_pat_|sk-lf-"` empty).
 
 ---
@@ -178,7 +184,9 @@ Status legend: `[ ]` todo · `[x]` done · `[~]` done with documented fallback (
 - [ ] Script check: every file has header JSDoc, no file > limits, `knip` clean, no TODO/console. Split any oversized file. Re-run `npm run verify`.
 
 ### T-35 `chore: final verification and redeploy`
-- [ ] Full gate (TASKS Gate 6 + Phase 7 checks), redeploy prod, smoke, update QUALITY_REPORT dates, update `docs/dev/STATE.md` with "READY FOR SUBMISSION" and the live URL.
+- [ ] Full gate (TASKS Gate 6 + Phase 7 checks), redeploy prod, smoke, update EVALUATION_EVIDENCE dates, update `devDocs/STATE.md` with "READY FOR SUBMISSION" and the live URL.
+- [ ] Write the final handover report in STATE.md: features (IMPLEMENTED / TESTED / VERIFIED IN PRODUCTION / BLOCKED), exact test counts from tool output, Lighthouse + axe results with URLs, repo sizes, commit list, remaining blockers, start commands.
+- [ ] Leave the repo **private**. Add a line to STATE.md: "Owner action: `gh repo edit --visibility public --accept-visibility-change-consequences` before submitting."
 
 ---
 
