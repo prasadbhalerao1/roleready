@@ -1,6 +1,6 @@
 # Build state
 
-Append one line per completed task: `T-xx | <short hash> | <notes / fallbacks used>`.
+Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used>` (the commit that ticks the task is found with `git log --grep "T-xx"` or by its message).
 
 ## Environment facts (set up 2026-12-07, verified)
 
@@ -20,8 +20,9 @@ Append one line per completed task: `T-xx | <short hash> | <notes / fallbacks us
 ## Status
 
 - Production URL: placeholder only
-- Current phase: **Phase 0 — next task T-01** (planning complete; package.json at root is an untracked leftover — replace it in T-01)
+- Current phase: next task **T-02**
 
 ## Log
 
 - PLAN | 6957b15 | Planning docs, rulebook, checklist, prompts, demo plan committed.
+- T-01 | 2026-12-08 00:10 | npm workspaces, Hono /api/health, esbuild bundles, Vite SPA; dev proxy verified. Vite 8 instead of 7 (D-040).

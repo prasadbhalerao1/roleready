@@ -1,0 +1,23 @@
+/**
+ * @file Root Vitest configuration with one project per workspace.
+ * Owns: test environments (node for shared/backend, jsdom for frontend) and coverage thresholds.
+ * Does not: configure Playwright end-to-end tests (playwright.config.ts does).
+ * Why: one runner across the monorepo gives a single coverage report and one `npm test`.
+ */
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    projects: [
+      { test: { name: "shared", root: "shared", environment: "node" } },
+      { test: { name: "backend", root: "backend", environment: "node" } },
+      { extends: "frontend/vite.config.ts", test: { name: "frontend", root: "frontend", environment: "jsdom" } },
+    ],
+    coverage: {
+      provider: "v8",
+      include: ["shared/**/*.ts", "backend/src/**/*.ts", "frontend/src/**/*.{ts,tsx}"],
+      exclude: ["**/*.test.*", "**/*.d.ts", "backend/src/node.ts", "backend/src/vercel.ts", "frontend/src/main.tsx"],
+      reporter: ["text-summary", "json-summary"],
+    },
+  },
+});

@@ -43,7 +43,7 @@ and focus vs bg (≥ 3:1). If a value fails, adjust lightness only, keep hue, an
 - 12-col grid, max content width 1120 px, 16 px gutters on mobile, 24–32 px desktop; 8 px spacing scale; radius 10 px (cards) / 8 px (controls) / 999 px (pills).
 - Hairline borders over shadows; one soft shadow token for overlays only.
 - **Evidence citation chip** (signature element): mono path in a `--surface-2` chip with repo name and rule ID, e.g. `campus-canteen-api / prisma/schema.prisma · db.prisma-postgres`.
-- **Status pill:** icon + label + colour (`CheckCircle2` Proof-checked, `Hammer` Built, `Package` Used, `MessageSquare` Claimed, `CircleDashed` Not seen, `Lock` Locked, `ArrowRight` Next).
+- **Status pill:** icon + label + colour (`CheckCircle2` Proof-checked, `FlaskConical` Tested, `Hammer` Implementation, `Package` Dependency, `MessageSquare` Claimed, `CircleDashed` Not observed, `Lock` Locked, `ArrowRight` Next).
 - Header: wordmark "RoleReady" (Fraunces), nav (Dashboard, Roadmap, Projects), theme toggle. Footer: privacy line + disclaimer.
 
 ## Motion (`frontend/src/styles/motion.ts`)
@@ -80,12 +80,12 @@ short steps, never one long animation. All decorative layers `aria-hidden`; all 
    first paint; sub-line; one input row (role select · GitHub username · "Analyse my GitHub" — magnetic button on
    `hover:hover` devices, press scale .97); secondary "Explore a demo profile". Right: **live evidence demo** — an inline-SVG
    mini file tree (`package.json`, `prisma/schema.prisma`, `tests/`, `.github/workflows`) where each file in turn highlights
-   (120 ms), a thin line travels to a skill chip (280 ms) and the chip flips Not seen → Built with a check (200 ms); loops
+   (120 ms), a thin line travels to a skill chip (280 ms) and the chip flips Not observed → Built with a check (200 ms); loops
    every ~4 s, pauses on hover/focus and when off-screen (IntersectionObserver), has a visible pause control. Background:
    3% paper grain + a soft spotlight that follows the pointer (desktop, `pointer: fine` only, transform-based).
 2. **Three sources, three jobs.** GitHub / Resume / Job description as three columns; scroll-driven (`animation-timeline: view()`)
    reveal of each column's verdict line ("Evidence" / "Claims" / "Requirements"). Content is visible without the animation.
-3. **The evidence ladder.** Interactive 5-step slider (keyboard arrows supported, `role="slider"`): Not seen → Claimed → Used →
+3. **The evidence ladder.** Interactive 5-step slider (keyboard arrows supported, `role="slider"`): Not observed → Claimed → Used →
    Built → Proof-checked; each step swaps an example citation chip with a 200 ms cross-fade.
 4. **Roadmap preview.** A static mini mind-map whose branches draw in on view (280 ms per branch, staggered ≤ 60 ms, capped so the
    whole reveal ≤ 300 ms after the last branch starts).

@@ -13,11 +13,11 @@ Docker Compose, GitHub Actions and Playwright appearing across them. Acceptance 
 
 | Repo | Expected evidence (rule-cited) |
 |---|---|
-| `High_Throughput_System` | express → Express `used`; kafkajs → Message queues `used`; socket.io → WebSockets `used`; `docker-compose.yml` → Docker `built` |
-| `Auth` | express + mongoose → Express/MongoDB `used`; `src/` routes → REST APIs `built`; auth files → Authentication `built` |
+| `High_Throughput_System` | express → Express `dependency`; kafkajs → Message queues `dependency`; socket.io → WebSockets `dependency`; `docker-compose.yml` → Docker `implementation` |
+| `Auth` | express + mongoose → Express/MongoDB `dependency`; `src/` routes → REST APIs `implementation`; auth files → Authentication `implementation` |
 | `Fullstack_Social_Media_Webapp`, `e-commerse-Nexus`, `QueueHackathon`, `gotham-ai`, `ML_Project` | nested `backend/package.json` / `frontend/package.json` / `requirements.txt` are discovered and read (monorepo support) |
-| `NiftyFix`, `TRACE`, `Student-Enquiry-Chatbot` | `.github/workflows` → CI/CD `built`; Playwright/axe deps → Testing `used`; `.dockerignore`/Dockerfile → Docker |
-| `interviewAI` | `@google/genai` → LLM APIs `used`; `@upstash/redis` → Caching with Redis `used`; `@upstash/ratelimit` → Rate limiting `used`; Next.js app dir → Next.js `built` |
+| `NiftyFix`, `TRACE`, `Student-Enquiry-Chatbot` | `.github/workflows` → CI/CD `implementation`; Playwright/axe deps → Testing `dependency`; `.dockerignore`/Dockerfile → Docker |
+| `interviewAI` | `@google/genai` → LLM APIs `dependency`; `@upstash/redis` → Caching with Redis `dependency`; `@upstash/ratelimit` → Rate limiting `dependency`; Next.js app dir → Next.js `implementation` |
 
 Expected story for the Backend role: strong Node/Express/Mongo and real-time evidence; Kafka exposure; **PostgreSQL,
 automated testing depth and observability as the priority gaps** → recommended project likely *Background Job Processing

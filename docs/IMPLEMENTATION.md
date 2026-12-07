@@ -8,18 +8,18 @@ binding; code must match them. If something must change, change this file in the
 ## 1. Domain model (`shared/domain`, `shared/schemas`)
 
 ```ts
-type RoleId = "backend" | "ai-engineer" | "ml-specialist";
+type RoleId = string; // slug from shared/knowledge/roles/*.json — validated against the loaded catalogue (no hard-coded union)
 type SkillCategory = "foundations" | "language" | "backend" | "data" | "infra" | "quality" | "frontend" | "ai" | "ml" | "design";
-type Importance = "core" | "important" | "optional";
+type Tier = "core" | "supporting" | "advanced";
 
 interface Skill { id: SkillId; name: string; aliases: string[]; category: SkillCategory;
   description: string; prerequisiteIds: SkillId[]; estimatedHours: [min: number, max: number];
   detectable: boolean;            // false → "Can't be detected from code" (e.g. system-design)
   resourceIds: ResourceId[]; projectIds: ProjectId[]; }
-interface RoleRequirement { skillId: SkillId; importance: Importance; why: string }  // why = one sentence, role-specific
+interface RoleRequirement { skillId: SkillId; tier: Tier; importance: 1|2|3|4|5; targetLevel: "awareness"|"working"|"strong"; why: string }  // why = role-specific sentence
 interface Role { id: RoleId; name: string; summary: string; languages: string[]; requirements: RoleRequirement[] }
 
-type EvidenceLevel = "not-seen" | "claimed" | "used" | "built" | "proof-checked";   // ordered ladder (D-004)
+type EvidenceLevel = "not-observed" | "claimed" | "dependency" | "implementation" | "tested" | "proof-checked";   // ordered ladder (D-004, D-037)
 type EvidenceSource = "github" | "resume" | "self" | "proof-check";
 interface Evidence { skillId: SkillId; level: EvidenceLevel; source: EvidenceSource; ruleId: string;
   repo?: string; path?: string; detail: string }   // detail: human sentence, e.g. "redis listed in package.json dependencies"
@@ -40,82 +40,43 @@ projects: Record<ProjectId, ProjectProgress>, updatedAt }`.
 
 ---
 
-## 2. Static content (`shared/data/*.ts`) — exact IDs
+## 2. Knowledge base (`shared/knowledge/`) — curated content as code
 
-**Skills (29).** Prerequisites in brackets. `detectable:false` marked ✱.
+Source of truth for roles, skills, prerequisites, resources, projects and evidence rules. JSON files validated by zod
+schemas in `shared/schemas/knowledge.ts`; `shared/knowledge/index.ts` exposes typed loaders. **Adding a role = adding
+files, no code changes.**
 
-| ID | Name | Category | Prereqs |
-|---|---|---|---|
-| git | Git & GitHub | foundations | – |
-| programming-fundamentals | Programming fundamentals | foundations | – |
-| http | HTTP & the web | foundations | – |
-| javascript | JavaScript | language | programming-fundamentals |
-| typescript | TypeScript | language | javascript |
-| python | Python | language | programming-fundamentals |
-| nodejs | Node.js runtime | backend | javascript |
-| rest-apis | REST API design | backend | http |
-| express | Express / Fastify / Hono | backend | nodejs, rest-apis |
-| sql | SQL | data | programming-fundamentals |
-| postgresql | PostgreSQL | data | sql |
-| orm | ORMs & data modelling | data | sql |
-| authentication | Authentication & authorisation | backend | rest-apis |
-| api-security | API security (validation, OWASP) | backend | authentication |
-| caching-redis | Caching with Redis | data | rest-apis |
-| message-queues | Queues & background jobs | backend | nodejs, caching-redis |
-| rate-limiting | Rate limiting | backend | caching-redis |
-| testing | Automated testing | quality | programming-fundamentals |
-| ci-cd | CI/CD pipelines | infra | git, testing |
-| docker | Docker & containers | infra | – |
-| deployment | Cloud deployment | infra | docker |
-| observability | Logging & observability | infra | deployment |
-| mongodb | MongoDB | data | programming-fundamentals |
-| websockets | Real-time with WebSockets | backend | http, nodejs |
-| system-design ✱ | System design fundamentals | design | rest-apis, postgresql, caching-redis |
-| react | React | frontend | javascript |
-| nextjs | Next.js | frontend | react, nodejs |
-| accessibility | Web accessibility | frontend | react |
-| llm-apis | LLM APIs & prompting | ai | python |
-| embeddings-vector-db | Embeddings & vector search | ai | llm-apis |
-| rag | Retrieval-augmented generation | ai | embeddings-vector-db |
-| ai-evaluation ✱ | LLM evaluation | ai | rag, testing |
-| data-wrangling | Data wrangling (NumPy, pandas) | ml | python |
-| statistics ✱ | Statistics & probability for ML | ml | programming-fundamentals |
-| ml-fundamentals | Classical ML (scikit-learn) | ml | data-wrangling, statistics |
-| model-evaluation | Model evaluation & validation | ml | ml-fundamentals |
-| deep-learning | Deep learning (PyTorch / TensorFlow) | ml | ml-fundamentals |
-| data-visualisation | Data visualisation | ml | data-wrangling |
-| mlops | MLOps: serving, tracking, monitoring | ml | model-evaluation, docker, rest-apis |
+```
+shared/knowledge/
+  catalog.json                 dataset version, generatedAt, list of role slugs
+  skills.json                  {slug, name, description, domain, aliases[], prerequisites:[{slug, strength:"required"|"recommended"}], estimatedHours:[min,max], detectable, tasks[3], resourceSlugs[]}
+  resources.json               {slug, title, provider, type, url, costStatus, level, language, lastVerifiedAt, skillSlugs[], notes}
+  evidence-rules.json          generic detector rules (see §3.3)
+  roles/<role>.json            {slug, name, summary, languages[], phases:[{id,title,summary,skillSlugs[]}], requirements:[RoleRequirement]}
+  projects/<project>.json      {slug, title, roleSlugs[], type:"practice"|"industry", difficulty, hours, problem, outcome, scope,
+                                skillSlugs[], milestones:[{seq,title,description,tasks[],acceptanceCriteria:[{criterion,verification}]}],
+                                stretchGoals[], proofCriteria:[{id,label,skillSlugs[],anyOf: Matcher[]}], datasetUrl?}
+```
 
-(39 skills; keep all. `react`, `nextjs`, `accessibility` stay as shared nodes even though no current role requires them as core — they surface as strengths when found.) Each skill: 2–3 aliases, 1–2 sentence original description,
-2–3 resources (official docs preferred: MDN, nodejs.org, postgresql.org/docs, redis.io/docs,
-docs.docker.com, docs.github.com/actions, react.dev, nextjs.org/docs, ai.google.dev, owasp.org).
+**Initial content** is imported from the curated seed in `research/knowledge-seed/roleready_seed.json` (3 roles, 57 skills,
+58 prerequisite links, 31 resources, 16 projects — 6 backend, 5 AI engineer, 5 ML specialist — 32 evidence rules) by a
+one-off script `scripts/import-knowledge-seed.mjs` (committed for traceability; reads the local seed, writes the files
+above). The import must then be **reviewed and completed by hand**:
+- rewrite generic rationales ("Testing is used in this role.") into role-specific `why` sentences;
+- add `mongodb` and `websockets` skills (+ aliases, prerequisites, rules) if absent, and `phases` (4–6) per role;
+- add 3 `tasks` per skill and `proofCriteria` (≥ 4) per industry project (practice projects: ≥ 2);
+- set `lastVerifiedAt` only for links actually checked (HEAD request in `scripts/verify-resources.mjs`); drop dead links.
+Role slugs: `backend-developer`, `ai-engineer`, `ml-specialist`.
 
-**Role requirements.**
-- backend (deepest): core = git, http, rest-apis, nodejs, express, sql, postgresql, testing, authentication;
-  important = typescript, orm, mongodb, caching-redis, docker, api-security, ci-cd, message-queues, rate-limiting, websockets, deployment, system-design;
-  optional = observability. Languages: JavaScript, TypeScript, Python, Java, Go.
-- ai-engineer: core = git, python, http, rest-apis, llm-apis, embeddings-vector-db, rag, testing; important = ai-evaluation,
-  docker, deployment, sql, api-security, caching-redis; optional = observability, websockets. Languages: Python, TypeScript, JavaScript.
-- ml-specialist: core = git, python, data-wrangling, statistics, ml-fundamentals, model-evaluation, sql, testing; important =
-  deep-learning, data-visualisation, mlops, docker, rest-apis, deployment; optional = llm-apis, embeddings-vector-db.
-  Languages: Python, Jupyter Notebook, R.
+**Integrity tests** (`shared/knowledge/knowledge.test.ts`): every file passes its schema; slugs unique; all references
+resolve; prerequisite graph acyclic; every role requirement's prerequisites are also reachable; phases contain each
+required skill exactly once and respect prerequisite order; each industry project has 6 milestones and ≥ 4 proof criteria;
+every evidence rule targets an existing skill and compiles (patterns valid).
 
-**Projects (7)** — each has: id, title, roleIds, difficulty, hours range, problem (2 sentences, realistic product
-context), skillIds, requirements[], milestones[6] (`{id, title, tasks[3], deliverable}`), acceptanceCriteria
-(grouped: functional / reliability / quality), stretchGoals[2–3], proofCriteria[] (see §4).
+**Delivery:** the backend imports the whole catalogue; the frontend loads `skills.json` + the selected role and its projects
+via dynamic `import()` (one chunk per role), so first load carries no curriculum data.
 
-| ID | Title | Roles | Skills covered |
-|---|---|---|---|
-| api-rate-limiter | API Rate Limiter Service | backend | rest-apis, express, caching-redis, rate-limiting, testing, ci-cd, docker |
-| url-shortener | Production URL Shortener | backend | rest-apis, postgresql, orm, caching-redis, authentication, testing, deployment |
-| job-queue | Background Job Processing Service | backend | message-queues, caching-redis, postgresql, testing, observability, docker |
-| rag-assistant | Citation-Grounded RAG Assistant | ai-engineer | llm-apis, embeddings-vector-db, rag, ai-evaluation, python, testing |
-| ticket-triage | Support-Ticket Triage Service | ai-engineer | llm-apis, rest-apis, ai-evaluation, caching-redis, testing, deployment |
-| churn-pipeline | Reproducible Churn-Prediction Pipeline | ml-specialist | data-wrangling, ml-fundamentals, model-evaluation, data-visualisation, testing, sql |
-| model-serving | Model Serving & Drift Monitoring Service | ml-specialist | mlops, deep-learning, rest-apis, docker, model-evaluation, deployment |
-
-**Demo profile, sample resume and sample JD:** see docs/DEMO.md (real analyser snapshot of the author's public repos,
-labelled and dated; never calls GitHub at runtime).
+**Demo profile, sample resume and sample JD:** see docs/DEMO.md.
 
 ---
 
@@ -148,19 +109,31 @@ labelled and dated; never calls GitHub at runtime).
 `{ name, url, pushedAt, description, languages: {name, bytes}[], readme?: string, manifests: { npm?: string; pip?: string; pyproject?: string; maven?: string; go?: string },
 paths: {path, size}[], commitDates: string[], commitAuthors: string[], totalCommits, pullRequests, ownerLogin }`.
 
-### 3.3 Detectors (`shared/domain/detectors`) — pure `(snapshot) => Evidence[]`
-Rule IDs are stable and shown in the UI. Highest level per skill wins; all evidence items are kept for citations.
+### 3.3 Detectors — a generic rule engine over `evidence-rules.json`
 
-| Detector | Rule examples (ruleId → skill, level) |
-|---|---|
-| languages | `lang.<name>` → javascript/typescript/python … `used` if ≥ 5% of repo bytes |
-| npm-deps | parse package.json deps+devDeps: `express|fastify|hono|koa`→express `used`; `pg|postgres|@prisma/client|drizzle-orm|typeorm|sequelize`→postgresql/orm `used`; `redis|ioredis|@upstash/redis`→caching-redis `used`; `mongoose|mongodb`→mongodb `used`; `socket.io|ws|socket.io-client`→websockets `used`; `bullmq|bull|amqplib|kafkajs`→message-queues `used`; `jest|vitest|mocha|supertest|@playwright/test`→testing `used`; `jsonwebtoken|passport|bcrypt|next-auth|@auth/core`→authentication `used`; `express-rate-limit|rate-limiter-flexible|@upstash/ratelimit`→rate-limiting `used`; `react`→react `used`; `next`→nextjs `used`; `zod|joi|helmet`→api-security `used`; `pino|winston|@opentelemetry/api`→observability `used` |
-| python-deps | requirements/pyproject: `fastapi|flask|django`→rest-apis `used`; `openai|google-genai|anthropic|langchain`→llm-apis `used` (npm: `openai|@google/genai|@anthropic-ai/sdk|langchain` too); `chromadb|faiss-cpu|pinecone|qdrant-client|pgvector`→embeddings-vector-db `used`; `pytest`→testing `used`; `psycopg|sqlalchemy`→postgresql/orm `used`; `numpy|pandas|polars`→data-wrangling `used`; `scikit-learn|sklearn|xgboost|lightgbm`→ml-fundamentals `used`; `torch|tensorflow|keras|jax`→deep-learning `used`; `matplotlib|seaborn|plotly`→data-visualisation `used`; `mlflow|wandb|bentoml|onnxruntime|evidently`→mlops `used`; `pymongo`→mongodb `used` |
-| structure | paths: `routes/|controllers/|api/` + server dep → rest-apis `built`; `prisma/schema.prisma` containing provider postgresql, `migrations/`, `*.sql` → postgresql `built`; `Dockerfile`, `docker-compose.y*ml` → docker `built`; `.github/workflows/*.y*ml` → ci-cd `built`; `middleware/auth*`, `auth/` → authentication `built`; `queue|worker|jobs/` dirs + queue dep → message-queues `built`; `components/*.tsx|jsx` + react → react `built`; `app/**/page.tsx` → nextjs `built`; `*rag*|*retriev*|*embed*` + vector dep → rag `built` |
-| ml-structure | paths: `*.ipynb` (≥ 2 non-empty notebooks) → data-wrangling `used`; `train*.py`, `models/`, `pipeline*.py` + ML dep → ml-fundamentals `built`; `eval*.py`, `metrics*`, `*confusion*` → model-evaluation `built`; `serve*.py`/`app.py` + model dep + API dep → mlops `built`; `Dockerfile` + model dep → mlops `used` |
-| tests | test files `**/*.test.*`, `**/*.spec.*`, `tests/**`, `test_*.py` with **size ≥ 200 bytes** (empty files ignored) → testing `built`; if also CI workflow present → testing evidence detail notes "runs in CI" |
-| readme | README mentions of skill aliases (word-boundary match) → `claimed` with source github (weak); README length < 300 chars adds a "thin README" note, no level |
-| activity | not a skill: produces repo-level facts (distinct commit days, first/last commit, PR count) shown on the repo card |
+`shared/domain/detectors/engine.ts` evaluates rules against a `RepoSnapshot`; no skill-specific code. Rule shape:
+```ts
+{ key: string; skill: SkillSlug; evidenceType: "dependency"|"implementation"|"testing"|"workflow"|"artifact";
+  strength: "weak"|"medium"|"strong"; weight: 1|2|3;
+  dependencies?: string[];        // manifest package names (npm, pip, pyproject, maven, go)
+  pathPatterns?: string[];        // globs over the file tree
+  contentPatterns?: string[];     // literal/regex tokens searched in SAMPLED file contents only
+  requires?: string[];            // other rule keys that must also match (e.g. implementation needs the dependency)
+  caveat: string }                // shown in the UI next to the finding
+```
+Mapping to the evidence ladder: `dependency` → **dependency**; `implementation`/`artifact`/`workflow` (path + content match)
+→ **implementation**; `testing` rule matched for a skill that also has implementation → **tested**. README alias mentions →
+**claimed** (weak). A dependency alone never yields implementation (D-037).
+
+**Content sampling (bounded):** per repo, choose ≤ 12 source files whose paths match any rule's `pathPatterns` (prefer
+`src/`, `routes/`, `services/`, `middleware/`, `*train*`, `*serve*`, tests), each ≤ 30 KB, skip binaries/notebook outputs,
+and fetch them in the same aliased GraphQL batch as nested manifests (§3.1). Notebooks: only path/size signals, never
+executed or parsed beyond JSON cell sources ≤ 30 KB. Content is matched in memory and discarded; only `{rule, path, line}`
+is kept as the citation.
+
+Starter rules come from the seed (32) plus additions needed for MongoDB, WebSockets, Kafka, Upstash, Next.js app dir,
+notebooks and ML pipelines (`Pipeline`, `ColumnTransformer`, `cross_val_score`, `train_test_split`, `joblib.dump`, MLflow,
+Evidently). Activity facts (distinct commit days, PR count) are repo-level context, never a skill level.
 
 ### 3.4 Repo auto-selection
 Score = `recency (days since push, newer better) + 2 × (primaryLanguage ∈ role.languages) + 1 × (size > 0) − 3 × isArchived`; exclude forks and empty repos;
@@ -198,19 +171,22 @@ When ≥ 70% of criteria are `found` and guards pass, every skill in `project.sk
 ## 5. Engine (`shared/domain/priority`, `roadmap`, `recommend`)
 
 Weights (`shared/constants/weights.ts`, each with a one-line rationale comment):
-`IMPORTANCE = { core: 3, important: 2, optional: 1 }`, `JD_BOOST = { must: 0.5, mentioned: 0.25, none: 0 }`,
-`GAP = { "not-seen": 1, claimed: 0.85, used: 0.6, built: 0.25, "proof-checked": 0 }`.
+`TIER = { core: 3, supporting: 2, advanced: 1 }` (× role `importance`/5 as a 0.2–1.0 fine-tuner), `JD_BOOST = { must: 0.5, mentioned: 0.25, none: 0 }`,
+`GAP = { "not-observed": 1, claimed: 0.85, dependency: 0.65, implementation: 0.3, tested: 0.1, "proof-checked": 0 }`.
 
-`priority(skill) = IMPORTANCE[req.importance] × (1 + JD_BOOST[emphasis]) × GAP[effectiveLevel]`, rounded to 2 dp.
+`priority(skill) = TIER[req.tier] × (req.importance / 5) × (1 + JD_BOOST[emphasis]) × GAP[effectiveLevel]`, rounded to 2 dp.
+**Displayed band** (categorical, D-036): **Critical** = core skill + JD `must` + level ≤ dependency; **High** = core skill with
+level ≤ dependency, or a prerequisite blocking a Critical skill; **Medium** = supporting skill or JD `mentioned`; **Later** =
+advanced and not in the JD. Numbers order the list; bands are what the student sees.
 `effectiveLevel` = highest evidence level; user override "known" ⇒ treat as `claimed` (self-report never exceeds claimed).
 
 Roadmap: Kahn topological sort over the role's required skills (+ transitive prerequisites marked "prerequisite");
-ties broken by priority desc, then name. Status: `done` if level ≥ built; `in-progress` if override; `locked` if any
-prerequisite is below `used` and not done; `next` = the single highest-priority unlocked non-done skill; else `gap`.
+ties broken by priority desc, then name. Status: `done` if level ≥ implementation; `in-progress` if override; `locked` if any
+required prerequisite is below `dependency` and not done; `next` = the single highest-priority unlocked non-done skill; else `gap`.
 `reasons[]` are generated strings, e.g. "Core for Backend", "JD says must have (\"Redis\")", "Only claimed on resume".
 Cycle in data ⇒ throw in tests (data test guarantees DAG).
 
-Recommendation: for each project of the role, `score = Σ priority(s) for s in project.skillIds where level < built`
+Recommendation: for each project of the role, `score = Σ priority(s) for s in project.skillIds where level < implementation`
 minus `0.5 × count(prerequisites of project skills that are locked)`; pick max; tie → fewer hours. Return
 `{ projectId, score, covers: SkillId[], because: string }`.
 
@@ -230,7 +206,7 @@ student confirms with checkboxes. Scanned/empty PDF (< 50 chars text) → friend
 
 | Route | Request | Response 200 | Errors |
 |---|---|---|---|
-| `GET /api/health` | – | `{ status:"ok", version, github:boolean, ai:boolean, tracing:boolean }` | – |
+| `GET /api/health` | – | `{ status:"ok", version, github:boolean, ai:boolean, db:boolean, tracing:boolean }` | – |
 | `POST /api/github/repos` | `{ username }` (`^[a-zA-Z0-9-]{1,39}$`, no leading/trailing/double hyphen) | `{ repos: {name, pushedAt, language?, archived}[] }` | 400, 404 user, 429, 503 |
 | `POST /api/github/analyze` (streams `application/x-ndjson`: `{type:"progress",stage,done,total}` lines, then `{type:"result",data}`; non-streaming clients get the final JSON with `Accept: application/json`) | `{ username, roleId, repoNames: string[1..10] }` (repo name `^[\w.-]{1,100}$`) | `AnalysisResult { username, analyzedAt, repos: RepoSummary[], evidence: Evidence[], partial: boolean, notes: string[] }` | same |
 | `POST /api/github/proof` | `{ username, projectId, repoUrl (https://github.com/<user>/<repo>), demoUrl? (https) }` | `ProofResult` | same + 422 guard |
@@ -249,7 +225,7 @@ Error body always `{ error: { code, message, requestId } }`. Codes listed in `ba
 2. **Analyze `/analyze`** — repo picker (auto-selected 10, toggles), optional context accordion: resume upload / paste,
    JD paste, "skills I know" combobox. CTA "Build my roadmap". Then the 3-stage progress sequence (Fetching repos →
    Reading your code → Mapping to {role}) with `aria-live` updates; skeletons sized like results.
-3. **Dashboard `/dashboard`** — **Evidence Map** (repos ↔ skills, DESIGN.md §Signature), next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not seen
+3. **Dashboard `/dashboard`** — **Evidence Map** (repos ↔ skills, DESIGN.md §Signature), next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not observed
    — counts, no %), top 3 gaps with "why", recommended project card, AI briefing panel (labelled AI or template),
    repo cards with activity facts, reset/export buttons.
 4. **Roadmap `/roadmap`** — React Flow DAG (lazy chunk) + list view toggle (list is default under 768 px), legend with
@@ -311,19 +287,36 @@ avatar menu (logout, delete account), `/login` page with error messages. `fronte
 server profile missing → upload guest data; if both exist and differ → dialog "Keep account progress" / "Replace with this
 device" (default keep). Debounced saves (1.5 s); 409 → same dialog.
 
-## 9. Roadmap canvas (replaces the plain DAG view of §7.4)
+## 9. Roadmaps — one graph, two lenses
 
-Data: each role has `phases: {id, title, summary, skillIds}[]` (4–6 phases) in `shared/data/roles.ts`; integrity test: every
-required skill in exactly one phase, and every prerequisite in the same or an earlier phase.
+**Data:** each role has `phases: {id, title, summary, skillIds}[]` (4–6) in `shared/data/roles.ts`; integrity test: every
+required skill in exactly one phase, every prerequisite in the same or an earlier phase. Content is original.
 
-Views (tabs, `role="tablist"`): **Mind map** (default ≥ 768 px), **Timeline**, **List** (default < 768 px).
-- Mind map: React Flow, custom nodes — role card (left, title + one-line goal), phase nodes (number badge + title +
-  "≈ N–M weeks" from Σ skill hours ÷ weekly hours), skill leaves (name + status icon). Bezier edges coloured per phase
-  (`--phase-1..6` tokens, each ≥ 3:1 vs bg, always paired with the number). Controls: zoom −/+, %, fit view, fullscreen,
-  reset. Nodes are focusable; Enter opens the panel; arrow keys move between siblings.
-- Timeline: phases as horizontal bands across weeks computed from the student's weekly hours (`shared/domain/roadmap/schedule.ts`, pure, tested: never exceeds hours/week, respects order).
-- List: ordered, grouped by phase, same status pills.
-- **Detail panel** (right side ≥ 1024 px, bottom sheet below): phase or skill details — summary, effort, "Why this is here
-  for you" (priority reasons), tasks checklist (from skill data, persisted), personal notes (textarea, ≤ 2,000 chars,
-  persisted, plain text), resources, evidence citations, actions "I know this" / "Start learning".
-Weekly hours: chip selector on Analyze page (`<5`, `5–10`, `10–20`, `20+`; default 5–10) stored in profile.
+**Lens A — Role roadmap (generic):** the full curated graph of a role, identical for everyone. Public routes
+`/roadmaps/:roleId` and `/roadmaps/:roleId/:skillId`, prerendered to HTML (T-31B) for crawlers; no sign-in needed.
+**Lens B — My path (personalised):** the same nodes and positions with `buildRoadmap()` output overlaid: status per node,
+"You are here" marker on the `next` skill, an ordered **path line** through the next ≤ 8 skills by priority, done nodes
+dimmed (still readable, ≥ 4.5:1), "From your JD" badge on JD-emphasised skills, unmapped JD terms listed beside the map.
+Same layout in both lenses so switching never moves nodes — only colour, opacity, badges and the path line change.
+
+**Layout (`frontend/src/features/roadmap/layout.ts`, pure, tested, no layout library):** vertical spine of numbered
+phases top → bottom; each phase's skills branch alternately left/right in prerequisite order; bezier connectors coloured
+per phase (`--phase-n` + number); prerequisite edges across phases drawn as thin dashed lines. Deterministic coordinates
+from data, so the generic page can be prerendered as static SVG.
+
+**Views (Radix tabs):** **Map** (spine canvas, React Flow for zoom/pan/fit/fullscreen; default ≥ 768 px), **Timeline**
+(phases as week bands from weekly hours, `shared/domain/roadmap/schedule.ts`, never exceeds hours/week), **List**
+(grouped by phase; default < 768 px and the accessible equivalent).
+
+**Opening animation (all steps ≤ 300 ms, reduced motion → final state):** spine line grows phase by phase (each segment
+200 ms); phase badge pops (scale .8 → 1, 160 ms); its skill branches draw (`stroke-dashoffset`, 240 ms) and nodes fade
+in (160 ms), staggered 40 ms, phases chained. Only nodes in or near the viewport animate (IntersectionObserver); the rest
+render in their final state. Lens switch: node colour/opacity 200 ms, path line draws 280 ms, "You are here" marker
+drops in 200 ms. Node select: ring + scale 1.02 (160 ms); detail panel slides in 240 ms (bottom sheet on mobile).
+
+**Detail panel:** summary, effort, *why this is here for you* (priority reasons; generic lens shows *why the role needs
+it*), prerequisites (clickable), 3 tasks checklist, notes (≤ 2,000 chars, plain text), resources, evidence citations
+(personal lens), actions "I know this" / "Start learning" → store → re-rank + path redraw.
+
+**Keyboard:** nodes are buttons in phase order; arrow keys move along the spine/branches; Enter opens the panel; Escape
+closes it and returns focus to the node.

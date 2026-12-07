@@ -38,7 +38,7 @@ Two **separate deployments**, both on the free Vercel Hobby plan. **No paid serv
 
 | Layer | Choice |
 |---|---|
-| Frontend | **Vite 7 + React 19** + TypeScript strict, Tailwind CSS v4 (`@tailwindcss/vite`), Radix primitives, `wouter` router, `zustand` store |
+| Frontend | **Vite 8 + React 19** + TypeScript strict, Tailwind CSS v4 (`@tailwindcss/vite`), Radix primitives, `wouter` router, `zustand` store |
 | Frontend → API | `frontend/vercel.json` rewrite `/api/(.*)` → `https://<api-project>.vercel.app/api/$1` (Vercel external rewrite = reverse proxy). Browser sees ONE origin: first-party cookies, no CORS. Locally Vite `server.proxy` does the same |
 | Graph | `@xyflow/react` (lazy route chunk) |
 | Resume | `pdfjs-dist` (dynamic import on file pick only) |

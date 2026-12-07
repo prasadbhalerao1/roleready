@@ -24,7 +24,7 @@ Choose role → Connect GitHub username → (optional) resume, job description
 
 | Capability | What makes it useful |
 |---|---|
-| Evidence ladder (Not seen → Claimed → Used → Built → Proof-checked) | Distinguishes "listed a dependency" from "built and tested it"; a resume can never mark a skill as built. |
+| Evidence ladder (Not observed → Claimed → Dependency → Implementation → Tested → Proof-checked) | Distinguishes "listed a dependency" from "built and tested it"; a resume can never mark a skill as built. |
 | File-level citations | Every status is checkable: `repo / path · ruleId`. |
 | Job-description reconciliation | Requirements mapped to the skill graph; must-have wording raises priority; unrecognised terms are shown, not dropped. |
 | Transparent prioritisation | The formula and each factor are visible in the skill drawer ("Why is this next?"). |
@@ -38,7 +38,7 @@ Choose role → Connect GitHub username → (optional) resume, job description
 - **Deterministic core** — every decision is a pure function with tests; the same input always gives the same output, and the reasoning can be shown to the student.
 - **LLM only where language understanding helps** — extracting requirements from job-description prose and writing a readable briefing; both outputs are validated and grounded, both have deterministic fallbacks.
 - **Efficient GitHub access** — one batched GraphQL query for all selected repositories plus one file-tree call each, cached by last-push time.
-- **No accounts, no stored personal data** — the resume never leaves the browser; progress lives in local storage; receipts live in the URL fragment.
+- **Minimal personal data** — the resume never leaves the browser; guests keep progress in local storage; optional "Sign in with GitHub" stores only GitHub id, login, name, avatar and progress (deletable at any time); receipts live in the URL fragment.
 
 ## Outcomes it is designed to improve
 

@@ -1,25 +1,61 @@
 {
   "name": "roleready",
   "version": "0.1.0",
-  "description": "Check your GitHub repos against real role requirements and see which placement skills they prove.",
+  "private": true,
+  "description": "Evidence-based placement preparation: shows which role skills a student's public GitHub work demonstrates and what to build next.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit",
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev -w backend\" \"npm:dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "typecheck": "tsc -p shared --noEmit && tsc -p backend --noEmit && tsc -p frontend --noEmit",
     "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "format": "prettier --write ."
+    "test:e2e": "playwright test",
+    "knip": "knip",
+    "size": "size-limit",
+    "smoke": "node scripts/smoke.mjs",
+    "lighthouse": "lhci autorun",
+    "eval:ai": "tsx backend/src/ai/__eval__/run-eval.ts",
+    "db:generate": "npm run db:generate -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "verify": "npm run lint && npm run typecheck && npm run knip && npm run coverage && npm run build && npm run size"
   },
-  "type": "module",
-  "private": "true",
-  "dependencies": {
-    "@xyflow/react": "^13.0.3",
-    "lucide-react": "^1.88.0",
-    "pdfjs-dist": "^6.5.438",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "zod": "^4.6.7"
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "@size-limit/file": "^14.3.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsdoc": "^65.7.4",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "knip": "^6.53.0",
+    "msw": "^3.0.9",
+    "prettier": "^3.10.2",
+    "size-limit": "^14.3.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "vitest-axe": "^0.1.0"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "name": "@roleready/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure, isomorphic RoleReady logic: zod contracts, the evidence/priority/roadmap engine and the curated knowledge base.",
+  "exports": {
+    "./schemas/*": "./schemas/*.ts",
+    "./domain/*": "./domain/*.ts",
+    "./data/*": "./data/*.ts",
+    "./constants/*": "./constants/*.ts",
+    "./knowledge": "./knowledge/index.ts",
+    "./knowledge/*": "./knowledge/*"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

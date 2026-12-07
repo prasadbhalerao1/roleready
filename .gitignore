@@ -29,3 +29,6 @@ Thumbs.db
 backend/api/
 backend/dist/
 frontend/dist/
+
+# Local agent tooling
+.claude/

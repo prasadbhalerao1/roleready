@@ -14,12 +14,12 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 0 — Foundation & deploy skeleton (monorepo: shared / backend / frontend)
 
 ### T-01 `build: scaffold npm workspaces for shared, backend and frontend`
-- [ ] Root `package.json` (private, `workspaces: ["shared","backend","frontend"]`, engines node >=22), `tsconfig.base.json` (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax`, target ES2022), `.gitattributes` already exists.
-- [ ] `shared/package.json` (`@roleready/shared`, `type: module`, `exports` for `./schemas/*`, `./domain/*`, `./data/*`, `./constants/*` pointing at `.ts` source), `shared/tsconfig.json`. Deps: `zod`.
-- [ ] `backend/package.json` deps: `hono @hono/node-server @google/genai zod @neondatabase/serverless drizzle-orm @roleready/shared`; dev: `tsx esbuild drizzle-kit @types/node`. `backend/tsconfig.json` (`module`/`moduleResolution` `NodeNext`). `backend/src/app.ts` with `GET /api/health`; `backend/src/node.ts` (serve on `PORT`, graceful SIGTERM); `backend/src/vercel.ts` (`export default handle(app)` from `hono/vercel`); `backend/scripts/build.mjs` (esbuild: `src/vercel.ts` -> `api/index.js`, `bundle:true, platform:"node", format:"esm", target:"node22"`, only node builtins external; second entry `src/node.ts` -> `dist/node.js`); `backend/vercel.json` (`{"rewrites":[{"source":"/(.*)","destination":"/api"}],"functions":{"api/index.js":{"maxDuration":30}}}`).
-- [ ] `frontend/package.json` deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces @roleready/shared`; dev: `vite @vitejs/plugin-react tailwindcss @tailwindcss/vite @types/react @types/react-dom`. `frontend/vite.config.ts` (react + tailwind, `server.proxy['/api'] -> http://localhost:8787`, `build.target es2022`), `frontend/index.html` (lang en, meta description, theme-color both schemes, title "RoleReady — Know where you stand"), minimal `frontend/src/main.tsx`.
-- [ ] Root dev deps: `typescript vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli concurrently`.
-- [ ] Root scripts: `dev` (`concurrently -n api,web "npm:dev -w backend" "npm:dev -w frontend"`), `build` (backend then frontend), `typecheck`, `lint`, `format`, `test`, `coverage`, `test:e2e`, `knip`, `size`, `smoke`, `lighthouse`, `eval:ai`, `db:generate`, `db:migrate`, `verify` (`lint && typecheck && knip && coverage && build && size`). `vitest.workspace.ts` with projects shared (node), backend (node), frontend (jsdom).
+- [x] Root `package.json` (private, `workspaces: ["shared","backend","frontend"]`, engines node >=22), `tsconfig.base.json` (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `verbatimModuleSyntax`, target ES2022), `.gitattributes` already exists.
+- [x] `shared/package.json` (`@roleready/shared`, `type: module`, `exports` for `./schemas/*`, `./domain/*`, `./data/*`, `./constants/*` pointing at `.ts` source), `shared/tsconfig.json`. Deps: `zod`.
+- [x] `backend/package.json` deps: `hono @hono/node-server @google/genai zod @neondatabase/serverless drizzle-orm @roleready/shared`; dev: `tsx esbuild drizzle-kit @types/node`. `backend/tsconfig.json` (`module`/`moduleResolution` `NodeNext`). `backend/src/app.ts` with `GET /api/health`; `backend/src/node.ts` (serve on `PORT`, graceful SIGTERM); `backend/src/vercel.ts` (`export default handle(app)` from `hono/vercel`); `backend/scripts/build.mjs` (esbuild: `src/vercel.ts` -> `api/index.js`, `bundle:true, platform:"node", format:"esm", target:"node22"`, only node builtins external; second entry `src/node.ts` -> `dist/node.js`); `backend/vercel.json` (`{"rewrites":[{"source":"/(.*)","destination":"/api"}],"functions":{"api/index.js":{"maxDuration":30}}}`).
+- [x] `frontend/package.json` deps: `react react-dom wouter zustand zod @xyflow/react lucide-react pdfjs-dist @radix-ui/react-dialog @radix-ui/react-tabs @radix-ui/react-tooltip @fontsource-variable/fraunces @roleready/shared`; dev: `vite @vitejs/plugin-react tailwindcss @tailwindcss/vite @types/react @types/react-dom`. `frontend/vite.config.ts` (react + tailwind, `server.proxy['/api'] -> http://localhost:8787`, `build.target es2022`), `frontend/index.html` (lang en, meta description, theme-color both schemes, title "RoleReady — Know where you stand"), minimal `frontend/src/main.tsx`.
+- [x] Root dev deps: `typescript vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom vitest-axe msw @playwright/test @axe-core/playwright eslint @eslint/js typescript-eslint eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-jsdoc globals prettier knip size-limit @size-limit/file @lhci/cli concurrently`.
+- [x] Root scripts: `dev` (`concurrently -n api,web "npm:dev -w backend" "npm:dev -w frontend"`), `build` (backend then frontend), `typecheck`, `lint`, `format`, `test`, `coverage`, `test:e2e`, `knip`, `size`, `smoke`, `lighthouse`, `eval:ai`, `db:generate`, `db:migrate`, `verify` (`lint && typecheck && knip && coverage && build && size`). `vitest.workspace.ts` with projects shared (node), backend (node), frontend (jsdom).
 - Acceptance: `npm ci && npm run build` succeeds; `npm run dev` serves the web app on :5173 and `curl localhost:5173/api/health` returns JSON through the proxy.
 
 ### T-02 `chore: enforce code-quality gates (eslint, prettier, knip, size-limit)`
@@ -48,19 +48,18 @@ The GitHub repo is **private** during development; it is made public only at sub
 ### T-05 `feat(shared): add zod contracts and domain types`
 - [ ] `shared/schemas/{common,github,ai,profile,proof,receipt}.ts` exactly per IMPLEMENTATION §1, §3.2, §6. Export inferred types. Username/repo/url regexes with tests (valid, invalid, boundary: 39 chars, leading hyphen, double hyphen, unicode, `../`).
 
-### T-06 `feat(data): add skill taxonomy, role templates and curated resources`
-- [ ] `shared/data/skills.ts`, `roles.ts` (incl. `phases`, IMPLEMENTATION §9), `resources.ts` per IMPLEMENTATION §2 (original descriptions, official-doc resources). Skills also get `tasks: string[3]` for the detail panel checklist.
-- [ ] `shared/data/data-integrity.test.ts`: zod-validate all data, IDs unique, every reference resolves, prerequisite graph acyclic, every role requirement has a `why`.
+### T-06 `feat(knowledge): import and validate the curated knowledge base`
+- [ ] `shared/schemas/knowledge.ts`, `scripts/import-knowledge-seed.mjs` (reads `research/knowledge-seed/roleready_seed.json`, writes `shared/knowledge/**` per IMPLEMENTATION §2), `shared/knowledge/index.ts` typed loaders (sync for backend, dynamic per-role for frontend), `knowledge.test.ts` integrity suite.
+- [ ] Hand-complete per §2: role-specific `why` for every requirement, `mongodb` + `websockets`, phases per role, 3 tasks per skill, last-verified resources (`scripts/verify-resources.mjs`).
 
-### T-07 `feat(data): add seven industry-style project briefs with proof criteria`
-- [ ] `shared/data/projects.ts` — 7 projects (3 backend, 2 AI engineer, 2 ML specialist), each 6 milestones × 3 tasks, grouped acceptance criteria, stretch goals, `proofCriteria` per IMPLEMENTATION §4. Write like real engineering tickets (concrete numbers: "returns 429 with Retry-After", "p95 < 50 ms for cache hits").
-- [ ] Integrity test extended (6 milestones, ≥ 4 proof criteria, skillIds valid).
+### T-07 `feat(knowledge): complete 16 project briefs with milestones and proof criteria`
+- [ ] Every industry project: 6 milestones with tasks + acceptance criteria, ≥ 4 `proofCriteria`, 2–3 stretch goals; practice projects ≥ 3 milestones, ≥ 2 proof criteria. Write like engineering tickets with concrete thresholds. Integrity tests extended.
 
 ### T-08 `feat(domain): add alias matcher for JD and resume text`
 - [ ] `shared/domain/skills/{normalize,match-aliases,match-jd}.ts` per §5. Tests: `Java` vs `JavaScript`, `Go` vs `Google`/`go-getter`, `Node.js`/`nodejs`/`node`, `C++`, `CI/CD`, `Postgres`→postgresql, must/mentioned emphasis by sentence, unmapped terms, empty/whitespace/12k-char inputs.
 
-### T-09 `feat(domain): add repository detectors with rule-cited evidence`
-- [ ] `shared/domain/detectors/{languages,npm-deps,python-deps,structure,tests,readme,activity,index}.ts` per §3.3; each rule has a stable `ruleId` and human `detail`.
+### T-09 `feat(domain): add data-driven evidence rule engine`
+- [ ] `shared/domain/detectors/{engine,manifests,globs,content-match,languages,readme,activity}.ts` per IMPLEMENTATION §3.3 — generic interpreter of `evidence-rules.json`, no skill-specific branches; every finding carries `ruleId`, `path`, optional `line`, `caveat`.
 - [ ] Fixtures `tests/fixtures/snapshots/*.ts` (express+pg+jest API, React site, Python RAG, empty repo, repo with empty test files, **backend/+frontend/ monorepo with nested manifests**, express+mongoose+socket.io+kafkajs service).
 - [ ] Tests per detector incl. malformed package.json (invalid JSON → no crash, note), huge path lists, empty tests ignored.
 
@@ -139,8 +138,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] **Evidence Map** (signature interaction, DESIGN.md §Signature): `frontend/src/features/evidence/EvidenceMap.tsx` (SVG, keyboard buttons, live region, table toggle) + tests (keyboard, axe, table equivalence).
 - [ ] `frontend/src/pages/Dashboard.tsx` + `frontend/src/features/{evidence,briefing}/*`: counts by level (no %), top gaps with reasons, recommended project card ("because…"), briefing panel (`/api/ai/briefing`, labelled mode, citations rendered as chips), repo cards with activity facts, reset + export.
 
-### T-25 `feat(roadmap): mind-map canvas with timeline, list and detail panel`
-- [ ] Per IMPLEMENTATION §9: `frontend/src/pages/Roadmap.tsx` (lazy) + `frontend/src/features/roadmap/{MindMapView,TimelineView,ListView,DetailPanel,RoadmapToolbar,layout}.tsx`. Tree layout computed in `layout.ts` (pure, tested; no layout library). Tabs (Radix), zoom/fit/fullscreen controls, keyboard navigation, phase colour tokens + numbers, notes/tasks persisted, actions re-rank. Axe + keyboard tests for all three views.
+### T-25 `feat(roadmap): role roadmaps and personalised path on one spine canvas`
+- [ ] Per IMPLEMENTATION §9: `frontend/src/pages/{Roadmap,RoleRoadmap}.tsx` (lazy), `frontend/src/features/roadmap/{layout.ts,SpineMap,TimelineView,ListView,DetailPanel,LensToggle,PathLine,RoadmapToolbar}.tsx`. Public `/roadmaps/:roleId(/:skillId)` (generic lens, no sign-in) and `/roadmap` (personal lens, toggle to generic). Opening + lens animations per §9 (≤ 300 ms steps, viewport-only, reduced-motion final state). Tests: layout determinism and no overlaps (property test over all roles), keyboard navigation, focus return, axe on all views, lens switch keeps node positions.
 
 ### T-26 `feat(projects): project catalogue and workspace with milestones`
 - [ ] `frontend/src/pages/{Projects,ProjectWorkspace}.tsx` + `frontend/src/features/projects/*`: cards, recommended badge, brief, milestones (sequential unlock, persisted), acceptance criteria section separate from milestones, stretch goals.
@@ -194,7 +193,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 7 — Documentation & submission readiness
 
 ### T-31B `feat(seo): crawlable pages, llms.txt, sitemap and structured data`
-- [ ] Build-time prerender of public routes (`/`, `/projects`, `/projects/:id`, `/how-it-works`) to static HTML (`frontend/scripts/prerender.mjs` using `react-dom/server` `renderToString` + shared data; client hydrates) so crawlers and AI agents read real content without JS.
+- [ ] Build-time prerender of public routes (`/`, `/roadmaps/:roleId`, `/roadmaps/:roleId/:skillId`, `/projects`, `/projects/:id`, `/how-it-works`) to static HTML (`frontend/scripts/prerender.mjs` using `react-dom/server` `renderToString` + shared data; client hydrates) so crawlers and AI agents read real content without JS.
 - [ ] `frontend/public/robots.txt`, generated `sitemap.xml`, `llms.txt` (product summary, how it works, links to public pages and docs) and `llms-full.txt` (projects, skills, methodology), per-route `<title>`/meta description/canonical/Open Graph/Twitter tags (`frontend/src/app/seo.ts`), JSON-LD `WebApplication` + `Course`-like `ItemList` for projects. Private routes (`/dashboard`, `/roadmap`, `/receipt`) get `noindex`.
 - [ ] Tests: prerendered HTML contains h1 + description per route; sitemap lists only public routes; Lighthouse SEO 100.
 
