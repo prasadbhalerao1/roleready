@@ -96,7 +96,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 3 — AI orchestration & observability
 
 ### T-16 `feat(ai): add guarded Gemini orchestrator with schema validation and fallbacks`
-- [ ] `backend/src/adapters/llm/{gemini-client,gemini-pool}.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model, keyIndex}> }`; key pool + model chain per AI_ORCHESTRATION step 4), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` per AI_ORCHESTRATION.md.
+- [ ] `backend/src/adapters/llm/{gemini-client,gemini-pool}.ts` (interface `LlmClient { generateJson(opts): Promise<{text, usage, model, keyIndex}> }`; key pool + model chain per AI_ORCHESTRATION step 4), `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/{jd-extract.v1,briefing.v1}.ts` copied verbatim from docs/PROMPTS.md, per AI_ORCHESTRATION.md.
 - [ ] Tests with fake client: every outcome listed in AI_ORCHESTRATION §Evaluation.
 
 ### T-17 `feat(observability): trace AI calls to Langfuse behind a tracer interface`
@@ -126,7 +126,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 5 — Features (the product)
 
 ### T-22 `feat(onboarding): landing with role + GitHub entry and demo profile`
-- [ ] `frontend/src/pages/Landing.tsx` + `frontend/src/features/onboarding/*` per IMPLEMENTATION §7.1 & DESIGN. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.
+- [ ] `frontend/src/pages/Landing.tsx` + `frontend/src/features/landing/*` (one component per section: Hero, HeroEvidenceDemo, SourcesSection, EvidenceLadder, RoadmapPreview, ProofDemo, HonestyStrip, FinalCta) exactly per DESIGN.md §Landing; micro-interactions per §Micro-interaction catalogue. Tests: axe, reduced-motion shows final states, demo pause control, slider keyboard. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.
 
 ### T-23 `feat(analysis): repo picker, optional context and live analysis sequence`
 - [ ] `frontend/src/pages/Analyze.tsx`, `frontend/src/features/analysis/*`: repo list fetch, toggles (max 10), resume upload (pdf.js dynamic import, magic bytes, size, scanned-PDF fallback, paste box, confirm checkboxes), JD textarea → `/api/ai/jd` with unmapped terms shown, skills combobox, 3-stage progress with `aria-live`; errors (user not found, rate limited with reset time, partial analysis note).

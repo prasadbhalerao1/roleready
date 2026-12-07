@@ -69,9 +69,55 @@ Information density: prefer compact, information-rich rows over large decorative
 groups, it is not filler. Avoid repeated identical card grids — vary composition per screen (editorial hero, map,
 ranked list, checklist).
 
+## Landing page — "watch your code turn into evidence"
+
+The landing is the jury's first impression and must feel alive, while LCP stays static text (headline + input render
+immediately at full opacity; everything below is enhancement). Every motion ≤ 300 ms per step; sequences are chains of
+short steps, never one long animation. All decorative layers `aria-hidden`; all of it disabled under reduced motion
+(final states shown).
+
+1. **Hero.** Left: H1 "Know where you stand." with a hand-drawn SVG underline that draws on (`stroke-dashoffset`, 280 ms) after
+   first paint; sub-line; one input row (role select · GitHub username · "Analyse my GitHub" — magnetic button on
+   `hover:hover` devices, press scale .97); secondary "Explore a demo profile". Right: **live evidence demo** — an inline-SVG
+   mini file tree (`package.json`, `prisma/schema.prisma`, `tests/`, `.github/workflows`) where each file in turn highlights
+   (120 ms), a thin line travels to a skill chip (280 ms) and the chip flips Not seen → Built with a check (200 ms); loops
+   every ~4 s, pauses on hover/focus and when off-screen (IntersectionObserver), has a visible pause control. Background:
+   3% paper grain + a soft spotlight that follows the pointer (desktop, `pointer: fine` only, transform-based).
+2. **Three sources, three jobs.** GitHub / Resume / Job description as three columns; scroll-driven (`animation-timeline: view()`)
+   reveal of each column's verdict line ("Evidence" / "Claims" / "Requirements"). Content is visible without the animation.
+3. **The evidence ladder.** Interactive 5-step slider (keyboard arrows supported, `role="slider"`): Not seen → Claimed → Used →
+   Built → Proof-checked; each step swaps an example citation chip with a 200 ms cross-fade.
+4. **Roadmap preview.** A static mini mind-map whose branches draw in on view (280 ms per branch, staggered ≤ 60 ms, capped so the
+   whole reveal ≤ 300 ms after the last branch starts).
+5. **Proof Check demo.** A checklist that ticks itself on view (each tick 200 ms) ending with "6 of 8 signals found" and a receipt
+   card that lifts in.
+6. **Honesty strip.** "No job-readiness scores. No resume uploads to servers. Public repos only." with small icons.
+7. **Final CTA.** Repeat the input row; footer with privacy, disclaimer, GitHub link, docs.
+
+Below-the-fold sections are separate lazy components; the hero demo SVG is inline (no request) and < 8 KB.
+
+## Micro-interaction catalogue (tokens in `frontend/src/styles/motion.ts`)
+
+| Element | Interaction | Duration |
+|---|---|---|
+| Buttons | hover lift `translateY(-1px)`, press scale .97, loading spinner swap | 120 ms |
+| Focus ring | grows from 0 to 2 px offset | 120 ms |
+| Inputs | label colour + border-strong on focus; error shake 2 × 4 px | 120 / 200 ms |
+| Checkbox / milestone | SVG tick draws | 200 ms |
+| Status pill change | icon cross-fade + colour transition | 200 ms |
+| Tabs (Mind map / Timeline / List) | sliding indicator (transform) | 200 ms |
+| Drawer / detail panel | slide 16 px + fade | 240 ms |
+| Toasts | slide up 8 px + fade | 200 ms |
+| Route change | View Transition cross-fade | 200 ms |
+| Evidence Map link highlight | line opacity + stroke width | 160 ms |
+| Counts (evidence summary) | count-up | 280 ms max |
+| Copy-to-clipboard | copy icon morphs to check | 160 ms |
+| Roadmap node select | scale 1.02 + ring | 160 ms |
+| Analysis stages | each stage line fills, check pops (scale 0.8→1) | 280 ms per stage |
+| Skeletons | static (no shimmer loops); replaced by content with a 160 ms fade | 160 ms |
+
 ## Screens — key visual notes
 
-- **Landing:** left-aligned editorial hero, large Fraunces H1, a single input row (role select + GitHub username + CTA). Right/below: a live-looking sample evidence card (static SVG/HTML, not an image) showing a citation chip. Subtle paper grain via tiny inline SVG noise at 3% opacity.
 - **Dashboard:** "Next action" card spans full width; below, a 3-column grid (evidence summary, top gaps, recommended project) collapsing to one column on mobile.
 - **Roadmap:** graph on `--surface-2` canvas, nodes as compact cards with status pill; edges `--border-strong`; selected node ring `--focus`.
 - **Proof Check results:** checklist rows with status icon, criterion label, citation chips; summary bar "6 of 8 signals found" (text, not a percentage gauge).
