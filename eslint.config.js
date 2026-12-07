@@ -134,6 +134,8 @@ export default tseslint.config(
     rules: {
       // Table-driven suites are long by design; each case stays small.
       "max-lines-per-function": "off",
+      // it.each rows are spread into positional parameters.
+      "max-params": "off",
       "max-lines": "off",
       "jsdoc/require-jsdoc": "off",
       "@typescript-eslint/no-non-null-assertion": "off",

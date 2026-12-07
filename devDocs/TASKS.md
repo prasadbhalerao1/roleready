@@ -64,7 +64,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] Tests per detector incl. malformed package.json (invalid JSON → no crash, note), huge path lists, empty tests ignored.
 
 ### T-10 `feat(domain): merge evidence and compute transparent priorities`
-- [ ] `shared/constants/weights.ts` (rationale comments), `shared/domain/evidence/merge.ts` (highest level per skill, keep citations, self/resume capped at claimed), `shared/domain/priority/compute.ts` + `reasons.ts`. Table-driven tests for every importance × emphasis × level combination (45 cases).
+- [x] `shared/constants/weights.ts` (rationale comments), `shared/domain/evidence/merge.ts` (highest level per skill, keep citations, self/resume capped at claimed), `shared/domain/priority/compute.ts` + `reasons.ts`. Table-driven tests for every importance × emphasis × level combination (45 cases).
 
 ### T-11 `feat(domain): build prerequisite-ordered roadmap and project recommender`
 - [ ] `shared/domain/roadmap/{topo-sort,build-roadmap,group-phases,schedule}.ts`, `shared/domain/recommend/recommend-project.ts`. Tests: prerequisites always before dependents (property-style over all roles), single `next`, locked logic, overrides, cycle detection throws, tie-breaks deterministic.
