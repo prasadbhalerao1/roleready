@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-17**
+- Current phase: next task **T-18**
 
 ## Log
 
@@ -41,3 +41,4 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-14 | 2026-12-08 01:09 | GitHub adapter (module github/adapter): transport (8 s timeout, 1 retry on 5xx/network, 403/429 → reset time), GraphQL client, variable-only queries, zod payloads, REST trees, map-snapshot (caps, monorepo manifests), token-less F2. Live: 3 accounts OK; presenter 10 repos 3.1 s warm / 8.5 s cold after D-046. SQL rule false positive fixed.
 - T-15 | 2026-12-08 01:15 | GithubService (5-min list cache, owner/name@pushedAt snapshot cache, evidence + README claims + repo facts), NDJSON streaming analyze, ProofService (fresh list for just-pushed repos), SSRF-safe demo HEAD (DNS all addresses, private/CGNAT/link-local/v6 blocked, ≤2 re-validated redirects), auto-select in shared/domain. 61 backend tests. GATE 2 PASSED live: /api/github/repos for prasadbhalerao1 200 in 1.9 s via the frontend rewrite; foreign origin 403.
 - T-16 | 2026-12-08 01:21 | AI module: LlmTransport + GeminiTransport (lazy SDK import, JSON mode via responseJsonSchema), GeminiPool (key cooldowns on quota incl. daily → UTC midnight, model fallback on overload/timeout, auth keys parked, 12 s deadline), prompts P1/P2 verbatim with narrowed schemas + grounding, orchestrator (budget, JD cache, validate, ground, trace hash/length only). 22 tests with a fake transport. Note: root node_modules was deleted externally once; restored with npm ci.
+- T-17 | 2026-12-08 01:24 | [~] Langfuse via ingestion REST API (D-047) instead of @langfuse/otel SDK; log tracer when keys absent (prod: keys empty → log tracer). 4 tests incl. no-text guarantee and delivery failures.

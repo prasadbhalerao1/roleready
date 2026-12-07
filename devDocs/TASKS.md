@@ -99,7 +99,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] Tests with fake client: every outcome listed in AI_ORCHESTRATION §Evaluation.
 
 ### T-17 `feat(observability): trace AI calls to Langfuse behind a tracer interface`
-- [ ] `backend/src/observability/{tracer,noop-tracer,langfuse-tracer}.ts`; install `@langfuse/tracing @langfuse/otel @opentelemetry/sdk-trace-node` (verify exact setup in installed types/README); lazy import; `forceFlush` before response; tests assert noop when keys absent and that no raw text goes into metadata.
+- [~] `backend/src/observability/{tracer,noop-tracer,langfuse-tracer}.ts`; install `@langfuse/tracing @langfuse/otel @opentelemetry/sdk-trace-node` (verify exact setup in installed types/README); lazy import; `forceFlush` before response; tests assert noop when keys absent and that no raw text goes into metadata.
 
 ### T-18 `feat(api): add JD extraction and briefing endpoints`
 - [ ] `backend/src/services/{extract-jd,write-briefing}.ts`, `backend/src/routes/ai.ts`; template briefing generator in `shared/domain/briefing/template.ts` (pure, tested). Merge AI + keyword results (keyword wins ties).

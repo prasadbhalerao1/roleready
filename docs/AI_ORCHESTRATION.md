@@ -47,8 +47,8 @@ every step emits a span to the tracer (Langfuse when configured, no-op otherwise
 ## Observability (`backend/src/observability`)
 
 `Tracer` interface: `startTrace(name, meta) → { span(name, fn), generation({model, input, output, usage, latencyMs, outcome}), end() }`.
-- `LangfuseTracer` (when `LANGFUSE_PUBLIC_KEY` + `LANGFUSE_SECRET_KEY` set): `@langfuse/tracing` observations exported via `@langfuse/otel` span processor; **`forceFlush()` before the serverless response returns**. Lazy-imported so it adds nothing to cold start when disabled.
-- `NoopTracer` otherwise.
+- `LangfuseTracer` (when `LANGFUSE_PUBLIC_KEY` + `LANGFUSE_SECRET_KEY` set): trace + generation events posted to Langfuse's public ingestion API with `fetch` (D-047); **`flush()` before the serverless response returns**, capped at 1.5 s, failures logged and swallowed. No SDK, so nothing is added to cold start.
+- Otherwise a log tracer writes each generation as one structured JSON log line (same fields).
 - Recorded per call: prompt version, model, latency, token usage, cache hit, validation outcome (`ok | schema_fail | grounding_fail | timeout | budget`), fallback reason. **Never** the raw JD or any personal data in trace metadata beyond a hash and length.
 - Structured JSON logs (`backend/src/lib/logger.ts`) carry `requestId`, route, status, duration; bodies are never logged.
 
