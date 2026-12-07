@@ -32,8 +32,8 @@
     "db:migrate": "npm run db:migrate -w backend",
     "verify": "npm run lint && npm run typecheck && npm run knip && npm run coverage && npm run build && npm run size",
     "format:check": "prettier --check .",
-    "deploy:api": "npm run build -w backend && cd backend && vercel deploy --prebuilt --prod --yes",
-    "deploy:web": "cd frontend && vercel build --prod --yes && vercel deploy --prebuilt --prod --yes"
+    "deploy:api": "npm run build -w backend && cd backend && npx vercel deploy --prebuilt --prod --yes",
+    "deploy:web": "cd frontend && npx vercel build --prod --yes && npx vercel deploy --prebuilt --prod --yes"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

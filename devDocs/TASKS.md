@@ -70,7 +70,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] `shared/domain/roadmap/{topo-sort,build-roadmap,group-phases,schedule}.ts`, `shared/domain/recommend/recommend-project.ts`. Tests: prerequisites always before dependents (property-style over all roles), single `next`, locked logic, overrides, cycle detection throws, tie-breaks deterministic.
 
 ### T-12 `feat(domain): add Proof Check evaluator with ownership and activity guards`
-- [ ] `shared/domain/proof/{guards,criteria,evaluate}.ts` and `shared/domain/receipt/codec.ts` (base64url JSON in fragment, zod on decode, size cap 4 KB). Tests: owner mismatch, fork, 70% threshold boundary (69/70/71), partial states, commit spread 1/2/3 days across timezones (UTC), tampered/oversize receipt.
+- [x] `shared/domain/proof/{guards,criteria,evaluate}.ts` and `shared/domain/receipt/codec.ts` (URI-encoded JSON in the fragment, zod on decode, size cap 4 KB). Tests: owner mismatch, fork, 70% threshold boundary (69/70/71), partial states, commit spread 1/2/3 days across timezones (UTC), tampered/oversize receipt.
 - **Gate 1:** `npm run coverage` → shared/domain 100%. Lint clean.
 
 ---
