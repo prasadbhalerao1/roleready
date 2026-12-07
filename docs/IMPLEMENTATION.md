@@ -8,8 +8,8 @@ binding; code must match them. If something must change, change this file in the
 ## 1. Domain model (`shared/domain`, `shared/schemas`)
 
 ```ts
-type RoleId = "backend" | "fullstack" | "ai-engineer";
-type SkillCategory = "foundations" | "language" | "backend" | "data" | "infra" | "quality" | "frontend" | "ai" | "design";
+type RoleId = "backend" | "ai-engineer" | "ml-specialist";
+type SkillCategory = "foundations" | "language" | "backend" | "data" | "infra" | "quality" | "frontend" | "ai" | "ml" | "design";
 type Importance = "core" | "important" | "optional";
 
 interface Skill { id: SkillId; name: string; aliases: string[]; category: SkillCategory;
@@ -78,8 +78,15 @@ projects: Record<ProjectId, ProjectProgress>, updatedAt }`.
 | embeddings-vector-db | Embeddings & vector search | ai | llm-apis |
 | rag | Retrieval-augmented generation | ai | embeddings-vector-db |
 | ai-evaluation ✱ | LLM evaluation | ai | rag, testing |
+| data-wrangling | Data wrangling (NumPy, pandas) | ml | python |
+| statistics ✱ | Statistics & probability for ML | ml | programming-fundamentals |
+| ml-fundamentals | Classical ML (scikit-learn) | ml | data-wrangling, statistics |
+| model-evaluation | Model evaluation & validation | ml | ml-fundamentals |
+| deep-learning | Deep learning (PyTorch / TensorFlow) | ml | ml-fundamentals |
+| data-visualisation | Data visualisation | ml | data-wrangling |
+| mlops | MLOps: serving, tracking, monitoring | ml | model-evaluation, docker, rest-apis |
 
-(32 skills; keep all.) Each skill: 2–3 aliases, 1–2 sentence original description,
+(39 skills; keep all. `react`, `nextjs`, `accessibility` stay as shared nodes even though no current role requires them as core — they surface as strengths when found.) Each skill: 2–3 aliases, 1–2 sentence original description,
 2–3 resources (official docs preferred: MDN, nodejs.org, postgresql.org/docs, redis.io/docs,
 docs.docker.com, docs.github.com/actions, react.dev, nextjs.org/docs, ai.google.dev, owasp.org).
 
@@ -87,22 +94,25 @@ docs.docker.com, docs.github.com/actions, react.dev, nextjs.org/docs, ai.google.
 - backend (deepest): core = git, http, rest-apis, nodejs, express, sql, postgresql, testing, authentication;
   important = typescript, orm, mongodb, caching-redis, docker, api-security, ci-cd, message-queues, rate-limiting, websockets, deployment, system-design;
   optional = observability. Languages: JavaScript, TypeScript, Python, Java, Go.
-- fullstack: core = git, http, javascript, react, rest-apis, nodejs, sql, testing; important = typescript, nextjs,
-  postgresql, mongodb, authentication, accessibility, deployment, ci-cd, orm; optional = docker, caching-redis. Languages: TypeScript, JavaScript.
 - ai-engineer: core = git, python, http, rest-apis, llm-apis, embeddings-vector-db, rag, testing; important = ai-evaluation,
-  docker, deployment, sql, api-security; optional = observability, caching-redis. Languages: Python, TypeScript.
+  docker, deployment, sql, api-security, caching-redis; optional = observability, websockets. Languages: Python, TypeScript, JavaScript.
+- ml-specialist: core = git, python, data-wrangling, statistics, ml-fundamentals, model-evaluation, sql, testing; important =
+  deep-learning, data-visualisation, mlops, docker, rest-apis, deployment; optional = llm-apis, embeddings-vector-db.
+  Languages: Python, Jupyter Notebook, R.
 
-**Projects (5)** — each has: id, title, roleIds, difficulty, hours range, problem (2 sentences, realistic product
+**Projects (7)** — each has: id, title, roleIds, difficulty, hours range, problem (2 sentences, realistic product
 context), skillIds, requirements[], milestones[6] (`{id, title, tasks[3], deliverable}`), acceptanceCriteria
 (grouped: functional / reliability / quality), stretchGoals[2–3], proofCriteria[] (see §4).
 
 | ID | Title | Roles | Skills covered |
 |---|---|---|---|
 | api-rate-limiter | API Rate Limiter Service | backend | rest-apis, express, caching-redis, rate-limiting, testing, ci-cd, docker |
-| url-shortener | Production URL Shortener | backend, fullstack | rest-apis, postgresql, orm, caching-redis, authentication, testing, deployment |
+| url-shortener | Production URL Shortener | backend | rest-apis, postgresql, orm, caching-redis, authentication, testing, deployment |
 | job-queue | Background Job Processing Service | backend | message-queues, caching-redis, postgresql, testing, observability, docker |
-| event-registration | Event Registration & Capacity Manager | fullstack | react, nextjs, authentication, postgresql, accessibility, testing |
 | rag-assistant | Citation-Grounded RAG Assistant | ai-engineer | llm-apis, embeddings-vector-db, rag, ai-evaluation, python, testing |
+| ticket-triage | Support-Ticket Triage Service | ai-engineer | llm-apis, rest-apis, ai-evaluation, caching-redis, testing, deployment |
+| churn-pipeline | Reproducible Churn-Prediction Pipeline | ml-specialist | data-wrangling, ml-fundamentals, model-evaluation, data-visualisation, testing, sql |
+| model-serving | Model Serving & Drift Monitoring Service | ml-specialist | mlops, deep-learning, rest-apis, docker, model-evaluation, deployment |
 
 **Demo profile, sample resume and sample JD:** see docs/DEMO.md (real analyser snapshot of the author's public repos,
 labelled and dated; never calls GitHub at runtime).
@@ -145,14 +155,15 @@ Rule IDs are stable and shown in the UI. Highest level per skill wins; all evide
 |---|---|
 | languages | `lang.<name>` → javascript/typescript/python … `used` if ≥ 5% of repo bytes |
 | npm-deps | parse package.json deps+devDeps: `express|fastify|hono|koa`→express `used`; `pg|postgres|@prisma/client|drizzle-orm|typeorm|sequelize`→postgresql/orm `used`; `redis|ioredis|@upstash/redis`→caching-redis `used`; `mongoose|mongodb`→mongodb `used`; `socket.io|ws|socket.io-client`→websockets `used`; `bullmq|bull|amqplib|kafkajs`→message-queues `used`; `jest|vitest|mocha|supertest|@playwright/test`→testing `used`; `jsonwebtoken|passport|bcrypt|next-auth|@auth/core`→authentication `used`; `express-rate-limit|rate-limiter-flexible|@upstash/ratelimit`→rate-limiting `used`; `react`→react `used`; `next`→nextjs `used`; `zod|joi|helmet`→api-security `used`; `pino|winston|@opentelemetry/api`→observability `used` |
-| python-deps | requirements/pyproject: `fastapi|flask|django`→rest-apis `used`; `openai|google-genai|anthropic|langchain`→llm-apis `used` (npm: `openai|@google/genai|@anthropic-ai/sdk|langchain` too); `chromadb|faiss-cpu|pinecone|qdrant-client|pgvector`→embeddings-vector-db `used`; `pytest`→testing `used`; `psycopg|sqlalchemy`→postgresql/orm `used` |
+| python-deps | requirements/pyproject: `fastapi|flask|django`→rest-apis `used`; `openai|google-genai|anthropic|langchain`→llm-apis `used` (npm: `openai|@google/genai|@anthropic-ai/sdk|langchain` too); `chromadb|faiss-cpu|pinecone|qdrant-client|pgvector`→embeddings-vector-db `used`; `pytest`→testing `used`; `psycopg|sqlalchemy`→postgresql/orm `used`; `numpy|pandas|polars`→data-wrangling `used`; `scikit-learn|sklearn|xgboost|lightgbm`→ml-fundamentals `used`; `torch|tensorflow|keras|jax`→deep-learning `used`; `matplotlib|seaborn|plotly`→data-visualisation `used`; `mlflow|wandb|bentoml|onnxruntime|evidently`→mlops `used`; `pymongo`→mongodb `used` |
 | structure | paths: `routes/|controllers/|api/` + server dep → rest-apis `built`; `prisma/schema.prisma` containing provider postgresql, `migrations/`, `*.sql` → postgresql `built`; `Dockerfile`, `docker-compose.y*ml` → docker `built`; `.github/workflows/*.y*ml` → ci-cd `built`; `middleware/auth*`, `auth/` → authentication `built`; `queue|worker|jobs/` dirs + queue dep → message-queues `built`; `components/*.tsx|jsx` + react → react `built`; `app/**/page.tsx` → nextjs `built`; `*rag*|*retriev*|*embed*` + vector dep → rag `built` |
+| ml-structure | paths: `*.ipynb` (≥ 2 non-empty notebooks) → data-wrangling `used`; `train*.py`, `models/`, `pipeline*.py` + ML dep → ml-fundamentals `built`; `eval*.py`, `metrics*`, `*confusion*` → model-evaluation `built`; `serve*.py`/`app.py` + model dep + API dep → mlops `built`; `Dockerfile` + model dep → mlops `used` |
 | tests | test files `**/*.test.*`, `**/*.spec.*`, `tests/**`, `test_*.py` with **size ≥ 200 bytes** (empty files ignored) → testing `built`; if also CI workflow present → testing evidence detail notes "runs in CI" |
 | readme | README mentions of skill aliases (word-boundary match) → `claimed` with source github (weak); README length < 300 chars adds a "thin README" note, no level |
 | activity | not a skill: produces repo-level facts (distinct commit days, first/last commit, PR count) shown on the repo card |
 
 ### 3.4 Repo auto-selection
-Score = `recency (days since push, newer better) + 2 × (primaryLanguage ∈ role.languages) − 3 × isArchived`; exclude forks;
+Score = `recency (days since push, newer better) + 2 × (primaryLanguage ∈ role.languages) + 1 × (size > 0) − 3 × isArchived`; exclude forks and empty repos;
 take top 10. The UI lets the student toggle repos before analysis; max 10 enforced by schema.
 
 ---
@@ -173,7 +184,9 @@ Project-specific (`proofCriteria` in data, each = `{ id, label, skillIds, anyOf:
 - api-rate-limiter: redis dep; rate-limit implementation path (`*rate*limit*`, `*limiter*`, `*token*bucket*`); README mentions `429`; docker file.
 - url-shortener: db dep (pg/prisma/drizzle); redis dep; auth dep; README mentions `expire` or `ttl`.
 - job-queue: queue dep; worker path; retry term in README (`retry`/`backoff`); docker.
-- event-registration: next dep; auth dep; db dep; README mentions `capacity` or `waitlist`.
+- ticket-triage: llm dep; API framework dep; eval path or README `precision`/`recall`; README mentions `routing` or `triage`.
+- churn-pipeline: `scikit-learn` + `pandas` deps; `*train*`/`pipeline` path; metrics/eval path or README `ROC`/`F1`; README mentions `data card` or `reproduc`.
+- model-serving: `fastapi|flask|bentoml` + `torch|tensorflow|onnxruntime|scikit-learn` deps; Dockerfile; README mentions `drift` or `monitoring`.
 - rag-assistant: llm dep; vector dep; eval path (`eval*`) or README term `evaluation`; README mentions `citation`.
 
 When ≥ 70% of criteria are `found` and guards pass, every skill in `project.skillIds` with a found criterion gets an

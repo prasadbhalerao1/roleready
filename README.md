@@ -9,7 +9,7 @@ and tells you the one project to build next. Then it checks that project against
 | | |
 |---|---|
 | **Vertical** | Campus — career development & placement preparation |
-| **Target users** | Engineering students and fresh graduates preparing for technical placements (Backend, Full-Stack, AI Engineer) |
+| **Target users** | Engineering students and fresh graduates preparing for technical placements (Backend Developer, AI Engineer, ML Specialist) |
 | **Status** | In active development — see [devDocs/TASKS.md](devDocs/TASKS.md) |
 
 ## Documentation

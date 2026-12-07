@@ -1,6 +1,11 @@
 # Demo plan
 
-## Test user
+## Test users
+
+The analyser is generic: rules in `shared/domain/detectors` + curated role data in `shared/data`. Nothing is tuned to
+any account (enforced by a test). Robustness is checked on a diverse list of public accounts (TASKS T-30B).
+
+### Presenter account
 
 The author's public GitHub account (`prasadbhalerao1`) is the primary live test case: ~37 public repositories, mostly
 monorepos (`backend/` + `frontend/`), JavaScript/TypeScript/Python, with Express, MongoDB (mongoose), Kafka, Socket.io,

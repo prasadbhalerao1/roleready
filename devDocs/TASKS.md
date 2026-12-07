@@ -52,8 +52,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] `shared/data/skills.ts`, `roles.ts` (incl. `phases`, IMPLEMENTATION §9), `resources.ts` per IMPLEMENTATION §2 (original descriptions, official-doc resources). Skills also get `tasks: string[3]` for the detail panel checklist.
 - [ ] `shared/data/data-integrity.test.ts`: zod-validate all data, IDs unique, every reference resolves, prerequisite graph acyclic, every role requirement has a `why`.
 
-### T-07 `feat(data): add five industry-style project briefs with proof criteria`
-- [ ] `shared/data/projects.ts` — 5 projects, each 6 milestones × 3 tasks, grouped acceptance criteria, stretch goals, `proofCriteria` per IMPLEMENTATION §4. Write like real engineering tickets (concrete numbers: "returns 429 with Retry-After", "p95 < 50 ms for cache hits").
+### T-07 `feat(data): add seven industry-style project briefs with proof criteria`
+- [ ] `shared/data/projects.ts` — 7 projects (3 backend, 2 AI engineer, 2 ML specialist), each 6 milestones × 3 tasks, grouped acceptance criteria, stretch goals, `proofCriteria` per IMPLEMENTATION §4. Write like real engineering tickets (concrete numbers: "returns 429 with Retry-After", "p95 < 50 ms for cache hits").
 - [ ] Integrity test extended (6 milestones, ≥ 4 proof criteria, skillIds valid).
 
 ### T-08 `feat(domain): add alias matcher for JD and resume text`
@@ -176,7 +176,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 ### T-30 `test(smoke): add live deployment smoke and Lighthouse CI config`
 - [ ] `scripts/smoke.mjs` (checks + timings, exit code), `lighthouserc.json` (mobile+desktop, assertions per TESTING.md), run against production; fix anything below target before continuing.
 
-### T-30B `test(live): presenter-account acceptance on production`
+### T-30B `test(live): presenter-account acceptance and any-account robustness on production`
+- [ ] **Any-account robustness** (`tests/live/accounts.spec.ts`, `npm run smoke:accounts -- <url>`): analyse a fixed list of diverse
+  public accounts across all three roles — the presenter, a prolific backend/JS author, a prolific ML/Python researcher, an
+  account with only forks, a brand-new account with zero repos, and an organisation login (must return a clear "organisations
+  are not supported yet" state). Assert: no 5xx, valid schema, every evidence item has ruleId + path, a recommendation or a
+  clear empty state, < 6 s. Pick the concrete logins by checking them live with the API first; record the list in DEMO.md.
+- [ ] No code path may special-case a username, repo name or role output (architecture test greps `shared/` and `backend/src` for the presenter's login and repo names).
 - [ ] Per docs/DEMO.md §Live demo: `tests/live/presenter-account.spec.ts` + `npm run smoke:presenter -- <url>`; store last analysis in the signed-in profile; verify Proof Check results for `interviewAI` and `High_Throughput_System`; fix any detector gaps found. Run after every production deploy from Gate 5 onward.
 
 ### T-31 `perf: verify bundle budgets, lazy chunks and caching headers`

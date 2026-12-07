@@ -9,9 +9,9 @@ Placement season starts in four months. Aarav wants a Backend Developer internsh
 a GitHub profile with 9 repositories (two college projects, a todo API, assorted tutorial clones), and a
 job description copied from a company's careers page. He studies 6–8 hours a week outside class.
 
-**Secondary persona — Sneha, final-year student switching from frontend to full-stack**, who needs to
-know whether her React projects count for anything in a full-stack role and what single project would
-close the most gaps before interviews.
+**Secondary persona — Sneha, final-year student aiming for an ML Specialist role**, whose GitHub is mostly Jupyter notebooks
+and Kaggle-style experiments; she needs to know which ML skills her work actually demonstrates (data wrangling, model
+evaluation) and what single project would show production-grade ML (serving, monitoring) before interviews.
 
 ## What they do today, and why it fails
 
