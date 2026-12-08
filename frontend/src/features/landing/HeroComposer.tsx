@@ -10,9 +10,8 @@
 import { useId, useState, type ChangeEvent, type SubmitEvent } from "react";
 import { useLocation } from "wouter";
 import { ArrowRight, AtSign, FileText, Paperclip, X } from "lucide-react";
-import { catalog } from "@roleready/shared/knowledge";
-import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/schemas/common";
-import { JD_MAX_CHARS } from "@roleready/shared/constants/limits";
+import { catalog } from "@roleready/shared/knowledge/catalog.ts";
+import { GITHUB_LOGIN_PATTERN, JD_MAX_CHARS } from "@roleready/shared/constants/limits";
 import { Button } from "../../components/ui/Button.tsx";
 import { cx } from "../../lib/cx.ts";
 import { useDraftStore } from "../../store/draft-store.ts";

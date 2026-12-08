@@ -6,6 +6,7 @@
  * Why: D-035 - a content edit that breaks a reference or creates a cycle must fail CI, not the student's roadmap.
  */
 import { beforeAll, describe, expect, it } from "vitest";
+import { catalog as unvalidatedCatalog } from "./catalog.ts";
 import { loadKnowledge, type Knowledge } from "./index.ts";
 
 let k: Knowledge;
@@ -83,6 +84,10 @@ describe("knowledge base", () => {
   it("lists every catalogued role and project file", () => {
     expect([...k.roles.keys()].sort()).toEqual(k.catalog.roles.map((r) => r.slug).sort());
     expect([...k.projects.keys()].sort()).toEqual([...k.catalog.projects].sort());
+  });
+
+  it("serves the landing the same catalog the validated loader parses", () => {
+    expect(unvalidatedCatalog).toEqual(k.catalog);
   });
 });
 

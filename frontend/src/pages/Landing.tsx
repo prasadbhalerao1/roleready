@@ -12,7 +12,7 @@ import { HonestyStrip, ProofDemo, SourcesSection } from "../features/landing/Lan
 import { StartForm } from "../features/landing/StartForm.tsx";
 import { DemoButton } from "../features/demo/DemoButton.tsx";
 import { ROUTES } from "../app/routes.ts";
-import { catalog } from "@roleready/shared/knowledge";
+import { catalog } from "@roleready/shared/knowledge/catalog.ts";
 
 /**
  * Section wrapper with an eyebrow and heading.

@@ -51,9 +51,14 @@ await check("security headers on pages", async () => {
   for (const h of ["content-security-policy", "strict-transport-security", "x-content-type-options", "referrer-policy", "x-frame-options"])
     assert(r.headers.get(h), `missing ${h}`);
 });
-await check("robots.txt, sitemap.xml and llms.txt", async () => {
+await check("robots.txt, sitemap.xml, llms.txt and ard.json", async () => {
   // The SPA fallback answers every path with 200, so check the content, not just the status.
-  const expected = { "/robots.txt": "User-agent", "/sitemap.xml": "<urlset", "/llms.txt": "# RoleReady" };
+  const expected = {
+    "/robots.txt": "User-agent",
+    "/sitemap.xml": "<urlset",
+    "/llms.txt": "# RoleReady",
+    "/.well-known/ard.json": '"entries"',
+  };
   for (const [p, marker] of Object.entries(expected)) assert((await (await fetch(`${base}${p}`)).text()).includes(marker), `${p} missing`);
 });
 await check("API health 200 with integrations", async () => {

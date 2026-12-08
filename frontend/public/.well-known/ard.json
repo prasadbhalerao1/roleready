@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:roleready-web.vercel.app:api/roleready",
+      "displayName": "RoleReady public API",
+      "description": "Read-only analysis of a public GitHub account against a target engineering role, with cited evidence, a prerequisite-ordered roadmap and project recommendations.",
+      "type": "application/vnd.roleready.api-index+json",
+      "url": "https://roleready-web.vercel.app/api",
+      "representativeQueries": [
+        "which backend developer skills does this GitHub account demonstrate",
+        "what should this student build next for an AI engineer role",
+        "check a project repository against its acceptance criteria"
+      ]
+    }
+  ]
+}

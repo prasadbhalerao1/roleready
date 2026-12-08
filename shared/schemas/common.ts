@@ -6,10 +6,8 @@
  */
 import { z } from "zod";
 import { EVIDENCE_LEVELS } from "../constants/evidence.ts";
-import { GITHUB_LOGIN_MAX, REPO_NAME_MAX } from "../constants/limits.ts";
+import { GITHUB_LOGIN_MAX, GITHUB_LOGIN_PATTERN, REPO_NAME_MAX } from "../constants/limits.ts";
 
-/** GitHub login: alphanumerics and single inner hyphens, 1-39 chars, no leading/trailing hyphen. */
-export const GITHUB_LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 /** Repository name characters GitHub allows. */
 const REPO_NAME_PATTERN = /^[\w.-]+$/;
 /** Lower-case kebab-case identifier used for roles, skills, projects and rules. */

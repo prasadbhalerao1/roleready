@@ -4,7 +4,7 @@
  * Does not: hold secrets (only VITE_* public values reach the bundle).
  * Why: the dev proxy mirrors the production Vercel rewrite so cookies and CSRF behave the same locally (D-027).
  */
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -22,13 +22,39 @@ function stripJsonImportAttributes(): Plugin {
     name: "roleready:strip-json-import-attributes",
     enforce: "pre",
     transform(code, id) {
-      if (!id.replaceAll("\\", "/").endsWith("shared/knowledge/index.ts")) return null;
+      if (!/shared\/knowledge\/(index|catalog)\.ts$/.test(id.replaceAll("\\", "/"))) return null;
       return {
         code: code.replace(/,\s*\{\s*with:\s*\{\s*type:\s*"json"\s*\}\s*\}/g, ""),
         map: null,
       };
     },
   };
+}
+
+/** Font files the landing paints with; other subsets (Cyrillic, Vietnamese) load only when that text appears. */
+const PRELOADED_FONT = /^assets\/(geist|fraunces)-latin-(wght|opsz)-normal-[\w-]+\.woff2$/;
+
+/**
+ * Preload tags for the Latin font files, so they download in parallel with the entry script.
+ * Why: the `@font-face` rules live in the inlined CSS, so without a preload the browser finds the fonts only after
+ * layout, a second hop in the critical request chain (Lighthouse "Network dependency tree").
+ * @param fileNames - Emitted bundle file names.
+ * @returns Head tags.
+ */
+function fontPreloadTags(fileNames: readonly string[]): HtmlTagDescriptor[] {
+  return fileNames
+    .filter((fileName) => PRELOADED_FONT.test(fileName))
+    .map((fileName) => ({
+      tag: "link",
+      attrs: {
+        rel: "preload",
+        href: `/${fileName}`,
+        as: "font",
+        type: "font/woff2",
+        crossorigin: "",
+      },
+      injectTo: "head",
+    }));
 }
 
 /**
@@ -50,7 +76,7 @@ function inlineEntryCss(): Plugin {
           const tag = new RegExp(`<link rel="stylesheet"[^>]*href="/${fileName}"[^>]*>`);
           out = out.replace(tag, () => `<style>${String(chunk.source)}</style>`);
         }
-        return out;
+        return { html: out, tags: fontPreloadTags(Object.keys(ctx.bundle ?? {})) };
       },
     },
   };

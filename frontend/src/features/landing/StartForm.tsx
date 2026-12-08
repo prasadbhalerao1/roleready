@@ -7,8 +7,8 @@
  */
 import { useId, useState, type SubmitEvent } from "react";
 import { useLocation } from "wouter";
-import { catalog } from "@roleready/shared/knowledge";
-import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/schemas/common";
+import { catalog } from "@roleready/shared/knowledge/catalog.ts";
+import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/constants/limits";
 import { Button } from "../../components/ui/Button.tsx";
 import { cx } from "../../lib/cx.ts";
 import { ROUTES } from "../../app/routes.ts";

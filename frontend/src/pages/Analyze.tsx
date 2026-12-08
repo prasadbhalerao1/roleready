@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import { catalog } from "@roleready/shared/knowledge";
-import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/schemas/common";
+import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/constants/limits";
 import { Button } from "../components/ui/Button.tsx";
 import { Alert, EmptyState, Skeleton } from "../components/ui/Feedback.tsx";
 import { AnalysisProgress } from "../features/analysis/AnalysisProgress.tsx";

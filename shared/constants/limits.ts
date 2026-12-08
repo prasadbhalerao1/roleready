@@ -7,6 +7,11 @@
 
 /** GitHub logins are 1-39 characters (GitHub's own limit). */
 export const GITHUB_LOGIN_MAX = 39;
+/**
+ * GitHub login: alphanumerics and single inner hyphens, 1-39 chars, no leading/trailing hyphen.
+ * Why here and not in schemas: the landing validates logins without loading zod.
+ */
+export const GITHUB_LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 /** GitHub repository names are at most 100 characters. */
 export const REPO_NAME_MAX = 100;
 /** Analysis covers at most 10 repositories: one GraphQL batch stays small and fast (EFFICIENCY.md). */

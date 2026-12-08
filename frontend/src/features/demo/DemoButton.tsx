@@ -1,7 +1,8 @@
 /**
  * @file "Explore a demo profile" button: lazily loads the demo snapshot into the profile store.
  * Owns: the loading and failure states of that one action.
- * Does not: bundle the demo data with the page (it is a separate chunk loaded on click).
+ * Does not: bundle the demo data or the profile store with the page; both load on click, which keeps zod out of
+ * the landing bundle.
  * States: idle, loading (button busy), error (inline alert with the cause).
  * A11y: real button; the error is announced with role="alert".
  */
@@ -10,7 +11,6 @@ import { useLocation } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../../components/ui/Button.tsx";
 import { Alert } from "../../components/ui/Feedback.tsx";
-import { useProfileStore } from "../../store/profile-store.ts";
 
 /** Button props. */
 export interface DemoButtonProps {
@@ -26,13 +26,15 @@ export interface DemoButtonProps {
  */
 export function DemoButton({ variant = "ghost", className, redirectTo }: DemoButtonProps) {
   const [, navigate] = useLocation();
-  const load = useProfileStore((s) => s.load);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const open = async () => {
     setState("loading");
     try {
-      const { demoProfile } = await import("./demo-profile.ts");
-      load(demoProfile());
+      const [{ demoProfile }, { useProfileStore }] = await Promise.all([
+        import("./demo-profile.ts"),
+        import("../../store/profile-store.ts"),
+      ]);
+      useProfileStore.getState().load(demoProfile());
       if (redirectTo) navigate(redirectTo);
     } catch {
       setState("error");
