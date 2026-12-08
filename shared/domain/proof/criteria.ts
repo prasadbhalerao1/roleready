@@ -49,6 +49,12 @@ const TEST_GLOBS = [
 const CI_GLOBS = [".github/workflows/*.yml", ".github/workflows/*.yaml", ".gitlab-ci.yml"];
 /** Distinct commit days for "found"; 2 days is partial (iterative work, not a one-sitting upload). */
 const SPREAD_FOUND_DAYS = 3;
+const SPREAD_PARTIAL_DAYS = 2;
+/** README sections for "found"; one section is partial (a README that explains something, but little). */
+const README_FOUND_SECTIONS = 2;
+const README_PARTIAL_SECTIONS = 1;
+/** Citations kept per criterion: enough to verify by hand without flooding the result. */
+const MAX_CITATIONS = 5;
 
 type Result = ProofCriterionResult;
 
@@ -66,7 +72,24 @@ function result(
   detail: string,
   paths: string[] = [],
 ): Result {
-  return { ...base, status, detail, citations: paths.slice(0, 5).map((path) => ({ path })) };
+  return {
+    ...base,
+    status,
+    detail,
+    citations: paths.slice(0, MAX_CITATIONS).map((path) => ({ path })),
+  };
+}
+
+/**
+ * Non-empty, non-vendored files whose path matches any glob.
+ * @param snapshot - Repository snapshot.
+ * @param globs - Path globs.
+ * @returns Matching paths in tree order.
+ */
+function filesMatching(snapshot: RepoSnapshot, globs: readonly string[]): string[] {
+  return snapshot.paths
+    .filter((p) => p.size > 0 && !isIgnoredPath(p.path) && matchesAny(p.path, globs))
+    .map((p) => p.path);
 }
 
 /**
@@ -98,7 +121,12 @@ function readmeCriterion(readme: string | undefined): Result {
     label: "README explains setup, usage, design or testing",
     skillIds: [],
   };
-  return result(base, grade(sections.length, 2, 1), detail, readme ? ["README.md"] : []);
+  return result(
+    base,
+    grade(sections.length, README_FOUND_SECTIONS, README_PARTIAL_SECTIONS),
+    detail,
+    readme ? ["README.md"] : [],
+  );
 }
 
 /**
@@ -143,12 +171,8 @@ const DEMO_DETAIL: Readonly<Record<DemoStatus, [Result["status"], string]>> = {
  * @returns Generic criterion results.
  */
 export function genericCriteria(snapshot: RepoSnapshot, demo: DemoStatus): Result[] {
-  const tests = snapshot.paths
-    .filter((p) => p.size > 0 && !isIgnoredPath(p.path) && matchesAny(p.path, TEST_GLOBS))
-    .map((p) => p.path);
-  const ci = snapshot.paths
-    .filter((p) => p.size > 0 && !isIgnoredPath(p.path) && matchesAny(p.path, CI_GLOBS))
-    .map((p) => p.path);
+  const tests = filesMatching(snapshot, TEST_GLOBS);
+  const ci = filesMatching(snapshot, CI_GLOBS);
   const days = distinctCommitDays(snapshot.commitDates);
   const [demoStatus, demoDetail] = DEMO_DETAIL[demo];
   return [
@@ -181,7 +205,7 @@ export function genericCriteria(snapshot: RepoSnapshot, demo: DemoStatus): Resul
         label: `Commits on at least ${SPREAD_FOUND_DAYS} different days`,
         skillIds: [],
       },
-      grade(days, SPREAD_FOUND_DAYS, 2),
+      grade(days, SPREAD_FOUND_DAYS, SPREAD_PARTIAL_DAYS),
       `Commits on ${days} distinct day(s) (UTC)`,
     ),
     result(
@@ -205,12 +229,7 @@ export function matchMatcher(
   deps: DependencyIndex,
 ): string | null {
   if ("dep" in matcher) return deps.byName.get(matcher.dep.toLowerCase()) ?? null;
-  if ("path" in matcher)
-    return (
-      snapshot.paths.find(
-        (p) => p.size > 0 && !isIgnoredPath(p.path) && matchesAny(p.path, [matcher.path]),
-      )?.path ?? null
-    );
+  if ("path" in matcher) return filesMatching(snapshot, [matcher.path])[0] ?? null;
   return (snapshot.readme ?? "").toLowerCase().includes(matcher.readmeTerm.toLowerCase())
     ? "README.md"
     : null;
