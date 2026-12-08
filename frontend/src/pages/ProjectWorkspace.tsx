@@ -172,7 +172,8 @@ function Workspace({ profile, view, knowledge, project }: ProfilePageProps & { p
           least half of project criteria, on your own non-fork repo, upgrades the skills to
           proof-checked.
         </p>
-        <ProofCheck project={project} profile={profile} />
+        {/* Keyed so form state and results never carry over when the route switches projects. */}
+        <ProofCheck key={project.slug} project={project} profile={profile} />
       </section>
     </div>
   );

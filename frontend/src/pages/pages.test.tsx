@@ -5,7 +5,7 @@
  * Does not: hit the real API (MSW) or test the engine's maths (shared tests do).
  * Why: these are the flows a student and a reviewer actually use; they must work with the keyboard and screen readers.
  */
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -170,6 +170,26 @@ describe("roadmap and projects", () => {
 });
 
 describe("proof check and receipt", () => {
+  it("starts a fresh Proof Check form when the route switches to another project", async () => {
+    useProfileStore.setState({ profile: demoProfile() });
+    const location = memoryLocation({ path: "/projects/be-api-rate-limiter" });
+    render(
+      <Router hook={location.hook}>
+        <AppRoutes />
+      </Router>,
+    );
+    const first = await screen.findByLabelText("Project repository");
+    await userEvent.clear(first);
+    await userEvent.type(first, "https://github.com/someone/rate-limiter");
+    act(() => {
+      location.navigate("/projects/be-url-shortener");
+    });
+    await screen.findByRole("heading", { level: 1, name: /shortener/i });
+    expect(screen.getByLabelText("Project repository")).not.toHaveValue(
+      "https://github.com/someone/rate-limiter",
+    );
+  });
+
   it("validates the repo URL, runs the check and records the result", async () => {
     server.use(
       http.post("*/api/github/proof", () =>
