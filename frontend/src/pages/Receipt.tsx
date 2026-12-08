@@ -1,7 +1,7 @@
 /**
  * @file Read-only Proof Receipt opened from a shared link (`/receipt#r=…`). Works without a profile or server call.
  * Owns: decoding and validating the fragment, and presenting the snapshot with its limits stated plainly.
- * Does not: verify anything again or claim certification; the receipt is a snapshot of what RoleReady found then.
+ * Does not: verify anything again or claim certification; the receipt is a snapshot of what Sarathi found then.
  * States: valid receipt, invalid/tampered/oversized link (designed error with a way forward).
  * A11y: h1, criteria as a list with text status, date as <time>.
  */
@@ -81,12 +81,12 @@ export default function Receipt() {
         <p className="text-ink-muted">This check did not reach the threshold to upgrade skills.</p>
       )}
       <p className="rounded-[var(--radius-control)] border border-border bg-surface-2 p-4 text-sm text-ink-muted">
-        This receipt records which acceptance signals RoleReady found in a public repository on the
+        This receipt records which acceptance signals Sarathi found in a public repository on the
         date shown. It is not a certification or an employer endorsement, and the repository may
         have changed since. Open the repo to judge the work yourself.
       </p>
       <Link href={ROUTES.home} className={buttonClass("secondary", "md", "self-start")}>
-        What is RoleReady?
+        What is Sarathi?
       </Link>
     </article>
   );

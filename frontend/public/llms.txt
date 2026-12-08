@@ -1,6 +1,6 @@
-# RoleReady
+# Sarathi
 
-> RoleReady helps Indian engineering students preparing for campus placements see which skills for a target role
+> Sarathi helps Indian engineering students preparing for campus placements see which skills for a target role
 > (Backend Developer, AI Engineer, ML Specialist) their public GitHub code actually demonstrates, with a link to the
 > file and rule behind every finding, then builds a prerequisite-ordered roadmap, recommends an industry-style project
 > and checks the student's project repository against its acceptance criteria (Proof Check).

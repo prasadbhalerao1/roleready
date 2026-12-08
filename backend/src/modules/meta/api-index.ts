@@ -69,11 +69,11 @@ function renderIndex(appUrl: string): string {
     (e) =>
       `<tr><td><code class="m">${e.method}</code></td><td><code>${e.path}</code></td><td>${e.purpose}</td></tr>`,
   ).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoleReady API</title><meta name="robots" content="noindex"><style>${INDEX_STYLE}</style></head>
-<body><main><h1>RoleReady API</h1><p>Evidence-based placement preparation: reads public GitHub work, maps it to role skills with file citations, and checks project proof. All POST routes accept JSON only and require a same-site Origin.</p>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarathi API</title><meta name="robots" content="noindex"><style>${INDEX_STYLE}</style></head>
+<body><main><h1>Sarathi API</h1><p>Evidence-based placement preparation: reads public GitHub work, maps it to role skills with file citations, and checks project proof. All POST routes accept JSON only and require a same-site Origin.</p>
 <div class="status" role="status">Operational</div>
 <table><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Purpose</th></tr></thead><tbody>${rows}</tbody></table>
-<footer><a href="${appUrl}">Open the RoleReady app</a> · <a href="/api/health">Health check</a> · Errors are returned as <code>{ error: { code, message, requestId } }</code>.</footer></main></body></html>`;
+<footer><a href="${appUrl}">Open the Sarathi app</a> · <a href="/api/health">Health check</a> · Errors are returned as <code>{ error: { code, message, requestId } }</code>.</footer></main></body></html>`;
 }
 
 /**
@@ -89,7 +89,7 @@ export function apiIndexRoutes(appUrl: string): Hono<AppEnv> {
       const html = handler((c.req.header("accept") ?? "").includes("text/html"));
       return html
         ? c.html(html)
-        : c.json({ name: "RoleReady API", app: appUrl, endpoints: ENDPOINTS });
+        : c.json({ name: "Sarathi API", app: appUrl, endpoints: ENDPOINTS });
     });
   }
   return router;

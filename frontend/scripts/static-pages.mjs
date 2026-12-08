@@ -41,7 +41,7 @@ function esc(value) {
  */
 const list = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
 
-const NAV = `<nav aria-label="Main"><a href="/">RoleReady</a> · <a href="/analyze">Analyse GitHub</a> · <a href="/dashboard">Dashboard</a> · <a href="/roadmap">Roadmap</a> · <a href="/projects">Projects</a> · <a href="/settings">AI provider</a></nav>`;
+const NAV = `<nav aria-label="Main"><a href="/">Sarathi</a> · <a href="/analyze">Analyse GitHub</a> · <a href="/dashboard">Dashboard</a> · <a href="/roadmap">Roadmap</a> · <a href="/projects">Projects</a> · <a href="/settings">AI provider</a></nav>`;
 
 const LADDER = list([
   "<strong>Not observed</strong>: nothing in the public code shows it yet (absence is not proof of a gap).",
@@ -49,7 +49,7 @@ const LADDER = list([
   "<strong>Dependency</strong>: a library is listed in a manifest.",
   "<strong>Implementation</strong>: a rule token on a code line in a source file (tests, docs and comments never count).",
   "<strong>Tested</strong>: tests for the skill in a repository that also implements it.",
-  "<strong>Proof-checked</strong>: a project repository passed RoleReady's Proof Check.",
+  "<strong>Proof-checked</strong>: a project repository passed Sarathi's Proof Check.",
 ]);
 
 /** Product pages whose content depends on the student; the static text explains what appears there. */
@@ -58,8 +58,8 @@ const PRODUCT_PAGES = [
     path: "/analyze",
     title: "Analyse your GitHub work",
     description:
-      "Pick a role, enter a public GitHub username, optionally add a resume and a job description; RoleReady reads the code (never runs it) and cites every finding.",
-    body: `<p>Choose Backend Developer, AI Engineer or ML Specialist and enter a public GitHub username. RoleReady preselects up to 10 repositories (forks and archived repositories only if you pick them), reads manifests and a bounded sample of source files, and never clones, installs or executes anything.</p><p>A resume (PDF or image) is read in your browser and never uploaded; its skills count only as <em>claimed</em>. A job description is matched to the role's skills with verbatim quotes. Every finding is placed on the evidence ladder:</p>${LADDER}`,
+      "Pick a role, enter a public GitHub username, optionally add a resume and a job description; Sarathi reads the code (never runs it) and cites every finding.",
+    body: `<p>Choose Backend Developer, AI Engineer or ML Specialist and enter a public GitHub username. Sarathi preselects up to 10 repositories (forks and archived repositories only if you pick them), reads manifests and a bounded sample of source files, and never clones, installs or executes anything.</p><p>A resume (PDF or image) is read in your browser and never uploaded; its skills count only as <em>claimed</em>. A job description is matched to the role's skills with verbatim quotes. Every finding is placed on the evidence ladder:</p>${LADDER}`,
   },
   {
     path: "/dashboard",
@@ -111,7 +111,7 @@ function projectsIndex(catalog, projects, skillName) {
     path: "/projects",
     title: "Projects",
     description: `${projects.length} industry-style and practice projects for Backend Developer, AI Engineer and ML Specialist roles, each with milestones and Proof Check criteria.`,
-    body: `<p>Each project comes with milestones, tasks, acceptance criteria and the checks RoleReady's Proof Check runs against the student's repository.</p>${roleBlocks.join("")}`,
+    body: `<p>Each project comes with milestones, tasks, acceptance criteria and the checks Sarathi's Proof Check runs against the student's repository.</p>${roleBlocks.join("")}`,
   };
 }
 

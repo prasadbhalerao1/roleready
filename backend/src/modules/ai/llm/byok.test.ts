@@ -114,7 +114,7 @@ describe("transports", () => {
 describe("byokPool", () => {
   it("refuses Ollama on a hosted server and missing keys for cloud providers", () => {
     expect(() => byokPool({ provider: "ollama", model: "qwen2.5:7b" }, false, Date.now)).toThrow(
-      /run RoleReady locally/,
+      /run Sarathi locally/,
     );
     expect(() => byokPool({ provider: "openai", model: "gpt-4o-mini" }, false, Date.now)).toThrow(
       /Add an API key/,

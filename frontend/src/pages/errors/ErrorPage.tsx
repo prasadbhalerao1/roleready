@@ -30,7 +30,7 @@ const COPY: Record<ErrorKind, { code: string; title: string; body: string; Icon:
     },
     update: {
       code: "New version",
-      title: "RoleReady was just updated.",
+      title: "Sarathi was just updated.",
       body: "Reload to get the latest version. Your data stays in this browser.",
       Icon: RefreshCw,
     },

@@ -45,5 +45,5 @@ export function titleFor(path: string): string {
     Object.keys(TITLES).find((route) => route !== "/" && path.startsWith(route)) ??
     (path === "/" ? "/" : undefined);
   const page = key ? TITLES[key] : "Page not found";
-  return `${page ?? "RoleReady"} · RoleReady`;
+  return `${page ?? "Sarathi"} · Sarathi`;
 }

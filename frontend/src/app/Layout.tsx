@@ -81,9 +81,9 @@ export function Layout({ children }: { children: ReactNode }) {
           <Link
             href={ROUTES.home}
             className="font-display text-xl font-semibold tracking-tight text-ink no-underline"
-            aria-label="RoleReady home"
+            aria-label="Sarathi home"
           >
-            RoleReady
+            Sarathi
           </Link>
           <PrimaryNav />
           <div className="ml-auto flex items-center gap-1">

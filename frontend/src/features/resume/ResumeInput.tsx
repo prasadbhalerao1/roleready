@@ -48,7 +48,7 @@ function ResumeViewer({ resume }: { resume: StructuredResume }) {
         size="lg"
         open={viewing}
         onOpenChange={setViewing}
-        title="Your resume, as RoleReady read it"
+        title="Your resume, as Sarathi read it"
         description="Highlighted lines produced a skill claim. Nothing here was uploaded."
       >
         <ResumeView resume={resume} />

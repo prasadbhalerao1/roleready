@@ -65,7 +65,7 @@ export function ProductShot() {
         </span>
       </div>
       <p className="sr-only">
-        Example of the RoleReady dashboard: files from a repository become evidence for role skills,
+        Example of the Sarathi dashboard: files from a repository become evidence for role skills,
         and each skill opens to its files, caveats and the next step.
       </p>
       <div className="grid md:grid-cols-[1.2fr_1fr]">

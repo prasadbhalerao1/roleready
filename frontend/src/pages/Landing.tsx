@@ -53,7 +53,7 @@ export default function Landing() {
           Know where you <span className="serif-accent">stand.</span>
         </h1>
         <p className="lede max-w-xl text-center">
-          Your GitHub shows what you can actually build. RoleReady turns it into cited evidence, a
+          Your GitHub shows what you can actually build. Sarathi turns it into cited evidence, a
           roadmap for your target role, and the next project to prove it.
         </p>
         <HeroComposer />

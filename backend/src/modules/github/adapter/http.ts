@@ -61,7 +61,7 @@ function mapFailure(response: Response, notFound: GithubHttpOptions["notFound"])
 function buildHeaders(extra: RequestInit["headers"], token: string | undefined): Headers {
   const headers = new Headers(extra);
   if (!headers.has("accept")) headers.set("accept", "application/vnd.github+json");
-  headers.set("user-agent", "RoleReady");
+  headers.set("user-agent", "Sarathi");
   headers.set("x-github-api-version", "2022-11-28");
   if (token) headers.set("authorization", `Bearer ${token}`);
   return headers;

@@ -250,7 +250,7 @@ describe("settings, analysis and errors", () => {
       apiKey: "test-key",
     });
     await userEvent.selectOptions(screen.getByLabelText("Provider"), "ollama");
-    expect(screen.getByText(/works only when RoleReady itself runs locally/)).toBeInTheDocument();
+    expect(screen.getByText(/works only when Sarathi itself runs locally/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Use default AI" }));
     expect(useSettingsStore.getState().byok).toBeNull();
     await expectAccessible(container);

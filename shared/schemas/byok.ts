@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 
-/** Providers a student can choose. Ollama works only when RoleReady runs on the student's own machine. */
+/** Providers a student can choose. Ollama works only when Sarathi runs on the student's own machine. */
 export const BYOK_PROVIDERS = [
   "gemini",
   "openai",

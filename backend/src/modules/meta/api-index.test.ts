@@ -21,7 +21,7 @@ describe("API index", () => {
     const res = await app.request("/", { headers: { accept: "text/html" } });
     const html = await res.text();
     expect(res.headers.get("content-type")).toContain("text/html");
-    expect(html).toContain("RoleReady API");
+    expect(html).toContain("Sarathi API");
     expect(html).not.toContain("<script");
     expect(res.headers.get("content-security-policy")).toContain(INDEX_STYLE_HASH);
     expect(res.headers.get("content-security-policy")).toContain("default-src 'none'");
@@ -29,7 +29,7 @@ describe("API index", () => {
 
   it("serves JSON to tools on /api", async () => {
     const body: unknown = await (await app.request("/api")).json();
-    expect(body).toMatchObject({ name: "RoleReady API", endpoints: ENDPOINTS });
+    expect(body).toMatchObject({ name: "Sarathi API", endpoints: ENDPOINTS });
   });
 
   it("documents only endpoints that exist", async () => {

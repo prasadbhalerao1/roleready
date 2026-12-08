@@ -160,7 +160,7 @@ function DataActions({ profile }: { profile: Profile }) {
       <Dialog
         open={confirming}
         onOpenChange={setConfirming}
-        title="Delete your RoleReady data?"
+        title="Delete your Sarathi data?"
         description="This removes your profile, progress and Proof Check results from this browser. It cannot be undone."
       >
         <div className="flex justify-end gap-2">

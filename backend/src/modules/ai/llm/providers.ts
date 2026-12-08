@@ -43,7 +43,7 @@ function transportFor(provider: Byok["provider"]): LlmTransport {
 export function byokPool(byok: Byok, allowLocal: boolean, now: () => number): GeminiPool {
   if (byok.provider === "ollama" && !allowLocal) {
     throw new AppError("VALIDATION_FAILED", {
-      message: "Ollama runs on your own computer, so it works only when you run RoleReady locally.",
+      message: "Ollama runs on your own computer, so it works only when you run Sarathi locally.",
     });
   }
   if (BYOK_PROVIDER_INFO[byok.provider].needsKey && !byok.apiKey) {

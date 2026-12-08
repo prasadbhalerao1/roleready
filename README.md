@@ -1,6 +1,9 @@
-# RoleReady
+# Sarathi
 
-**Know where you stand.** RoleReady reads the code a student has already written on GitHub, shows which skills their
+*Sarathi (सारथी) means "the guide who steers": in the Mahabharata, Krishna is Arjuna's sarathi. This one guides
+engineering students through placement season.*
+
+**Know where you stand.** Sarathi reads the code a student has already written on GitHub, shows which skills their
 target role needs and which of them the code actually demonstrates (with the file and rule behind every finding),
 builds a prerequisite-ordered roadmap, recommends an industry-style project, and then checks that project's repository
 against real acceptance criteria.
@@ -75,7 +78,7 @@ ML Specialists**, usually with a handful of public GitHub repositories, a resume
 ## Proposed solution
 
 1. Pick a role, enter a public GitHub username, optionally attach a resume (PDF or image) and a job description.
-2. RoleReady reads the public repositories (never runs them) and maps evidence to the role's skills.
+2. Sarathi reads the public repositories (never runs them) and maps evidence to the role's skills.
 3. The dashboard shows what is established, what is only claimed and what is missing, with reasons.
 4. The roadmap orders the gaps by prerequisites and priority, with a weekly plan at the student's pace.
 5. A recommended project comes with milestones, tasks and acceptance criteria.
@@ -163,7 +166,7 @@ command so anyone can re-run it.
 | Lint, types, dead code | ESLint 0 warnings (type-checked, size/complexity limits), strict TypeScript, knip clean | `npm run verify` |
 | Crawlability | Landing prerendered to HTML, `robots.txt`, `sitemap.xml`, `llms.txt`, Open Graph, JSON-LD | `curl https://roleready-web.vercel.app/` |
 
-## How RoleReady meets each evaluation criterion
+## How Sarathi meets each evaluation criterion
 
 | Criterion | What we did | Proof |
 |---|---|---|

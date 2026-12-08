@@ -41,7 +41,7 @@ function swap(doc, pattern, replacement) {
  * @returns {string} Full HTML document.
  */
 function toHtml(page) {
-  const title = esc(`${page.title} · RoleReady`);
+  const title = esc(`${page.title} · Sarathi`);
   const description = esc(page.description);
   const url = `${SITE}${page.path}`;
   let doc = swap(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`);

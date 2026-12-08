@@ -51,7 +51,7 @@ describe("HeroComposer", () => {
 
   it("renders the product shot accessibly", async () => {
     const { container } = render(<ProductShot />);
-    expect(screen.getByText(/Example of the RoleReady dashboard/)).toBeInTheDocument();
+    expect(screen.getByText(/Example of the Sarathi dashboard/)).toBeInTheDocument();
     await expectAccessible(container);
   });
 });

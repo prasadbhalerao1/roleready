@@ -266,7 +266,7 @@ describe("dashboard controls", () => {
     await userEvent.click(screen.getByRole("button", { name: "Export JSON" }));
     expect(create).toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Delete my data" }));
-    const dialog = await screen.findByRole("dialog", { name: /delete your roleready data/i });
+    const dialog = await screen.findByRole("dialog", { name: /delete your sarathi data/i });
     await userEvent.click(within(dialog).getByRole("button", { name: "Keep my data" }));
     expect(useProfileStore.getState().profile).not.toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Delete my data" }));

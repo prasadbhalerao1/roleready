@@ -105,7 +105,7 @@ function AnalysisFlow({ username, roleId }: { username: string; roleId: string }
     return (
       <EmptyState
         title={`@${username} has no public repositories yet`}
-        description="Push a project to GitHub, or explore the demo profile to see how RoleReady works."
+        description="Push a project to GitHub, or explore the demo profile to see how Sarathi works."
       />
     );
 

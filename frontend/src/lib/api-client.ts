@@ -1,5 +1,5 @@
 /**
- * @file Typed client for the RoleReady API (same origin `/api`, proxied to the API project by Vercel/Vite).
+ * @file Typed client for the Sarathi API (same origin `/api`, proxied to the API project by Vercel/Vite).
  * Owns: JSON requests, response validation with the shared zod schemas, NDJSON progress streaming, error mapping
  * and the optional bring-your-own-key headers.
  * Does not: cache, retry automatically, or store keys (the caller passes BYOK settings per call).

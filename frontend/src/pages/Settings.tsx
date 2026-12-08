@@ -1,6 +1,6 @@
 /**
- * @file AI provider settings: use RoleReady's default AI, or bring your own key (Gemini, OpenAI, Claude, Groq,
- * OpenRouter, or a local Ollama when running RoleReady locally).
+ * @file AI provider settings: use Sarathi's default AI, or bring your own key (Gemini, OpenAI, Claude, Groq,
+ * OpenRouter, or a local Ollama when running Sarathi locally).
  * Owns: the BYOK form, validation with the shared ByokSchema, and explaining exactly where the key goes.
  * Does not: send the key anywhere on save; it travels only as a header on the AI requests, to our own /api.
  * States: default provider, custom provider saved, validation error, cleared.
@@ -58,12 +58,12 @@ function CurrentProvider({ byok }: { byok: Byok | null }) {
       title={
         byok
           ? `Using your ${BYOK_PROVIDER_INFO[byok.provider].label} (${byok.model})`
-          : "Using RoleReady's default AI"
+          : "Using Sarathi's default AI"
       }
     >
       {byok
         ? "Your key stays in this browser tab (sessionStorage) and is sent only with AI requests. Our server forwards it to the provider and never stores or logs it."
-        : "If the default AI is busy, RoleReady falls back to keyword matching and a template summary, and labels them."}
+        : "If the default AI is busy, Sarathi falls back to keyword matching and a template summary, and labels them."}
     </Alert>
   );
 }
@@ -124,7 +124,7 @@ function KeyField({
   if (!needsKey)
     return (
       <p className="text-sm text-ink-muted">
-        Ollama runs on your machine, so it works only when RoleReady itself runs locally. The hosted
+        Ollama runs on your machine, so it works only when Sarathi itself runs locally. The hosted
         site refuses it.
       </p>
     );
@@ -214,7 +214,7 @@ function ByokForm() {
             onClick={() => {
               setByok(null);
               setApiKey("");
-              setSaved("Cleared. Using RoleReady's default AI.");
+              setSaved("Cleared. Using Sarathi's default AI.");
             }}
           >
             Use default AI
