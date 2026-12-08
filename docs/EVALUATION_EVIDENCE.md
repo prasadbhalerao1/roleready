@@ -39,7 +39,7 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 | Coverage global (statements / branches / functions / lines) | 96.3% / 90.2% / 95.5% / 97.0%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds | `npm run coverage` | local | 2026-12-08 |
 | User journeys (full router, jsdom, D-054) | demo → dashboard → skill → roadmap → project → Proof Check → receipt; analysis stream; every failure state: all pass | `npm run coverage` | local | 2026-12-08 |
 | axe violations | 0 on every page and component test (light); Lighthouse accessibility 100 on production | `expectAccessible`, Lighthouse | local + production | 2026-12-08 |
-| Lighthouse mobile Perf / A11y / BP / SEO | 97 / 100 / 96 / 100 (BP: CSP flagged the inline JSON-LD; hash added to CSP in the following deploy) | `npx lighthouse@12.8.2 <url>` | https://roleready-web.vercel.app | 2026-12-08 |
+| Lighthouse mobile Perf / A11y / BP / SEO | 97 / 100 / 96 / 100 (BP: Lighthouse reports one Content-Security-Policy console issue; still 96 after allowing the JSON-LD block by hash) | `npx lighthouse@12.8.2 <url>` | https://roleready-web.vercel.app | 2026-12-08 |
 | Lighthouse desktop Perf / A11y / BP / SEO | 100 / 100 / 96 / 100 | `--preset=desktop` | https://roleready-web.vercel.app | 2026-12-08 |
 | LCP / CLS / TBT (mobile) | 2.4 s / 0 / 100 ms (desktop LCP 0.5 s) | Lighthouse | production URL | 2026-12-08 |
 | Initial JS (gzip) | 119.13 kB (budget 150 kB); pdf.js, OCR and demo data load on demand | `npm run size` | build | 2026-12-08 |
