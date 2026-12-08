@@ -8,7 +8,6 @@ flowchart LR
   FE -->|rewrite /api/* (reverse proxy)| API[Vercel project: roleready-web-api<br/>backend/ - Hono serverless function]
   API --> GH[(GitHub API)]
   API --> GM[(Gemini API)]
-  API --> DB[(Neon Postgres)]
   API --> LF[(Langfuse)]
 ```
 
@@ -16,10 +15,10 @@ flowchart LR
   SPA fallback rewrite, `/api/(.*)` → `https://roleready-web-api.vercel.app/api/$1`, security headers, immutable caching of hashed assets.
   Because the browser only ever talks to the frontend origin, the session cookie is first-party and no CORS is needed.
 - **Backend (`backend/`)** - `npm run build -w backend` bundles the Hono app (and `@roleready/shared`) with esbuild into
-  Vercel Build Output (`backend/.vercel/output`: one function `api.func` plus a route `/(.*)` → `/api`, `maxDuration: 30`, `regions: ["sin1"]`) (co-located with Neon `aws-ap-southeast-1`, D-034). All secrets live only in this project.
+  Vercel Build Output (`backend/.vercel/output`: one function `api.func` plus a route `/(.*)` → `/api`, `maxDuration: 30`, `regions: ["sin1"]`) (Singapore, the closest region to Indian users, D-034). All secrets live only in this project.
 - **Portable container** - `backend/Dockerfile` runs the same Hono app with `@hono/node-server` (non-root, healthcheck, graceful shutdown) for local or any-host use. Not required for production.
 
-Both projects are on the free Hobby plan; Neon, Gemini and Langfuse are used on their free tiers.
+Both projects are on the free Hobby plan; Gemini and Langfuse are used on their free tiers; there is no database (guest mode, D-065).
 
 ## Environment variables
 

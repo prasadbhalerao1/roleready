@@ -35,7 +35,7 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 
 | Metric | Result | Command | Environment | Date |
 |---|---|---|---|---|
-| Tests (total / passed / failed / skipped) | 518 / 518 / 0 / 0 (shared, backend, frontend projects) | `npm run coverage` | local | 2026-12-08 |
+| Tests (total / passed / failed / skipped) | 524 / 524 / 0 / 0 (shared, backend, frontend projects) | `npm run coverage` | local | 2026-12-08 |
 | Coverage global (statements / branches / functions / lines) | 96.3% / 90.2% / 95.5% / 97.0%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds | `npm run coverage` | local | 2026-12-08 |
 | User journeys (full router, jsdom, D-054) | demo → dashboard → skill → roadmap → project → Proof Check → receipt; analysis stream; every failure state: all pass | `npm run coverage` | local | 2026-12-08 |
 | axe violations | 0 on every page and component test (light); Lighthouse accessibility 100 on production | `expectAccessible`, Lighthouse | local + production | 2026-12-08 |
@@ -43,6 +43,7 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 | PageSpeed Insights desktop Perf / A11y / BP / SEO | 100 / 100 / 100 / 100 (FCP 0.3 s, LCP 0.3 s, TBT 10 ms, CLS 0.002); screenshot `docs/screenshots/pagespeed-desktop.jpg` | https://pagespeed.web.dev | https://roleready-web.vercel.app | 2026-12-08 |
 | PageSpeed Insights Agentic Browsing | 4 / 4 (was 2 / 4: llms.txt had no Markdown links and `/.well-known/ard.json` returned HTML; fixed in D-063). Mobile still 100 / 100 / 100 / 100, FCP and LCP 0.9 s, after the zod and font changes (D-062) | https://pagespeed.web.dev | https://roleready-web.vercel.app | 2026-12-08 |
 | Any-account robustness | 8 / 8: prasadbhalerao1 (backend) 147 cited findings 8.6 s; Aayush-Deshpande (AI) 146, 7.2 s; Laukikrathod2007 (backend) 161, 4.3 s; torvalds (backend) 23, 6.6 s; karpathy (ML) 97, 6.2 s; karpathy (AI) 101, 1.9 s; `github` org 422 GITHUB_ORG_NOT_SUPPORTED; unknown user 404 GITHUB_USER_NOT_FOUND | `npm run smoke:accounts` | https://roleready-web.vercel.app | 2026-12-08 |
+| Langfuse tracing | Production `jd-extract.v1` call appears as a GENERATION trace in Langfuse Cloud; `/api/health` reports `tracing: true`; legacy ingestion API returned 410, fixed by OTLP (D-064) | Langfuse UI, `vercel logs` | https://roleready-web.vercel.app | 2026-12-08 |
 | Local Lighthouse CLI mobile / desktop Performance | 96 / 99 (A11y, BP, SEO 100 on both); the gap to PageSpeed is server response time from a home connection in India under simulated throttling | `npm run lighthouse` | https://roleready-web.vercel.app | 2026-12-08 |
 | Initial JS (gzip) | 119.13 kB (budget 150 kB); pdf.js, OCR and demo data load on demand | `npm run size` | build | 2026-12-08 |
 | Live smoke | 10 / 10 checks pass (pages, deep links, headers, robots/sitemap/llms.txt, health, 400/403/404/415 contracts, real repo listing); health 0.7 s, repos 1.4 s | `npm run smoke` | production URL | 2026-12-08 |

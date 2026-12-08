@@ -19,9 +19,10 @@ against real acceptance criteria.
 | axe accessibility violations | **0** on every page and component test |
 | Mozilla HTTP Observatory | **A+** (125 / 100, 12 of 12 tests passed) |
 | npm audit | **0** vulnerabilities |
-| Automated tests | **518** passing; 96.9% statements, 90.3% branches, engine 100% lines |
+| Automated tests | **524** passing; 96.8% statements, 90.4% branches, engine 100% lines |
 | Initial JavaScript | **91 kB** gzip (budget 150 kB) |
 | Live production smoke | **10 / 10** checks passing |
+| AI observability | Langfuse tracing live on production: every Gemini call is an OTLP generation span (model, tokens, latency, outcome; no user text) |
 | Any-account robustness (6 real accounts across 3 roles, plus organisation and unknown user) | **8 / 8**: every finding cites its rule and repository; invalid inputs get typed errors, never a 5xx |
 | Architecture test | one-way dependencies, a pure `shared` package, and no code path that names a specific account |
 | Lint and types | ESLint 0 errors and 0 warnings, strict TypeScript 0 errors, knip clean |
@@ -43,7 +44,7 @@ All measured on 2026-12-08 against https://roleready-web.vercel.app or in this r
    ([`backend/src/platform`](backend/src/platform)).
 7. **Bring your own AI key** (Gemini, OpenAI, Claude, Groq, OpenRouter, local Ollama), never stored or logged ([`llm/`](backend/src/modules/ai/llm)).
 8. **Fast:** 91 kB initial JS (gzip), lazy routes and lazy heavy libraries; parallel batched GitHub fetching (D-046).
-9. **Tested:** 518 tests, branches ≥ 90% (engine at 100% lines), axe on every page, live smoke 10/10 on production.
+9. **Tested:** 524 tests, branches ≥ 90% (engine at 100% lines), axe on every page, live smoke 10/10 on production.
 10. **Measured:** PageSpeed Insights 100 / 100 / 100 / 100 on mobile and desktop; Mozilla Observatory A+; npm audit 0 ([evidence](docs/EVALUATION_EVIDENCE.md)).
 
 **Reviewer's path:** [`shared/domain/detectors/engine.ts`](shared/domain/detectors/engine.ts) →
@@ -71,7 +72,7 @@ or whether the project they build next actually demonstrates anything.
 Engineering students and fresh graduates preparing for technical placements as **Backend Developers, AI Engineers or
 ML Specialists**, usually with a handful of public GitHub repositories, a resume and a job description they care about.
 
-## Solution
+## Proposed solution
 
 1. Pick a role, enter a public GitHub username, optionally attach a resume (PDF or image) and a job description.
 2. RoleReady reads the public repositories (never runs them) and maps evidence to the role's skills.
@@ -112,11 +113,12 @@ bring their own provider key, sent per request and never stored or logged. See [
 | Quality | ESLint (type-checked, size/complexity limits), Prettier, knip, size-limit, Vitest + Testing Library + MSW + axe | Enforced in CI |
 | Hosting | Vercel (separate web and API projects), Dockerfile for the API | Free tier, same-origin `/api` rewrite |
 
-## Try it in two minutes
+## How it works (main features and usage)
 
 1. Open the live app and press **Explore a demo profile** (a dated snapshot of the real analyser), or enter any public
    GitHub username.
-2. Dashboard: stats, next action, Evidence Map (hover a repo, select a skill).
+2. Dashboard: the role's skills sorted by name into "your code proves", "mentioned, not shown" and "not found yet";
+   the next action; the Evidence Map (hover a repo, select a skill).
 3. Skill drawer: files, rule ids, caveats, why it is ranked there, tasks and free resources.
 4. Roadmap: "You are here" on the spine; Weekly plan tab.
 5. Projects → open the recommended one → milestones → Proof Check → copy the receipt link.
@@ -163,11 +165,11 @@ command so anyone can re-run it.
 | Security | Zod validation at every boundary, origin check, JSON-only, body limits, rate limits, SSRF guard, strict CSP and headers, no secrets in the client, resume never uploaded | [SECURITY.md](docs/SECURITY.md) |
 | Efficiency | Parallel batched GitHub GraphQL, snapshot cache, lazy routes and libraries, 91 kB initial JS | [EFFICIENCY.md](docs/EFFICIENCY.md) |
 | Accessibility | WCAG 2.2 AA: real buttons everywhere, focus management, keyboard map navigation, skip link, reduced motion, AA contrast in both themes (tested), 320 px layouts | [ACCESSIBILITY.md](docs/ACCESSIBILITY.md) |
-| Testing | 518 tests: engine, API routes (invalid input, origins, limits), AI safety, components, full user journeys with axe, live smoke | [TESTING.md](docs/TESTING.md) |
+| Testing | 524 tests: engine, API routes (invalid input, origins, limits), AI safety, components, full user journeys with axe, live smoke | [TESTING.md](docs/TESTING.md) |
 
 All numbers above are measured; dates and commands are in [docs/EVALUATION_EVIDENCE.md](docs/EVALUATION_EVIDENCE.md).
 
-## Running locally
+## Deployment instructions (running locally)
 
 ```bash
 npm ci
@@ -184,7 +186,7 @@ Without keys the app still works: tokenless GitHub (lower rate limit) and keywor
 Two Vercel projects: `roleready-web` (frontend, rewrites `/api/*` to the API) and `roleready-web-api` (backend Build
 Output function). The backend also ships a Dockerfile. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Design principles
+## Assumptions and limitations
 
 - **Public code only.** Only public repositories are read; nothing is cloned, installed or executed.
 - **Signals, not verdicts.** Each finding says what it shows and what it does not prove.

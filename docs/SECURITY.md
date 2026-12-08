@@ -11,7 +11,7 @@
 | Secrets (GitHub token, Gemini key, Langfuse keys) | Server env only | - |
 | Student's own AI key (optional BYOK) | Browser tab memory; sent per request in the `x-llm-key` header over HTTPS to our API, which forwards it only to the chosen provider's allowlisted endpoint | Never stored, cached, logged or traced on the server (D-049) |
 
-Accounts are optional ("Sign in with GitHub"). Stored per user: GitHub id, login, name, avatar URL, profile JSON, proof-check history (Neon Postgres). **No passwords and no GitHub user tokens are stored.** Cookies: session cookie and a 10-minute OAuth state cookie. Users can delete their account and all data. The Proof Receipt travels in the URL fragment, which browsers never send to servers.
+There are no accounts, logins or cookies (guest mode, D-065). The server stores nothing about a student: profiles, progress and Proof Check results live only in the browser's `localStorage`, which the student can clear at any time. **No passwords and no GitHub user tokens are ever handled.** The Proof Receipt travels in the URL fragment, which browsers never send to servers.
 
 ## Threat model (STRIDE, condensed)
 
