@@ -8,8 +8,8 @@ target role needs and which of them the code actually demonstrates (with the fil
 builds a prerequisite-ordered roadmap, recommends an industry-style project, and then checks that project's repository
 against real acceptance criteria.
 
-> **Live:** https://midnight-ciphers.cv (also https://roleready-web.vercel.app) · **API index:** https://roleready-web.vercel.app/api ·
-> **Health:** https://roleready-web.vercel.app/api/health · **For AI agents:** https://roleready-web.vercel.app/llms.txt
+> **Live:** https://midnight-ciphers.cv (also https://roleready-web.vercel.app) · **API index:** https://midnight-ciphers.cv/api ·
+> **Health:** https://midnight-ciphers.cv/api/health · **For AI agents:** https://midnight-ciphers.cv/llms.txt
 
 ## Measured results
 

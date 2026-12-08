@@ -15,7 +15,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-B2BkvgODWLLqK8RqGJmrmd9crAyJT+HI8SU7Z/DNCxA=' 'sha256-JeloXWDqhFmN85rCXn/2p8vc21H5caGEgrkEFloPRuQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-asRPf8sLaLAkx+legO5yCw8ERaDA9r8pO/yMz93r3A8=' 'sha256-JeloXWDqhFmN85rCXn/2p8vc21H5caGEgrkEFloPRuQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'"
         },
         {
           "key": "Strict-Transport-Security",

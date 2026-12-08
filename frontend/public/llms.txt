@@ -19,7 +19,7 @@
 - No readiness percentages or hiring predictions.
 
 ## Links
-- [App](https://roleready-web.vercel.app/): analyse a public GitHub username against a target role
-- [API index](https://roleready-web.vercel.app/api): JSON list of the public API endpoints
-- [Health](https://roleready-web.vercel.app/api/health): service and dependency status
-- [Agent resource manifest](https://roleready-web.vercel.app/.well-known/ard.json): ARD catalog of this site's resources
+- [App](https://midnight-ciphers.cv/): analyse a public GitHub username against a target role
+- [API index](https://midnight-ciphers.cv/api): JSON list of the public API endpoints
+- [Health](https://midnight-ciphers.cv/api/health): service and dependency status
+- [Agent resource manifest](https://midnight-ciphers.cv/.well-known/ard.json): ARD catalog of this site's resources

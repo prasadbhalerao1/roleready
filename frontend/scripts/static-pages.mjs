@@ -9,7 +9,7 @@
  */
 import { readFile } from "node:fs/promises";
 
-const SITE = "https://roleready-web.vercel.app";
+const SITE = "https://midnight-ciphers.cv";
 const knowledge = new URL("../../shared/knowledge/", import.meta.url);
 
 /**
