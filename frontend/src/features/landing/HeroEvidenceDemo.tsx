@@ -10,6 +10,7 @@ import { Pause, Play } from "lucide-react";
 import { StatusPill, type PillStatus } from "../../components/ui/StatusPill.tsx";
 import { cx } from "../../lib/cx.ts";
 import { useDemoLoop } from "./use-demo-loop.ts";
+import { useMediaQuery } from "../../lib/use-client-value.ts";
 
 const STEPS: { file: string; skill: string; level: PillStatus }[] = [
   { file: "package.json", skill: "REST APIs", level: "dependency" },
@@ -20,14 +21,9 @@ const STEPS: { file: string; skill: string; level: PillStatus }[] = [
 /** One step per 1.4 s: each step's motion (120 + 280 + 200 ms) finishes well inside it. */
 const STEP_MS = 1400;
 
-/** Whether the user asked for reduced motion. */
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 /** Animated demo of files turning into evidence. */
 export function HeroEvidenceDemo() {
-  const reduced = prefersReducedMotion();
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [paused, setPaused] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const step = useDemoLoop({

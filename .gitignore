@@ -33,3 +33,4 @@ frontend/dist/
 # Local agent tooling
 .claude/
 frontend/public/ocr/
+dist-ssr/

@@ -4,10 +4,11 @@
  * Does not: hold page state or fetch data.
  * Why: every page except the landing is a lazy chunk, so the first load ships only what the landing needs.
  */
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useRef, type ComponentType } from "react";
 import { flushSync } from "react-dom";
 import { Route, Router, Switch, useLocation, type AroundNavHandler } from "wouter";
 import { Layout } from "./Layout.tsx";
+import { useOnlineStatus } from "../lib/use-client-value.ts";
 import { ErrorBoundary } from "./ErrorBoundary.tsx";
 import { PageSkeleton } from "./PageSkeleton.tsx";
 import { ROUTES, titleFor } from "./routes.ts";
@@ -65,27 +66,10 @@ function useRouteFocus(): string {
   return location;
 }
 
-/** Offline banner state from the browser. */
-function useOnline(): boolean {
-  const [online, setOnline] = useState(() => navigator.onLine);
-  useEffect(() => {
-    const update = () => {
-      setOnline(navigator.onLine);
-    };
-    window.addEventListener("online", update);
-    window.addEventListener("offline", update);
-    return () => {
-      window.removeEventListener("online", update);
-      window.removeEventListener("offline", update);
-    };
-  }, []);
-  return online;
-}
-
 /** Routes inside the frame (exported so tests can mount them under a memory router). */
 export function AppRoutes() {
   const location = useRouteFocus();
-  const online = useOnline();
+  const online = useOnlineStatus();
   return (
     <Layout>
       {online ? null : (

@@ -23,7 +23,10 @@ function stripJsonImportAttributes(): Plugin {
     enforce: "pre",
     transform(code, id) {
       if (!id.replaceAll("\\", "/").endsWith("shared/knowledge/index.ts")) return null;
-      return { code: code.replace(/,\s*\{\s*with:\s*\{\s*type:\s*"json"\s*\}\s*\}/g, ""), map: null };
+      return {
+        code: code.replace(/,\s*\{\s*with:\s*\{\s*type:\s*"json"\s*\}\s*\}/g, ""),
+        map: null,
+      };
     },
   };
 }

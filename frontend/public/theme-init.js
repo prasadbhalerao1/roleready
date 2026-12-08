@@ -5,7 +5,16 @@
  */
 try {
   var saved = window.localStorage.getItem("rr-theme");
-  document.documentElement.setAttribute("data-theme", saved === "dark" || saved === "system" ? saved : "light");
+  document.documentElement.setAttribute(
+    "data-theme",
+    saved === "dark" || saved === "system" ? saved : "light",
+  );
 } catch {
   document.documentElement.setAttribute("data-theme", "light");
 }
+
+// The prerendered HTML is the landing page; any other path hides it until the app renders the right page.
+document.documentElement.setAttribute(
+  "data-route",
+  window.location.pathname === "/" ? "home" : "app",
+);

@@ -49,49 +49,9 @@
           color: #fafafa;
         }
       }
-      .boot-hero {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 64px 16px 0;
-        text-align: center;
-        font-family:
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
-      }
-      .boot-hero h1 {
-        margin: 16px auto 0;
-        max-width: 56rem;
-        font-size: clamp(2.6rem, 6vw + 0.5rem, 5rem);
-        line-height: 0.98;
-        letter-spacing: -0.045em;
-        font-weight: 620;
-      }
-      .boot-hero em {
-        font-family: Georgia, "Times New Roman", serif;
-        font-weight: 500;
-      }
-      .boot-eyebrow {
-        color: #4338ca;
-        font-size: 0.875rem;
-        font-weight: 500;
-      }
-      .boot-lede {
-        max-width: 36rem;
-        margin: 24px auto 0;
-        color: #5b5e66;
-        font-size: 1.075rem;
-        line-height: 1.65;
-      }
-      .boot-copy {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
+      /* Deep links (e.g. /dashboard) are served the same file: hide the prerendered landing until the app renders. */
+      html[data-route="app"] #root[data-ssr] {
+        visibility: hidden;
       }
       .boot {
         max-width: 1120px;
@@ -106,45 +66,9 @@
   </head>
   <body>
     <div id="root">
+      <!-- Replaced at build time by the prerendered landing page (scripts/prerender.mjs). -->
       <div class="boot">RoleReady</div>
-      <!-- First paint before JavaScript: the real hero headline and lede (same size as the app's, so the largest
-           paint happens here), plus a summary for crawlers and AI agents. React replaces #root on load. -->
-      <main class="boot-hero">
-        <p class="boot-eyebrow">Placement prep for engineering students</p>
-        <h1>Know where you <em>stand.</em></h1>
-        <p class="boot-lede">
-          Your GitHub shows what you can actually build. RoleReady turns it into cited evidence, a
-          roadmap for your target role, and the next project to prove it.
-        </p>
-        <div class="boot-copy">
-          <p>
-            Pick a target role (Backend Developer, AI Engineer, ML Specialist), enter a public
-            GitHub username and optionally add a resume and a job description. RoleReady reads
-            public repositories (never runs them), shows which role skills the code demonstrates
-            with a link to the file and rule behind every finding, builds a prerequisite-ordered
-            roadmap, recommends an industry-style project and checks the project repository against
-            its acceptance criteria (Proof Check).
-          </p>
-          <ul>
-            <li>
-              Evidence ladder: not observed, claimed, dependency, implementation, tested,
-              proof-checked.
-            </li>
-            <li>
-              Resume skills stay "claimed" until code backs them up; the resume is read in the
-              browser.
-            </li>
-            <li>
-              AI only extracts job requirements with quotes and explains computed facts; code
-              decides.
-            </li>
-            <li>No job-readiness percentages or hiring predictions.</li>
-          </ul>
-          <p>
-            <a href="/llms.txt">Product summary for AI agents</a> · <a href="/api">API index</a>
-          </p>
-        </div>
-      </main>
+      <!--app-end-->
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

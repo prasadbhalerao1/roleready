@@ -7,15 +7,22 @@
 // Must stay the first import: configures zod before any module parses a schema.
 import "./zod-config.ts";
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./app/App.tsx";
 import "./styles/globals.css";
 
 const container = document.getElementById("root");
 if (container) {
-  createRoot(container).render(
+  const app = (
     <StrictMode>
       <App />
-    </StrictMode>,
+    </StrictMode>
   );
+  // "/" ships prerendered HTML (scripts/prerender.mjs): hydrate it. Other paths render fresh over it.
+  if (container.hasAttribute("data-ssr") && window.location.pathname === "/")
+    hydrateRoot(container, app);
+  else {
+    container.removeAttribute("data-ssr");
+    createRoot(container).render(app);
+  }
 }

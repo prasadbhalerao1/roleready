@@ -4,7 +4,7 @@
  * Does not: define colours (tokens.css does).
  * Why: DESIGN.md §Theme - light by default (the editorial design), dark or follow-the-OS on request, and never crash when storage is blocked.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 /** User's theme choice. */
 export type ThemePreference = "system" | "light" | "dark";
@@ -38,20 +38,28 @@ export function applyThemePreference(preference: ThemePreference): void {
   }
 }
 
+const THEME_EVENT = "roleready:theme";
+
 /**
- * React hook for the theme toggle.
+ * React hook for the theme toggle (server snapshot "light", so the prerendered page hydrates without a mismatch).
  * @returns Current preference and a function that cycles light → dark → system.
  * @public
  */
 export function useTheme(): { preference: ThemePreference; cycle: () => void } {
-  const [preference, setPreference] = useState<ThemePreference>(readThemePreference);
-  useEffect(() => {
-    applyThemePreference(preference);
-  }, [preference]);
+  const preference = useSyncExternalStore(
+    (notify) => {
+      window.addEventListener(THEME_EVENT, notify);
+      return () => {
+        window.removeEventListener(THEME_EVENT, notify);
+      };
+    },
+    readThemePreference,
+    () => "light" as const,
+  );
   const cycle = useCallback(() => {
-    setPreference((current) =>
-      current === "light" ? "dark" : current === "dark" ? "system" : "light",
-    );
+    const current = readThemePreference();
+    applyThemePreference(current === "light" ? "dark" : current === "dark" ? "system" : "light");
+    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
   return { preference, cycle };
 }

@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { cx } from "../../lib/cx.ts";
+import { useMediaQuery } from "../../lib/use-client-value.ts";
 
 const SOURCES = [
   {
@@ -73,8 +74,7 @@ const TICK_MS = 220;
 /** Proof Check checklist that ticks once when it scrolls into view. */
 export function ProofDemo() {
   const root = useRef<HTMLDivElement>(null);
-  const reduced =
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [shown, setShown] = useState(reduced ? CRITERIA.length : 0);
   useEffect(() => {
     const element = root.current;
