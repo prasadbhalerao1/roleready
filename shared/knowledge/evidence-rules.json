@@ -973,6 +973,22 @@
     "caveat": "Shows version control use across multiple days; not branching or review practice."
   },
   {
+    "key": "git-published-repo",
+    "skill": "git",
+    "label": "Code published with commit history",
+    "evidenceType": "workflow",
+    "strength": "weak",
+    "weight": 1,
+    "minCommitDays": 1,
+    "pathPatterns": [
+      "README.md",
+      "**/README.md",
+      ".gitignore",
+      "**/.gitignore"
+    ],
+    "caveat": "Shows the code is committed and pushed to GitHub; not branching, merging or review practice."
+  },
+  {
     "key": "http-status-handling",
     "skill": "http",
     "label": "Explicit HTTP status codes in handlers",

@@ -197,7 +197,7 @@ describe("evaluateRepository", () => {
     expect(l["model-serving"]).toBeUndefined();
   });
 
-  it("rejects config files, agent folders, 1-day gitignore and noisy keyword false positives", () => {
+  it("rejects config files, agent folders and noisy keyword false positives; 1-day history is only basic git", () => {
     const configOnly = snapshot({
       name: "python-with-config",
       paths: [
@@ -216,7 +216,8 @@ describe("evaluateRepository", () => {
     });
     const l = levels(configOnly);
     expect(l["javascript-typescript"]).toBeUndefined();
-    expect(l.git).toBeUndefined();
+    // A pushed repository is basic git use; the multi-day rule (git-history) still needs 2 days.
+    expect(evaluateRepository(configOnly, rules).evidence.some((e) => e.ruleId === "git-history")).toBe(false);
     expect(l["model-serving"]).toBeUndefined();
     expect(l["retrieval-rag"]).toBeUndefined();
 
