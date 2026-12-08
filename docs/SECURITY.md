@@ -15,41 +15,53 @@ Accounts are optional ("Sign in with GitHub"). Stored per user: GitHub id, login
 
 ## Threat model (STRIDE, condensed)
 
+Guest mode only (D-057): there are no accounts, sessions or databases, so credential, session and cross-user threats
+do not apply. Every row below names a real control and the test file that exercises it.
+
 | Threat | Vector | Control | Test |
 |---|---|---|---|
-| Spoofing | Login CSRF / OAuth code injection | `state` + PKCE S256 in a signed `__Host-` cookie, constant-time compare, single use | `oauth.test.ts` |
-| Spoofing | Open redirect after login | `returnTo` must match `^/[a-z0-9/-]*$` | `oauth.test.ts` |
-| Spoofing | Session theft | 32-byte random token, only SHA-256 stored, `__Host-` cookie HttpOnly+Secure+SameSite=Lax, 30-day expiry, revoked on logout and account deletion | `session.test.ts` |
-| Elevation | Reading/writing another user's profile or history | every query filtered by session user id; no user id accepted from the client | `profile-authz.test.ts` (two users) |
-| Tampering | Lost updates across devices | optimistic `version` check → 409 | `profile-concurrency.test.ts` |
-| Spoofing | Claiming someone else's repo as proof | `guard.owner` - repo owner must equal profile username; forks rejected | `proof/guards.test.ts` |
-| Tampering | Forged receipt link | Receipt decoded with zod; values re-derived for display; labelled "from public GitHub data"; check-time shown | `receipt.test.ts` |
-| Tampering | Corrupt/old localStorage | Versioned zod schema; invalid state discarded with a notice | `storage.test.ts` |
-| Repudiation | - | Request IDs in every response and log line | `request-id.test.ts` |
-| Info disclosure | Secret leakage | Keys only in server env; `VITE_` prefix forbidden for secrets (lint rule + test greps `dist/`); errors never include stack traces | `no-secrets-in-bundle.test.ts` |
-| Info disclosure | PII to LLM | Resume never sent; briefing receives only skill IDs/levels; logs exclude bodies | `briefing-input.test.ts` |
-| DoS | Request floods / huge bodies | Per-IP token bucket (bounded LRU of IPs), body limit 16 KB (JD route 32 KB), daily AI cap, GitHub/Gemini timeouts | `rate-limit.test.ts`, `body-limit.test.ts` |
-| DoS | Large repos | Caps: ≤10 repos, tree ≤5,000 entries, README ≤20 KB, manifest ≤50 KB | `snapshot-caps.test.ts` |
-| Elevation | Prompt injection via JD/README | Untrusted text fenced in `<untrusted_input>` blocks, system rule to treat as data, strict JSON schema, enum-checked skill IDs, verbatim-quote grounding, LLM output never triggers actions | `ai-injection.test.ts` (fixtures of attack strings) |
-| SSRF | `demoUrl` HEAD check | https only, DNS-resolved IP must not be private/loopback/link-local, 5 s timeout, no redirects followed beyond 2, HEAD only | `ssrf-guard.test.ts` |
-| XSS | README / JD / AI text rendered | Rendered as React text nodes only; no `dangerouslySetInnerHTML` (lint-banned); strict CSP | `xss-render.test.tsx` |
+| Spoofing | Claiming someone else's repo as proof | `guard.owner` (repo owner must equal the analysed username); forks rejected | `shared/domain/proof/proof.test.ts` |
+| Tampering | Forged or edited receipt link | Receipt decoded with zod (`decodeReceipt`); invalid links show a designed error; the check date and limits are always shown | `frontend/src/pages/pages.test.tsx`, `states.test.tsx` |
+| Tampering | Corrupt or old browser storage | Versioned zod schema on every load; invalid state is discarded, never trusted | `frontend/src/store/*` via `pages.test.tsx` |
+| Repudiation | - | Request id in every API error body and log line | `backend/src/app.test.ts` |
+| Info disclosure | Secret leakage | Keys only in server env; logger redacts secrets and token counts; errors never include stack traces; BYOK keys never logged | `backend/src/platform/platform.test.ts`, `llm/byok.test.ts` |
+| Info disclosure | Personal data to an LLM | Resume never leaves the browser; the briefing receives only skill ids, levels and evidence ids | `frontend/src/features/profile/derive.test.ts` (briefing input) |
+| DoS | Floods and huge bodies | Hashed-IP token bucket (bounded LRU), 16 KB body limit (32 KB for JD), AI call limits, GitHub and Gemini timeouts | `platform.test.ts`, `ai.routes.test.ts` |
+| DoS | Very large repositories | At most 10 repos, tree 5,000 entries, README 20 KB, manifests 50 KB, 12 sampled files | `github-client.test.ts` |
+| Elevation | Prompt injection through a JD | Injection filter drops instruction-like sentences before matching; JSON schema; skill ids enum-checked; quotes must appear verbatim in the filtered text; output never triggers actions | `shared/domain/skills/match.test.ts`, `orchestrator.test.ts`, AI eval injection cases |
+| SSRF | Demo URL check in Proof Check | https only; every resolved IP checked (private, loopback, link-local, CGNAT, IPv6 ranges blocked); at most 2 redirects, each re-validated; HEAD only; 5 s timeout | `platform.test.ts` (safe-head) |
+| XSS | README, JD or AI text in the UI | Rendered as React text only; `dangerouslySetInnerHTML` banned by lint; strict CSP without `'unsafe-inline'` scripts | ESLint rule, `frontend/src/csp.test.ts` |
+| CSRF | Cross-site POST to the API | Origin allowlist on every non-GET route and JSON-only bodies (415 otherwise) | `platform.test.ts`, live smoke (403/415) |
 
 ## Controls
 
-- **Input validation:** every route body parsed with `z.strictObject` schemas from `shared/schemas` (unknown keys rejected); usernames, repo names and URLs validated with anchored regexes; strings length-capped.
-- **CSRF:** the session cookie is `SameSite=Lax` (not sent on cross-site POSTs) **and** every state-changing route enforces an **Origin allowlist** (`hono/csrf` + `ALLOWED_ORIGINS`) on all non-GET routes and require `Content-Type: application/json`, which blocks cross-site form posts. Both layers are tested (cross-origin POST with a valid cookie → 403).
-- **SQL:** Drizzle query builder only (parameterised); no string-built SQL; DB role limited to the app schema.
-- **GitHub sign-in:** GitHub App with zero permissions; client secret server-only; user token discarded after `GET /user`.
-- **CORS:** no CORS headers are emitted - the browser reaches the API only through the frontend's same-origin rewrite; direct cross-origin browser calls fail by default.
-- **Headers** (Hono `secureHeaders` on every API response; `frontend/vercel.json` for the SPA - Vite emits no inline scripts, so a strict nonce-free CSP works):
-  `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
-  (`'unsafe-inline'` for styles only - required by React Flow's inline positioning; scripts stay strict),
-  `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`,
-  `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Cross-Origin-Opener-Policy: same-origin`.
-- **Uploads:** PDF only, ≤ 5 MB, magic-byte check `%PDF-`, parsed in a pdf.js worker, never uploaded.
-- **Secrets:** `.env*` gitignored and dockerignored; `backend/.env.example` and `frontend/.env.example` document every variable (frontend holds no secrets); server validates env at boot and runs in documented degraded mode when optional keys are absent.
-- **Dependencies:** lockfile committed; `npm audit --audit-level=high` in CI must pass; minimal dependency set (DECISIONS.md D-008/D-011/D-016).
-- **Container (backend/Dockerfile, optional):** multistage build, production deps only, runs as non-root `node` user, no secrets baked into the image.
+- **Input validation:** every route body is parsed with `z.strictObject` schemas from `shared/schemas` (unknown keys
+  rejected); usernames, repo names and URLs use anchored patterns; every string is length-capped.
+- **CSRF:** a custom origin check (Hono's built-in `csrf()` only inspects form content types) plus JSON-only bodies.
+- **CORS:** no CORS headers; the browser reaches the API only through the frontend's same-origin `/api` rewrite.
+- **Headers** (`secureHeaders` on every API response; `frontend/vercel.json` for the web app):
+  `Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-…' 'sha256-…'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'`.
+  The two hashes allow exactly the inline pre-paint theme script and the JSON-LD block (guarded by `csp.test.ts`);
+  `'wasm-unsafe-eval'` allows only WebAssembly compilation, for the on-device OCR engine (D-056). Zod runs in jitless
+  mode in the browser so it never probes `eval` (D-058). Plus HSTS (2 years, preload), `nosniff`,
+  `strict-origin-when-cross-origin`, a restrictive `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`,
+  `X-Frame-Options: DENY`.
+- **Resume uploads:** PDF (magic bytes `%PDF-`) or PNG/JPEG/WebP, at most 5 MB, read on the device with pdf.js or the
+  self-hosted OCR engine; never uploaded.
+- **Secrets:** `.env*` gitignored and dockerignored; `.env.example` documents every variable; env validated at boot
+  with documented degraded modes when optional keys are missing; every commit is scanned for key patterns.
+- **Dependencies:** lockfile committed; `npm audit` reports 0 vulnerabilities (all dependencies, 2026-12-08) after
+  removing the unused database and Lighthouse CI toolchains; knip keeps unused dependencies out.
+- **Container (backend/Dockerfile):** multistage build, production dependencies only, non-root `node` user.
+
+## Measured compliance (production, 2026-12-08)
+
+| Check | Result | How to reproduce |
+|---|---|---|
+| Mozilla HTTP Observatory | **A+**, score 125, 12/12 tests passed | `https://developer.mozilla.org/en-US/observatory` for `roleready-web.vercel.app` |
+| npm audit (all dependencies) | 0 vulnerabilities | `npm run audit` |
+| Lighthouse best practices | 100 (mobile and desktop) | `npm run lighthouse` |
+| Live security smoke | headers present; foreign origin 403; non-JSON 415; invalid input 400 | `npm run smoke` |
 
 ## Responsible AI
 

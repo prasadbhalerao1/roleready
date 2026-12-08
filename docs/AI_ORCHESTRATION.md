@@ -34,7 +34,7 @@ every step emits a span to the tracer (Langfuse when configured, no-op otherwise
    `GEMINI_MODELS` (ordered). For each attempt: pick the first model in the chain, then the first key that is not cooling
    down. On `429 RESOURCE_EXHAUSTED` → mark that key+model cooling until `Retry-After` (or next UTC midnight for daily quota)
    and try the next key; when all keys are cooling for a model, move to the next model; on `503`/overload or timeout →
-   next model immediately. Bounded: at most `keys × models` attempts and a 12 s total deadline. Key identity is logged
+   next model immediately. Bounded: 8 s per attempt, at most `keys × models` attempts per pass, one extra pass only after a timeout, and a 20 s total deadline (D-059). Key identity is logged
    only as `key#<index>`. All keys exhausted → deterministic fallback (`mode: "keyword"|"template"`, reason `quota`).
    Unit-tested with a fake client for every transition.
 5. **Call** - `@google/genai` `ai.models.generateContent({ model, contents, config: { systemInstruction, temperature: 0.2, responseMimeType: "application/json", responseJsonSchema: z.toJSONSchema(OutputSchema) } })`, `AbortSignal.timeout(10_000)` - retries and fallbacks are owned by the pool (step 4), never by callers.

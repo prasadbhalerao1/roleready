@@ -35,13 +35,13 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 
 | Metric | Result | Command | Environment | Date |
 |---|---|---|---|---|
-| Tests (total / passed / failed / skipped) | 508 / 508 / 0 / 0 (shared, backend, frontend projects) | `npm run coverage` | local | 2026-12-08 |
+| Tests (total / passed / failed / skipped) | 514 / 514 / 0 / 0 (shared, backend, frontend projects) | `npm run coverage` | local | 2026-12-08 |
 | Coverage global (statements / branches / functions / lines) | 96.3% / 90.2% / 95.5% / 97.0%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds | `npm run coverage` | local | 2026-12-08 |
 | User journeys (full router, jsdom, D-054) | demo → dashboard → skill → roadmap → project → Proof Check → receipt; analysis stream; every failure state: all pass | `npm run coverage` | local | 2026-12-08 |
 | axe violations | 0 on every page and component test (light); Lighthouse accessibility 100 on production | `expectAccessible`, Lighthouse | local + production | 2026-12-08 |
-| Lighthouse mobile Perf / A11y / BP / SEO | 97 / 100 / 96 / 100 (BP: Lighthouse reports one Content-Security-Policy console issue; still 96 after allowing the JSON-LD block by hash) | `npx lighthouse@12.8.2 <url>` | https://roleready-web.vercel.app | 2026-12-08 |
-| Lighthouse desktop Perf / A11y / BP / SEO | 100 / 100 / 96 / 100 | `--preset=desktop` | https://roleready-web.vercel.app | 2026-12-08 |
-| LCP / CLS / TBT (mobile) | 2.4 s / 0 / 100 ms (desktop LCP 0.5 s) | Lighthouse | production URL | 2026-12-08 |
+| PageSpeed Insights mobile Perf / A11y / BP / SEO | 100 / 100 / 100 / 100 (FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0.004); screenshot `docs/screenshots/pagespeed-mobile.jpg` | https://pagespeed.web.dev (Lighthouse run by Google) | https://roleready-web.vercel.app | 2026-12-08 |
+| PageSpeed Insights desktop Perf / A11y / BP / SEO | 100 / 100 / 100 / 100 (FCP 0.3 s, LCP 0.3 s, TBT 10 ms, CLS 0.002); screenshot `docs/screenshots/pagespeed-desktop.jpg` | https://pagespeed.web.dev | https://roleready-web.vercel.app | 2026-12-08 |
+| Local Lighthouse CLI mobile / desktop Performance | 96 / 99 (A11y, BP, SEO 100 on both); the gap to PageSpeed is server response time from a home connection in India under simulated throttling | `npm run lighthouse` | https://roleready-web.vercel.app | 2026-12-08 |
 | Initial JS (gzip) | 119.13 kB (budget 150 kB); pdf.js, OCR and demo data load on demand | `npm run size` | build | 2026-12-08 |
 | Live smoke | 10 / 10 checks pass (pages, deep links, headers, robots/sitemap/llms.txt, health, 400/403/404/415 contracts, real repo listing); health 0.7 s, repos 1.4 s | `npm run smoke` | production URL | 2026-12-08 |
 | `npm audit` high/critical | - | `npm audit --audit-level=high` | local | - |

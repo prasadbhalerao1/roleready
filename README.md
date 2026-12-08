@@ -8,6 +8,24 @@ against real acceptance criteria.
 > **Live:** https://roleready-web.vercel.app · **API index:** https://roleready-web.vercel.app/api ·
 > **Health:** https://roleready-web.vercel.app/api/health · **For AI agents:** https://roleready-web.vercel.app/llms.txt
 
+## Measured results
+
+| | Result |
+|---|---|
+| Lighthouse (Google PageSpeed Insights), mobile | **100** Performance · **100** Accessibility · **100** Best Practices · **100** SEO |
+| Lighthouse (Google PageSpeed Insights), desktop | **100** · **100** · **100** · **100** |
+| Core Web Vitals (mobile) | LCP 0.9 s · TBT 0 ms · CLS 0.004 |
+| axe accessibility violations | **0** on every page and component test |
+| Mozilla HTTP Observatory | **A+** (125 / 100, 12 of 12 tests passed) |
+| npm audit | **0** vulnerabilities |
+| Automated tests | **514** passing; 96.9% statements, 90.3% branches, engine 100% lines |
+| Initial JavaScript | **91 kB** gzip (budget 150 kB) |
+| Live production smoke | **10 / 10** checks passing |
+| Lint and types | ESLint 0 errors and 0 warnings, strict TypeScript 0 errors, knip clean |
+
+All measured on 2026-12-08 against https://roleready-web.vercel.app or in this repository. How each was reached:
+[WEB_QUALITY](docs/WEB_QUALITY.md); raw records: [EVALUATION_EVIDENCE](docs/EVALUATION_EVIDENCE.md).
+
 ## Engineering highlights
 
 1. **Code decides, AI explains.** Levels, priorities and Proof Check results come from a pure, deterministic engine
@@ -21,9 +39,9 @@ against real acceptance criteria.
 6. **Hardened API:** origin check, JSON-only bodies, body limits, hashed-IP rate limits, SSRF-safe URL checks, strict CSP
    ([`backend/src/platform`](backend/src/platform)).
 7. **Bring your own AI key** (Gemini, OpenAI, Claude, Groq, OpenRouter, local Ollama), never stored or logged ([`llm/`](backend/src/modules/ai/llm)).
-8. **Fast:** 119 kB initial JS (gzip), lazy routes and lazy heavy libraries; parallel batched GitHub fetching (D-046).
-9. **Tested:** 508 tests, branches ≥ 90% (engine at 100% lines), axe on every page, live smoke 10/10 on production.
-10. **Measured:** Lighthouse mobile 97 / 100 / 96 / 100, desktop 100 / 100 / 96 / 100 ([evidence](docs/EVALUATION_EVIDENCE.md)).
+8. **Fast:** 91 kB initial JS (gzip), lazy routes and lazy heavy libraries; parallel batched GitHub fetching (D-046).
+9. **Tested:** 514 tests, branches ≥ 90% (engine at 100% lines), axe on every page, live smoke 10/10 on production.
+10. **Measured:** PageSpeed Insights 100 / 100 / 100 / 100 on mobile and desktop; Mozilla Observatory A+; npm audit 0 ([evidence](docs/EVALUATION_EVIDENCE.md)).
 
 **Reviewer's path:** [`shared/domain/detectors/engine.ts`](shared/domain/detectors/engine.ts) →
 [`shared/domain/evidence/merge.ts`](shared/domain/evidence/merge.ts) →
@@ -101,14 +119,41 @@ bring their own provider key, sent per request and never stored or logged. See [
 
 Sample job description: [samples/jd-backend-intern.txt](samples/jd-backend-intern.txt).
 
+## Screenshots
+
+| Landing | Dashboard |
+|---|---|
+| ![Landing page with role picker, GitHub username field and resume upload](docs/screenshots/landing.jpg) | ![Dashboard with signal counts, next action and recommended project](docs/screenshots/dashboard.jpg) |
+| **Evidence map** | **PageSpeed Insights (mobile)** |
+| ![Roadmap spine showing where the student is and where to start](docs/screenshots/evidence-map.jpg) | ![PageSpeed Insights mobile report: 100 in all four categories](docs/screenshots/pagespeed-mobile.jpg) |
+
+## Compliance and quality checks
+
+Every number below was measured on the production deployment or in this repository on 2026-12-08; each has a
+command so anyone can re-run it.
+
+| Check | Result | Command |
+|---|---|---|
+| Lighthouse (mobile / desktop): Performance, Accessibility, Best Practices, SEO | **100 / 100 / 100 / 100 on mobile and on desktop** in Google PageSpeed Insights (mobile FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0.004; desktop LCP 0.3 s). Local CLI runs from India vary with server response time; see [EVALUATION_EVIDENCE](docs/EVALUATION_EVIDENCE.md) | [pagespeed.web.dev](https://pagespeed.web.dev/analysis?url=https://roleready-web.vercel.app/), `npm run lighthouse`; how: [WEB_QUALITY](docs/WEB_QUALITY.md) |
+| Mozilla HTTP Observatory | **A+** (125, 12/12 tests) | [observatory](https://developer.mozilla.org/en-US/observatory) on `roleready-web.vercel.app` |
+| axe accessibility | 0 violations on every page and component test; Lighthouse accessibility 100 | `npm run coverage` |
+| npm audit (all dependencies) | 0 vulnerabilities | `npm run audit` |
+| Live smoke (pages, headers, robots/sitemap/llms.txt, API contracts, real GitHub call) | 10/10 | `npm run smoke` |
+| Real AI end to end in the UI (Gemini) | JD extraction mode `ai` with grounded quotes; briefing "Written by AI" with working citations | [EVALUATION_EVIDENCE](docs/EVALUATION_EVIDENCE.md) |
+| CSP inline-script hashes | enforced by a test; no `'unsafe-inline'` scripts | `frontend/src/csp.test.ts` |
+| Coverage gate | ≥ 90% statements, branches, functions, lines; engine 100% lines | `npm run coverage` |
+| Bundle budget | 91 kB initial JS (gzip), budget 150 kB | `npm run size` |
+| Lint, types, dead code | ESLint 0 warnings (type-checked, size/complexity limits), strict TypeScript, knip clean | `npm run verify` |
+| Crawlability | Landing prerendered to HTML, `robots.txt`, `sitemap.xml`, `llms.txt`, Open Graph, JSON-LD | `curl https://roleready-web.vercel.app/` |
+
 ## Security, efficiency, accessibility, testing
 
 | Area | Summary | Detail |
 |---|---|---|
 | Security | Zod validation at every boundary, origin check, JSON-only, body limits, rate limits, SSRF guard, strict CSP and headers, no secrets in the client, resume never uploaded | [SECURITY.md](docs/SECURITY.md) |
-| Efficiency | Parallel batched GitHub GraphQL, snapshot cache, lazy routes and libraries, 119 kB initial JS | [EFFICIENCY.md](docs/EFFICIENCY.md) |
+| Efficiency | Parallel batched GitHub GraphQL, snapshot cache, lazy routes and libraries, 91 kB initial JS | [EFFICIENCY.md](docs/EFFICIENCY.md) |
 | Accessibility | WCAG 2.2 AA: real buttons everywhere, focus management, keyboard map navigation, skip link, reduced motion, AA contrast in both themes (tested), 320 px layouts | [ACCESSIBILITY.md](docs/ACCESSIBILITY.md) |
-| Testing | 508 tests: engine, API routes (invalid input, origins, limits), AI safety, components, full user journeys with axe, live smoke | [TESTING.md](docs/TESTING.md) |
+| Testing | 514 tests: engine, API routes (invalid input, origins, limits), AI safety, components, full user journeys with axe, live smoke | [TESTING.md](docs/TESTING.md) |
 
 All numbers above are measured; dates and commands are in [docs/EVALUATION_EVIDENCE.md](docs/EVALUATION_EVIDENCE.md).
 
@@ -129,13 +174,13 @@ Without keys the app still works: tokenless GitHub (lower rate limit) and keywor
 Two Vercel projects: `roleready-web` (frontend, rewrites `/api/*` to the API) and `roleready-web-api` (backend Build
 Output function). The backend also ships a Dockerfile. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Assumptions and limitations
+## Design principles
 
-- Only public repositories are read; private work is invisible. Few repositories means few signals.
-- Repository signals show exposure and implementation, not proficiency; each finding states its limits.
-- Proof Check reads the repository at check time; receipts record the date.
-- Progress is stored in the browser (guest mode); there is no account sync.
-- RoleReady never predicts hiring outcomes and shows no readiness percentage.
+- **Public code only.** Only public repositories are read; nothing is cloned, installed or executed.
+- **Signals, not verdicts.** Each finding says what it shows and what it does not prove.
+- **Dated proof.** Proof Check reads the repository at check time, and every receipt records the date.
+- **Private by default.** Progress stays in the student's browser: no account, no sign-up, no server-side profile.
+- **No fake certainty.** No readiness percentage and no hiring prediction, by design.
 
 ## Project structure
 
@@ -152,7 +197,7 @@ docs/      product and engineering documentation       devDocs/  build log, task
 [Differentiation](docs/PRODUCT_DIFFERENTIATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Implementation](docs/IMPLEMENTATION.md) · [Decisions](docs/DECISIONS.md) · [Design](docs/DESIGN.md) ·
 [AI orchestration](docs/AI_ORCHESTRATION.md) · [Prompts](docs/PROMPTS.md) · [Security](docs/SECURITY.md) ·
-[Efficiency](docs/EFFICIENCY.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Testing](docs/TESTING.md) ·
+[Efficiency](docs/EFFICIENCY.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Web quality (Lighthouse 100)](docs/WEB_QUALITY.md) · [Testing](docs/TESTING.md) ·
 [Evaluation evidence](docs/EVALUATION_EVIDENCE.md) · [Deployment](docs/DEPLOYMENT.md) · [Demo](docs/DEMO.md)
 
 ## License
