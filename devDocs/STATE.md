@@ -83,3 +83,15 @@ Live and green at `9602a63`: frontend deployed (smoke 10/10), API auto-deployed,
    `npx lighthouse@12.8.2 <url> --only-categories=best-practices` and the browser console on production.
 2. Owner: `gh repo edit --visibility public --accept-visibility-change-consequences`, then submit before 14:00.
 Guest-only is a recorded decision (D-057); auth/DB tasks stay unticked on purpose.
+
+## Resume here (2026-12-08 08:10)
+
+Live at `b6bc40f` (bundle index-BrYu_BbO.js). Open items, in order:
+1. Verify the zod jitless fix removed the CSP eval report (ReportingObserver buffered on production), then re-run
+   Lighthouse mobile+desktop and record in EVALUATION_EVIDENCE (last: mobile 94-97/100/96/100, desktop 100/100/96/100).
+2. Mobile performance 94-97: CSS is render-blocking (~300-450 ms); consider inlining critical CSS or preloading.
+3. Real-user E2E through the UI on production: composer with `tj`, PDF resume (scratchpad e2e/rohan-resume.pdf, read
+   on device OK), JD typed. The page had been open across a deploy, so the stale-chunk page appeared (designed) and
+   the in-memory draft was lost; re-run from a fresh load and confirm the AI briefing is "Written by AI" and the JD
+   mode is "ai" in the setup panel, then skill drawer, roadmap, Proof Check on a real repo.
+4. Owner: make the repo public, submit before 14:00.
