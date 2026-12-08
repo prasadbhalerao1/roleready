@@ -75,7 +75,10 @@ export async function loadWithoutToken(
   rules: readonly EvidenceRule[],
 ): Promise<{ snapshots: RepoSnapshot[]; notes: string[]; partial: boolean }> {
   const { repos } = await restListRepos(owner);
-  const chosen = repos.filter((r) => names.includes(r.name)).slice(0, TOKENLESS_REPO_LIMIT);
+  const requested = new Set(names.map((n) => n.toLowerCase()));
+  const chosen = repos
+    .filter((r) => requested.has(r.name.toLowerCase()))
+    .slice(0, TOKENLESS_REPO_LIMIT);
   const snapshots = await Promise.all(
     chosen.map(async (repo) => {
       const tree = await fetchTree(owner, repo.name, repo.default_branch, undefined);

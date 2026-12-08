@@ -9,15 +9,26 @@ import type { EvidenceRule } from "../../schemas/knowledge.ts";
 import { SAMPLED_FILES_PER_REPO, SAMPLED_FILE_MAX_BYTES } from "../../constants/limits.ts";
 import { matchesAny } from "./globs.ts";
 
-/** Folders that never contain the student's own source. */
+/** Folders that never contain the student's own application source. */
 const VENDORED =
-  /(?:^|\/)(?:node_modules|vendor|\.venv|venv|dist|build|\.next|coverage|site-packages|__pycache__)\//;
+  /(?:^|\/)(?:node_modules|vendor|\.venv|venv|dist|build|\.next|coverage|site-packages|__pycache__|\.agents|\.claude|\.vscode|\.idea)\//;
 /** Extensions we never read as text. */
 const BINARY =
   /\.(?:png|jpe?g|gif|webp|ico|pdf|zip|gz|tar|jar|exe|dll|so|bin|pt|pth|onnx|pkl|joblib|h5|parquet|lock|min\.js|map)$/i;
 /** Files that prove more when present in a conventional location rank first. */
 const PREFERRED =
   /(?:^|\/)(?:src|app|server|api|routes|services|middleware|lib|workers|tests?|__tests__)\/|train|serve|pipeline/i;
+/** Tool configuration files are sampled last so application code gets the budget first. */
+const CONFIG_FILE = /(?:^|\/)[^/]+\.config\.[^/]+$/i;
+
+/**
+ * Whether a repository path belongs to vendored, build, or editor/agent directories.
+ * @param path - Repository-relative path.
+ * @returns True when the path should never count as the student's own source code.
+ */
+export function isIgnoredPath(path: string): boolean {
+  return VENDORED.test(path);
+}
 
 /**
  * Whether a tree entry may be sampled.
@@ -30,9 +41,19 @@ export function isSampleable(entry: { path: string; size: number }): boolean {
   return (
     entry.size > 0 &&
     entry.size <= SAMPLED_FILE_MAX_BYTES &&
-    !VENDORED.test(entry.path) &&
+    !isIgnoredPath(entry.path) &&
     !BINARY.test(entry.path)
   );
+}
+
+/**
+ * Ranks sampleable files: conventional source/test paths first, tool configs last.
+ * @param path - Repository-relative path.
+ * @returns Priority tier (higher ranks first).
+ */
+function sampleRank(path: string): number {
+  if (PREFERRED.test(path)) return 2;
+  return CONFIG_FILE.test(path) ? 0 : 1;
 }
 
 /**
@@ -50,14 +71,18 @@ export function selectSampleFiles(
 ): string[] {
   const sampleable = paths
     .filter(isSampleable)
-    .sort(
-      (a, b) =>
-        Number(PREFERRED.test(b.path)) - Number(PREFERRED.test(a.path)) ||
-        a.path.localeCompare(b.path),
-    );
+    .sort((a, b) => sampleRank(b.path) - sampleRank(a.path) || a.path.localeCompare(b.path));
   const queues = rules
-    .flatMap((rule) => (rule.contentPatterns?.length ? [rule.pathPatterns ?? []] : []))
-    .map((globs) => sampleable.filter((entry) => matchesAny(entry.path, globs)).map((e) => e.path))
+    .flatMap((rule) => (rule.contentPatterns?.length ? [rule] : []))
+    .map((rule) =>
+      sampleable
+        .filter(
+          (entry) =>
+            matchesAny(entry.path, rule.pathPatterns ?? []) &&
+            !(rule.excludePathPatterns?.length && matchesAny(entry.path, rule.excludePathPatterns)),
+        )
+        .map((e) => e.path),
+    )
     .filter((queue) => queue.length > 0);
   const picked = new Set<string>();
   for (let round = 0; picked.size < limit && queues.some((q) => q.length > round); round += 1) {

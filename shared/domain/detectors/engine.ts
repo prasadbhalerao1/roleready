@@ -8,9 +8,11 @@ import type { EvidenceLevel } from "../../constants/evidence.ts";
 import type { Evidence } from "../../schemas/evidence.ts";
 import type { RepoSnapshot } from "../../schemas/github.ts";
 import type { EvidenceRule } from "../../schemas/knowledge.ts";
+import { distinctCommitDays } from "./activity.ts";
 import { findContent } from "./content-match.ts";
 import { matchesAny } from "./globs.ts";
 import { indexDependencies, type DependencyIndex } from "./manifests.ts";
+import { isIgnoredPath } from "./sampling.ts";
 
 /** Evidence and notes produced for one repository. */
 export interface RepoEvaluation {
@@ -44,15 +46,34 @@ function matchDependency(rule: EvidenceRule, deps: DependencyIndex): RuleHit | n
 }
 
 /**
+ * Checks whether a path is outside ignored directories and the rule's exclusions.
+ * @param path - Repository-relative path.
+ * @param rule - Evidence rule.
+ * @returns True when the rule may inspect this path.
+ */
+function isRulePathAllowed(path: string, rule: EvidenceRule): boolean {
+  if (isIgnoredPath(path)) return false;
+  const excluded = rule.excludePathPatterns;
+  return !excluded?.length || !matchesAny(path, excluded);
+}
+
+/**
  * Matches a path or content rule.
  * @param rule - Rule with `pathPatterns` and optional `contentPatterns`.
  * @param snapshot - Repository snapshot.
+ * @param commitDays - Distinct UTC commit days in the snapshot.
  * @returns The hit citing the file (and line for content), or null.
  */
-function matchFiles(rule: EvidenceRule, snapshot: RepoSnapshot): RuleHit | null {
+function matchFiles(
+  rule: EvidenceRule,
+  snapshot: RepoSnapshot,
+  commitDays: number,
+): RuleHit | null {
+  if (rule.minCommitDays !== undefined && commitDays < rule.minCommitDays) return null;
   const globs = rule.pathPatterns ?? [];
   if (rule.contentPatterns?.length) {
-    const hit = findContent(snapshot.samples, globs, rule.contentPatterns);
+    const samples = snapshot.samples.filter((s) => isRulePathAllowed(s.path, rule));
+    const hit = findContent(samples, globs, rule.contentPatterns);
     return hit
       ? {
           rule,
@@ -62,7 +83,9 @@ function matchFiles(rule: EvidenceRule, snapshot: RepoSnapshot): RuleHit | null 
         }
       : null;
   }
-  const entry = snapshot.paths.find((p) => p.size > 0 && matchesAny(p.path, globs));
+  const entry = snapshot.paths.find(
+    (p) => p.size > 0 && isRulePathAllowed(p.path, rule) && matchesAny(p.path, globs),
+  );
   return entry ? { rule, path: entry.path, detail: `${rule.label}: ${entry.path}` } : null;
 }
 
@@ -91,9 +114,12 @@ export function evaluateRepository(
   rules: readonly EvidenceRule[],
 ): RepoEvaluation {
   const deps = indexDependencies(snapshot);
+  const commitDays = distinctCommitDays(snapshot.commitDates);
   const hits = rules
     .map((rule) =>
-      rule.evidenceType === "dependency" ? matchDependency(rule, deps) : matchFiles(rule, snapshot),
+      rule.evidenceType === "dependency"
+        ? matchDependency(rule, deps)
+        : matchFiles(rule, snapshot, commitDays),
     )
     .filter((hit): hit is RuleHit => hit !== null);
   const matchedKeys = new Set(hits.map((hit) => hit.rule.key));

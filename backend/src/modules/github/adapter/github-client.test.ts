@@ -260,8 +260,17 @@ describe("loadSnapshots", () => {
           },
         },
       }),
+      http.get(
+        "https://api.github.com/repos/student/blank/git/trees/HEAD",
+        () => new HttpResponse(null, { status: 404 }),
+      ),
     );
-    const { snapshots } = await new GithubClient("t").loadSnapshots("student", ["blank"], rules);
+    const { snapshots, partial } = await new GithubClient("t").loadSnapshots(
+      "student",
+      ["blank"],
+      rules,
+    );
+    expect(partial).toBe(false);
     expect(snapshots[0]).toMatchObject({
       name: "blank",
       paths: [],
@@ -271,6 +280,42 @@ describe("loadSnapshots", () => {
       manifests: [],
     });
     expect(snapshots[0]?.readme).toBeUndefined();
+  });
+
+  it("propagates rate-limit errors from tree fetching and marks 5xx tree failures as partial", async () => {
+    server.use(
+      graphqlHandler({
+        Core: { data: { r0: core("api") } },
+        Blobs: { data: { r0: {} } },
+      }),
+      http.get(
+        "https://api.github.com/repos/student/api/git/trees/HEAD",
+        () =>
+          new HttpResponse(null, {
+            status: 403,
+            headers: { "x-ratelimit-remaining": "0", "x-ratelimit-reset": "1900000000" },
+          }),
+      ),
+    );
+    await expect(
+      new GithubClient("t").loadSnapshots("student", ["api"], rules),
+    ).rejects.toMatchObject({
+      code: "GITHUB_RATE_LIMITED",
+    });
+
+    server.use(
+      graphqlHandler({
+        Core: { data: { r0: core("api") } },
+        Blobs: { data: { r0: {} } },
+      }),
+      http.get(
+        "https://api.github.com/repos/student/api/git/trees/HEAD",
+        () => new HttpResponse(null, { status: 503 }),
+      ),
+    );
+    const res = await new GithubClient("t").loadSnapshots("student", ["api"], rules);
+    expect(res.partial).toBe(true);
+    expect(res.notes.join(" ")).toContain("file trees could not be loaded");
   });
 
   it("uses REST and raw files in token-less mode (Fallback F2)", async () => {

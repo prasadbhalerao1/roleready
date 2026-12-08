@@ -43,7 +43,7 @@ export default function Receipt() {
         <p className="mt-2 text-ink-muted">
           <span className="font-mono">@{receipt.user}</span> · {role?.name ?? receipt.role} · repo{" "}
           <a
-            href={`https://github.com/${receipt.user}/${receipt.repo}`}
+            href={`https://github.com/${encodeURIComponent(receipt.user)}/${encodeURIComponent(receipt.repo)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono"

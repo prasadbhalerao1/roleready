@@ -55,12 +55,17 @@ function projectCriteria(input: ProofInput): ProofCriterionResult[] {
  */
 export function evaluateProof(input: ProofInput): ProofResult {
   const guardFailures = checkGuards(input.snapshot, input.username);
-  const criteria = [...genericCriteria(input.snapshot, input.demo), ...projectCriteria(input)];
+  const generic = genericCriteria(input.snapshot, input.demo);
+  const project = projectCriteria(input);
+  const criteria = [...generic, ...project];
   const count = (status: ProofCriterionResult["status"]) =>
     criteria.filter((c) => c.status === status).length;
   const summary = { found: count("found"), partial: count("partial"), missing: count("missing") };
+  const projectFound = project.filter((c) => c.status === "found").length;
   const upgradesSkills =
-    guardFailures.length === 0 && summary.found / criteria.length >= UPGRADE_THRESHOLD;
+    guardFailures.length === 0 &&
+    summary.found / criteria.length >= UPGRADE_THRESHOLD &&
+    projectFound >= Math.ceil(project.length / 2);
   const upgradedSkillIds = upgradesSkills
     ? [...new Set(criteria.filter((c) => c.status === "found").flatMap((c) => c.skillIds))]
     : [];

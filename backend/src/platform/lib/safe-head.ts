@@ -78,6 +78,36 @@ export async function isSafeTarget(url: URL): Promise<boolean> {
 }
 
 /**
+ * Parses an absolute URL or resolves a redirect location safely.
+ * @param location - URL or Location header value.
+ * @param base - Optional base URL for redirects.
+ * @returns Parsed URL, or null when malformed.
+ */
+function parseUrl(location: string, base?: URL): URL | null {
+  try {
+    return base ? new URL(location, base) : new URL(location);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Sends a single SSRF-checked HEAD request.
+ * @param url - Candidate URL.
+ * @param signal - Abort deadline.
+ * @param fetchImpl - Fetch implementation.
+ * @returns Response, or undefined if blocked or failed.
+ */
+async function safeHead(
+  url: URL,
+  signal: AbortSignal,
+  fetchImpl: typeof fetch,
+): Promise<Response | undefined> {
+  if (!(await isSafeTarget(url))) return undefined;
+  return fetchImpl(url, { method: "HEAD", redirect: "manual", signal }).catch(() => undefined);
+}
+
+/**
  * Sends a HEAD request to a validated URL, following at most two validated redirects.
  * @param rawUrl - Student-supplied https URL.
  * @param fetchImpl - Injectable fetch (tests).
@@ -87,25 +117,15 @@ export async function checkDemoUrl(
   rawUrl: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<DemoReachability> {
-  let url: URL;
-  try {
-    url = new URL(rawUrl);
-  } catch {
-    return "unreachable";
-  }
+  let url = parseUrl(rawUrl);
   const deadline = AbortSignal.timeout(DEMO_CHECK_TIMEOUT_MS);
-  for (let hop = 0; hop <= DEMO_MAX_REDIRECTS; hop += 1) {
-    if (!(await isSafeTarget(url))) return "unreachable";
-    const response = await fetchImpl(url, {
-      method: "HEAD",
-      redirect: "manual",
-      signal: deadline,
-    }).catch(() => undefined);
+  for (let hop = 0; url && hop <= DEMO_MAX_REDIRECTS; hop += 1) {
+    const response = await safeHead(url, deadline, fetchImpl);
     if (!response) return "unreachable";
     const location = response.headers.get("location");
     if (response.status < 300 || response.status >= 400 || !location)
       return response.status < 400 ? "reachable" : "unreachable";
-    url = new URL(location, url);
+    url = parseUrl(location, url);
   }
   return "unreachable";
 }

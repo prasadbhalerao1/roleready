@@ -167,13 +167,19 @@ describe("evaluateRepository", () => {
 
   it("grades an express+pg+jest API along the ladder", () => {
     const l = levels(expressPgApi);
-    expect(l.express).toBe("implementation");
+    expect(l.express).toBe("tested");
+    expect(l["rest-api-design"]).toBe("tested");
     expect(l.postgresql).toBe("dependency");
     expect(l.testing).toBe("implementation");
     expect(l["ci-cd"]).toBe("implementation");
     expect(l.authentication).toBe("implementation");
     expect(l["database-modelling"]).toBe("implementation");
     expect(l.redis).toBeUndefined();
+    expect(
+      evaluateRepository(expressPgApi, rules).evidence.filter(
+        (e) => e.skillId === "express" && e.level === "dependency",
+      ),
+    ).toHaveLength(1);
   });
 
   it("does not treat a dependency alone as implementation (D-037)", () => {
@@ -183,11 +189,45 @@ describe("evaluateRepository", () => {
 
   it("detects Python RAG signals and marks tests on implemented skills as tested", () => {
     const l = levels(pythonRag);
-    expect(l.fastapi).toBe("implementation");
+    expect(l.fastapi).toBe("tested");
     expect(l["retrieval-rag"]).toBe("implementation");
     expect(l["document-ingestion"]).toBe("implementation");
     expect(l.docker).toBe("implementation");
     expect(l["llm-api-integration"]).toBe("dependency");
+    expect(l["model-serving"]).toBeUndefined();
+  });
+
+  it("rejects config files, agent folders, 1-day gitignore and noisy keyword false positives", () => {
+    const configOnly = snapshot({
+      name: "python-with-config",
+      paths: [
+        { path: "eslint.config.js", size: 400 },
+        { path: ".agents/skills/demo/App.tsx", size: 800 },
+        { path: ".gitignore", size: 20 },
+        { path: "app/main.py", size: 600 },
+      ],
+      samples: [
+        {
+          path: "app/main.py",
+          text: "from fastapi import FastAPI\napp = FastAPI()\n@app.post('/users')\ndef create():\n  context = {'ok': True}",
+        },
+      ],
+      commitDates: ["2026-12-01T10:00:00Z"],
+    });
+    const l = levels(configOnly);
+    expect(l["javascript-typescript"]).toBeUndefined();
+    expect(l.git).toBeUndefined();
+    expect(l["model-serving"]).toBeUndefined();
+    expect(l["retrieval-rag"]).toBeUndefined();
+
+    const noisyJs = snapshot({
+      name: "noisy-booking",
+      paths: [{ path: "src/booking.js", size: 500 }],
+      samples: [
+        { path: "src/booking.js", text: "const session = stripe.checkout.sessions.create();" },
+      ],
+    });
+    expect(levels(noisyJs).authentication).toBeUndefined();
   });
 
   it("ignores empty test files", () => {

@@ -40,15 +40,22 @@ export function proofEvidence(profile: Profile): Evidence[] {
   return Object.entries(profile.projects).flatMap(([projectId, progress]) => {
     const check = progress.lastCheck;
     if (!check?.upgradesSkills) return [];
-    return check.upgradedSkillIds.map((skillId) => ({
-      id: `proof-check:${projectId}:${skillId}`,
-      skillId,
-      level: "proof-checked" as const,
-      source: "proof-check" as const,
-      ruleId: "proof-check",
-      repo: check.repo,
-      detail: `Proof Check found ${String(check.summary.found)} of ${String(check.criteria.length)} criteria in ${check.repo}`,
-    }));
+    return check.upgradedSkillIds.map((skillId) => {
+      const criterion = check.criteria.find(
+        (c) => c.status === "found" && c.skillIds.includes(skillId),
+      );
+      const path = criterion?.citations[0]?.path;
+      return {
+        id: `proof-check:${projectId}:${skillId}`,
+        skillId,
+        level: "proof-checked" as const,
+        source: "proof-check" as const,
+        ruleId: criterion?.id ?? "proof-check",
+        repo: check.repo,
+        ...(path ? { path } : {}),
+        detail: `Proof Check found ${String(check.summary.found)} of ${String(check.criteria.length)} criteria in ${check.repo}`,
+      };
+    });
   });
 }
 

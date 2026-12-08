@@ -110,40 +110,60 @@ export class GithubClient {
   ): Promise<{ snapshots: RepoSnapshot[]; notes: string[]; partial: boolean }> {
     const token = this.token;
     if (!token) return loadWithoutToken(owner, names, rules);
-    let fetched = 0;
     onStage("fetching", 0, names.length);
-    const [cores, trees] = await Promise.all([
+    const [cores, treeOf] = await Promise.all([
       this.fetchCores(owner, names, token),
-      Promise.all(
-        names.map(async (name) => {
-          const tree = await fetchTree(owner, name, "HEAD", token).catch(() => EMPTY_TREE);
-          onStage("fetching", (fetched += 1), names.length);
-          return [name.toLowerCase(), tree] as const;
-        }),
-      ),
+      this.fetchTrees(owner, names, token, onStage),
     ]);
-    const treeOf = new Map(trees);
     let read = 0;
     onStage("reading", 0, cores.length);
     const snapshots = await Promise.all(
       cores.map(async (core) => {
-        const tree = treeOf.get(core.name.toLowerCase()) ?? EMPTY_TREE;
+        const tree = treeOf.get(core.name.toLowerCase())?.tree ?? EMPTY_TREE;
         const wanted = [
-          ...nestedManifestPaths(tree.entries),
-          ...selectSampleFiles(tree.entries, rules),
+          ...new Set([
+            ...nestedManifestPaths(tree.entries),
+            ...selectSampleFiles(tree.entries, rules),
+          ]),
         ];
         const files = await this.fetchBlobs(owner, core.name, wanted, token);
         onStage("reading", (read += 1), cores.length);
         return mapSnapshot({ core, entries: tree.entries, truncated: tree.truncated, files });
       }),
     );
-    const missing = names.filter(
-      (n) => !cores.some((c) => c.name.toLowerCase() === n.toLowerCase()),
+    return assembleSnapshotBatch(names, cores, treeOf, snapshots);
+  }
+
+  /**
+   * Fetches file trees in parallel, rethrowing rate limits and flagging unexpected failures.
+   * @param owner - Owner login.
+   * @param names - Repository names.
+   * @param token - Server token.
+   * @param onStage - Progress callback.
+   * @returns Tree outcome per lowercase repo name.
+   */
+  private async fetchTrees(
+    owner: string,
+    names: readonly string[],
+    token: string,
+    onStage: (stage: "fetching" | "reading", done: number, total: number) => void,
+  ): Promise<Map<string, { tree: { entries: TreeEntry[]; truncated: boolean }; failed: boolean }>> {
+    let fetched = 0;
+    const entries = await Promise.all(
+      names.map(async (name) => {
+        const outcome = await fetchTree(owner, name, "HEAD", token).then(
+          (tree) => ({ tree, failed: false }),
+          (error: unknown) => {
+            if (error instanceof AppError && error.code === "GITHUB_RATE_LIMITED") throw error;
+            const notFound = error instanceof AppError && error.code === "GITHUB_REPO_NOT_FOUND";
+            return { tree: EMPTY_TREE, failed: !notFound };
+          },
+        );
+        onStage("fetching", (fetched += 1), names.length);
+        return [name.toLowerCase(), outcome] as const;
+      }),
     );
-    const notes = missing.map((n) => `${n} was not found or is not public, so it was skipped.`);
-    if (snapshots.some((s) => s.treeTruncated))
-      notes.push("Some very large repositories were only partly listed by GitHub.");
-    return { snapshots, notes, partial: missing.length > 0 };
+    return new Map(entries);
   }
 
   /**
@@ -203,6 +223,32 @@ export class GithubClient {
     const data = await graphqlRequest(blobQuery([paths.length]), variables, token);
     return readBlobs(data, 0, paths);
   }
+}
+
+/**
+ * Builds the snapshot batch result with notes for missing, tree-failed, or truncated repositories.
+ * @param names - Requested repository names.
+ * @param cores - Loaded repository cores.
+ * @param treeOf - Tree fetch outcomes per lowercase repository name.
+ * @param snapshots - Assembled snapshots.
+ * @returns Snapshots, notes and partial flag.
+ */
+function assembleSnapshotBatch(
+  names: readonly string[],
+  cores: readonly RepoCore[],
+  treeOf: ReadonlyMap<string, { failed: boolean }>,
+  snapshots: RepoSnapshot[],
+): { snapshots: RepoSnapshot[]; notes: string[]; partial: boolean } {
+  const missing = names.filter((n) => !cores.some((c) => c.name.toLowerCase() === n.toLowerCase()));
+  const treeFailures = cores.filter(
+    (c) => c.defaultBranchRef !== null && treeOf.get(c.name.toLowerCase())?.failed,
+  );
+  const notes = missing.map((n) => `${n} was not found or is not public, so it was skipped.`);
+  if (treeFailures.length > 0)
+    notes.push("Some repositories' file trees could not be loaded from GitHub.");
+  if (snapshots.some((s) => s.treeTruncated))
+    notes.push("Some very large repositories were only partly listed by GitHub.");
+  return { snapshots, notes, partial: missing.length > 0 || treeFailures.length > 0 };
 }
 
 /**

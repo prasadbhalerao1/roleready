@@ -168,8 +168,9 @@ function Workspace({ profile, view, knowledge, project }: ProfilePageProps & { p
         </h2>
         <p className="mt-1 mb-5 max-w-2xl text-sm text-ink-muted">
           We read your public repo (never run it) and look for each criterion:{" "}
-          {project.proofCriteria.map((c) => c.label).join("; ")}. At least 70% found, on your own
-          non-fork repo, upgrades the skills to proof-checked.
+          {project.proofCriteria.map((c) => c.label).join("; ")}. At least 70% found overall and at
+          least half of project criteria, on your own non-fork repo, upgrades the skills to
+          proof-checked.
         </p>
         <ProofCheck project={project} profile={profile} />
       </section>

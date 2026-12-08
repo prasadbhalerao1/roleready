@@ -571,7 +571,6 @@
     "aliases": [
       "git",
       "git cli",
-      "github",
       "version control"
     ],
     "prerequisites": [],
@@ -597,7 +596,8 @@
     "category": "web",
     "aliases": [
       "http",
-      "https",
+      "http/1.1",
+      "http status",
       "request response",
       "status codes"
     ],

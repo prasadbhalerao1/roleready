@@ -154,7 +154,16 @@ async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<Ana
     const lines = done ? [buffer] : buffer.split("\n");
     buffer = done ? "" : (lines.pop() ?? "");
     for (const line of lines.filter((l) => l.trim())) {
-      const parsed = AnalysisEventSchema.safeParse(JSON.parse(line));
+      let raw: unknown;
+      try {
+        raw = JSON.parse(line);
+      } catch {
+        throw new ApiError(
+          "BAD_RESPONSE",
+          "The server sent an unexpected reply. Please try again.",
+        );
+      }
+      const parsed = AnalysisEventSchema.safeParse(raw);
       if (parsed.success) yield parsed.data;
     }
     if (done) return;

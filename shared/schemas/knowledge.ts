@@ -66,8 +66,10 @@ export const EvidenceRuleSchema = z
     weight: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     dependencies: z.array(z.string().min(1).max(80)).optional(),
     pathPatterns: z.array(z.string().min(1).max(120)).optional(),
+    excludePathPatterns: z.array(z.string().min(1).max(120)).optional(),
     contentPatterns: z.array(z.string().min(2).max(120)).optional(),
     requires: z.array(SlugSchema).optional(),
+    minCommitDays: z.number().int().positive().optional(),
     caveat: z.string().max(300),
   })
   .refine(

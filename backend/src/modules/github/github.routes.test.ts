@@ -243,6 +243,9 @@ describe("SSRF guard", () => {
     expect(await checkDemoUrl("https://8.8.8.8", redirectTo("https://8.8.4.4/"))).toBe(
       "unreachable",
     );
+    expect(await checkDemoUrl("https://8.8.8.8", redirectTo("http://[::invalid"))).toBe(
+      "unreachable",
+    );
     expect(await checkDemoUrl("not a url")).toBe("unreachable");
   });
 

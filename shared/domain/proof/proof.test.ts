@@ -134,6 +134,36 @@ describe("evaluateProof", () => {
     expect(six.summary.found).toBe(6);
     expect(six.upgradesSkills).toBe(false);
   });
+
+  it("blocks upgrades when 70% overall passes on generic checks alone with zero project criteria", async () => {
+    const eda = (await loadKnowledge()).projects.get("ml-churn-eda");
+    if (!eda) throw new Error("eda project missing");
+    const genericOnly = snapshot({
+      name: "generic-only",
+      ownerLogin: "student",
+      readme: "# App\n## Setup\nnpm i\n## Usage\nnode index.js",
+      paths: [
+        { path: "tests/a.test.js", size: 200 },
+        { path: ".github/workflows/ci.yml", size: 200 },
+      ],
+      samples: [
+        { path: "tests/a.test.js", text: "test('ok', () => expect(1).toBe(1));" },
+        { path: ".github/workflows/ci.yml", text: "run: npm test" },
+      ],
+      commitDates: ["2026-12-01T10:00:00Z", "2026-12-02T10:00:00Z", "2026-12-03T10:00:00Z"],
+    });
+    const result = evaluateProof({
+      project: eda,
+      snapshot: genericOnly,
+      username: "student",
+      demo: "reachable",
+      now,
+    });
+    expect(result.summary.found).toBe(5);
+    expect(result.criteria).toHaveLength(7);
+    expect(result.upgradesSkills).toBe(false);
+    expect(result.upgradedSkillIds).toEqual([]);
+  });
 });
 
 describe("generic criteria", () => {
@@ -168,6 +198,27 @@ describe("generic criteria", () => {
     expect(status(snapshot({ name: "s" }))["proof.readme-sections"]).toBe("missing");
   });
 
+  it("grades sampled test or CI files without assertions or checks as partial", () => {
+    const hollow = snapshot({
+      name: "hollow",
+      paths: [
+        { path: "tests/a.test.ts", size: 120 },
+        { path: ".github/workflows/ci.yml", size: 80 },
+      ],
+      samples: [
+        { path: "tests/a.test.ts", text: "// placeholder test file" },
+        {
+          path: ".github/workflows/ci.yml",
+          text: "name: empty\non: push\njobs:\n  noop:\n    steps: []",
+        },
+      ],
+    });
+    expect(status(hollow)).toMatchObject({
+      "proof.tests-present": "partial",
+      "proof.ci": "partial",
+    });
+  });
+
   it("matches dependency, path and README matchers", () => {
     const deps = indexDependencies(strong);
     expect(matchMatcher({ dep: "IOREDIS" }, strong, deps)).toBe("package.json");
@@ -178,6 +229,13 @@ describe("generic criteria", () => {
     expect(matchMatcher({ readmeTerm: "x" }, snapshot({ name: "n" }), deps)).toBeNull();
     expect(matchMatcher({ path: "nope" }, strong, deps)).toBeNull();
     expect(matchMatcher({ dep: "nope" }, strong, deps)).toBeNull();
+    expect(
+      matchMatcher(
+        { path: "**/*limiter*" },
+        snapshot({ name: "n", paths: [{ path: "node_modules/x/limiter.js", size: 50 }] }),
+        deps,
+      ),
+    ).toBeNull();
   });
 });
 

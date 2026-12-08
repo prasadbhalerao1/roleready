@@ -147,6 +147,12 @@ describe("api client", () => {
     await expect(
       api.analyze({ username: "octocat", roleId: "backend-developer", repoNames: ["a"] }, vi.fn()),
     ).rejects.toMatchObject({ code: "BAD_RESPONSE" });
+    server.use(
+      http.post("*/api/github/analyze", () => new HttpResponse("<html>gateway timeout</html>\n")),
+    );
+    await expect(
+      api.analyze({ username: "octocat", roleId: "backend-developer", repoNames: ["a"] }, vi.fn()),
+    ).rejects.toMatchObject({ code: "BAD_RESPONSE" });
   });
 
   it("sends BYOK headers only when configured", async () => {

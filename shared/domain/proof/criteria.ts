@@ -10,9 +10,25 @@ import type { Matcher } from "../../schemas/knowledge.ts";
 import { distinctCommitDays } from "../detectors/activity.ts";
 import { matchesAny } from "../detectors/globs.ts";
 import type { DependencyIndex } from "../detectors/manifests.ts";
+import { isIgnoredPath } from "../detectors/sampling.ts";
 
 /** Outcome of the server-side demo URL check. */
 export type DemoStatus = "reachable" | "unreachable" | "absent";
+
+/** Tokens that distinguish real test files from empty stubs or placeholders. */
+const TEST_ASSERTION_TOKENS = [
+  "describe(",
+  "it(",
+  "test(",
+  "def test_",
+  "func Test",
+  "assert",
+  "expect(",
+  "pytest",
+];
+
+/** Tokens that show a CI workflow runs checks or builds. */
+const CI_STEP_TOKENS = ["test", "pytest", "vitest", "jest", "lint", "check", "build"];
 
 /** README headings that show an engineered project; two or more are required. */
 const README_SECTIONS: readonly [string, RegExp][] = [
@@ -86,23 +102,30 @@ function readmeCriterion(readme: string | undefined): Result {
 }
 
 /**
- * Criterion from a list of matching files.
- * @param base - Id, label and skills.
- * @param paths - Matching files.
- * @param texts - Detail when found / when missing.
+ * Grades file presence and, when sampled, verifies expected content tokens.
+ * @param opts - Criterion configuration and snapshot inputs.
+ * @param opts.base - Id, label and skills.
+ * @param opts.paths - Matching non-ignored files.
+ * @param opts.snapshot - Repository snapshot (for sampled file texts).
+ * @param opts.tokens - Tokens expected in sampled files.
+ * @param opts.texts - Found, sampled-without-tokens, and missing detail messages.
  * @returns Criterion result.
  */
-function filesCriterion(
-  base: Pick<Result, "id" | "label" | "skillIds">,
-  paths: string[],
-  texts: [string, string],
-): Result {
-  return result(
-    base,
-    paths.length ? "found" : "missing",
-    paths.length ? texts[0] : texts[1],
-    paths,
-  );
+function sampledFilesCriterion(opts: {
+  base: Pick<Result, "id" | "label" | "skillIds">;
+  paths: string[];
+  snapshot: RepoSnapshot;
+  tokens: readonly string[];
+  texts: [found: string, unverified: string, missing: string];
+}): Result {
+  const { base, paths, snapshot, tokens, texts } = opts;
+  if (!paths.length) return result(base, "missing", texts[2]);
+  const pathSet = new Set(paths);
+  const sampled = snapshot.samples.filter((s) => pathSet.has(s.path));
+  if (!sampled.length || sampled.some((s) => tokens.some((t) => s.text.includes(t)))) {
+    return result(base, "found", texts[0], paths);
+  }
+  return result(base, "partial", texts[1], paths);
 }
 
 /** Detail text per demo status. */
@@ -120,23 +143,37 @@ const DEMO_DETAIL: Readonly<Record<DemoStatus, [Result["status"], string]>> = {
  */
 export function genericCriteria(snapshot: RepoSnapshot, demo: DemoStatus): Result[] {
   const tests = snapshot.paths
-    .filter((p) => p.size > 0 && matchesAny(p.path, TEST_GLOBS))
+    .filter((p) => p.size > 0 && !isIgnoredPath(p.path) && matchesAny(p.path, TEST_GLOBS))
     .map((p) => p.path);
-  const ci = snapshot.paths.filter((p) => matchesAny(p.path, CI_GLOBS)).map((p) => p.path);
+  const ci = snapshot.paths
+    .filter((p) => p.size > 0 && !isIgnoredPath(p.path) && matchesAny(p.path, CI_GLOBS))
+    .map((p) => p.path);
   const days = distinctCommitDays(snapshot.commitDates);
   const [demoStatus, demoDetail] = DEMO_DETAIL[demo];
   return [
     readmeCriterion(snapshot.readme),
-    filesCriterion(
-      { id: "proof.tests-present", label: "Non-empty test files", skillIds: ["testing"] },
-      tests,
-      [`${tests.length} non-empty test file(s)`, "No non-empty test files found"],
-    ),
-    filesCriterion(
-      { id: "proof.ci", label: "Continuous integration workflow", skillIds: ["ci-cd"] },
-      ci,
-      ["Workflow file present", "No CI workflow file found"],
-    ),
+    sampledFilesCriterion({
+      base: { id: "proof.tests-present", label: "Non-empty test files", skillIds: ["testing"] },
+      paths: tests,
+      snapshot,
+      tokens: TEST_ASSERTION_TOKENS,
+      texts: [
+        `${tests.length} non-empty test file(s)`,
+        "Test file(s) found, but no test assertions were detected in sampled files",
+        "No non-empty test files found",
+      ],
+    }),
+    sampledFilesCriterion({
+      base: { id: "proof.ci", label: "Continuous integration workflow", skillIds: ["ci-cd"] },
+      paths: ci,
+      snapshot,
+      tokens: CI_STEP_TOKENS,
+      texts: [
+        "Workflow file present",
+        "Workflow file present, but no test or build step was detected",
+        "No CI workflow file found",
+      ],
+    }),
     result(
       {
         id: "proof.commit-spread",
@@ -169,7 +206,9 @@ export function matchMatcher(
   if ("dep" in matcher) return deps.byName.get(matcher.dep.toLowerCase()) ?? null;
   if ("path" in matcher)
     return (
-      snapshot.paths.find((p) => p.size > 0 && matchesAny(p.path, [matcher.path]))?.path ?? null
+      snapshot.paths.find(
+        (p) => p.size > 0 && !isIgnoredPath(p.path) && matchesAny(p.path, [matcher.path]),
+      )?.path ?? null
     );
   return (snapshot.readme ?? "").toLowerCase().includes(matcher.readmeTerm.toLowerCase())
     ? "README.md"

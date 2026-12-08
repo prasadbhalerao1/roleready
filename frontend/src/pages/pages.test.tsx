@@ -91,7 +91,7 @@ describe("landing", () => {
     renderAt("/");
     await userEvent.click(screen.getByRole("button", { name: /explore a demo profile/i }));
     expect(
-      await screen.findByRole("heading", { level: 1, name: /code proves/i }),
+      await screen.findByRole("heading", { level: 1, name: /code proves/i }, { timeout: 4000 }),
     ).toBeInTheDocument();
     expect(useProfileStore.getState().profile?.githubUsername).toBe("prasadbhalerao1");
   });

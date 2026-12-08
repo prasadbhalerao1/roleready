@@ -81,7 +81,7 @@ export async function restListRepos(
     ).json(),
   );
   if (user.type !== "User") throw new AppError("GITHUB_ORG_NOT_SUPPORTED");
-  const url = `${GITHUB_API}/users/${encodeURIComponent(login)}/repos?type=owner&sort=pushed&per_page=30`;
+  const url = `${GITHUB_API}/users/${encodeURIComponent(login)}/repos?type=owner&sort=pushed&per_page=100`;
   const repos = z
     .array(RestRepo)
     .parse(await (await githubFetch(url, {}, { token: undefined })).json());

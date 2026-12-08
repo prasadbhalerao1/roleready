@@ -23,7 +23,7 @@ export const LIST_QUERY = `query RepoList($login: String!) {
     __typename
     ... on User {
       avatarUrl
-      repositories(first: 30, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
+      repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
         nodes { name pushedAt description isArchived diskUsage primaryLanguage { name } }
       }
     }

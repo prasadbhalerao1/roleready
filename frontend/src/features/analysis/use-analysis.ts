@@ -87,19 +87,41 @@ function fetchRepos(input: {
 }
 
 /**
- * Starts JD extraction; failures resolve to undefined so the analysis still completes.
+ * Starts JD extraction; on API failure falls back to deterministic local keyword matching so requirements are kept.
  * @param roleId - Role slug.
  * @param text - JD text.
  * @param options - Signal and BYOK settings.
- * @returns JD response or undefined.
+ * @returns JD response or undefined when the JD is empty/too short.
  */
-function extractJd(
+async function extractJd(
   roleId: string,
   text: string,
   options: CallOptions,
 ): Promise<JdResponse | undefined> {
-  if (text.trim().length < JD_MIN) return Promise.resolve(undefined);
-  return api.jd({ roleId, text: text.trim() }, options).catch(() => undefined);
+  const trimmed = text.trim();
+  if (trimmed.length < JD_MIN) return undefined;
+  try {
+    return await api.jd({ roleId, text: trimmed }, options);
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") return undefined;
+    const [{ matchJobDescription }, { loadKnowledge }] = await Promise.all([
+      import("@roleready/shared/domain/skills/match-jd"),
+      import("@roleready/shared/knowledge"),
+    ]);
+    const k = await loadKnowledge();
+    const role = k.roles.get(roleId);
+    if (!role) return undefined;
+    const roleSlugs = new Set(role.requirements.map((r) => r.skillSlug));
+    const roleSkills = [...k.skills.values()].filter((s) => roleSlugs.has(s.slug));
+    const others = [...k.skills.values()].filter((s) => !roleSlugs.has(s.slug));
+    const matched = matchJobDescription(trimmed, roleSkills, others);
+    return {
+      requirements: matched.requirements,
+      unmapped: matched.unmapped,
+      mode: "keyword",
+      note: "AI service was unavailable, so deterministic keyword matching ran locally.",
+    };
+  }
 }
 
 /** Everything one analysis run needs. */

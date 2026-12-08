@@ -323,4 +323,51 @@ describe("briefing retry", () => {
     expect(await screen.findByText(/Written by AI from the facts below/)).toBeInTheDocument();
     expect(calls).toBe(2);
   });
+
+  it("falls back to local keyword matching when /api/ai/jd fails during analysis", async () => {
+    const resultData = {
+      username: "octocat",
+      roleId: "backend-developer",
+      analyzedAt: "2026-12-08T03:00:00.000Z",
+      repos: [],
+      evidence: [],
+      partial: false,
+      notes: [],
+    };
+    server.use(
+      http.post("*/api/github/repos", () =>
+        HttpResponse.json({ username: "octocat", repos: [repo("api")], suggested: ["api"] }),
+      ),
+      http.post(
+        "*/api/github/analyze",
+        () =>
+          new HttpResponse(`${JSON.stringify({ type: "result", data: resultData })}\n`, {
+            headers: { "content-type": "application/x-ndjson" },
+          }),
+      ),
+      http.post("*/api/ai/jd", () =>
+        HttpResponse.json(
+          { error: { code: "INTERNAL", message: "down", requestId: "r" } },
+          { status: 500 },
+        ),
+      ),
+      http.post("*/api/ai/briefing", () =>
+        HttpResponse.json({ paragraphs: ["Summary."], citations: [], mode: "template" }),
+      ),
+    );
+    renderAt("/analyze?user=octocat&role=backend-developer");
+    const jdBox = await screen.findByLabelText("Job description (optional)");
+    await userEvent.type(
+      jdBox,
+      "Must have strong Node.js, PostgreSQL and Redis skills for this backend role.",
+    );
+    await userEvent.click(screen.getByRole("button", { name: /analyse 1 repo/i }));
+    await waitFor(() => {
+      const jd = useProfileStore.getState().profile?.jd;
+      expect(jd?.mode).toBe("keyword");
+      expect(jd?.requirements.map((r) => r.skillId)).toEqual(
+        expect.arrayContaining(["nodejs", "postgresql", "redis"]),
+      );
+    });
+  });
 });

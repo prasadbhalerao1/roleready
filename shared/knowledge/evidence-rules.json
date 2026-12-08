@@ -42,8 +42,10 @@
       "argon2",
       "jwt.sign",
       "jwt.verify",
-      "session",
-      "OAuth"
+      "express-session",
+      "req.session",
+      "passport.",
+      "OAuth2"
     ],
     "caveat": "Inspect password hashing, token expiry, session handling and authorization separately."
   },
@@ -963,11 +965,12 @@
     "evidenceType": "workflow",
     "strength": "weak",
     "weight": 1,
+    "minCommitDays": 2,
     "pathPatterns": [
       "**/.gitignore",
       ".gitignore"
     ],
-    "caveat": "Shows version control use; not branching or review practice."
+    "caveat": "Shows version control use across multiple days; not branching or review practice."
   },
   {
     "key": "http-status-handling",
@@ -1059,6 +1062,10 @@
       "**/*.ts",
       "**/*.tsx"
     ],
+    "excludePathPatterns": [
+      "*.config.*",
+      "tsconfig*.json"
+    ],
     "caveat": "Language share shows use, not depth."
   },
   {
@@ -1120,18 +1127,6 @@
     "caveat": "Dependency-only is weak; look for bounded calls, timeout/retry and schema validation."
   },
   {
-    "key": "manifest-express",
-    "skill": "express",
-    "label": "Express dependency found",
-    "evidenceType": "dependency",
-    "strength": "weak",
-    "weight": 1,
-    "caveat": "Dependency proves declared usage only; inspect route/middleware call sites.",
-    "dependencies": [
-      "express"
-    ]
-  },
-  {
     "key": "metrics",
     "skill": "model-evaluation",
     "label": "Evaluation metrics found",
@@ -1175,10 +1170,12 @@
       "src/**"
     ],
     "contentPatterns": [
-      "@app.post",
-      "predict(",
       "model.predict",
-      "FastAPI("
+      "predict_proba(",
+      "onnxruntime",
+      "InferenceSession",
+      "bentoml",
+      "torch.load"
     ],
     "caveat": "Check request schema, model version, latency and input parity."
   },
@@ -1243,7 +1240,7 @@
     "weight": 2,
     "pathPatterns": [
       "**/*.js",
-      "**/*.py",
+      "**/*.mjs",
       "**/*.ts",
       "api/**",
       "app/**",
@@ -1255,12 +1252,18 @@
       "services/**",
       "src/**"
     ],
+    "excludePathPatterns": [
+      "*.config.*"
+    ],
     "contentPatterns": [
       "createServer",
-      "process.env",
-      "require(",
+      "process.env.",
+      "module.exports",
       "from 'node:",
-      "express()"
+      "from \"node:",
+      "express()",
+      "app.listen(",
+      "Hono("
     ],
     "caveat": "Entrypoint presence is not a code-quality judgement."
   },
@@ -1445,9 +1448,10 @@
     "contentPatterns": [
       "retriever.invoke",
       "similarity_search",
-      "context =",
+      "RetrievalQA",
       "source_documents",
-      "retrieved_docs"
+      "retrieved_docs",
+      "VectorStoreRetriever"
     ],
     "caveat": "Require both retrieval and grounded context use; a prompt mentioning RAG is insufficient."
   },
@@ -1784,11 +1788,12 @@
     ],
     "contentPatterns": [
       "z.object(",
+      "z.strictObject(",
       "safeParse(",
       "Joi.object(",
       "celebrate(",
       "validationResult(",
-      "body("
+      "express-validator"
     ],
     "caveat": "Check every route, not just one."
   },
@@ -1869,5 +1874,131 @@
       "@WebSocketGateway"
     ],
     "caveat": "Inspect reconnect, auth and message lifecycle."
+  },
+  {
+    "key": "api-tests-rest",
+    "skill": "rest-api-design",
+    "label": "API route integration tests found",
+    "evidenceType": "testing",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.spec.*",
+      "**/*.test.*",
+      "**/test_*.py",
+      "**/*_test.py",
+      "**/tests/**",
+      "**/__tests__/**"
+    ],
+    "contentPatterns": [
+      "supertest",
+      "request(app)",
+      "TestClient(",
+      "app.request(",
+      "httpx.AsyncClient"
+    ],
+    "requires": [
+      "express-routes"
+    ],
+    "caveat": "Integration tests show endpoints are exercised; verify failure and authorization cases."
+  },
+  {
+    "key": "api-tests-express",
+    "skill": "express",
+    "label": "Express application tested with HTTP test client",
+    "evidenceType": "testing",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.spec.*",
+      "**/*.test.*",
+      "**/tests/**",
+      "**/__tests__/**"
+    ],
+    "contentPatterns": [
+      "supertest",
+      "request(app)"
+    ],
+    "requires": [
+      "express-middleware"
+    ],
+    "caveat": "Check that error middleware and invalid inputs are covered by assertions."
+  },
+  {
+    "key": "api-tests-fastapi",
+    "skill": "fastapi",
+    "label": "FastAPI endpoints tested with TestClient",
+    "evidenceType": "testing",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.py",
+      "**/test_*.py",
+      "**/*_test.py",
+      "**/tests/**"
+    ],
+    "contentPatterns": [
+      "TestClient(",
+      "httpx.AsyncClient"
+    ],
+    "requires": [
+      "fastapi-routes"
+    ],
+    "caveat": "Verify both validation errors and dependency overrides are tested."
+  },
+  {
+    "key": "auth-tests",
+    "skill": "authentication",
+    "label": "Authentication tests found",
+    "evidenceType": "testing",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.spec.*",
+      "**/*.test.*",
+      "**/test_*.py",
+      "**/*_test.py",
+      "**/tests/**",
+      "**/__tests__/**"
+    ],
+    "contentPatterns": [
+      "jwt",
+      "login",
+      "auth",
+      "401",
+      "403"
+    ],
+    "requires": [
+      "auth-code"
+    ],
+    "caveat": "Inspect tests to confirm unauthorized and cross-user access are rejected."
+  },
+  {
+    "key": "rag-eval-tests",
+    "skill": "retrieval-rag",
+    "label": "RAG pipeline evaluation or tests found",
+    "evidenceType": "testing",
+    "strength": "strong",
+    "weight": 3,
+    "pathPatterns": [
+      "**/*.spec.*",
+      "**/*.test.*",
+      "**/test_*.py",
+      "**/*_test.py",
+      "**/tests/**",
+      "**/eval/**",
+      "**/evals/**"
+    ],
+    "contentPatterns": [
+      "faithfulness",
+      "retrieval_recall",
+      "precision_at_k",
+      "expected_answer",
+      "source_documents"
+    ],
+    "requires": [
+      "rag-flow"
+    ],
+    "caveat": "Verify retrieval metrics are measured on held-out queries."
   }
 ]

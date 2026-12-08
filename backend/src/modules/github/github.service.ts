@@ -90,9 +90,12 @@ export class GithubService {
     if (fresh) this.lists.delete(owner.toLowerCase());
     const list = await this.cachedList(owner);
     const pushed = new Map(list.repos.map((r) => [r.name.toLowerCase(), r.pushedAt]));
-    const key = (name: string) =>
-      `${owner.toLowerCase()}/${name.toLowerCase()}@${pushed.get(name.toLowerCase()) ?? "?"}`;
-    const cached = names.flatMap((name) => this.snapshots.get(key(name)) ?? []);
+    const cacheKey = (name: string, pushedAt: string) =>
+      `${owner.toLowerCase()}/${name.toLowerCase()}@${pushedAt}`;
+    const cached = names.flatMap((name) => {
+      const stamp = pushed.get(name.toLowerCase());
+      return stamp ? (this.snapshots.get(cacheKey(name, stamp)) ?? []) : [];
+    });
     const toFetch = names.filter(
       (name) => !cached.some((s) => s.name.toLowerCase() === name.toLowerCase()),
     );
@@ -100,7 +103,8 @@ export class GithubService {
     const loaded = toFetch.length
       ? await this.client.loadSnapshots(owner, toFetch, rules, onProgress)
       : { snapshots: [], notes: [], partial: false };
-    for (const snapshot of loaded.snapshots) this.snapshots.set(key(snapshot.name), snapshot);
+    for (const snapshot of loaded.snapshots)
+      this.snapshots.set(cacheKey(snapshot.name, snapshot.pushedAt), snapshot);
     return {
       snapshots: [...cached, ...loaded.snapshots],
       notes: loaded.notes,

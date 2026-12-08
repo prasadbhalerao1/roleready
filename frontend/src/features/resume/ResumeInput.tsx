@@ -120,7 +120,14 @@ export function ResumeInput({
         placeholder="Or paste your resume text here"
         value={pasted}
         onChange={(e) => {
-          setPasted(e.target.value);
+          const next = e.target.value;
+          setPasted(next);
+          if (next.trim().length >= 20) apply(next);
+          else if (!next.trim()) {
+            setResume(null);
+            onResumeSkills([]);
+            setStatus("");
+          }
         }}
         onBlur={() => {
           if (pasted.trim()) apply(pasted);

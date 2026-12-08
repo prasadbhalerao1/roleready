@@ -129,9 +129,9 @@ function JdToggle({ value, onChange }: { value: string; onChange: (text: string)
         }}
         aria-expanded={open}
         aria-controls={id}
-        className={cx("composer-pill", open && "composer-pill-active")}
+        className={cx("composer-pill", (open || value.trim().length > 0) && "composer-pill-active")}
       >
-        + Job description
+        {value.trim().length > 0 && !open ? "+ Job description (added)" : "+ Job description"}
       </button>
       {open ? (
         <div id={id} className="basis-full">
