@@ -125,8 +125,12 @@ Sample job description: [samples/jd-backend-intern.txt](samples/jd-backend-inter
 | Landing | Dashboard |
 |---|---|
 | ![Landing page with role picker, GitHub username field and resume upload](docs/screenshots/landing.jpg) | ![Dashboard with signal counts, next action and recommended project](docs/screenshots/dashboard.jpg) |
-| **Evidence map** | **PageSpeed Insights (mobile)** |
+| **Evidence map** | **PageSpeed Insights (mobile): 100 / 100 / 100 / 100, Agentic 4/4** |
 | ![Roadmap spine showing where the student is and where to start](docs/screenshots/evidence-map.jpg) | ![PageSpeed Insights mobile report: 100 in all four categories](docs/screenshots/pagespeed-mobile.jpg) |
+| **Roadmap** | **Skill detail with cited evidence** |
+| ![Roadmap ordered by prerequisites with progress and the next skill](docs/screenshots/roadmap.jpg) | ![Skill drawer listing the repo, file and rule behind each finding and what it does not prove](docs/screenshots/skill-evidence.jpg) |
+| **Projects** | |
+| ![Project cards showing what Proof Check looks for, level, hours and milestones](docs/screenshots/projects.jpg) | |
 
 ## Compliance and quality checks
 
