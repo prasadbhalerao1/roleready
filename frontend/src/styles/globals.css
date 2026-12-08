@@ -577,3 +577,32 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Crawlable text for routes other than "/" (scripts/static-pages.mjs); replaced by the app on load. */
+.static-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.static-page h1 {
+  margin: 1.5rem 0 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.static-page h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.35rem;
+}
+.static-page h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+.static-page ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.static-page a {
+  text-decoration: underline;
+}
