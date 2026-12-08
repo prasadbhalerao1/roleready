@@ -10,6 +10,7 @@ import type { Role, RoleRequirement, Skill } from "../../schemas/knowledge.ts";
 import { levelOf, type SkillEvidence } from "../evidence/merge.ts";
 import { computePriority, isDone, priorityBand } from "../priority/compute.ts";
 import { buildReasons } from "../priority/reasons.ts";
+import { impliedFoundations } from "./implied.ts";
 import { topoSort } from "./topo-sort.ts";
 
 /** Roadmap status of one skill. */
@@ -120,6 +121,8 @@ function statusOf(f: SkillFacts, blockedBy: readonly string[], inProgress: boole
 /**
  * Builds the roadmap.
  * @param input - Role, catalogue skills, merged evidence, JD requirements and in-progress overrides.
+ * A foundation that proven code already builds on never locks what comes after it, and is not suggested
+ * next while anything else is open (D-067).
  * @returns Items in prerequisite-respecting order; exactly one item is `next` unless all are done or locked.
  * @example buildRoadmap({ role, skills, evidence }).find((i) => i.status === "next")
  */
@@ -137,8 +140,10 @@ export function buildRoadmap(input: RoadmapInput): RoadmapItem[] {
   const rank = new Map(order.map((slug, index) => [slug, index]));
   const blockers = criticalBlockers(facts);
   const inProgress = new Set(input.inProgressSkillIds ?? []);
+  const done = all.filter(([, f]) => isDone(f.level)).map(([slug]) => slug);
+  const implied = impliedFoundations(done, (slug) => facts.get(slug)?.prereqs ?? []);
   const unmet = (slug: string) =>
-    levelRank(levelOf(input.evidence, slug)) < levelRank("dependency");
+    !implied.has(slug) && levelRank(levelOf(input.evidence, slug)) < levelRank("dependency");
   const items = all.map(([slug, f]): RoadmapItem => {
     const blockedBy = f.prereqs.filter(unmet);
     const unlocks = all
@@ -167,22 +172,24 @@ export function buildRoadmap(input: RoadmapInput): RoadmapItem[] {
     };
   });
   items.sort((a, b) => a.order - b.order);
-  markNext(items);
+  markNext(items, implied);
   return items;
 }
 
 /**
- * Marks the single highest-priority unlocked, unfinished skill as `next` (in place; earliest wins ties).
+ * Marks the single highest-priority unlocked, unfinished skill as `next` (in place; earliest wins ties),
+ * preferring skills that proven code does not already imply.
  * @param items - Roadmap items in order.
+ * @param implied - Foundations implied by finished skills.
  */
-function markNext(items: RoadmapItem[]): void {
-  let best: RoadmapItem | undefined;
-  for (const item of items) {
-    if (
-      (item.status === "gap" || item.status === "in-progress") &&
-      (!best || item.priority > best.priority)
-    )
-      best = item;
-  }
+function markNext(items: RoadmapItem[], implied: ReadonlySet<string>): void {
+  const open = items.filter((i) => i.status === "gap" || i.status === "in-progress");
+  const pool = open.some((i) => !implied.has(i.skillId))
+    ? open.filter((i) => !implied.has(i.skillId))
+    : open;
+  const best = pool.reduce<RoadmapItem | undefined>(
+    (top, item) => (!top || item.priority > top.priority ? item : top),
+    undefined,
+  );
   if (best) best.status = "next";
 }

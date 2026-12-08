@@ -12,6 +12,7 @@ import { mergeEvidence } from "../evidence/merge.ts";
 import { rankProjects } from "../recommend/recommend-project.ts";
 import { buildRoadmap } from "./build-roadmap.ts";
 import { groupByPhase } from "./group-phases.ts";
+import { impliedFoundations } from "./implied.ts";
 import { scheduleRoadmap } from "./schedule.ts";
 import { CycleError, topoSort } from "./topo-sort.ts";
 
@@ -113,6 +114,29 @@ describe("buildRoadmap over every curated role", () => {
     const a = buildRoadmap({ role: backend, skills: k.skills, evidence: mergeEvidence([], none) });
     const b = buildRoadmap({ role: backend, skills: k.skills, evidence: mergeEvidence([], none) });
     expect(a).toEqual(b);
+  });
+});
+
+describe("foundations implied by proven code (D-067)", () => {
+  it("collects required prerequisites of finished skills transitively, never the finished skills", () => {
+    const prereqs: Record<string, string[]> = { app: ["lang"], lang: ["basics"], basics: [] };
+    const of = (id: string) => prereqs[id] ?? [];
+    expect([...impliedFoundations(["app"], of)].sort()).toEqual(["basics", "lang"]);
+    expect([...impliedFoundations(["app", "lang"], of)]).toEqual(["basics"]);
+    expect(impliedFoundations([], of).size).toBe(0);
+  });
+
+  it("does not lock SQL behind programming fundamentals once JavaScript is built, nor suggest them next", () => {
+    const evidence = mergeEvidence(
+      [ev("javascript-typescript", "implementation"), ev("testing", "implementation")],
+      none,
+    );
+    const items = buildRoadmap({ role: backend, skills: k.skills, evidence });
+    const sql = items.find((i) => i.skillId === "sql");
+    expect(sql?.blockedBy).not.toContain("programming-fundamentals");
+    expect(items.find((i) => i.status === "next")?.skillId).not.toBe("programming-fundamentals");
+    // The implied skill keeps its own level: nothing is invented.
+    expect(items.find((i) => i.skillId === "programming-fundamentals")?.level).toBe("not-observed");
   });
 });
 

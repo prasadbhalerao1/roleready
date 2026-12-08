@@ -217,8 +217,8 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] Script check (`scripts/check-headers.mjs`, run in CI and `npm run verify`; 194 files, 0 violations on 2026-12-08): every source file starts with the §5A header containing `@file`, `Owns:`, `Does not:`, `Why:`; no file > limits, `knip` clean, no TODO/console. Split any oversized file. Re-run `npm run verify`.
 
 ### T-35 `chore: final verification and redeploy`
-- [ ] Full gate (TASKS Gate 6 + Phase 7 checks), redeploy prod, smoke, update EVALUATION_EVIDENCE dates, update `devDocs/STATE.md` with "READY FOR SUBMISSION" and the live URL.
-- [ ] Write the final handover report in STATE.md: features (IMPLEMENTED / TESTED / VERIFIED IN PRODUCTION / BLOCKED), exact test counts from tool output, Lighthouse + axe results with URLs, repo sizes, commit list, remaining blockers, start commands.
+- [x] Full gate (TASKS Gate 6 + Phase 7 checks), redeploy prod, smoke, update EVALUATION_EVIDENCE dates, update `devDocs/STATE.md` with "READY FOR SUBMISSION" and the live URL.
+- [x] Write the final handover report in STATE.md: features (IMPLEMENTED / TESTED / VERIFIED IN PRODUCTION / BLOCKED), exact test counts from tool output, Lighthouse + axe results with URLs, repo sizes, commit list, remaining blockers, start commands.
 - [x] Leave the repo **private**. Add a line to STATE.md: "Owner action: `gh repo edit --visibility public --accept-visibility-change-consequences` before submitting."
 
 ---

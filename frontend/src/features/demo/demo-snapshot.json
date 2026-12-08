@@ -1,11 +1,35 @@
 {
-  "generatedAt": "2026-12-08T05:42:41.844Z",
+  "generatedAt": "2026-12-08T05:52:16.283Z",
   "source": "https://roleready-web.vercel.app (live analyser)",
   "analysis": {
     "username": "prasadbhalerao1",
     "roleId": "backend-developer",
-    "analyzedAt": "2026-12-08T05:42:38.118Z",
+    "analyzedAt": "2026-12-08T05:52:04.527Z",
     "repos": [
+      {
+        "name": "e-commerse-Nexus",
+        "url": "https://github.com/prasadbhalerao1/e-commerse-Nexus",
+        "pushedAt": "2026-07-05T17:03:07Z",
+        "description": null,
+        "languages": [
+          {
+            "name": "JavaScript",
+            "bytes": 292182
+          },
+          {
+            "name": "CSS",
+            "bytes": 3776
+          },
+          {
+            "name": "HTML",
+            "bytes": 3125
+          }
+        ],
+        "totalCommits": 46,
+        "distinctCommitDays": 4,
+        "pullRequests": 0,
+        "evidenceCount": 23
+      },
       {
         "name": "portfolio",
         "url": "https://github.com/prasadbhalerao1/portfolio",
@@ -68,7 +92,7 @@
         "totalCommits": 82,
         "distinctCommitDays": 2,
         "pullRequests": 0,
-        "evidenceCount": 16
+        "evidenceCount": 14
       },
       {
         "name": "NiftyFix",
@@ -100,7 +124,7 @@
         "totalCommits": 165,
         "distinctCommitDays": 5,
         "pullRequests": 0,
-        "evidenceCount": 14
+        "evidenceCount": 15
       },
       {
         "name": "gotham-ai",
@@ -148,7 +172,7 @@
         "totalCommits": 66,
         "distinctCommitDays": 9,
         "pullRequests": 1,
-        "evidenceCount": 23
+        "evidenceCount": 24
       },
       {
         "name": "waypoint2",
@@ -183,30 +207,6 @@
         "evidenceCount": 23
       },
       {
-        "name": "e-commerse-Nexus",
-        "url": "https://github.com/prasadbhalerao1/e-commerse-Nexus",
-        "pushedAt": "2026-07-05T17:03:07Z",
-        "description": null,
-        "languages": [
-          {
-            "name": "JavaScript",
-            "bytes": 292182
-          },
-          {
-            "name": "CSS",
-            "bytes": 3776
-          },
-          {
-            "name": "HTML",
-            "bytes": 3125
-          }
-        ],
-        "totalCommits": 46,
-        "distinctCommitDays": 4,
-        "pullRequests": 0,
-        "evidenceCount": 20
-      },
-      {
         "name": "Fullstack_Social_Media_Webapp",
         "url": "https://github.com/prasadbhalerao1/Fullstack_Social_Media_Webapp",
         "pushedAt": "2026-06-26T22:15:24Z",
@@ -228,10 +228,270 @@
         "totalCommits": 93,
         "distinctCommitDays": 4,
         "pullRequests": 0,
-        "evidenceCount": 27
+        "evidenceCount": 28
       }
     ],
     "evidence": [
+      {
+        "id": "auth-code:e-commerse-Nexus:backend/src/core/security/bcrypt.js",
+        "skillId": "authentication",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "auth-code",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/core/security/bcrypt.js",
+        "line": 1,
+        "detail": "Authentication implementation signals found: `bcrypt` in backend/src/core/security/bcrypt.js",
+        "caveat": "Inspect password hashing, token expiry, session handling and authorization separately."
+      },
+      {
+        "id": "dep-auth:e-commerse-Nexus:backend/package.json",
+        "skillId": "authentication",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-auth",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "bcryptjs listed in backend/package.json",
+        "caveat": "Listed only; inspect hashing, expiry and authorisation."
+      },
+      {
+        "id": "dep-express:e-commerse-Nexus:backend/package.json",
+        "skillId": "express",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-express",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "express listed in backend/package.json",
+        "caveat": "Listed only; look for routes and middleware."
+      },
+      {
+        "id": "dep-mongodb:e-commerse-Nexus:backend/package.json",
+        "skillId": "mongodb",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-mongodb",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "mongoose listed in backend/package.json",
+        "caveat": "Listed only; look for schemas and queries."
+      },
+      {
+        "id": "dep-security:e-commerse-Nexus:backend/package.json",
+        "skillId": "security-basics",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-security",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "helmet listed in backend/package.json",
+        "caveat": "Middleware must be configured, not just installed."
+      },
+      {
+        "id": "dep-validation:e-commerse-Nexus:backend/package.json",
+        "skillId": "api-validation",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-validation",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "zod listed in backend/package.json",
+        "caveat": "Check that every request body is actually validated."
+      },
+      {
+        "id": "dep-websocket:e-commerse-Nexus:backend/package.json",
+        "skillId": "websockets",
+        "level": "dependency",
+        "source": "github",
+        "ruleId": "dep-websocket",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/package.json",
+        "detail": "socket.io listed in backend/package.json",
+        "caveat": "Listed only; look for connection handling code."
+      },
+      {
+        "id": "express-middleware:e-commerse-Nexus:backend/src/common/middleware/validate.js",
+        "skillId": "express",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "express-middleware",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/common/middleware/validate.js",
+        "line": 10,
+        "detail": "Express middleware pattern found: `next(` in backend/src/common/middleware/validate.js",
+        "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
+      },
+      {
+        "id": "git-history:e-commerse-Nexus:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-history",
+        "repo": "e-commerse-Nexus",
+        "path": ".gitignore",
+        "detail": "Commit history on several days: .gitignore",
+        "caveat": "Shows version control use across multiple days; not branching or review practice."
+      },
+      {
+        "id": "git-published-repo:e-commerse-Nexus:.gitignore",
+        "skillId": "git",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "git-published-repo",
+        "repo": "e-commerse-Nexus",
+        "path": ".gitignore",
+        "detail": "Code published with commit history: .gitignore",
+        "caveat": "Shows the code is committed and pushed to GitHub; not branching, merging or review practice."
+      },
+      {
+        "id": "lang-js-ts:e-commerse-Nexus:backend/api/index.js",
+        "skillId": "javascript-typescript",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "lang-js-ts",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/api/index.js",
+        "detail": "JavaScript or TypeScript code in the repository: backend/api/index.js",
+        "caveat": "Language share shows use, not depth."
+      },
+      {
+        "id": "mongo-code:e-commerse-Nexus:backend/src/modules/cart/Cart.model.js",
+        "skillId": "mongodb",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "mongo-code",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/modules/cart/Cart.model.js",
+        "line": 3,
+        "detail": "MongoDB schema or query code found: `mongoose.Schema` in backend/src/modules/cart/Cart.model.js",
+        "caveat": "Check indexes and validation."
+      },
+      {
+        "id": "node-entrypoint:e-commerse-Nexus:backend/src/app/app.js",
+        "skillId": "nodejs",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "node-entrypoint",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/app/app.js",
+        "line": 22,
+        "detail": "Node application entrypoint found: `express()` in backend/src/app/app.js",
+        "caveat": "Entrypoint presence is not a code-quality judgement."
+      },
+      {
+        "id": "security-middleware:e-commerse-Nexus:backend/src/common/middleware/rateLimiter.js",
+        "skillId": "security-basics",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "security-middleware",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/common/middleware/rateLimiter.js",
+        "line": 4,
+        "detail": "Security middleware configured: `rateLimit(` in backend/src/common/middleware/rateLimiter.js",
+        "caveat": "Configuration still needs review."
+      },
+      {
+        "id": "validation-code:e-commerse-Nexus:backend/src/modules/auth/auth.validator.js",
+        "skillId": "api-validation",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "validation-code",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/modules/auth/auth.validator.js",
+        "line": 3,
+        "detail": "Request validation in code: `z.object(` in backend/src/modules/auth/auth.validator.js",
+        "caveat": "Check every route, not just one."
+      },
+      {
+        "id": "websocket-code:e-commerse-Nexus:backend/src/modules/notifications/socket.js",
+        "skillId": "websockets",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "websocket-code",
+        "repo": "e-commerse-Nexus",
+        "path": "backend/src/modules/notifications/socket.js",
+        "line": 1,
+        "detail": "WebSocket implementation found: `socket.io` in backend/src/modules/notifications/socket.js",
+        "caveat": "Inspect reconnect, auth and message lifecycle."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:express",
+        "skillId": "express",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"express\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:mongodb",
+        "skillId": "mongodb",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"mongodb\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:websockets",
+        "skillId": "websockets",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"socket.io\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:nodejs",
+        "skillId": "nodejs",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"node.js\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:api-validation",
+        "skillId": "api-validation",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"zod\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:authentication",
+        "skillId": "authentication",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"jwt\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
+      {
+        "id": "readme-mention:e-commerse-Nexus:security-basics",
+        "skillId": "security-basics",
+        "level": "claimed",
+        "source": "github",
+        "ruleId": "readme-mention",
+        "repo": "e-commerse-Nexus",
+        "path": "README.md",
+        "detail": "README mentions \"cors\"",
+        "caveat": "A README mention is a claim; code evidence is stronger."
+      },
       {
         "id": "dep-node-ts:portfolio:package.json",
         "skillId": "javascript-typescript",
@@ -388,30 +648,6 @@
         "caveat": "Language share shows use, not depth."
       },
       {
-        "id": "schema-migrations:mile-404:migrations/0001_register.sql",
-        "skillId": "database-modelling",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "schema-migrations",
-        "repo": "mile-404",
-        "path": "migrations/0001_register.sql",
-        "line": 3,
-        "detail": "Database schema or migration files found: `CREATE TABLE` in migrations/0001_register.sql",
-        "caveat": "Inspect schema quality, constraints and migrations; filenames alone are weak."
-      },
-      {
-        "id": "sql-queries:mile-404:migrations/0001_register.sql",
-        "skillId": "sql",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "sql-queries",
-        "repo": "mile-404",
-        "path": "migrations/0001_register.sql",
-        "line": 3,
-        "detail": "SQL queries or ORM operations found: `CREATE TABLE` in migrations/0001_register.sql",
-        "caveat": "ORM calls indicate data access patterns, not deep SQL proficiency."
-      },
-      {
         "id": "test-suite:mile-404:src/audio/assets.test.ts",
         "skillId": "testing",
         "level": "implementation",
@@ -533,6 +769,18 @@
         "path": "tools/package.json",
         "detail": "valibot listed in tools/package.json",
         "caveat": "Check that every request body is actually validated."
+      },
+      {
+        "id": "error-middleware:NiftyFix:packages/tool-sdk/src/errors.ts",
+        "skillId": "error-handling",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "error-middleware",
+        "repo": "NiftyFix",
+        "path": "packages/tool-sdk/src/errors.ts",
+        "line": 35,
+        "detail": "Central error handling found: `extends Error` in packages/tool-sdk/src/errors.ts",
+        "caveat": "Check that errors are logged and never leak stack traces."
       },
       {
         "id": "git-history:NiftyFix:.gitignore",
@@ -714,15 +962,15 @@
         "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
       },
       {
-        "id": "express-routes:gotham-ai:backend/routes/contactRoutes.js",
+        "id": "express-routes:gotham-ai:backend/routes/resourceRoutes.js",
         "skillId": "rest-api-design",
         "level": "implementation",
         "source": "github",
         "ruleId": "express-routes",
         "repo": "gotham-ai",
-        "path": "backend/routes/contactRoutes.js",
-        "line": 15,
-        "detail": "HTTP route handlers found: `router.post` in backend/routes/contactRoutes.js",
+        "path": "backend/routes/resourceRoutes.js",
+        "line": 10,
+        "detail": "HTTP route handlers found: `router.get` in backend/routes/resourceRoutes.js",
         "caveat": "Routes need inspection for correct semantics, validation and authorization."
       },
       {
@@ -1001,6 +1249,18 @@
         "caveat": "Entrypoint presence is not a code-quality judgement."
       },
       {
+        "id": "security-middleware:treasureHunt:Backend/config/express.js",
+        "skillId": "security-basics",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "security-middleware",
+        "repo": "treasureHunt",
+        "path": "Backend/config/express.js",
+        "line": 14,
+        "detail": "Security middleware configured: `helmet(` in Backend/config/express.js",
+        "caveat": "Configuration still needs review."
+      },
+      {
         "id": "readme-mention:treasureHunt:mongodb",
         "skillId": "mongodb",
         "level": "claimed",
@@ -1155,16 +1415,16 @@
         "caveat": "Middleware must be configured, not just installed."
       },
       {
-        "id": "dockerfile:waypoint2:server/Dockerfile",
-        "skillId": "docker",
+        "id": "error-middleware:waypoint2:server/src/middleware/errorHandler.js",
+        "skillId": "error-handling",
         "level": "implementation",
         "source": "github",
-        "ruleId": "dockerfile",
+        "ruleId": "error-middleware",
         "repo": "waypoint2",
-        "path": "server/Dockerfile",
-        "line": 3,
-        "detail": "Docker configuration found: `FROM ` in server/Dockerfile",
-        "caveat": "A Dockerfile is evidence of configuration, not proof of secure or reproducible images."
+        "path": "server/src/middleware/errorHandler.js",
+        "line": 6,
+        "detail": "Central error handling found: `err, req, res, next` in server/src/middleware/errorHandler.js",
+        "caveat": "Check that errors are logged and never leak stack traces."
       },
       {
         "id": "git-history:waypoint2:Frontend/.gitignore",
@@ -1189,15 +1449,15 @@
         "caveat": "Shows the code is committed and pushed to GitHub; not branching, merging or review practice."
       },
       {
-        "id": "http-status-handling:waypoint2:server/src/controllers/adminController.js",
+        "id": "http-status-handling:waypoint2:server/src/controllers/resourceController.js",
         "skillId": "http",
         "level": "implementation",
         "source": "github",
         "ruleId": "http-status-handling",
         "repo": "waypoint2",
-        "path": "server/src/controllers/adminController.js",
-        "line": 53,
-        "detail": "Explicit HTTP status codes in handlers: `res.status(4` in server/src/controllers/adminController.js",
+        "path": "server/src/controllers/resourceController.js",
+        "line": 80,
+        "detail": "Explicit HTTP status codes in handlers: `res.status(4` in server/src/controllers/resourceController.js",
         "caveat": "Shows status codes are set deliberately; not caching or header handling."
       },
       {
@@ -1224,15 +1484,15 @@
         "caveat": "Check indexes and validation."
       },
       {
-        "id": "node-entrypoint:waypoint2:server/src/controllers/adminController.js",
+        "id": "node-entrypoint:waypoint2:server/src/controllers/resourceController.js",
         "skillId": "nodejs",
         "level": "implementation",
         "source": "github",
         "ruleId": "node-entrypoint",
         "repo": "waypoint2",
-        "path": "server/src/controllers/adminController.js",
-        "line": 27,
-        "detail": "Node application entrypoint found: `process.env.` in server/src/controllers/adminController.js",
+        "path": "server/src/controllers/resourceController.js",
+        "line": 112,
+        "detail": "Node application entrypoint found: `process.env.` in server/src/controllers/resourceController.js",
         "caveat": "Entrypoint presence is not a code-quality judgement."
       },
       {
@@ -1357,230 +1617,6 @@
         "caveat": "A README mention is a claim; code evidence is stronger."
       },
       {
-        "id": "dep-auth:e-commerse-Nexus:backend/package.json",
-        "skillId": "authentication",
-        "level": "dependency",
-        "source": "github",
-        "ruleId": "dep-auth",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/package.json",
-        "detail": "bcryptjs listed in backend/package.json",
-        "caveat": "Listed only; inspect hashing, expiry and authorisation."
-      },
-      {
-        "id": "dep-express:e-commerse-Nexus:backend/package.json",
-        "skillId": "express",
-        "level": "dependency",
-        "source": "github",
-        "ruleId": "dep-express",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/package.json",
-        "detail": "express listed in backend/package.json",
-        "caveat": "Listed only; look for routes and middleware."
-      },
-      {
-        "id": "dep-mongodb:e-commerse-Nexus:backend/package.json",
-        "skillId": "mongodb",
-        "level": "dependency",
-        "source": "github",
-        "ruleId": "dep-mongodb",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/package.json",
-        "detail": "mongoose listed in backend/package.json",
-        "caveat": "Listed only; look for schemas and queries."
-      },
-      {
-        "id": "dep-security:e-commerse-Nexus:backend/package.json",
-        "skillId": "security-basics",
-        "level": "dependency",
-        "source": "github",
-        "ruleId": "dep-security",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/package.json",
-        "detail": "helmet listed in backend/package.json",
-        "caveat": "Middleware must be configured, not just installed."
-      },
-      {
-        "id": "dep-validation:e-commerse-Nexus:backend/package.json",
-        "skillId": "api-validation",
-        "level": "dependency",
-        "source": "github",
-        "ruleId": "dep-validation",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/package.json",
-        "detail": "zod listed in backend/package.json",
-        "caveat": "Check that every request body is actually validated."
-      },
-      {
-        "id": "dep-websocket:e-commerse-Nexus:backend/package.json",
-        "skillId": "websockets",
-        "level": "dependency",
-        "source": "github",
-        "ruleId": "dep-websocket",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/package.json",
-        "detail": "socket.io listed in backend/package.json",
-        "caveat": "Listed only; look for connection handling code."
-      },
-      {
-        "id": "express-middleware:e-commerse-Nexus:backend/src/app/app.js",
-        "skillId": "express",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "express-middleware",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/src/app/app.js",
-        "line": 25,
-        "detail": "Express middleware pattern found: `app.use(` in backend/src/app/app.js",
-        "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
-      },
-      {
-        "id": "git-history:e-commerse-Nexus:.gitignore",
-        "skillId": "git",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "git-history",
-        "repo": "e-commerse-Nexus",
-        "path": ".gitignore",
-        "detail": "Commit history on several days: .gitignore",
-        "caveat": "Shows version control use across multiple days; not branching or review practice."
-      },
-      {
-        "id": "git-published-repo:e-commerse-Nexus:.gitignore",
-        "skillId": "git",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "git-published-repo",
-        "repo": "e-commerse-Nexus",
-        "path": ".gitignore",
-        "detail": "Code published with commit history: .gitignore",
-        "caveat": "Shows the code is committed and pushed to GitHub; not branching, merging or review practice."
-      },
-      {
-        "id": "lang-js-ts:e-commerse-Nexus:backend/api/index.js",
-        "skillId": "javascript-typescript",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "lang-js-ts",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/api/index.js",
-        "detail": "JavaScript or TypeScript code in the repository: backend/api/index.js",
-        "caveat": "Language share shows use, not depth."
-      },
-      {
-        "id": "mongo-code:e-commerse-Nexus:backend/src/app/landing.js",
-        "skillId": "mongodb",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "mongo-code",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/src/app/landing.js",
-        "line": 23,
-        "detail": "MongoDB schema or query code found: `mongoose.connect` in backend/src/app/landing.js",
-        "caveat": "Check indexes and validation."
-      },
-      {
-        "id": "node-entrypoint:e-commerse-Nexus:backend/src/app/app.js",
-        "skillId": "nodejs",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "node-entrypoint",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/src/app/app.js",
-        "line": 22,
-        "detail": "Node application entrypoint found: `express()` in backend/src/app/app.js",
-        "caveat": "Entrypoint presence is not a code-quality judgement."
-      },
-      {
-        "id": "security-middleware:e-commerse-Nexus:backend/src/app/app.js",
-        "skillId": "security-basics",
-        "level": "implementation",
-        "source": "github",
-        "ruleId": "security-middleware",
-        "repo": "e-commerse-Nexus",
-        "path": "backend/src/app/app.js",
-        "line": 27,
-        "detail": "Security middleware configured: `helmet(` in backend/src/app/app.js",
-        "caveat": "Configuration still needs review."
-      },
-      {
-        "id": "readme-mention:e-commerse-Nexus:express",
-        "skillId": "express",
-        "level": "claimed",
-        "source": "github",
-        "ruleId": "readme-mention",
-        "repo": "e-commerse-Nexus",
-        "path": "README.md",
-        "detail": "README mentions \"express\"",
-        "caveat": "A README mention is a claim; code evidence is stronger."
-      },
-      {
-        "id": "readme-mention:e-commerse-Nexus:mongodb",
-        "skillId": "mongodb",
-        "level": "claimed",
-        "source": "github",
-        "ruleId": "readme-mention",
-        "repo": "e-commerse-Nexus",
-        "path": "README.md",
-        "detail": "README mentions \"mongodb\"",
-        "caveat": "A README mention is a claim; code evidence is stronger."
-      },
-      {
-        "id": "readme-mention:e-commerse-Nexus:websockets",
-        "skillId": "websockets",
-        "level": "claimed",
-        "source": "github",
-        "ruleId": "readme-mention",
-        "repo": "e-commerse-Nexus",
-        "path": "README.md",
-        "detail": "README mentions \"socket.io\"",
-        "caveat": "A README mention is a claim; code evidence is stronger."
-      },
-      {
-        "id": "readme-mention:e-commerse-Nexus:nodejs",
-        "skillId": "nodejs",
-        "level": "claimed",
-        "source": "github",
-        "ruleId": "readme-mention",
-        "repo": "e-commerse-Nexus",
-        "path": "README.md",
-        "detail": "README mentions \"node.js\"",
-        "caveat": "A README mention is a claim; code evidence is stronger."
-      },
-      {
-        "id": "readme-mention:e-commerse-Nexus:api-validation",
-        "skillId": "api-validation",
-        "level": "claimed",
-        "source": "github",
-        "ruleId": "readme-mention",
-        "repo": "e-commerse-Nexus",
-        "path": "README.md",
-        "detail": "README mentions \"zod\"",
-        "caveat": "A README mention is a claim; code evidence is stronger."
-      },
-      {
-        "id": "readme-mention:e-commerse-Nexus:authentication",
-        "skillId": "authentication",
-        "level": "claimed",
-        "source": "github",
-        "ruleId": "readme-mention",
-        "repo": "e-commerse-Nexus",
-        "path": "README.md",
-        "detail": "README mentions \"jwt\"",
-        "caveat": "A README mention is a claim; code evidence is stronger."
-      },
-      {
-        "id": "readme-mention:e-commerse-Nexus:security-basics",
-        "skillId": "security-basics",
-        "level": "claimed",
-        "source": "github",
-        "ruleId": "readme-mention",
-        "repo": "e-commerse-Nexus",
-        "path": "README.md",
-        "detail": "README mentions \"cors\"",
-        "caveat": "A README mention is a claim; code evidence is stronger."
-      },
-      {
         "id": "auth-code:Fullstack_Social_Media_Webapp:backend/middleware/auth.middleware.js",
         "skillId": "authentication",
         "level": "implementation",
@@ -1672,15 +1708,15 @@
         "caveat": "Middleware presence alone does not prove safe ordering or correct error handling."
       },
       {
-        "id": "express-routes:Fullstack_Social_Media_Webapp:backend/routes/message.routes.js",
+        "id": "express-routes:Fullstack_Social_Media_Webapp:backend/routes/post.routes.js",
         "skillId": "rest-api-design",
         "level": "implementation",
         "source": "github",
         "ruleId": "express-routes",
         "repo": "Fullstack_Social_Media_Webapp",
-        "path": "backend/routes/message.routes.js",
-        "line": 18,
-        "detail": "HTTP route handlers found: `router.get` in backend/routes/message.routes.js",
+        "path": "backend/routes/post.routes.js",
+        "line": 23,
+        "detail": "HTTP route handlers found: `router.get` in backend/routes/post.routes.js",
         "caveat": "Routes need inspection for correct semantics, validation and authorization."
       },
       {
@@ -1751,6 +1787,18 @@
         "line": 13,
         "detail": "Node application entrypoint found: `process.env.` in backend/middleware/auth.middleware.js",
         "caveat": "Entrypoint presence is not a code-quality judgement."
+      },
+      {
+        "id": "websocket-code:Fullstack_Social_Media_Webapp:frontend/src/lib/socket.js",
+        "skillId": "websockets",
+        "level": "implementation",
+        "source": "github",
+        "ruleId": "websocket-code",
+        "repo": "Fullstack_Social_Media_Webapp",
+        "path": "frontend/src/lib/socket.js",
+        "line": 2,
+        "detail": "WebSocket implementation found: `socket.io` in frontend/src/lib/socket.js",
+        "caveat": "Inspect reconnect, auth and message lifecycle."
       },
       {
         "id": "readme-mention:Fullstack_Social_Media_Webapp:mongodb",
