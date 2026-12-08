@@ -56,6 +56,26 @@ export interface CallOptions {
 }
 
 const NETWORK_MESSAGE = "We could not reach the server. Check your connection and try again.";
+const BAD_RESPONSE_MESSAGE = "The server sent an unexpected reply. Please try again.";
+
+/**
+ * The error for a reply that is not in the agreed shape (wrong JSON, wrong schema, empty body).
+ * @param status - HTTP status of the reply (0 when unknown).
+ * @param message - User-facing message; defaults to the generic "unexpected reply".
+ * @returns ApiError with code BAD_RESPONSE.
+ */
+function badResponse(status = 0, message = BAD_RESPONSE_MESSAGE): ApiError {
+  return new ApiError("BAD_RESPONSE", message, { status });
+}
+
+/**
+ * Whether a thrown value is the browser's abort signal (a cancelled request, not a failure).
+ * @param error - Caught value.
+ * @returns True for an AbortError.
+ */
+export function isAbortError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === "AbortError";
+}
 
 /**
  * Builds request headers, adding BYOK headers only when the student configured their own provider.
@@ -81,10 +101,7 @@ function headersFor(byok: Byok | undefined): Record<string, string> {
  */
 async function toApiError(response: Response): Promise<ApiError> {
   const parsed = ErrorBodySchema.safeParse(await response.json().catch(() => null));
-  if (!parsed.success)
-    return new ApiError("BAD_RESPONSE", "The server sent an unexpected reply. Please try again.", {
-      status: response.status,
-    });
+  if (!parsed.success) return badResponse(response.status);
   const { code, message, requestId, retryAfterSeconds } = parsed.data.error;
   return new ApiError(code, message, { status: response.status, requestId, retryAfterSeconds });
 }
@@ -104,11 +121,24 @@ async function send(path: string, init: RequestInit): Promise<Response> {
       ...init,
     });
   } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    if (isAbortError(error)) throw error;
     throw new ApiError("NETWORK", NETWORK_MESSAGE);
   }
   if (!response.ok) throw await toApiError(response);
   return response;
+}
+
+/**
+ * Reads a JSON body and validates it against the shared schema.
+ * @param response - OK response.
+ * @param schema - Response schema.
+ * @returns Parsed body.
+ * @throws {ApiError} BAD_RESPONSE when the body is not valid JSON or does not match the schema.
+ */
+async function readValidated<T>(response: Response, schema: z.ZodType<T>): Promise<T> {
+  const parsed = schema.safeParse(await response.json().catch(() => null));
+  if (!parsed.success) throw badResponse(response.status);
+  return parsed.data;
 }
 
 /**
@@ -131,12 +161,7 @@ async function postJson<T>(
     body: JSON.stringify(body),
     signal: options.signal ?? null,
   });
-  const parsed = schema.safeParse(await response.json().catch(() => null));
-  if (!parsed.success)
-    throw new ApiError("BAD_RESPONSE", "The server sent an unexpected reply. Please try again.", {
-      status: response.status,
-    });
-  return parsed.data;
+  return readValidated(response, schema);
 }
 
 /**
@@ -158,10 +183,7 @@ async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<Ana
       try {
         raw = JSON.parse(line);
       } catch {
-        throw new ApiError(
-          "BAD_RESPONSE",
-          "The server sent an unexpected reply. Please try again.",
-        );
+        throw badResponse();
       }
       const parsed = AnalysisEventSchema.safeParse(raw);
       if (parsed.success) yield parsed.data;
@@ -193,18 +215,14 @@ async function analyze(
     signal: options.signal ?? null,
   });
   if (!response.body)
-    throw new ApiError("BAD_RESPONSE", "The server sent an empty reply. Please try again.", {
-      status: response.status,
-    });
+    throw badResponse(response.status, "The server sent an empty reply. Please try again.");
   for await (const event of readEvents(response.body)) {
     if (event.type === "progress") onProgress(event);
     else if (event.type === "error")
       throw new ApiError(event.code, event.message, { status: response.status });
     else return event.data;
   }
-  throw new ApiError("BAD_RESPONSE", "The analysis ended without a result. Please try again.", {
-    status: response.status,
-  });
+  throw badResponse(response.status, "The analysis ended without a result. Please try again.");
 }
 
 /** The API surface used by the app. */
@@ -214,7 +232,7 @@ export const api = {
       headers: { accept: "application/json" },
       signal: options.signal ?? null,
     });
-    return HealthResponseSchema.parse(await response.json());
+    return readValidated(response, HealthResponseSchema);
   },
   repos: (request: ReposRequest, options?: CallOptions) =>
     postJson("/api/github/repos", request, ReposResponseSchema, options),

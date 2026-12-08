@@ -5,10 +5,16 @@
  * Why: one hook keeps the page component declarative and makes every state (including errors) explicit and testable.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MAX_REPOS_PER_ANALYSIS } from "@roleready/shared/constants/limits";
+import { JD_MIN_CHARS, MAX_REPOS_PER_ANALYSIS } from "@roleready/shared/constants/limits";
 import type { JdResponse } from "@roleready/shared/schemas/ai";
 import type { AnalysisStage, ReposResponse } from "@roleready/shared/schemas/github";
-import { api, ApiError, errorMessage, type CallOptions } from "../../lib/api-client.ts";
+import {
+  api,
+  ApiError,
+  errorMessage,
+  isAbortError,
+  type CallOptions,
+} from "../../lib/api-client.ts";
 import { useProfileStore } from "../../store/profile-store.ts";
 import { useSettingsStore } from "../../store/settings-store.ts";
 import type { Byok } from "@roleready/shared/schemas/byok";
@@ -38,9 +44,6 @@ export interface ExtraSources {
   resumeSkillIds: string[];
   jdText: string;
 }
-
-/** Minimum JD length the API accepts; shorter text is ignored rather than rejected. */
-const JD_MIN = 40;
 
 /**
  * Error state from any thrown value.
@@ -87,11 +90,41 @@ function fetchRepos(input: {
 }
 
 /**
- * Starts JD extraction; on API failure falls back to deterministic local keyword matching so requirements are kept.
+ * Deterministic keyword matching in the browser, used when the JD endpoint is unreachable.
+ * The matcher and knowledge base are imported on demand so they stay out of the initial bundle.
+ * @param roleId - Role slug.
+ * @param text - Trimmed JD text.
+ * @returns Keyword-mode JD response, or undefined for an unknown role.
+ */
+async function matchJdLocally(roleId: string, text: string): Promise<JdResponse | undefined> {
+  const [{ matchJobDescription }, { loadKnowledge }] = await Promise.all([
+    import("@roleready/shared/domain/skills/match-jd"),
+    import("@roleready/shared/knowledge"),
+  ]);
+  const knowledge = await loadKnowledge();
+  const role = knowledge.roles.get(roleId);
+  if (!role) return undefined;
+  const roleSlugs = new Set(role.requirements.map((r) => r.skillSlug));
+  const skills = [...knowledge.skills.values()];
+  const matched = matchJobDescription(
+    text,
+    skills.filter((s) => roleSlugs.has(s.slug)),
+    skills.filter((s) => !roleSlugs.has(s.slug)),
+  );
+  return {
+    requirements: matched.requirements,
+    unmapped: matched.unmapped,
+    mode: "keyword",
+    note: "AI service was unavailable, so deterministic keyword matching ran locally.",
+  };
+}
+
+/**
+ * Starts JD extraction; on API failure falls back to local keyword matching so requirements are kept.
  * @param roleId - Role slug.
  * @param text - JD text.
  * @param options - Signal and BYOK settings.
- * @returns JD response or undefined when the JD is empty/too short.
+ * @returns JD response, or undefined when the JD is shorter than the API accepts or the run was cancelled.
  */
 async function extractJd(
   roleId: string,
@@ -99,28 +132,13 @@ async function extractJd(
   options: CallOptions,
 ): Promise<JdResponse | undefined> {
   const trimmed = text.trim();
-  if (trimmed.length < JD_MIN) return undefined;
+  // Shorter text is ignored rather than sent: the API would reject it with a 400.
+  if (trimmed.length < JD_MIN_CHARS) return undefined;
   try {
     return await api.jd({ roleId, text: trimmed }, options);
   } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") return undefined;
-    const [{ matchJobDescription }, { loadKnowledge }] = await Promise.all([
-      import("@roleready/shared/domain/skills/match-jd"),
-      import("@roleready/shared/knowledge"),
-    ]);
-    const k = await loadKnowledge();
-    const role = k.roles.get(roleId);
-    if (!role) return undefined;
-    const roleSlugs = new Set(role.requirements.map((r) => r.skillSlug));
-    const roleSkills = [...k.skills.values()].filter((s) => roleSlugs.has(s.slug));
-    const others = [...k.skills.values()].filter((s) => !roleSlugs.has(s.slug));
-    const matched = matchJobDescription(trimmed, roleSkills, others);
-    return {
-      requirements: matched.requirements,
-      unmapped: matched.unmapped,
-      mode: "keyword",
-      note: "AI service was unavailable, so deterministic keyword matching ran locally.",
-    };
+    if (isAbortError(error)) return undefined;
+    return matchJdLocally(roleId, trimmed);
   }
 }
 

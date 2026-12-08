@@ -180,4 +180,12 @@ describe("api client", () => {
     expect(seen).toEqual(["groq", "k", null, null]);
     await expect(api.health()).resolves.toMatchObject({ status: "ok" });
   });
+
+  it("maps a malformed health reply to BAD_RESPONSE like every other call", async () => {
+    server.use(http.get("*/api/health", () => HttpResponse.json({ status: "ok" })));
+    await expect(api.health()).rejects.toMatchObject({
+      code: "BAD_RESPONSE",
+      details: { status: 200 },
+    });
+  });
 });
