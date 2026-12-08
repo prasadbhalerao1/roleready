@@ -19,7 +19,6 @@ describe("createApp", () => {
       GEMINI_API_KEYS: "k",
       LANGFUSE_PUBLIC_KEY: "pk",
       LANGFUSE_SECRET_KEY: "sk",
-      DATABASE_URL: "postgres://x",
     });
     const app = createApp({
       config,
@@ -29,7 +28,6 @@ describe("createApp", () => {
     expect(await (await app.request("/api/health")).json()).toMatchObject({
       github: true,
       ai: true,
-      db: true,
       tracing: true,
     });
   });

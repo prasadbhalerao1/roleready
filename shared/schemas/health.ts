@@ -12,7 +12,6 @@ export const HealthResponseSchema = z.strictObject({
   version: z.string(),
   github: z.boolean(),
   ai: z.boolean(),
-  db: z.boolean(),
   tracing: z.boolean(),
 });
 

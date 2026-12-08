@@ -143,7 +143,6 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
       version: API_VERSION,
       github: features.github,
       ai: features.ai,
-      db: features.db,
       tracing: features.tracing,
     };
     c.header("Cache-Control", "no-store");

@@ -1,6 +1,6 @@
 /**
  * @file Validated server configuration derived from environment variables.
- * Owns: parsing process.env with zod, defaults, and feature flags {github, ai, db, auth, tracing}.
+ * Owns: parsing process.env with zod, defaults, and feature flags {github, ai, tracing}.
  * Does not: read files or print values (secrets never leave this module except to the adapters that need them).
  * Why: the API must fail fast on malformed config but keep working in documented degraded modes when optional
  * secrets are absent (CLAUDE.md §8).
@@ -30,16 +30,9 @@ const EnvSchema = z.object({
   GITHUB_TOKEN: optionalSecret,
   GEMINI_API_KEYS: csv,
   GEMINI_MODELS: csv.transform((models) =>
-    models.length ? models : ["gemini-3.5-flash", "gemini-3.5-flash-lite"],
+    models.length ? models : ["gemini-3.5-flash-lite", "gemini-3.5-flash"],
   ),
   AI_DAILY_CALL_LIMIT: z.coerce.number().int().positive().default(500),
-  DATABASE_URL: optionalSecret,
-  GITHUB_CLIENT_ID: optionalSecret,
-  GITHUB_CLIENT_SECRET: optionalSecret,
-  SESSION_SECRET: optionalSecret.refine(
-    (v) => v === undefined || v.length >= 32,
-    "SESSION_SECRET must be at least 32 characters",
-  ),
   APP_URL: z.url().default("http://localhost:5173"),
   ALLOWED_ORIGINS: csv,
   LANGFUSE_PUBLIC_KEY: optionalSecret,
@@ -69,13 +62,6 @@ export function buildConfig(env: Record<string, string | undefined>) {
     features: {
       github: parsed.GITHUB_TOKEN !== undefined,
       ai: parsed.GEMINI_API_KEYS.length > 0,
-      db: parsed.DATABASE_URL !== undefined,
-      auth: Boolean(
-        parsed.DATABASE_URL &&
-        parsed.GITHUB_CLIENT_ID &&
-        parsed.GITHUB_CLIENT_SECRET &&
-        parsed.SESSION_SECRET,
-      ),
       tracing: Boolean(parsed.LANGFUSE_PUBLIC_KEY && parsed.LANGFUSE_SECRET_KEY),
     },
   };

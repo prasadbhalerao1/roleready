@@ -51,21 +51,13 @@ describe("config", () => {
       GEMINI_API_KEYS: "a, b ,",
       APP_URL: "https://x.example/path",
     });
-    expect(c.features).toEqual({ github: false, ai: true, db: false, auth: false, tracing: false });
+    expect(c.features).toEqual({ github: false, ai: true, tracing: false });
     expect(c.GEMINI_API_KEYS).toEqual(["a", "b"]);
-    expect(c.GEMINI_MODELS).toEqual(["gemini-3.5-flash", "gemini-3.5-flash-lite"]);
+    expect(c.GEMINI_MODELS).toEqual(["gemini-3.5-flash-lite", "gemini-3.5-flash"]);
     expect(c.allowedOrigins).toEqual(["https://x.example"]);
   });
 
-  it("enables auth only with database, app credentials and a long session secret", () => {
-    const full = {
-      DATABASE_URL: "postgres://x",
-      GITHUB_CLIENT_ID: "id",
-      GITHUB_CLIENT_SECRET: "s",
-      SESSION_SECRET: "x".repeat(32),
-    };
-    expect(buildConfig(full).features.auth).toBe(true);
-    expect(() => buildConfig({ ...full, SESSION_SECRET: "short" })).toThrow();
+  it("rejects an unknown NODE_ENV", () => {
     expect(() => buildConfig({ NODE_ENV: "staging" })).toThrow();
   });
 });
@@ -85,7 +77,6 @@ describe("security middleware", () => {
       status: "ok",
       github: false,
       ai: false,
-      db: false,
       tracing: false,
     });
   });

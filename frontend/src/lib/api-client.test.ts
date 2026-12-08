@@ -168,7 +168,6 @@ describe("api client", () => {
           version: "1",
           github: true,
           ai: true,
-          db: false,
           tracing: false,
         }),
       ),
