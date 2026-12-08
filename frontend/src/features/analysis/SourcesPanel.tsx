@@ -1,16 +1,14 @@
 /**
- * @file Optional sources: resume (PDF read in the browser, or pasted text) and a job description.
- * Owns: resume file handling feedback, the skills found in the resume (shown for confirmation) and the JD textarea.
+ * @file Optional sources: resume (ResumeInput: PDF/image read in the browser, or pasted text) and a job description.
+ * Owns: the layout of the two optional sources and the JD textarea.
  * Does not: upload the resume or call the JD API (the analysis hook does on submit).
- * States: empty, reading, resume read (chips of found skills), resume error (reason + paste fallback).
- * A11y: native file input with a visible label, textareas with labels and hints, status text in a live region.
+ * States: see ResumeInput; the JD field is a plain controlled textarea with a length cap.
+ * A11y: labelled controls with hints.
  */
-import { useId, useState, type ChangeEvent } from "react";
 import { JD_MAX_CHARS } from "@roleready/shared/constants/limits";
-import { matchSkillSlugs } from "@roleready/shared/domain/skills/match-aliases";
 import type { Knowledge } from "@roleready/shared/knowledge";
 import { Field, TextArea } from "../../components/ui/Field.tsx";
-import { readResume } from "./read-resume.ts";
+import { ResumeInput } from "../resume/ResumeInput.tsx";
 
 /** Panel props. */
 export interface SourcesPanelProps {
@@ -19,6 +17,7 @@ export interface SourcesPanelProps {
   onJdChange: (text: string) => void;
   onResumeSkills: (skillIds: string[]) => void;
   resumeSkills: readonly string[];
+  initialResumeText?: string | undefined;
 }
 
 /**
@@ -58,75 +57,16 @@ export function SourcesPanel({
   onJdChange,
   onResumeSkills,
   resumeSkills,
+  initialResumeText,
 }: SourcesPanelProps) {
-  const fileId = useId();
-  const [status, setStatus] = useState<string>("");
-  const [pasted, setPasted] = useState("");
-  const skills = [...knowledge.skills.values()];
-
-  const applyText = (text: string) => {
-    const found = matchSkillSlugs(text, skills);
-    onResumeSkills(found);
-    setStatus(
-      found.length
-        ? `Found ${String(found.length)} skills in your resume. They count as claims until code backs them up.`
-        : "No known skills found in that text.",
-    );
-  };
-
-  const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setStatus("Reading your resume on this device…");
-    const result = await readResume(file);
-    if (result.ok) applyText(result.text);
-    else setStatus(result.reason);
-  };
-
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <label htmlFor={fileId} className="text-sm font-semibold text-ink">
-          Resume (optional, PDF)
-        </label>
-        <input
-          id={fileId}
-          type="file"
-          accept="application/pdf,.pdf"
-          onChange={(e) => void onFile(e)}
-          className="file-input"
-        />
-        <p className="text-sm text-ink-muted">
-          Read in your browser and never uploaded. Skills it lists are recorded as claims.
-        </p>
-        <TextArea
-          aria-label="Or paste your resume text"
-          placeholder="Or paste your resume text here"
-          value={pasted}
-          onChange={(e) => {
-            setPasted(e.target.value);
-          }}
-          onBlur={() => {
-            if (pasted.trim()) applyText(pasted);
-          }}
-          className="min-h-20"
-        />
-        <p role="status" className="text-sm text-ink-muted">
-          {status}
-        </p>
-        {resumeSkills.length ? (
-          <ul className="flex flex-wrap gap-1.5" aria-label="Skills found in your resume">
-            {resumeSkills.map((id) => (
-              <li
-                key={id}
-                className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs text-ink"
-              >
-                {knowledge.skills.get(id)?.name ?? id}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
+      <ResumeInput
+        knowledge={knowledge}
+        resumeSkills={resumeSkills}
+        onResumeSkills={onResumeSkills}
+        initialText={initialResumeText}
+      />
       <JdField value={jdText} onChange={onJdChange} />
     </div>
   );

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /roadmap
+Disallow: /projects/
+Disallow: /receipt
+Disallow: /settings
+Sitemap: https://roleready-web.vercel.app/sitemap.xml

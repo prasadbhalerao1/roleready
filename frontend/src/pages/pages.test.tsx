@@ -100,9 +100,7 @@ describe("landing", () => {
 describe("dashboard", () => {
   it("shows an empty state with next steps when there is no profile", async () => {
     renderAt("/dashboard");
-    expect(
-      await screen.findByRole("heading", { name: "Nothing here yet." }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Nothing here yet." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Analyse my GitHub" })).toHaveAttribute(
       "href",
       "/analyze",

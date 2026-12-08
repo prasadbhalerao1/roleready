@@ -18,6 +18,8 @@ import { SourcesPanel } from "../features/analysis/SourcesPanel.tsx";
 import { useAnalysis, type AnalysisState } from "../features/analysis/use-analysis.ts";
 import { DEFAULT_ROLE, StartForm } from "../features/landing/StartForm.tsx";
 import { useKnowledge } from "../features/profile/use-profile-view.ts";
+import { structureResume } from "../features/resume/structure-resume.ts";
+import { useDraftStore } from "../store/draft-store.ts";
 import { ROUTES } from "../app/routes.ts";
 
 /**
@@ -63,8 +65,16 @@ function AnalysisError({
 function AnalysisFlow({ username, roleId }: { username: string; roleId: string }) {
   const [, navigate] = useLocation();
   const knowledge = useKnowledge();
-  const [jdText, setJdText] = useState("");
-  const [resumeSkills, setResumeSkills] = useState<string[]>([]);
+  // Sources attached on the landing composer arrive once through the in-memory draft store.
+  const [draft] = useState(() => useDraftStore.getState().take());
+  const [jdText, setJdText] = useState(draft.jdText);
+  const [resumeSkills, setResumeSkills] = useState<string[]>(() =>
+    draft.resumeText
+      ? structureResume(draft.resumeText, [...knowledge.skills.values()]).skills.map(
+          (s) => s.skillId,
+        )
+      : [],
+  );
   const { state, selected, toggle, run, cancel, retry } = useAnalysis(username, roleId, () => {
     navigate(ROUTES.dashboard);
   });
@@ -102,6 +112,7 @@ function AnalysisFlow({ username, roleId }: { username: string; roleId: string }
           onJdChange={setJdText}
           resumeSkills={resumeSkills}
           onResumeSkills={setResumeSkills}
+          initialResumeText={draft.resumeText}
         />
         <div className="sticky bottom-4 flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-surface/95 p-4 backdrop-blur">
           <Button

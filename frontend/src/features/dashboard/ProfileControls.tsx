@@ -49,7 +49,7 @@ function SetupFields({ profile }: { profile: Profile }) {
           onChange={(e) => {
             setRole(e.target.value);
           }}
-          className="start-control font-normal"
+          className="start-control select-control font-normal"
         >
           {catalog.roles.map((r) => (
             <option key={r.slug} value={r.slug}>

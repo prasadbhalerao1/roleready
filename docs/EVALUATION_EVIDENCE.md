@@ -7,30 +7,29 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 
 | Area | Requirement | Implementation | Verification | Status |
 |---|---|---|---|---|
-| Problem alignment | GitHub code as primary evidence | `backend/src/services/analyze-profile.ts`, `shared/domain/detectors/` | detector tests, E2E flow 2 | NOT STARTED |
-| Problem alignment | Claims vs evidence separated | `shared/domain/evidence/merge.ts` | `merge.test.ts` | NOT STARTED |
-| Problem alignment | JD-specific priorities, unmapped terms shown | `shared/domain/skills/match-jd.ts`, `backend/src/services/extract-jd.ts` | matcher + service tests, AI eval | NOT STARTED |
-| Problem alignment | Prerequisite-ordered roadmap with reasons | `shared/domain/roadmap/`, `shared/domain/priority/` | roadmap property tests | NOT STARTED |
-| Problem alignment | Project recommendation + Proof Check closes the loop | `shared/domain/recommend/`, `shared/domain/proof/` | proof tests, E2E flow 1 | NOT STARTED |
-| Code quality | Layered, one-way dependencies | `shared/` · `backend/src/` · `frontend/src/` (ARCHITECTURE.md) | `tests/architecture.test.ts` | NOT STARTED |
-| Code quality | Size/complexity limits, documented exports | `eslint.config.js` | `npm run lint` (0 warnings) | NOT STARTED |
-| Code quality | No dead code/deps | `knip.json` | `npm run knip` | NOT STARTED |
-| Security | Strict validation at every boundary | `shared/schemas/*` | route negative tests | NOT STARTED |
-| Security | Origin check, headers, CSP, body limits, rate limits | `backend/src/middleware/*`, `frontend/vercel.json` | middleware tests, live header check in smoke | NOT STARTED |
-| Security | GitHub sign-in (PKCE, state), revocable sessions, per-user authorisation, CSRF (SameSite + origin) | `backend/src/services/auth/*`, `backend/src/middleware/session.ts`, `backend/src/db/repositories/*` | auth/session/authz tests | NOT STARTED |
-| Problem alignment | Progress kept across devices without overwrites | `backend/src/routes/profile.ts`, `frontend/src/store/sync.ts` | concurrency + import tests, Gate 5B | NOT STARTED |
-| Security | SSRF-safe URL check | `backend/src/lib/safe-head.ts` | `safe-head.test.ts` | NOT STARTED |
-| Security | Prompt-injection resistance, grounding | `backend/src/ai/*` | `ai-injection.test.ts` | NOT STARTED |
-| Security | No secrets in client bundle / repo | `backend/src/config/env.ts` | bundle-grep test, git history grep | NOT STARTED |
-| Efficiency | Batched GitHub fetch (~12 vs ~70 requests) | `backend/src/adapters/github/*` | adapter test counts requests | NOT STARTED |
-| Efficiency | Content-addressed cache | `backend/src/lib/lru-cache.ts` | "second call makes 0 adapter calls" test | NOT STARTED |
-| Efficiency | Bundle budget ≤ 150 KB gz initial | `.size-limit.json` | `npm run size` | NOT STARTED |
-| Testing | Unit, integration, AI safety, components, E2E, smoke | see TESTING.md | `npm run coverage`, `npm run test:e2e`, `npm run smoke` | NOT STARTED |
-| Accessibility | axe 0 violations, both themes | component + E2E axe suites | test output | NOT STARTED |
-| Accessibility | Keyboard, focus, reduced motion, 320 px | ACCESSIBILITY.md | E2E flows 3-4, manual checks | NOT STARTED |
-| Testing | No console errors on any route/state | Playwright console listener | E2E output | NOT STARTED |
-| Problem alignment | Crawlable public pages, llms.txt, SEO | `frontend/scripts/prerender.mjs`, `frontend/public/llms.txt` | prerender tests, Lighthouse SEO | NOT STARTED |
-| Deployment | Live URL, health, headers | `frontend/vercel.json`, `backend/vercel.json`, `backend/src/routes/health.ts` | `npm run smoke -- <url>` | NOT STARTED |
+| Problem alignment | GitHub code as primary evidence, every finding cited | `backend/src/modules/github/*`, `shared/domain/detectors/engine.ts`, `shared/knowledge/evidence-rules.json` | `shared/domain/detectors/detectors.test.ts`, `backend/src/modules/github/github.routes.test.ts`, live smoke | VERIFIED IN PRODUCTION |
+| Problem alignment | Claims (resume, "I know this") never count as code evidence | `shared/domain/evidence/merge.ts`, `frontend/src/store/profile-transforms.ts` | `frontend/src/features/profile/derive.test.ts` | TESTED |
+| Problem alignment | Resume from PDF or image, read on the device, structured with quotes | `frontend/src/features/analysis/read-resume.ts`, `frontend/src/features/resume/*` | `structure-resume.test.ts`, `features.test.tsx` | TESTED |
+| Problem alignment | JD-specific priorities, unmapped terms shown, quotes grounded | `shared/domain/skills/match-jd.ts`, `backend/src/modules/ai/*` | `match.test.ts`, `orchestrator.test.ts`, `npm run eval:ai` | VERIFIED IN PRODUCTION |
+| Problem alignment | Prerequisite-ordered roadmap with reasons and weekly plan | `shared/domain/roadmap/*`, `shared/domain/priority/*`, `frontend/src/features/roadmap/*` | `roadmap.test.ts`, `priority.test.ts`, page tests | TESTED |
+| Problem alignment | Project recommendation + Proof Check closes the loop, receipt | `shared/domain/recommend/*`, `shared/domain/proof/*`, `backend/src/modules/proof/*`, `shared/domain/receipt/codec.ts` | `proof.test.ts`, `pages.test.tsx` (Proof Check + receipt) | TESTED |
+| Code quality | Layered, one-way dependencies; feature modules | `shared/` → `backend/src/modules/*` + `backend/src/platform/*`; `frontend/src/{app,pages,features,components,store,lib}` | ESLint `no-restricted-imports` boundaries | TESTED |
+| Code quality | Size/complexity limits, documented exports, file headers | `eslint.config.js` (D-050) | `npm run lint` (0 warnings) | TESTED |
+| Code quality | No dead code or unused dependencies | `knip.json` | `npm run knip` | TESTED |
+| Security | Strict validation at every boundary (shared zod schemas) | `shared/schemas/*` | route negative tests, live smoke (400 on invalid input) | VERIFIED IN PRODUCTION |
+| Security | Origin check, JSON-only bodies, body limits, rate limits, CSP and headers | `backend/src/platform/middleware/*`, `frontend/vercel.json` | `platform.test.ts`, live smoke (403, 415, headers) | VERIFIED IN PRODUCTION |
+| Security | SSRF-safe demo URL check | `backend/src/platform/lib/safe-head.ts` | `platform.test.ts` | TESTED |
+| Security | Prompt-injection resistance, grounding, labelled fallbacks | `shared/domain/skills/match-jd.ts` (injection filter), `backend/src/modules/ai/orchestrator.ts` | `orchestrator.test.ts`, AI eval injection cases | TESTED |
+| Security | BYOK keys never stored or logged; tab-only storage in the browser | `backend/src/modules/ai/llm/*`, `frontend/src/store/settings-store.ts` | `byok.test.ts`, `api-client.test.ts` | TESTED |
+| Security | Resume never uploaded; OCR engine self-hosted | `read-resume.ts`, `frontend/scripts/copy-ocr-assets.mjs`, CSP `connect-src 'self'` | code review, CSP header in smoke | TESTED |
+| Efficiency | Parallel batched GitHub fetch, cached snapshots | `backend/src/modules/github/adapter/github-client.ts` (D-046), `platform/lib/lru-cache.ts` | `github-client.test.ts`, measurements below | VERIFIED IN PRODUCTION |
+| Efficiency | Lazy routes, lazy knowledge chunks, lazy pdf.js/OCR | `frontend/src/app/App.tsx`, `shared/knowledge/index.ts`, `read-resume.ts` | `npm run size` | TESTED |
+| Testing | Domain, API, components, pages (journeys + failure states), AI eval, live smoke | see TESTING.md | `npm run coverage`, `npm run eval:ai`, `npm run smoke` | VERIFIED IN PRODUCTION |
+| Accessibility | axe 0 violations on every page and component | `frontend/src/test/axe.ts` used by component and page tests | test output | TESTED |
+| Accessibility | Keyboard paths: drawers, dialogs, tabs, Evidence Map arrows, focus return, skip link | `components/ui/Overlay.tsx`, `features/evidence/*` | `Overlay.test.tsx`, `pages.test.tsx` | TESTED |
+| Accessibility | Responsive to 320 px without horizontal scroll, reduced motion, AA contrast both themes | `styles/*`, `app/Layout.tsx` | `tokens.test.ts` (contrast), iframe 375 px check in Chrome | TESTED |
+| Problem alignment | SEO and agent-readable docs | `frontend/index.html` (meta, OG, JSON-LD), `frontend/public/{robots.txt,sitemap.xml,llms.txt}` | live smoke, Lighthouse SEO | IMPLEMENTED |
+| Deployment | Live URL, health, API index | `frontend/vercel.json`, `backend/vercel.json` | `npm run smoke` | VERIFIED IN PRODUCTION |
 
 ## Measurements (fill only from real runs)
 

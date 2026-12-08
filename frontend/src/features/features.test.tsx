@@ -236,7 +236,7 @@ describe("analysis inputs", () => {
       "Redis",
     );
     await userEvent.upload(
-      screen.getByLabelText("Resume (optional, PDF)"),
+      screen.getByLabelText(/Resume \(optional/),
       new File(["plain"], "cv.pdf", { type: "application/pdf" }),
     );
     expect(await screen.findByText(/not a PDF/)).toBeInTheDocument();
@@ -287,7 +287,7 @@ describe("dashboard controls", () => {
     };
     render(
       <>
-        <NextActionCard view={done} knowledge={knowledge} onOpenSkill={vi.fn()} />
+        <NextActionCard view={done} onOpenSkill={vi.fn()} />
         <TopGaps view={done} knowledge={knowledge} onOpenSkill={vi.fn()} />
         <RecommendedProject view={done} knowledge={knowledge} />
       </>,
@@ -431,5 +431,35 @@ describe("reduced motion", () => {
       expect(container.querySelectorAll(".proof-tick-found, .proof-tick-missing")).toHaveLength(6);
       vi.unstubAllGlobals();
     });
+  });
+});
+
+describe("roadmap map", () => {
+  it("marks where to start, shows the current phase, and opens skills; the legend can be hidden", async () => {
+    const { RoadmapMap } = await import("./roadmap/RoadmapMap.tsx");
+    const { RoadmapLegend } = await import("./roadmap/RoadmapLegend.tsx");
+    const view = deriveProfile(demoProfile(), knowledge);
+    if (!view) throw new Error("view");
+    const next = view.roadmap.find((i) => i.status === "next");
+    if (!next) throw new Error("next");
+    const onOpen = vi.fn();
+    render(
+      <>
+        <RoadmapLegend
+          done={3}
+          total={10}
+          next={{ id: next.skillId, name: next.name }}
+          onOpen={onOpen}
+        />
+        <RoadmapMap phases={view.phases} nextId={next.skillId} onOpen={onOpen} />
+      </>,
+    );
+    expect(screen.getAllByText("Start here").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("You are here")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: new RegExp(`^${next.name}`) }));
+    expect(onOpen).toHaveBeenCalledWith(next.skillId);
+    await userEvent.click(screen.getByRole("button", { name: `Next: ${next.name}` }));
+    await userEvent.click(screen.getByRole("button", { name: "Hide the colour key" }));
+    expect(screen.queryByText("Shown in your code")).toBeNull();
   });
 });

@@ -32,7 +32,7 @@ export function Badge({ tone = "neutral", children }: { tone?: BadgeTone; childr
   return (
     <span
       className={cx(
-        "inline-flex items-center rounded-full border px-2 py-px text-xs font-semibold tracking-wide uppercase",
+        "inline-flex items-center rounded-full border px-2 py-px text-xs font-medium capitalize",
         BADGE_TONE[tone],
       )}
     >

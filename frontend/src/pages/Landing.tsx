@@ -6,7 +6,8 @@
  * A11y: one h1, section headings in order, decorative layers aria-hidden, every animation has a final static state.
  */
 import { EvidenceLadder } from "../features/landing/EvidenceLadder.tsx";
-import { HeroEvidenceDemo } from "../features/landing/HeroEvidenceDemo.tsx";
+import { HeroComposer } from "../features/landing/HeroComposer.tsx";
+import { ProductShot } from "../features/landing/ProductShot.tsx";
 import { HonestyStrip, ProofDemo, SourcesSection } from "../features/landing/LandingSections.tsx";
 import { StartForm } from "../features/landing/StartForm.tsx";
 import { DemoButton } from "../features/demo/DemoButton.tsx";
@@ -45,22 +46,21 @@ function Section({
 export default function Landing() {
   return (
     <div className="flex flex-col gap-16 sm:gap-24">
-      <section className="hero grid items-center gap-12 pt-4 lg:grid-cols-[1.25fr_1fr] lg:pt-10">
-        <div className="flex flex-col gap-6">
-          <p className="eyebrow">Placement prep for engineering students</p>
-          <h1 className="text-[clamp(2.4rem,5vw+1rem,4.25rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-ink">
-            Know where you <span className="serif-accent">stand.</span>
-          </h1>
-          <p className="max-w-xl text-lg text-ink-muted">
-            Pick a role and enter your GitHub username. RoleReady reads your public code, shows
-            which skills it actually demonstrates with a link to every file, and tells you what to
-            build next.
-          </p>
-          <StartForm idPrefix="hero" />
-          <DemoButton className="-ml-3 self-start" redirectTo={ROUTES.dashboard} />
-        </div>
-        <HeroEvidenceDemo />
+      <section className="hero flex flex-col items-center gap-7 pt-6 text-center sm:pt-12">
+        <p className="eyebrow">Placement prep for engineering students</p>
+        <h1 className="max-w-3xl text-[clamp(2.5rem,5vw+1rem,4.5rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
+          Know where you <span className="serif-accent">stand.</span>
+        </h1>
+        <p className="lede text-center">
+          Connect your GitHub, optionally add your resume and a job description. RoleReady shows
+          which skills your code actually proves, with a link to every file, and tells you what to
+          build next.
+        </p>
+        <HeroComposer />
+        <DemoButton redirectTo={ROUTES.dashboard} />
       </section>
+
+      <ProductShot />
 
       <Section eyebrow="How it works" title="Three sources, three different jobs.">
         <SourcesSection />

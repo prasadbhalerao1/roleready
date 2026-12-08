@@ -195,10 +195,60 @@
 
   /* Start form: one quiet surface holding role, username and the primary action. */
   .start-form {
-    @apply grid gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[var(--shadow-card)] sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:p-4 xl:grid-cols-[10.5rem_minmax(0,1fr)_auto] xl:items-end;
+    @apply grid gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[var(--shadow-card)] sm:grid-cols-2 sm:gap-4 sm:p-5;
   }
   .start-control {
     @apply min-h-12 w-full rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink transition-[border-color,box-shadow] duration-[120ms] placeholder:text-ink-muted/70 hover:border-border-strong focus-visible:border-accent aria-[invalid=true]:border-danger;
+  }
+
+  /* Selects: custom chevron 14 px from the edge instead of the platform arrow; still a native <select> for a11y. */
+  .select-control {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8e96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 1rem;
+  }
+
+  /* Hero composer (one card holds role, username and optional sources). */
+  .composer {
+    @apply flex w-full max-w-2xl flex-col gap-4 rounded-[calc(var(--radius-card)+4px)] border border-border bg-surface p-4 text-left shadow-[var(--shadow-overlay)] sm:p-5;
+  }
+  .composer-input {
+    @apply flex min-h-14 items-center gap-3 rounded-[var(--radius-control)] border border-border bg-bg py-1.5 pr-1.5 pl-4 transition-[border-color,box-shadow] duration-[120ms] focus-within:border-accent focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_14%,transparent)] has-[[aria-invalid=true]]:border-danger;
+  }
+  .role-chip {
+    @apply inline-flex min-h-9 cursor-pointer items-center rounded-full border border-border px-3.5 text-sm font-medium text-ink-muted transition-colors duration-[120ms] hover:border-border-strong hover:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus;
+  }
+  .role-chip-active {
+    @apply border-ink bg-ink text-bg hover:border-ink hover:text-bg;
+  }
+  .composer-pill {
+    @apply inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-border-strong/60 px-3 text-sm text-ink-muted transition-colors duration-[120ms] hover:border-accent hover:text-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus;
+  }
+  .composer-pill-active {
+    @apply border-solid border-accent/40 bg-accent/[0.06] text-ink;
+  }
+  label.composer-pill:has(+ input:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  /* Project cards (preview of what Proof Check looks for, then details). */
+  .project-preview {
+    @apply relative block h-36 overflow-hidden border-b border-border bg-surface-2/60 p-5;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--ink) 8%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 16px 16px;
+  }
+  .project-preview-window {
+    @apply absolute inset-x-6 top-7 flex flex-col gap-1 rounded-[var(--radius-control)] border border-border bg-surface p-3 shadow-[var(--shadow-card)] transition-transform duration-200 group-hover:-translate-y-1;
+  }
+  .project-badge {
+    @apply absolute top-3 right-3 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold;
   }
 
   /* Product window frame: makes the hero demo read as the real app, not an illustration. */
@@ -277,14 +327,18 @@
   .card-title {
     @apply text-base font-semibold tracking-tight text-ink;
   }
-  /* The one dark surface: the dashboard's next action, ink on paper inverted. */
+  /* Next action: a light card with a thin indigo top rule and a faint tint, so it leads without shouting. */
   .next-card {
-    @apply relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-6 text-bg shadow-[var(--shadow-overlay)] sm:p-8;
+    @apply relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface p-6 shadow-[var(--shadow-card)] sm:p-7;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 55%
+    );
   }
-  .next-card::after {
+  .next-card::before {
     content: "";
-    @apply pointer-events-none absolute -top-24 -right-24 size-72 rounded-full blur-3xl;
-    background: radial-gradient(closest-side, rgb(99 102 241 / 0.45), transparent);
+    @apply absolute inset-x-0 top-0 h-0.5 bg-accent;
   }
   .row-button {
     @apply flex w-full cursor-pointer flex-col px-4 py-3 text-left transition-colors duration-[120ms] hover:bg-surface-2;
@@ -308,8 +362,65 @@
     @apply mx-0.5 inline-flex h-5 min-w-5 -translate-y-0.5 items-center justify-center rounded-md border border-border bg-surface-2 px-1 align-middle font-mono text-[0.7rem] font-semibold text-accent transition-colors duration-[120ms] hover:border-accent hover:bg-accent hover:text-accent-ink;
   }
   .project-card {
-    @apply flex h-full flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5 text-inherit no-underline shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-[160ms] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-overlay)] sm:p-6;
+    @apply flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface text-inherit no-underline shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-[160ms] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-overlay)];
   }
+  /* Roadmap map: phases on a central spine, skills branching left and right (one column on phones). */
+  .map-legend {
+    @apply flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[var(--radius-card)] border border-border bg-surface p-4 shadow-[var(--shadow-card)];
+  }
+  .map-spine {
+    @apply relative flex flex-col gap-10 md:gap-14;
+  }
+  .map-spine::before {
+    content: "";
+    @apply absolute top-4 bottom-4 left-1/2 hidden w-0.5 -translate-x-1/2 bg-accent/25 md:block;
+  }
+  .map-row {
+    @apply relative grid gap-3 md:grid-cols-[1fr_15rem_1fr] md:items-center md:gap-8;
+  }
+  .map-phase {
+    @apply relative z-10 order-first flex flex-col items-center gap-0.5 rounded-[var(--radius-card)] border-2 border-ink bg-surface px-4 py-3 text-center shadow-[var(--shadow-card)] md:order-none;
+  }
+  .map-phase-current {
+    @apply border-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_15%,transparent)];
+  }
+  .map-here {
+    @apply mt-1 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-ink;
+  }
+  .map-branch {
+    @apply relative flex flex-col gap-2.5;
+  }
+  /* Dotted connector from each branch to the spine (wide screens only). */
+  .map-branch::after {
+    content: "";
+    @apply absolute top-1/2 hidden w-8 border-t-2 border-dotted border-accent/40 md:block;
+  }
+  .map-branch-left::after {
+    @apply -right-8;
+  }
+  .map-branch-right::after {
+    @apply -left-8;
+  }
+  .map-skill {
+    @apply flex w-full cursor-pointer flex-col rounded-[var(--radius-control)] border border-border border-l-[3px] bg-surface px-3.5 py-3 text-left shadow-[var(--shadow-card)] transition-[border-color,box-shadow,transform] duration-[160ms] hover:-translate-y-px hover:border-accent hover:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_14%,transparent)];
+  }
+  .map-skill-done {
+    @apply border-l-evidence bg-surface-2/50;
+  }
+  .map-skill-next {
+    @apply border-l-accent;
+  }
+  .map-skill-in-progress {
+    @apply border-l-signal;
+  }
+  .map-skill-gap,
+  .map-skill-locked {
+    @apply border-l-border-strong;
+  }
+  .map-start-tag {
+    @apply absolute -top-2.5 right-3 z-10 rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-semibold text-accent-ink shadow-[var(--shadow-card)];
+  }
+
   /* Roadmap spine: a vertical rule with a coloured dot per phase. */
   .spine {
     @apply relative flex flex-col gap-10 border-l border-border pl-6 sm:pl-8;

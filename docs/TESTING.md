@@ -1,7 +1,7 @@
 # Testing strategy
 
-Run everything: `npm run verify` (lint → typecheck → knip → unit/integration with coverage → build).
-E2E: `npm run test:e2e`. Live smoke: `npm run smoke -- https://<deployed-url>`.
+Run everything: `npm run verify` (lint → typecheck → knip → unit/integration/page tests with coverage → build → bundle
+budget). Live smoke against a deployment: `npm run smoke -- https://<deployed-url>`. AI evaluation: `npm run eval:ai`.
 
 ## Layers
 
@@ -14,10 +14,10 @@ E2E: `npm run test:e2e`. Live smoke: `npm run smoke -- https://<deployed-url>`.
 | Components | Testing Library + `vitest-axe` | each page and key feature: loading / empty / error / success states; **axe 0 violations in light and dark** | ≥ 85% |
 | Reduced motion | Testing Library | with `prefers-reduced-motion: reduce`, content is visible (no opacity 0 left) | must pass |
 | Contrast tokens | Vitest | computes WCAG contrast for every text/background token pair in both themes (≥ 4.5:1; UI/focus ≥ 3:1) | must pass |
-| Architecture | Vitest | import-direction rules; no external `fetch` outside adapters; no `dangerouslySetInnerHTML`; no secrets in `dist/` | must pass |
-| E2E | Playwright + `@axe-core/playwright` (every spec fails on any browser console error/warning or page error) | (1) demo profile → dashboard → roadmap → skill drawer → project → proof result (mocked API); (2) fresh onboarding with mocked GitHub; (3) keyboard-only run of flow 1; (4) 320 px viewport no horizontal scroll; (5) error pages: unknown route → 404, API 500 → ServerError, 429 → RateLimited, offline → Offline | must pass |
-| Deployed reliability | `scripts/smoke.mjs` | live URL: `/` 200 + CSP header present, `/api/health` ok, `/api/github/repos` real call for a known user, `/api/ai/jd` returns `mode` | run before each submission |
-| Lighthouse | `@lhci/cli` | deployed URL, mobile + desktop: Performance ≥ 95, Accessibility = 100, Best Practices = 100, SEO = 100 | recorded in EVALUATION_EVIDENCE.md |
+| Architecture | ESLint (`no-restricted-imports` layer boundaries, `react/no-danger`), `knip` | import direction shared → apps only; no unused code or dependencies; no raw HTML rendering | must pass (CI) |
+| User journeys (D-054) | Testing Library + user-event + MSW, full app router in jsdom | `pages.test.tsx`, `states.test.tsx`, `features.test.tsx`: demo → dashboard → skill drawer → roadmap → project → Proof Check → receipt; fresh analysis with streamed progress; keyboard paths (map arrows, tabs, dialogs, Escape and focus return); every failure state (404, crash, stale chunk, offline, rate limit, user not found, empty account); axe on each page | must pass |
+| Deployed reliability | `scripts/smoke.mjs` | live URL: pages and SPA deep links, security headers, robots/sitemap/llms.txt content, `/api/health`, 400/403/404/415 error contracts, a real `/api/github/repos` call | run after every deploy |
+| Lighthouse | `lighthouse` CLI | deployed URL, mobile + desktop: Performance ≥ 95, Accessibility = 100, Best Practices = 100, SEO = 100 | recorded in EVALUATION_EVIDENCE.md |
 
 ## Conventions
 

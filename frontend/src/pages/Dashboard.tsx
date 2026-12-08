@@ -17,6 +17,7 @@ import {
   TopGaps,
 } from "../features/dashboard/DashboardCards.tsx";
 import { ProfileControls } from "../features/dashboard/ProfileControls.tsx";
+import { StatStrip } from "../features/dashboard/StatStrip.tsx";
 import { EvidenceMap } from "../features/evidence/EvidenceMap.tsx";
 import { SkillDrawer } from "../features/evidence/SkillDrawer.tsx";
 import { buildMapData } from "../features/evidence/map-data.ts";
@@ -35,7 +36,7 @@ function DashboardContent({ profile, view, knowledge }: ProfilePageProps) {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1">
         <p className="eyebrow">Dashboard · {view.role.name}</p>
-        <h1 className="text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="text-[clamp(1.75rem,2vw+1rem,2.5rem)] leading-tight font-semibold tracking-tight text-ink">
           {profile.githubUsername ? (
             <>
               What <span className="text-accent">@{profile.githubUsername}</span>’s code proves
@@ -51,7 +52,11 @@ function DashboardContent({ profile, view, knowledge }: ProfilePageProps) {
           </p>
         ) : null}
       </header>
-      <NextActionCard view={view} knowledge={knowledge} onOpenSkill={setSkillId} />
+      <StatStrip view={view} profile={profile} />
+      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <NextActionCard view={view} onOpenSkill={setSkillId} />
+        <RecommendedProject view={view} knowledge={knowledge} />
+      </div>
       <section aria-labelledby="map-title" className="card-block">
         <h2 id="map-title" className="card-title">
           Evidence map
@@ -78,10 +83,9 @@ function DashboardContent({ profile, view, knowledge }: ProfilePageProps) {
           />
         )}
       </section>
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         <EvidenceSummary view={view} />
         <TopGaps view={view} knowledge={knowledge} onOpenSkill={setSkillId} />
-        <RecommendedProject view={view} knowledge={knowledge} />
       </div>
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="card-block">

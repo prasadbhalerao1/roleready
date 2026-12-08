@@ -55,3 +55,22 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 - T-19 | 2026-12-08 02:01 | tokens.css (DESIGN.md values, light + dark + data-theme override), Tailwind v4 @theme inline mapping, Fraunces opsz (display only) + system UI stack + mono, fluid clamp() type scale, focus-visible ring, reduced-motion rule, motion.ts tokens (120/200/280, all ≤300), theme hook + pre-paint theme-init.js (CSP-safe), branded first-paint shell; WCAG contrast test on all required pairs in both themes (48 frontend tests).
 - T-20 | 2026-12-08 02:35 | UI kit: Button (loading/aria-busy), Field render-prop wiring (label/hint/error ids, aria-invalid), Select/TextArea, StatusPill (icon+label, never colour alone), EvidenceChip (encoded GitHub link), Badge/Card/Alert/EmptyState/Skeleton/SkipLink, Radix Dialog/Drawer (enter <=240 ms, exit 150 ms, focus return to the opener; Radix only returns to its own Trigger) and Tabs. expectAccessible axe helper; 15 component tests incl. focus trap/Escape/arrow keys.
 - T-21..T-28 | 2026-12-08 03:05 | Frontend end to end: app shell (wouter + View Transitions, lazy routes with one retry, route focus/title, offline banner, error boundary with stale-chunk detection, designed 404/500/update pages), typed zod-validated API client with NDJSON streaming and BYOK headers, versioned zustand stores (profile in localStorage validated on load; BYOK in sessionStorage), pure profile transforms, derive.ts wiring the shared engine. Pages: Landing (live evidence demo, evidence ladder slider, proof demo, honesty strip), Analyze (repo picker, in-browser resume reading, JD, streamed 3-stage progress, cancel, cause-specific errors), Dashboard (next action, Evidence Map with keyboard + table view, signals by level, top gaps, recommended project, labelled briefing with clickable citations, setup/export/delete), skill drawer (evidence with file links, rule ids and 'does not prove' caveats), Roadmap (phase spine + weekly plan), Projects + workspace (milestones unlock in order), Proof Check (results with citations, guard explanations, receipt link), Receipt (validated fragment, honest disclaimer), Settings (BYOK). Demo snapshot from the live analyser (147 evidence items, 8 repos). 30 new frontend tests incl. axe on every page; tested in Chrome.
+
+## Resume here (2026-12-08 06:45, account switch)
+
+Pushed and green up to `7528ab7` (redesign) + `0b37ffa` (live NDJSON fix). Frontend production deploy is still the
+`064af77` build: run `npm run deploy:web` (stop `npm run dev` first; it wipes node_modules otherwise, then `npm ci`).
+
+Uncommitted work on disk (finish, gate, commit in this order):
+1. Resume: `features/resume/{structure-resume,ResumeView,ResumeInput}` + image OCR in `analysis/read-resume.ts`
+   (tesseract.js self-hosted via `frontend/scripts/copy-ocr-assets.mjs` -> `public/ocr`, gitignored). TODO: add
+   `'wasm-unsafe-eval'` to script-src in `frontend/vercel.json` CSP or OCR fails in production.
+2. Roadmap: `features/roadmap/{RoadmapMap,RoadmapLegend}` (roadmap.sh-style spine, React Flow removed again).
+3. Dashboard top: `features/dashboard/StatStrip.tsx`, light next-action card beside the recommended project.
+4. Landing: `features/landing/{HeroComposer,ProductShot}` (Sklor-style composer: role chips, username, attach resume,
+   JD; Linear-style product shot). `store/draft-store.ts` hands resume/JD to Analyze: still TODO in `pages/Analyze.tsx`
+   (read `useDraftStore.getState().take()` on mount, pass resume text to ResumeInput as initial text, JD as initial value).
+5. Projects: `features/projects/ProjectCard.tsx` (Frontend Mentor-style). TODO: use it in `pages/Projects.tsx`
+   (grid `md:grid-cols-2 lg:grid-cols-3`).
+Then: gate (scratchpad precommit: whitespace, secrets, em dash, `npm run verify`), commit, deploy, Lighthouse on prod,
+SEO files (robots, sitemap, llms.txt), README rewrite, EVALUATION_EVIDENCE with measured numbers, submit before 14:00.

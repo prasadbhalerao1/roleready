@@ -71,7 +71,7 @@ export function StartForm({ idPrefix }: { idPrefix: string }) {
           onChange={(e) => {
             setRoleId(e.target.value);
           }}
-          className="start-control"
+          className="start-control select-control"
         >
           {catalog.roles.map((role) => (
             <option key={role.slug} value={role.slug}>
@@ -104,7 +104,7 @@ export function StartForm({ idPrefix }: { idPrefix: string }) {
         type="submit"
         loading={busy}
         loadingLabel="Opening…"
-        className="min-h-12 sm:col-span-2 xl:col-span-1"
+        className="min-h-12 w-full sm:col-span-2 sm:w-auto sm:justify-self-start sm:px-6"
       >
         Analyse my GitHub
       </Button>

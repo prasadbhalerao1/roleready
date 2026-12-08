@@ -9,3 +9,4 @@ playwright-report
 test-results
 shared/knowledge/**/*.json
 **/.vercel
+frontend/public/ocr

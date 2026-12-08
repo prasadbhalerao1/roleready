@@ -93,7 +93,7 @@ export function TextArea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
  */
 export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cx(CONTROL_CLASS, "min-h-11 appearance-auto pr-8", className)} {...props}>
+    <select className={cx(CONTROL_CLASS, "select-control min-h-11", className)} {...props}>
       {children}
     </select>
   );

@@ -19,6 +19,8 @@ export interface OverlayProps {
   title: string;
   description?: string;
   children: ReactNode;
+  /** Dialog width: "md" for confirmations, "lg" for content such as the resume viewer. */
+  size?: "md" | "lg";
 }
 
 /**
@@ -84,7 +86,14 @@ const BACKDROP =
  * Centered modal dialog.
  * @param props - Overlay props.
  */
-export function Dialog({ open, onOpenChange, title, description, children }: OverlayProps) {
+export function Dialog({
+  open,
+  onOpenChange,
+  title,
+  description,
+  children,
+  size = "md",
+}: OverlayProps) {
   const focusReturn = useFocusReturn();
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
@@ -93,7 +102,7 @@ export function Dialog({ open, onOpenChange, title, description, children }: Ove
         <RadixDialog.Content
           {...focusReturn}
           {...(description ? {} : { "aria-describedby": undefined })}
-          className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-card)] border border-border bg-surface p-6 shadow-[var(--shadow-overlay)] data-[state=open]:animate-[rr-rise_200ms_cubic-bezier(.2,.8,.2,1)] data-[state=closed]:animate-[rr-sink_150ms_ease-in]"
+          className={`fixed top-1/2 left-1/2 z-50 max-h-[90dvh] overflow-y-auto ${size === "lg" ? "w-[min(94vw,880px)]" : "w-[min(92vw,520px)]"} -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-card)] border border-border bg-surface p-6 shadow-[var(--shadow-overlay)] data-[state=open]:animate-[rr-rise_200ms_cubic-bezier(.2,.8,.2,1)] data-[state=closed]:animate-[rr-sink_150ms_ease-in]`}
         >
           <OverlayHeader title={title} description={description} />
           {children}

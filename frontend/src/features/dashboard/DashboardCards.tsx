@@ -26,46 +26,32 @@ interface CardProps {
  * Full-width "what to do next" card.
  * @param props - Card props.
  */
-export function NextActionCard({ view, knowledge, onOpenSkill }: CardProps) {
+export function NextActionCard({ view, onOpenSkill }: Omit<CardProps, "knowledge">) {
   const next =
     view.roadmap.find((i) => i.status === "next") ??
     view.roadmap.find((i) => i.status === "in-progress");
-  const project = view.projects[0] ? knowledge.projects.get(view.projects[0].projectId) : undefined;
   return (
     <section aria-labelledby="next-title" className="next-card">
-      <p className="text-sm font-medium text-bg/60">Next action</p>
-      <h2
-        id="next-title"
-        className="mt-2 text-[clamp(1.5rem,2vw+1rem,2.1rem)] leading-tight font-semibold"
-      >
+      <p className="eyebrow">Next action</p>
+      <h2 id="next-title" className="mt-2 text-2xl font-semibold tracking-tight text-ink">
         {next ? `Learn ${next.name}` : "Every role skill shows evidence. Prove it with a project."}
       </h2>
-      <p className="mt-2 max-w-2xl text-bg/70">
+      <p className="mt-2 max-w-xl text-ink-muted">
         {next
-          ? next.reasons[0]
+          ? next.reasons.slice(0, 2).join(". ")
           : "A passed Proof Check turns code signals into proof-checked evidence."}
       </p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        {next ? (
-          <button
-            type="button"
-            onClick={() => {
-              onOpenSkill(next.skillId);
-            }}
-            className={buttonClass("secondary", "md", "border-transparent")}
-          >
-            See why and how <ArrowRight aria-hidden className="size-4" />
-          </button>
-        ) : null}
-        {project ? (
-          <Link
-            href={projectPath(project.slug)}
-            className={buttonClass("ghost", "md", "text-bg hover:bg-white/10")}
-          >
-            Project: {project.title}
-          </Link>
-        ) : null}
-      </div>
+      {next ? (
+        <button
+          type="button"
+          onClick={() => {
+            onOpenSkill(next.skillId);
+          }}
+          className={buttonClass("primary", "md", "mt-5 self-start")}
+        >
+          See why and how <ArrowRight aria-hidden className="size-4" />
+        </button>
+      ) : null}
     </section>
   );
 }

@@ -192,6 +192,8 @@ describe("roadmap, receipt and settings states", () => {
       ),
     );
     renderAt("/roadmap", { ...emptyProfile("ai-engineer"), weeklyHours: 1 });
+    expect(await screen.findByText("You are here")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "Phases" }));
     expect((await screen.findAllByText(/^After /)).length).toBeGreaterThan(0);
     await userEvent.click(screen.getByRole("tab", { name: "Weekly plan" }));
     expect(screen.getByText(/Week 1$/)).toBeInTheDocument();
@@ -236,5 +238,62 @@ describe("roadmap, receipt and settings states", () => {
     await userEvent.click(button);
     await userEvent.click(button);
     expect(button.textContent).toBe(first);
+  });
+});
+
+describe("redesign states", () => {
+  it("explains a saved profile whose role no longer exists and loads the demo in place", async () => {
+    renderAt("/roadmap", emptyProfile("retired-role"));
+    expect(await screen.findByRole("heading", { name: /no longer available/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /explore a demo profile/i }));
+    expect(await screen.findByRole("heading", { name: /what to learn/i })).toBeInTheDocument();
+  });
+
+  it("cycles light, dark and system themes from the header", async () => {
+    renderAt("/settings");
+    const toggle = await screen.findByRole("button", { name: /change theme/i });
+    await userEvent.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    await userEvent.click(screen.getByRole("button", { name: /change theme/i }));
+    expect(document.documentElement.dataset.theme).toBe("system");
+    await userEvent.click(screen.getByRole("button", { name: /change theme/i }));
+    expect(document.documentElement.dataset.theme).toBe("light");
+  });
+});
+
+describe("hand-off from the landing composer", () => {
+  it("pre-fills the resume claims and JD on the Analyze page", async () => {
+    const { useDraftStore } = await import("../store/draft-store.ts");
+    useDraftStore.getState().set({
+      resumeText: "Skills\nNode.js and Redis",
+      jdText: "We need Node.js and PostgreSQL experience for this backend role.",
+    });
+    server.use(
+      http.post("*/api/github/repos", () =>
+        HttpResponse.json({ username: "octocat", repos: [repo("api")], suggested: ["api"] }),
+      ),
+    );
+    renderAt("/analyze?user=octocat&role=backend-developer");
+    expect(
+      await screen.findByText(/Resume attached on the first screen/, {}, { timeout: 4000 }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Skills found in your resume" })).toHaveTextContent(
+      "Redis",
+    );
+    expect(screen.getByLabelText("Job description (optional)")).toHaveValue(
+      "We need Node.js and PostgreSQL experience for this backend role.",
+    );
+    await userEvent.click(screen.getByRole("button", { name: /view resume and matches/i }));
+    expect(await screen.findByRole("dialog", { name: /your resume/i })).toBeInTheDocument();
+  });
+
+  it("remembers a closed roadmap legend and hides Next when everything is done", async () => {
+    const { RoadmapLegend } = await import("../features/roadmap/RoadmapLegend.tsx");
+    window.localStorage.setItem("roleready.roadmap-legend-dismissed", "1");
+    render(<RoadmapLegend done={5} total={5} next={null} onOpen={vi.fn()} />);
+    expect(screen.getByText("5 of 5 skills done")).toBeInTheDocument();
+    expect(screen.queryByText("Shown in your code")).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Next/ })).toBeNull();
+    window.localStorage.removeItem("roleready.roadmap-legend-dismissed");
   });
 });

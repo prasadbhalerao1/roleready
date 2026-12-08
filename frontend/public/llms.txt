@@ -1,0 +1,24 @@
+# RoleReady
+
+> RoleReady helps Indian engineering students preparing for campus placements see which skills for a target role
+> (Backend Developer, AI Engineer, ML Specialist) their public GitHub code actually demonstrates, with a link to the
+> file and rule behind every finding, then builds a prerequisite-ordered roadmap, recommends an industry-style project
+> and checks the student's project repository against its acceptance criteria (Proof Check).
+
+## How it works
+- Input: a public GitHub username and a target role; optionally a resume (read in the browser, never uploaded; PDF or
+  image) and a job description.
+- Evidence: repositories are read, never run. Versioned rules detect dependencies, implementations, tests and CI.
+  Each finding records the repository, file path, rule id and a caveat stating what it does not prove.
+- Evidence ladder: not observed < claimed < dependency < implementation < tested < proof-checked. Resume skills and
+  "I know this" stay at claimed.
+- Priority: tier x importance x job-description emphasis x gap, shown as bands with reasons; roadmap ordered by
+  prerequisites (topological sort).
+- AI (Gemini or the student's own provider) only extracts job-description requirements (with verbatim quotes) and
+  writes a briefing from computed facts; it never sets a level. Outputs are schema-validated and labelled.
+- No readiness percentages or hiring predictions.
+
+## Links
+- App: https://roleready-web.vercel.app/
+- API index: https://roleready-web.vercel.app/api
+- Health: https://roleready-web.vercel.app/api/health

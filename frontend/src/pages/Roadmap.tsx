@@ -1,10 +1,11 @@
 /**
- * @file Roadmap: the role's phases as a vertical spine (prerequisite order), and a week-by-week plan at the student's
+ * @file Roadmap: a scrollable map (phases on a spine, skills branching left and right), the phases as a list, and a
+ * week-by-week plan at the student's
  * study pace. Every row opens the skill panel with its evidence and reasons.
  * Owns: page composition, the active tab and the selected skill.
  * Does not: order or schedule skills (shared roadmap/topo-sort and schedule do).
  * States: no profile (empty state), all done, mixed statuses; locked rows say what blocks them.
- * A11y: Radix Tabs (arrow keys); each phase is a list with a heading; status is icon + text.
+ * A11y: Radix Tabs (arrow keys); map nodes are buttons; each phase list has a heading; status is icon + text.
  */
 import { useState } from "react";
 import type { RoadmapItem } from "@roleready/shared/domain/roadmap/build-roadmap";
@@ -17,6 +18,8 @@ import { Tabs } from "../components/ui/Overlay.tsx";
 import { SkillDrawer } from "../features/evidence/SkillDrawer.tsx";
 import { RequireProfile, type ProfilePageProps } from "../features/profile/RequireProfile.tsx";
 import { cx } from "../lib/cx.ts";
+import { RoadmapMap } from "../features/roadmap/RoadmapMap.tsx";
+import { RoadmapLegend } from "../features/roadmap/RoadmapLegend.tsx";
 
 /** What every row needs besides its item. */
 interface RowContext {
@@ -183,10 +186,28 @@ function WeeklyPlan({
  * @param props - Profile, view and knowledge.
  */
 function RoadmapContent({ profile, view, knowledge }: ProfilePageProps) {
-  const [tab, setTab] = useState("phases");
+  const [tab, setTab] = useState("map");
+  const allItems = view.phases.flatMap((p) => p.items);
+  const next =
+    allItems.find((i) => i.status === "next") ?? allItems.find((i) => i.status === "in-progress");
   const [skillId, setSkillId] = useState<string | null>(null);
   const ctx = rowContext(view.schedule, knowledge, setSkillId);
   const items = [
+    {
+      value: "map",
+      label: "Map",
+      content: (
+        <div className="flex flex-col gap-6">
+          <RoadmapLegend
+            done={allItems.filter((i) => i.status === "done").length}
+            total={allItems.length}
+            next={next ? { id: next.skillId, name: next.name } : null}
+            onOpen={setSkillId}
+          />
+          <RoadmapMap phases={view.phases} nextId={next?.skillId} onOpen={setSkillId} />
+        </div>
+      ),
+    },
     { value: "phases", label: "Phases", content: <PhaseSpine phases={view.phases} ctx={ctx} /> },
     {
       value: "weeks",
