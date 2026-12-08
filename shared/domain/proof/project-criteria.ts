@@ -107,7 +107,7 @@ function gradeCriterion(criterion: Criterion, ctx: GradingContext): ProofCriteri
     };
   }
   const detail =
-    `Only partly shown: ${describeHit(first)}, but no source file using it was found. ` +
+    `Only partly shown: ${describeHit(first)}, but none of the source files read use it. ` +
     "Commit the code that implements it (outside tests and docs).";
   return {
     ...base,

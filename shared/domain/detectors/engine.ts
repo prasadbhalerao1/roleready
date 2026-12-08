@@ -13,7 +13,7 @@ import { distinctCommitDays } from "./activity.ts";
 import { findContent } from "./content-match.ts";
 import { matchesAny } from "./globs.ts";
 import { indexDependencies, type DependencyIndex } from "./manifests.ts";
-import { isIgnoredPath } from "./sampling.ts";
+import { IMPLEMENTATION_TYPES, isRulePathAllowed } from "./sampling.ts";
 
 /** Evidence and notes produced for one repository. */
 export interface RepoEvaluation {
@@ -29,16 +29,6 @@ interface RuleHit {
   detail: string;
 }
 
-/** Rule types that demonstrate building something (D-037). */
-const IMPLEMENTATION_TYPES = new Set(["implementation", "artifact", "workflow"]);
-
-/** Prose files: writing about a skill is a claim (readme.ts), never implementation (D-066). */
-const DOC_FILE = /\.(?:md|mdx|markdown|txt|rst|adoc)$/i;
-
-/** Test files and folders: code here exercises a skill; it is not where the skill is implemented (D-066). */
-export const TEST_FILE =
-  /(?:^|\/)(?:tests?|__tests__|spec)\/|\.(?:test|spec)\.[^/]+$|(?:^|\/)test_[^/]+\.py$|_test\.(?:py|go)$/i;
-
 /**
  * Matches a dependency rule against the manifest index.
  * @param rule - Rule with `dependencies`.
@@ -51,22 +41,6 @@ function matchDependency(rule: EvidenceRule, deps: DependencyIndex): RuleHit | n
     if (path) return { rule, path, detail: `${name} listed in ${path}` };
   }
   return null;
-}
-
-/**
- * Checks whether a path is outside ignored directories and the rule's exclusions.
- * @param path - Repository-relative path.
- * @param rule - Evidence rule.
- * @returns True when the rule may inspect this path.
- */
-function isRulePathAllowed(path: string, rule: EvidenceRule): boolean {
-  if (isIgnoredPath(path)) return false;
-  // A doc file only counts for a rule that explicitly targets docs (e.g. a published README).
-  if (DOC_FILE.test(path) && !rule.pathPatterns?.some((glob) => DOC_FILE.test(glob))) return false;
-  // `bcrypt` inside auth.test.ts shows a test, not an auth implementation.
-  if (IMPLEMENTATION_TYPES.has(rule.evidenceType) && TEST_FILE.test(path)) return false;
-  const excluded = rule.excludePathPatterns;
-  return !excluded?.length || !matchesAny(path, excluded);
 }
 
 /**

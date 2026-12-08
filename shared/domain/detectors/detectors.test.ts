@@ -134,6 +134,29 @@ describe("sampling", () => {
     expect(picked).toContain("Dockerfile");
   });
 
+  it("reads files whose path names a rule token before generic files (D-066)", () => {
+    // Shape of a real Express repo where the JWT and bcrypt code sat after 30 alphabetically earlier files.
+    const generic = Array.from({ length: 30 }, (_, i) => ({ path: `backend/src/a${i}.js`, size: 100 }));
+    const tree = [
+      ...generic,
+      { path: "backend/src/core/security/jwt.js", size: 300 },
+      { path: "backend/src/core/security/bcrypt.js", size: 300 },
+    ];
+    const picked = selectSampleFiles(tree, rules);
+    expect(picked).toContain("backend/src/core/security/jwt.js");
+    expect(picked).toContain("backend/src/core/security/bcrypt.js");
+  });
+
+  it("does not spend implementation samples on test files or prose", () => {
+    const authOnly = rules.filter((r) => r.key === "auth-code");
+    const tree = [
+      { path: "src/auth.test.ts", size: 100 },
+      { path: "src/AUTH.md", size: 100 },
+      { path: "src/auth.ts", size: 100 },
+    ];
+    expect(selectSampleFiles(tree, authOnly)).toEqual(["src/auth.ts"]);
+  });
+
   it("returns nothing for an empty tree and respects a custom limit", () => {
     expect(selectSampleFiles([], rules)).toEqual([]);
     expect(selectSampleFiles(expressPgApi.paths, rules, 2)).toHaveLength(2);
