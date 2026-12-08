@@ -82,8 +82,8 @@ via dynamic `import()` (one chunk per role), so first load carries no curriculum
 
 ## 3. GitHub analysis
 
-### 3.1 Adapter (`backend/src/adapters/github`)
-- `listRepos(username)` - GraphQL `user(login){ repositories(first:30, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false, orderBy:{field:PUSHED_AT,direction:DESC}) { nodes { name pushedAt primaryLanguage{name} isArchived } } }`.
+### 3.1 Adapter (`backend/src/modules/github/adapter`)
+- `listRepos(username)` - GraphQL `user(login){ repositories(first:100, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false, orderBy:{field:PUSHED_AT,direction:DESC}) { nodes { name pushedAt primaryLanguage{name} isArchived } } }`.
 - `fetchSnapshots(owner, names[≤10])` - ONE query with aliases `r0…r9`, each:
   `repository(owner,name){ name url pushedAt description isFork stargazerCount
   languages(first:8, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{name} } }
@@ -93,7 +93,7 @@ via dynamic `import()` (one chunk per role), so first load carries no curriculum
   pyproject: object(expression:"HEAD:pyproject.toml"){ ... on Blob { text } }
   pom: object(expression:"HEAD:pom.xml"){ ... on Blob { text } }
   gomod: object(expression:"HEAD:go.mod"){ ... on Blob { text } }
-  defaultBranchRef{ name target{ ... on Commit { oid history(first:100){ totalCount nodes{ committedDate author{ user{ login } } } } } } }
+  defaultBranchRef{ name target{ ... on Commit { oid history(first:50){ totalCount nodes{ committedDate } } } } }
   pullRequests{ totalCount } }`.
   Also try `readme.md` lowercase only if `README.md` is null.
 - **Monorepo manifests:** after the trees arrive, collect nested manifest paths (`**/package.json`, `**/requirements.txt`,
@@ -213,7 +213,7 @@ student confirms with checkboxes. Scanned/empty PDF (< 50 chars text) → friend
 | `POST /api/ai/jd` | `{ roleId, text (40..12000 chars) }` | `{ requirements: JdRequirement[], unmapped: string[], mode:"ai"|"keyword", note? }` | 400, 429 |
 | `POST /api/ai/briefing` | `{ roleId, weeklyHours, topGaps: {skillId, band, reasons[]}[≤5], strengths: {skillId, level, evidenceId}[≤8], nextSkillId?, recommendedProjectId? }` | `{ paragraphs: string[1..4], citations: string[], mode:"ai"|"template" }` | 400, 429 |
 
-Error body always `{ error: { code, message, requestId, retryAfterSeconds? } }`. All contracts live in `shared/schemas/{common,evidence,github,ai,proof,receipt,profile}.ts`. Codes listed in `backend/src/lib/app-error.ts`.
+Error body always `{ error: { code, message, requestId, retryAfterSeconds? } }`. All contracts live in `shared/schemas/{common,evidence,github,ai,proof,receipt,profile}.ts`. Codes listed in `backend/src/platform/lib/app-error.ts`.
 
 ---
 
@@ -250,7 +250,7 @@ integrations that exist.
 
 ## 9. Roadmaps - one graph, two lenses
 
-**Data:** each role has `phases: {id, title, summary, skillIds}[]` (4-6) in `shared/data/roles.ts`; integrity test: every
+**Data:** each role has `phases: {id, title, summary, skillIds}[]` (4-6) in `shared/knowledge/roles/*.json`; integrity test: every
 required skill in exactly one phase, every prerequisite in the same or an earlier phase. Content is original.
 
 **Lens A - Role roadmap (generic):** the full curated graph of a role, identical for everyone. Public routes

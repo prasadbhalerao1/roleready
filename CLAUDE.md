@@ -79,9 +79,9 @@ Dependency direction is one-way: `frontend → shared`, `backend → shared`. `s
 - **Every file starts with a header JSDoc**: purpose, what it owns, what it must not do (UI: props/states/a11y notes).
 - **Every exported symbol has JSDoc** with `@param`/`@returns`. Add *why* comments for non-obvious choices.
 - No `any`, no `as` casts to silence types (allowed only for `as const`), no non-null `!`. `noUncheckedIndexedAccess` on.
-- No `console.*` - server uses `backend/src/lib/logger.ts` (JSON, no PII); client shows errors in UI.
-- No magic numbers/strings: put them in `shared/constants/*` or `backend/src/config/*` with a comment explaining the value.
-- One error type: `AppError` (`backend/src/lib/app-error.ts`) mapped to HTTP by the error middleware. Never leak stack traces.
+- No `console.*` - server uses `backend/src/platform/lib/logger.ts` (JSON, no PII); client shows errors in UI.
+- No magic numbers/strings: put them in `shared/constants/*` or `backend/src/platform/config/*` with a comment explaining the value.
+- One error type: `AppError` (`backend/src/platform/lib/app-error.ts`) mapped to HTTP by the error middleware. Never leak stack traces.
 - **Server relative imports use explicit `.js` extensions** (Node ESM on Vercel fails otherwise - `ERR_MODULE_NOT_FOUND`).
 - Render all user/GitHub/AI text as plain text. Never `dangerouslySetInnerHTML`. README text is never rendered as HTML.
 - Never execute, eval or install anything from a student's repository. Read metadata and bounded text only.

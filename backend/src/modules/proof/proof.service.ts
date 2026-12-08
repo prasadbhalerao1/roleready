@@ -1,7 +1,7 @@
 /**
  * @file Proof Check use case: snapshot the submitted repository, check the demo URL safely, evaluate criteria.
  * Owns: parsing the repository link, demo reachability and assembling inputs for the pure evaluator.
- * Does not: decide outcomes (shared/domain/proof does) or store history (the profile module does).
+ * Does not: decide outcomes (shared/domain/proof does) or store history (the browser profile store does, D-065).
  * Why: a Proof Check must use exactly the same snapshot pipeline as analysis, so results are consistent.
  */
 import { evaluateProof } from "@roleready/shared/domain/proof/evaluate";

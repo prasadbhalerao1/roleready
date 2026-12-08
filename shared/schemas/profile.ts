@@ -1,9 +1,9 @@
 /**
- * @file Persisted student profile (browser storage and the signed-in account copy).
+ * @file Persisted student profile (browser storage; there are no accounts, D-065).
  * Owns: the versioned profile shape and project progress.
- * Does not: migrate storage (frontend/src/store does) or talk to the database (backend repositories do).
- * Why: the same validated shape is stored locally and on the server, so corrupt or foreign data is rejected
- * in both places instead of crashing the UI.
+ * Does not: migrate or persist storage (frontend/src/store does).
+ * Why: stored data is validated on every load, so corrupt, stale or hand-edited data is rejected instead of
+ * crashing the UI.
  */
 import { z } from "zod";
 import { GithubLoginSchema, IsoDateSchema, SlugSchema } from "./common.ts";
