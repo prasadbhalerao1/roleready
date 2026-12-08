@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { createLogger } from "../lib/logger.js";
-import { LangfuseTracer, logTracer, toIngestionEvents } from "./langfuse-tracer.js";
+import { LangfuseTracer, logTracer, toOtlpSpan } from "./langfuse-tracer.js";
 import { noopTracer, type GenerationRecord } from "./tracer.js";
 
 const record: GenerationRecord = {
@@ -22,16 +22,17 @@ const record: GenerationRecord = {
 };
 
 describe("Langfuse tracer", () => {
-  it("builds a trace and a generation with metadata only", () => {
-    const events = toIngestionEvents(record, "2026-12-08T00:00:01.000Z");
-    expect(events).toHaveLength(2);
-    expect(JSON.stringify(events)).toContain('"name":"jd-extract.v1"');
-    expect(JSON.stringify(events)).toContain('"startTime":"2026-12-08T00:00:00.180Z"');
-    expect(
-      JSON.stringify(
-        toIngestionEvents({ ...record, outcome: "quota" }, "2026-12-08T00:00:01.000Z"),
-      ),
-    ).toContain("WARNING");
+  it("builds one OTLP generation span with metadata only", () => {
+    const span = toOtlpSpan(record, Date.parse("2026-12-08T00:00:01.000Z"));
+    const text = JSON.stringify(span);
+    expect(span.name).toBe("jd-extract.v1");
+    expect(span.startTimeUnixNano).toBe("1796688000180000000");
+    expect(text).toContain('"langfuse.observation.type","value":{"stringValue":"generation"}');
+    expect(text).toContain('"gen_ai.usage.input_tokens","value":{"intValue":"900"}');
+    expect(text).not.toContain("WARNING");
+    const failed = toOtlpSpan({ ...record, outcome: "quota", model: undefined }, 0);
+    expect(JSON.stringify(failed)).toContain("WARNING");
+    expect(JSON.stringify(failed)).not.toContain("gen_ai.request.model");
   });
 
   it("batches records and sends them with basic auth on flush", async () => {
@@ -54,10 +55,10 @@ describe("Langfuse tracer", () => {
     tracer.recordGeneration(record);
     await tracer.flush();
     expect(sent).toHaveLength(1);
-    expect(sent[0]?.url).toBe("https://lf.example/api/public/ingestion");
+    expect(sent[0]?.url).toBe("https://lf.example/api/public/otel/v1/traces");
     expect(sent[0]?.auth).toBe(`Basic ${Buffer.from("pk:sk").toString("base64")}`);
     const payload: unknown = JSON.parse(sent[0]?.body ?? "{}");
-    expect(payload).toHaveProperty("batch.length", 4);
+    expect(payload).toHaveProperty(["resourceSpans", 0, "scopeSpans", 0, "spans", "length"], 2);
   });
 
   it("logs and swallows delivery failures", async () => {
