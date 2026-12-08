@@ -1,6 +1,6 @@
 /**
  * @file Dashboard stat strip: where the role's skills stand, in counts a first-time visitor can read.
- * Owns: splitting the role's skills into proven by code, resume only and not found yet (the three always add up to
+ * Owns: splitting the role's skills into proven by code, mentioned but not shown and not found yet (the three always add up to
  * the role total), plus the number of repositories read; each count carries a one-line explanation.
  * Does not: compute levels (reads the derived view) or show percentages (DESIGN.md: counts, never scores).
  * A11y: a description list, so each number is read with its label.
