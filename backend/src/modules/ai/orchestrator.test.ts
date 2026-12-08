@@ -9,12 +9,7 @@ import { noopTracer, type GenerationRecord } from "../../platform/observability/
 import { GeminiPool } from "./llm/gemini-pool.js";
 import { classifyError, LlmFailure, type LlmRequest, type LlmTransport } from "./llm/transport.js";
 import { AiOrchestrator } from "./orchestrator.js";
-import {
-  briefingV1,
-  citationsIn,
-  normalizeCitations,
-  type BriefingInput,
-} from "./prompts/briefing.v1.js";
+import { briefingV1, citationsIn, type BriefingInput } from "./prompts/briefing.v1.js";
 import { jdExtractV1, type JdExtractInput } from "./prompts/jd-extract.v1.js";
 
 type Step = string | LlmFailure;
@@ -171,7 +166,6 @@ describe("briefing grounding", () => {
   });
 
   it("splits a grouped citation into one marker per id in the accepted briefing", async () => {
-    expect(normalizeCitations("SQL [E:a, E:b].")).toBe("SQL [E:a] [E:b].");
     const result = await setup([
       para("Redis [E:dep-redis:api:package.json, E:dep-redis:api:package.json]."),
     ]).ai.run(briefingV1, briefingInput);

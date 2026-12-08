@@ -7,6 +7,7 @@
 import { z } from "zod";
 import { BRIEFING_PARAGRAPH_MAX_CHARS } from "@roleready/shared/constants/limits";
 import type { PromptModule } from "./prompt-module.js";
+import { CITATION_MARKER, normalizeCitations } from "@roleready/shared/domain/briefing/citations";
 
 /** Facts sent to the model: skill names and levels only, never personal text (SECURITY.md). */
 export interface BriefingInput {
@@ -39,31 +40,13 @@ Output JSON only.`;
 const FORBIDDEN = /guarantee|% ready|job-ready|hired/i;
 const MAX_WORDS = 90;
 
-/** Any citation bracket, including grouped ones such as `[E:a, E:b]` that models sometimes write. */
-const CITATION_GROUP = /\[E:([^\]]+)\]/g;
-
-/**
- * Splits grouped citations into one `[E:id]` marker per id, so each id is grounded and rendered on its own.
- * @param text - Paragraph text.
- * @returns The text with `[E:a, E:b]` rewritten as `[E:a] [E:b]`.
- * @example normalizeCitations("SQL [E:a, E:b].") // "SQL [E:a] [E:b]."
- */
-export function normalizeCitations(text: string): string {
-  return text.replace(CITATION_GROUP, (_match, group: string) =>
-    group
-      .split(",")
-      .map((id) => `[E:${id.trim().replace(/^E:/, "")}]`)
-      .join(" "),
-  );
-}
-
 /**
  * Every cited id in the text, grouped brackets included (an id the facts do not contain fails grounding).
  * @param text - Paragraph text.
  * @returns Cited ids.
  */
 export function citationsIn(text: string): string[] {
-  return [...normalizeCitations(text).matchAll(CITATION_GROUP)].flatMap((m) => m.slice(1, 2));
+  return [...normalizeCitations(text).matchAll(CITATION_MARKER)].flatMap((m) => m.slice(1, 2));
 }
 
 /** P2 module. */

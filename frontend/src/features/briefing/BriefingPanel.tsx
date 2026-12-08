@@ -16,6 +16,7 @@ import { api } from "../../lib/api-client.ts";
 import { useSettingsStore } from "../../store/settings-store.ts";
 import type { DerivedProfile } from "../profile/derive.ts";
 import { briefingRequest, localBriefing } from "./briefing-input.ts";
+import { CITATION_MARKER, normalizeCitations } from "@roleready/shared/domain/briefing/citations";
 
 /** Panel props. */
 export interface BriefingPanelProps {
@@ -45,14 +46,7 @@ function CitedParagraph({
   onOpenSkill: (skillId: string) => void;
 }) {
   // Grouped markers ([E:a, E:b]) become one button each; ids may contain spaces (file paths).
-  const parts = text
-    .replace(/\[E:([^\]]+)\]/g, (_m, group: string) =>
-      group
-        .split(",")
-        .map((id) => `[E:${id.trim().replace(/^E:/, "")}]`)
-        .join(" "),
-    )
-    .split(/\[E:([^\]]+)\]/g);
+  const parts = normalizeCitations(text).split(CITATION_MARKER);
   return (
     <p className="text-ink">
       {parts.map((part, i) => {
