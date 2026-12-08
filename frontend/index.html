@@ -32,7 +32,19 @@
         "description": "Evidence-based placement preparation: cited skill evidence from public GitHub repositories, a prerequisite-ordered roadmap, industry-style projects and Proof Check."
       }
     </script>
-    <script src="/theme-init.js"></script>
+    <script>
+      /* Before first paint: saved theme (default light) and whether "/" (prerendered) or another path is loading. Inline (allowed by its sha256 in the CSP) so it costs no extra request. */
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = window.localStorage.getItem("rr-theme");
+          root.setAttribute("data-theme", saved === "dark" || saved === "system" ? saved : "light");
+        } catch (error) {
+          root.setAttribute("data-theme", "light");
+        }
+        root.setAttribute("data-route", window.location.pathname === "/" ? "home" : "app");
+      })();
+    </script>
     <style>
       /* Branded first paint (DESIGN.md §Loading): page colour and wordmark before any JavaScript runs. */
       html {

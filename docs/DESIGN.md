@@ -35,7 +35,7 @@ The contrast test must pass for: ink, ink-muted, accent,
 evidence, signal, claim, danger on bg/surface/surface-2 (≥ 4.5:1) and accent-ink on accent (≥ 4.5:1); border-strong
 and focus vs bg (≥ 3:1). If a value fails, adjust lightness only, keep hue, and note it here.
 
-**Theme:** light by default; header toggle cycles light → dark → system (follows the OS), remembered in localStorage and applied before first paint by `public/theme-init.js`; `color-scheme` set.
+**Theme:** light by default; header toggle cycles light → dark → system (follows the OS), remembered in localStorage and applied before first paint by an inline script in `index.html` (allowed by its sha256 in the CSP); `color-scheme` set.
 
 ## Type
 
