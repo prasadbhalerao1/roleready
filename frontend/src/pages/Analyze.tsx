@@ -108,7 +108,7 @@ function AnalysisFlow({ username, roleId }: { username: string; roleId: string }
             disabled={!selected.length}
             onClick={() => void run(state.repos, { resumeSkillIds: resumeSkills, jdText })}
           >
-            Analyse {selected.length} repo{selected.length === 1 ? "" : "s"} for {roleName}
+            {`Analyse ${String(selected.length)} repo${selected.length === 1 ? "" : "s"} for ${roleName}`}
           </Button>
           <p className="text-xs text-ink-muted">
             Usually 3 to 10 seconds. Code is read, never run.

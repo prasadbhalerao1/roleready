@@ -97,7 +97,14 @@ describe("api client", () => {
     server.use(
       http.post(
         "*/api/github/analyze",
-        () => new HttpResponse(lines, { headers: { "content-type": "application/x-ndjson" } }),
+        // Mirrors the server: only an NDJSON Accept header gets the progress stream.
+        ({ request }) =>
+          new HttpResponse(
+            request.headers.get("accept") === "application/x-ndjson" ? lines : "{}",
+            {
+              headers: { "content-type": "application/x-ndjson" },
+            },
+          ),
       ),
     );
     const onProgress = vi.fn();

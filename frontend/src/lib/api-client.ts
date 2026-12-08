@@ -178,7 +178,8 @@ async function analyze(
 ): Promise<AnalysisResult> {
   const response = await send("/api/github/analyze", {
     method: "POST",
-    headers: headersFor(undefined),
+    // The route streams NDJSON only when asked; with Accept: application/json it replies with one JSON object.
+    headers: { ...headersFor(undefined), accept: "application/x-ndjson" },
     body: JSON.stringify(request),
     signal: options.signal ?? null,
   });
