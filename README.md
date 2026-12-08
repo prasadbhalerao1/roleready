@@ -14,6 +14,7 @@ against real acceptance criteria.
 |---|---|
 | Lighthouse (Google PageSpeed Insights), mobile | **100** Performance · **100** Accessibility · **100** Best Practices · **100** SEO |
 | Lighthouse (Google PageSpeed Insights), desktop | **100** · **100** · **100** · **100** |
+| Lighthouse Agentic Browsing (llms.txt, ARD manifest) | **4 / 4** audits passed |
 | Core Web Vitals (mobile) | LCP 0.9 s · TBT 0 ms · CLS 0.004 |
 | axe accessibility violations | **0** on every page and component test |
 | Mozilla HTTP Observatory | **A+** (125 / 100, 12 of 12 tests passed) |
