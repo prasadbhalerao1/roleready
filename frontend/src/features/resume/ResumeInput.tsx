@@ -12,9 +12,9 @@ import type { Knowledge } from "@roleready/shared/knowledge";
 import { Button } from "../../components/ui/Button.tsx";
 import { TextArea } from "../../components/ui/Field.tsx";
 import { Dialog } from "../../components/ui/Overlay.tsx";
-import { readResume } from "../analysis/read-resume.ts";
 import { ResumeView } from "./ResumeView.tsx";
 import { structureResume, type StructuredResume } from "./structure-resume.ts";
+import { useLatestResumeRead } from "./use-latest-resume-read.ts";
 
 /** Input props. */
 export interface ResumeInputProps {
@@ -58,6 +58,34 @@ function ResumeViewer({ resume }: { resume: StructuredResume }) {
 }
 
 /**
+ * Chips for the skills the resume claims (nothing when there are none).
+ * @param props - Skill ids and knowledge for names.
+ * @param props.skillIds - Claimed skill ids.
+ * @param props.knowledge - Knowledge base.
+ */
+function ResumeSkillChips({
+  skillIds,
+  knowledge,
+}: {
+  skillIds: readonly string[];
+  knowledge: Knowledge;
+}) {
+  if (!skillIds.length) return null;
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label="Skills found in your resume">
+      {skillIds.map((id) => (
+        <li
+          key={id}
+          className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs text-ink"
+        >
+          {knowledge.skills.get(id)?.name ?? id}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
  * Resume upload, paste and viewer.
  * @param props - Input props.
  */
@@ -75,6 +103,7 @@ export function ResumeInput({
     resume ? "Resume attached on the first screen, read on this device." : "",
   );
   const [pasted, setPasted] = useState("");
+  const reader = useLatestResumeRead();
 
   const apply = (text: string) => {
     const structured = structureResume(text, [...knowledge.skills.values()]);
@@ -95,7 +124,8 @@ export function ResumeInput({
         ? "Reading the image on this device (first time loads the text reader)…"
         : "Reading your resume on this device…",
     );
-    const result = await readResume(file);
+    const result = await reader.read(file);
+    if (!result) return;
     if (result.ok) apply(result.text);
     else setStatus(result.reason);
   };
@@ -121,6 +151,7 @@ export function ResumeInput({
         value={pasted}
         onChange={(e) => {
           const next = e.target.value;
+          reader.cancel();
           setPasted(next);
           if (next.trim().length >= 20) apply(next);
           else if (!next.trim()) {
@@ -137,18 +168,7 @@ export function ResumeInput({
       <p role="status" className="text-sm text-ink-muted">
         {status}
       </p>
-      {resumeSkills.length ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Skills found in your resume">
-          {resumeSkills.map((id) => (
-            <li
-              key={id}
-              className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs text-ink"
-            >
-              {knowledge.skills.get(id)?.name ?? id}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <ResumeSkillChips skillIds={resumeSkills} knowledge={knowledge} />
       {resume ? <ResumeViewer resume={resume} /> : null}
     </div>
   );

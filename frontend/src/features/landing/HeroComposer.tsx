@@ -15,7 +15,7 @@ import { GITHUB_LOGIN_PATTERN, JD_MAX_CHARS } from "@roleready/shared/constants/
 import { Button } from "../../components/ui/Button.tsx";
 import { cx } from "../../lib/cx.ts";
 import { useDraftStore } from "../../store/draft-store.ts";
-import { readResume } from "../analysis/read-resume.ts";
+import { useLatestResumeRead } from "../resume/use-latest-resume-read.ts";
 import { analyzeUrl, DEFAULT_ROLE } from "./StartForm.tsx";
 
 type AttachedResume = { name: string; text: string } | null;
@@ -67,11 +67,15 @@ function ResumePill({
 }) {
   const fileId = useId();
   const [status, setStatus] = useState("");
+  const reader = useLatestResumeRead();
   const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    // Clear the hidden input so picking the same file again (after Remove) fires onChange.
+    event.target.value = "";
     if (!file) return;
     setStatus("Reading on this device…");
-    const result = await readResume(file);
+    const result = await reader.read(file);
+    if (!result) return;
     setStatus(result.ok ? "" : result.reason);
     if (result.ok) onResume({ name: file.name, text: result.text });
   };
@@ -95,6 +99,8 @@ function ResumePill({
           <button
             type="button"
             onClick={() => {
+              reader.cancel();
+              setStatus("");
               onResume(null);
             }}
             aria-label="Remove resume"
