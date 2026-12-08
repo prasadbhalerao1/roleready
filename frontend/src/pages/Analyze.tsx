@@ -130,10 +130,10 @@ export default function Analyze() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <p className="eyebrow">Step 1 of 2 · Choose what to analyse</p>
-        <h1 className="font-display text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
           {valid ? (
             <>
-              Analyse <span className="font-mono text-[0.8em]">@{username}</span>
+              Analyse <span className="text-accent">@{username}</span>
             </>
           ) : (
             "Analyse your GitHub"

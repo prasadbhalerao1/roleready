@@ -37,7 +37,7 @@ export default function Receipt() {
     <article className="mx-auto flex max-w-2xl flex-col gap-6">
       <header className="receipt-head">
         <p className="eyebrow">Proof receipt</p>
-        <h1 className="mt-2 font-display text-[clamp(1.9rem,3vw+1rem,2.6rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="mt-2 text-[clamp(1.9rem,3vw+1rem,2.6rem)] leading-tight font-semibold tracking-tight text-ink">
           {project?.title ?? receipt.project}
         </h1>
         <p className="mt-2 text-ink-muted">

@@ -97,12 +97,14 @@ describe("motion tokens", () => {
 });
 
 describe("theme preference", () => {
-  it("stores explicit choices and clears system", () => {
+  it("defaults to light and stores every explicit choice", () => {
+    window.localStorage.clear();
+    expect(readThemePreference()).toBe("light");
     applyThemePreference("dark");
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(readThemePreference()).toBe("dark");
     applyThemePreference("system");
-    expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
+    expect(document.documentElement.dataset.theme).toBe("system");
     expect(readThemePreference()).toBe("system");
   });
 });

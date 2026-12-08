@@ -22,7 +22,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:brightness-110",
+  primary: "bg-ink text-bg shadow-[0_1px_2px_rgb(0_0_0/0.12)] hover:bg-ink/85",
   secondary: "border border-border-strong bg-surface text-ink hover:bg-surface-2",
   ghost: "text-accent hover:bg-surface-2",
 };

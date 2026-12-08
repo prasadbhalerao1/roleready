@@ -42,16 +42,18 @@ const SOURCES = [
 /** Three sources, three jobs. */
 export function SourcesSection() {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border md:grid-cols-3">
-      {SOURCES.map(({ Icon, title, verdict, body }, i) => (
-        <li key={title} className="reveal-on-view flex flex-col gap-3 bg-surface p-6">
-          <span className="font-mono text-xs text-ink-muted">0{i + 1}</span>
-          <h3 className="flex items-center gap-2 text-lg font-semibold text-ink">
-            <Icon aria-hidden className="size-5 text-accent" />
-            {title}
-          </h3>
+    <ol className="bento md:grid-cols-3">
+      {SOURCES.map(({ Icon, title, verdict, body }) => (
+        <li key={title} className="bento-tile reveal-on-view">
+          <span className="icon-tile">
+            <Icon aria-hidden className="size-[18px]" />
+          </span>
+          <h3 className="text-lg font-semibold tracking-tight text-ink">{title}</h3>
           <p className="text-ink-muted">{body}</p>
-          <p className="mt-auto font-display text-2xl text-ink italic">{verdict}</p>
+          <p className="mt-auto pt-4 text-sm font-medium text-ink">
+            Counts as{" "}
+            <span className="serif-accent text-lg text-accent">{verdict.toLowerCase()}</span>
+          </p>
         </li>
       ))}
     </ol>

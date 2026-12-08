@@ -25,7 +25,7 @@ function ProjectsContent({ profile, view, knowledge }: ProfilePageProps) {
     <div className="flex flex-col gap-8">
       <header>
         <p className="eyebrow">Projects · {view.role.name}</p>
-        <h1 className="mt-1 font-display text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="mt-1 text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
           Build something an interviewer can open.
         </h1>
         <p className="mt-2 max-w-2xl text-ink-muted">
@@ -53,9 +53,7 @@ function ProjectsContent({ profile, view, knowledge }: ProfilePageProps) {
                   ) : null}
                 </span>
                 <span className="mt-3 flex items-start justify-between gap-3">
-                  <span className="font-display text-xl font-semibold text-ink">
-                    {project.title}
-                  </span>
+                  <span className="text-xl font-semibold text-ink">{project.title}</span>
                   <ArrowUpRight
                     aria-hidden
                     className="size-5 shrink-0 text-ink-muted transition-transform duration-[120ms] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

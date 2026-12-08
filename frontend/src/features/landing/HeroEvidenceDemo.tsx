@@ -39,67 +39,79 @@ export function HeroEvidenceDemo() {
   });
 
   return (
-    <div ref={root} className="hero-demo">
-      <p className="sr-only">
-        Example: package.json, a Prisma schema, a test file and a CI workflow each become cited
-        evidence for a backend skill.
-      </p>
-      <div aria-hidden="true" className="flex flex-col gap-2.5">
-        <div className="mb-1 flex items-center justify-between font-mono text-[0.7rem] tracking-wide text-ink-muted uppercase">
-          <span>your repo</span>
-          <span>role skill</span>
-        </div>
-        {STEPS.map((item, index) => {
-          const linked = index < step;
-          const active = index === step - 1;
-          return (
-            <div
-              key={item.file}
-              className="grid grid-cols-[minmax(0,1fr)_2.5rem_auto] items-center gap-2"
-              data-linked={linked}
-            >
-              <code
-                className={cx(
-                  "demo-file",
-                  active && "demo-file-active",
-                  linked && "demo-file-linked",
-                )}
-              >
-                {item.file}
-              </code>
-              <svg viewBox="0 0 40 8" className="h-2 w-10 overflow-visible">
-                <line
-                  x1="0"
-                  y1="4"
-                  x2="40"
-                  y2="4"
-                  className={cx("demo-line", linked && "demo-line-drawn")}
-                />
-              </svg>
-              <span className="flex items-center gap-2 justify-self-end">
-                <span className="hidden text-sm font-medium text-ink sm:inline">{item.skill}</span>
-                <StatusPill status={linked ? item.level : "not-observed"} size="sm" />
-              </span>
-            </div>
-          );
-        })}
+    <div className="app-window">
+      <div className="app-window-bar" aria-hidden="true">
+        <span className="app-window-dot" />
+        <span className="app-window-dot" />
+        <span className="app-window-dot" />
+        <span className="ml-3 truncate rounded-md border border-border bg-surface px-2.5 py-0.5 text-xs text-ink-muted">
+          roleready · evidence map
+        </span>
       </div>
-      {reduced ? null : (
-        <button
-          type="button"
-          onClick={() => {
-            setPaused((p) => !p);
-          }}
-          className="icon-button absolute right-2 bottom-2 size-9"
-          aria-label={paused ? "Play the evidence demo" : "Pause the evidence demo"}
-        >
-          {paused ? (
-            <Play aria-hidden className="size-4" />
-          ) : (
-            <Pause aria-hidden className="size-4" />
-          )}
-        </button>
-      )}
+      <div ref={root} className="hero-demo">
+        <p className="sr-only">
+          Example: package.json, a Prisma schema, a test file and a CI workflow each become cited
+          evidence for a backend skill.
+        </p>
+        <div aria-hidden="true" className="flex flex-col gap-2.5">
+          <div className="mb-2 flex items-center justify-between text-[0.8rem] font-medium text-ink-muted">
+            <span>In your repo</span>
+            <span>Becomes evidence for</span>
+          </div>
+          {STEPS.map((item, index) => {
+            const linked = index < step;
+            const active = index === step - 1;
+            return (
+              <div
+                key={item.file}
+                className="grid grid-cols-[minmax(0,1fr)_2.5rem_auto] items-center gap-2"
+                data-linked={linked}
+              >
+                <code
+                  className={cx(
+                    "demo-file",
+                    active && "demo-file-active",
+                    linked && "demo-file-linked",
+                  )}
+                >
+                  {item.file}
+                </code>
+                <svg viewBox="0 0 40 8" className="h-2 w-10 overflow-visible">
+                  <line
+                    x1="0"
+                    y1="4"
+                    x2="40"
+                    y2="4"
+                    className={cx("demo-line", linked && "demo-line-drawn")}
+                  />
+                </svg>
+                <span className="flex items-center gap-2 justify-self-end">
+                  <span className="hidden text-sm font-medium text-ink sm:inline">
+                    {item.skill}
+                  </span>
+                  <StatusPill status={linked ? item.level : "not-observed"} size="sm" />
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        {reduced ? null : (
+          <button
+            type="button"
+            onClick={() => {
+              setPaused((p) => !p);
+            }}
+            className="icon-button absolute right-2 bottom-2 size-9"
+            aria-label={paused ? "Play the evidence demo" : "Pause the evidence demo"}
+          >
+            {paused ? (
+              <Play aria-hidden className="size-4" />
+            ) : (
+              <Pause aria-hidden className="size-4" />
+            )}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

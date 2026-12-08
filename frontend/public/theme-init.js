@@ -1,11 +1,11 @@
 /*
- * Applies the saved theme before first paint so a dark-mode user never sees a light flash.
+ * Applies the saved theme before first paint so nobody sees a flash of the wrong theme.
  * Served as a file (not inline) because the Content-Security-Policy allows only same-origin scripts.
+ * Default is light; "system" follows the OS; "dark" forces dark.
  */
 try {
   var saved = window.localStorage.getItem("rr-theme");
-  if (saved === "light" || saved === "dark")
-    document.documentElement.setAttribute("data-theme", saved);
+  document.documentElement.setAttribute("data-theme", saved === "dark" || saved === "system" ? saved : "light");
 } catch {
-  // Storage blocked: follow the system theme.
+  document.documentElement.setAttribute("data-theme", "light");
 }

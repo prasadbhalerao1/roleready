@@ -33,14 +33,14 @@ export function NextActionCard({ view, knowledge, onOpenSkill }: CardProps) {
   const project = view.projects[0] ? knowledge.projects.get(view.projects[0].projectId) : undefined;
   return (
     <section aria-labelledby="next-title" className="next-card">
-      <p className="eyebrow text-accent-ink/80">Next action</p>
+      <p className="text-sm font-medium text-bg/60">Next action</p>
       <h2
         id="next-title"
-        className="mt-2 font-display text-[clamp(1.5rem,2vw+1rem,2.1rem)] leading-tight font-semibold"
+        className="mt-2 text-[clamp(1.5rem,2vw+1rem,2.1rem)] leading-tight font-semibold"
       >
         {next ? `Learn ${next.name}` : "Every role skill shows evidence. Prove it with a project."}
       </h2>
-      <p className="mt-2 max-w-2xl text-accent-ink/85">
+      <p className="mt-2 max-w-2xl text-bg/70">
         {next
           ? next.reasons[0]
           : "A passed Proof Check turns code signals into proof-checked evidence."}
@@ -60,7 +60,7 @@ export function NextActionCard({ view, knowledge, onOpenSkill }: CardProps) {
         {project ? (
           <Link
             href={projectPath(project.slug)}
-            className={buttonClass("ghost", "md", "text-accent-ink hover:bg-white/10")}
+            className={buttonClass("ghost", "md", "text-bg hover:bg-white/10")}
           >
             Project: {project.title}
           </Link>
@@ -171,7 +171,7 @@ export function RecommendedProject({ view, knowledge }: Omit<CardProps, "onOpenS
       </h2>
       {top && project ? (
         <>
-          <p className="mt-3 font-display text-xl font-semibold text-ink">{project.title}</p>
+          <p className="mt-3 text-xl font-semibold text-ink">{project.title}</p>
           <p className="mt-1 text-sm text-ink-muted">
             {project.difficulty} · about {project.hours} h · {project.milestones.length} milestones
           </p>

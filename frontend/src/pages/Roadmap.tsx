@@ -205,7 +205,7 @@ function RoadmapContent({ profile, view, knowledge }: ProfilePageProps) {
     <div className="flex flex-col gap-8">
       <header>
         <p className="eyebrow">Roadmap · {view.role.name}</p>
-        <h1 className="mt-1 font-display text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="mt-1 text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
           What to learn, in an order that works.
         </h1>
         <p className="mt-2 max-w-2xl text-ink-muted">

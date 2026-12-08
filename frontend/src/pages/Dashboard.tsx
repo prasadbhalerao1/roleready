@@ -35,11 +35,10 @@ function DashboardContent({ profile, view, knowledge }: ProfilePageProps) {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1">
         <p className="eyebrow">Dashboard · {view.role.name}</p>
-        <h1 className="font-display text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
           {profile.githubUsername ? (
             <>
-              What <span className="font-mono text-[0.75em]">@{profile.githubUsername}</span>’s code
-              proves
+              What <span className="text-accent">@{profile.githubUsername}</span>’s code proves
             </>
           ) : (
             "Your evidence profile"

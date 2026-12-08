@@ -111,7 +111,7 @@ function Workspace({ profile, view, knowledge, project }: ProfilePageProps & { p
         <p className="eyebrow">
           Project · {project.type} · {project.difficulty} · about {project.hours} h
         </p>
-        <h1 className="font-display text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h1 className="text-[clamp(2rem,3vw+1rem,3rem)] leading-tight font-semibold tracking-tight text-ink">
           {project.title}
         </h1>
         <p className="max-w-3xl text-lg text-ink">{project.problem}</p>

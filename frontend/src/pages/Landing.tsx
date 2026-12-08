@@ -5,53 +5,12 @@
  * States: default; demo loading (button busy); demo failure (inline alert).
  * A11y: one h1, section headings in order, decorative layers aria-hidden, every animation has a final static state.
  */
-import { useState } from "react";
-import { useLocation } from "wouter";
-import { ArrowRight } from "lucide-react";
-import { Button } from "../components/ui/Button.tsx";
-import { Alert } from "../components/ui/Feedback.tsx";
 import { EvidenceLadder } from "../features/landing/EvidenceLadder.tsx";
 import { HeroEvidenceDemo } from "../features/landing/HeroEvidenceDemo.tsx";
 import { HonestyStrip, ProofDemo, SourcesSection } from "../features/landing/LandingSections.tsx";
 import { StartForm } from "../features/landing/StartForm.tsx";
-import { useProfileStore } from "../store/profile-store.ts";
+import { DemoButton } from "../features/demo/DemoButton.tsx";
 import { ROUTES } from "../app/routes.ts";
-
-/** "Explore a demo profile" button: loads the bundled demo analysis into the store and opens the dashboard. */
-function DemoButton() {
-  const [, navigate] = useLocation();
-  const load = useProfileStore((s) => s.load);
-  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
-  const open = async () => {
-    setState("loading");
-    try {
-      const { demoProfile } = await import("../features/demo/demo-profile.ts");
-      load(demoProfile());
-      navigate(ROUTES.dashboard);
-    } catch {
-      setState("error");
-    }
-  };
-  return (
-    <div className="flex flex-col gap-3">
-      <Button
-        variant="ghost"
-        className="-ml-3 self-start"
-        loading={state === "loading"}
-        loadingLabel="Loading demo…"
-        onClick={() => void open()}
-      >
-        Explore a demo profile <ArrowRight aria-hidden className="size-4" />
-      </Button>
-      {state === "error" ? (
-        <Alert
-          tone="danger"
-          title="The demo could not load. Check your connection and try again."
-        />
-      ) : null}
-    </div>
-  );
-}
 
 /**
  * Section wrapper with an eyebrow and heading.
@@ -73,7 +32,7 @@ function Section({
     <section className="flex flex-col gap-8 border-t border-border pt-12 sm:pt-16">
       <div className="max-w-2xl">
         <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 font-display text-[clamp(1.6rem,2.5vw+1rem,2.4rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h2 className="mt-2 text-[clamp(1.6rem,2.5vw+1rem,2.4rem)] leading-tight font-semibold tracking-tight text-ink">
           {title}
         </h2>
       </div>
@@ -86,11 +45,11 @@ function Section({
 export default function Landing() {
   return (
     <div className="flex flex-col gap-16 sm:gap-24">
-      <section className="hero grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
+      <section className="hero grid items-center gap-12 pt-4 lg:grid-cols-[1.25fr_1fr] lg:pt-10">
         <div className="flex flex-col gap-6">
           <p className="eyebrow">Placement prep for engineering students</p>
-          <h1 className="font-display text-[clamp(2.4rem,5vw+1rem,4.25rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-ink">
-            Know where you <span className="hero-underline">stand.</span>
+          <h1 className="text-[clamp(2.4rem,5vw+1rem,4.25rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-ink">
+            Know where you <span className="serif-accent">stand.</span>
           </h1>
           <p className="max-w-xl text-lg text-ink-muted">
             Pick a role and enter your GitHub username. RoleReady reads your public code, shows
@@ -98,7 +57,7 @@ export default function Landing() {
             build next.
           </p>
           <StartForm idPrefix="hero" />
-          <DemoButton />
+          <DemoButton className="-ml-3 self-start" redirectTo={ROUTES.dashboard} />
         </div>
         <HeroEvidenceDemo />
       </section>
@@ -132,7 +91,7 @@ export default function Landing() {
       <HonestyStrip />
 
       <section className="flex flex-col gap-6 rounded-[var(--radius-card)] border border-border bg-surface p-6 sm:p-10">
-        <h2 className="font-display text-[clamp(1.6rem,2.5vw+1rem,2.4rem)] leading-tight font-semibold tracking-tight text-ink">
+        <h2 className="text-[clamp(1.6rem,2.5vw+1rem,2.4rem)] leading-tight font-semibold tracking-tight text-ink">
           See what your code already proves.
         </h2>
         <StartForm idPrefix="closing" />

@@ -1,41 +1,46 @@
 # Design system
 
-**Feel:** a calm, editorial engineering tool - warm paper, precise ink, generous whitespace. Confident, not
-flashy. The roadmap graph is the one visually rich surface; everything around it stays quiet.
+**Feel:** a calm, mature product UI in the tradition of the best developer tools - neutral paper, ink, hairline
+borders, very soft layered shadows, one indigo accent used sparingly. Tight heavy sans headlines (Geist) with a single
+serif italic accent word (Fraunces). The product itself (the evidence window, the Evidence Map) is the visual.
 
-**Never:** purple/pink gradients, card overload, glass everywhere, emoji UI, hover-only information, centered
-walls of text, "AI sparkle" clichés, stock illustrations.
+**Never:** pill-badge labels everywhere, numbered circles, pastel aurora blobs, purple gradients, card overload, glass
+everywhere, emoji UI, hover-only information, mono uppercase "terminal" labels (mono is only for file paths), centred
+walls of text, "AI sparkle" clichés, stock illustrations, a blue-tinted navy dark mode.
 
 ## Tokens (`frontend/src/styles/tokens.css`) - values are binding; ratios verified by `tokens.test.ts`
 
+Light is the default. Dark is neutral zinc (true greys, white primary button), chosen in the header or via "system".
+
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#FAF8F4` | `#111317` | page |
-| `--surface` | `#FFFFFF` | `#191C22` | cards, drawers |
-| `--surface-2` | `#F2EEE7` | `#20242B` | subtle fills, code chips |
-| `--ink` | `#16181D` | `#EEEAE2` | primary text |
-| `--ink-muted` | `#4B505A` | `#A7ACB5` | secondary text |
-| `--border` | `#E2DCD2` | `#2C3139` | hairlines (decorative) |
-| `--border-strong` | `#8A8F98` | `#6B717C` | input borders (≥ 3:1) |
-| `--accent` | `#1F3A5F` | `#9DBCE6` | primary actions, links, focus |
-| `--accent-ink` | `#FFFFFF` | `#0C1726` | text on accent |
-| `--evidence` | `#2E6A4E` | `#7DC4A0` | built / proof-checked |
-| `--signal` | `#8A5A00` | `#E2B866` | used / partial |
-| `--claim` | `#5A5F6B` | `#B3B8C2` | claimed (neutral grey - a claim is not evidence) |
-| `--danger` | `#A23B2A` | `#F09080` | errors, missing |
-| `--focus` | `#1F3A5F` | `#9DBCE6` | 2px ring + 2px offset |
-| `--phase-1..6` | `#1F5F8B` `#2E6A4E` `#8A5A00` `#A23B2A` `#3D5A80` `#6B5B2E` | `#8EC1E6` `#7DC4A0` `#E2B866` `#F09080` `#A9C1E0` `#D4C08A` | roadmap stage edges/badges (always with stage number) |
+| `--bg` | `#FAFAF9` | `#09090B` | page |
+| `--surface` | `#FFFFFF` | `#111113` | cards, drawers |
+| `--surface-2` | `#F3F3F1` | `#18181B` | subtle fills, code chips |
+| `--ink` | `#0C0C0E` | `#FAFAFA` | primary text, primary button |
+| `--ink-muted` | `#5B5E66` | `#A1A1AA` | secondary text |
+| `--border` | `#E7E6E2` | `#27272A` | hairlines (decorative) |
+| `--border-strong` | `#8B8E96` | `#71717A` | input borders (≥ 3:1) |
+| `--accent` | `#4338CA` | `#A5B4FC` | links, focus, highlights (sparingly) |
+| `--accent-ink` | `#FFFFFF` | `#18181B` | text on accent |
+| `--evidence` | `#166534` | `#4ADE80` | built / proof-checked |
+| `--signal` | `#92400E` | `#FBBF24` | used / partial |
+| `--claim` | `#565B6B` | `#B4B4BD` | claimed (neutral grey - a claim is not evidence) |
+| `--danger` | `#B42318` | `#F87171` | errors, missing |
+| `--focus` | `#4338CA` | `#A5B4FC` | 2px ring + 2px offset |
+| `--shadow-card` / `--shadow-overlay` | 1-3 px hairline shadows / layered 8-64 px | ring + deep shadow | cards / windows, drawers |
+| `--radius-card` / `--radius-control` | 14 px / 10 px | same | |
 
 The contrast test must pass for: ink, ink-muted, accent,
 evidence, signal, claim, danger on bg/surface/surface-2 (≥ 4.5:1) and accent-ink on accent (≥ 4.5:1); border-strong
 and focus vs bg (≥ 3:1). If a value fails, adjust lightness only, keep hue, and note it here.
 
-**Theme:** follows `prefers-color-scheme`, toggle in header (remembered in localStorage), `color-scheme` set.
+**Theme:** light by default; header toggle cycles light → dark → system (follows the OS), remembered in localStorage and applied before first paint by `public/theme-init.js`; `color-scheme` set.
 
 ## Type
 
-- Display: **Fraunces Variable** (self-hosted woff2, Latin subset, `font-display: swap`, preload) - H1/H2 only, optical size on, weight 500-600, tight tracking.
-- UI/body: system stack `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; mono for paths: `ui-monospace, "SFMono-Regular", Consolas, monospace`.
+- Headlines: **Geist Variable** 600-620, letter-spacing -0.035em; **Fraunces Variable** italic only for one accent word per headline (`.serif-accent`) and the wordmark. Both self-hosted via @fontsource (no third-party font requests).
+- UI/body: Geist Variable with a system fallback; mono (`ui-monospace`, Consolas) only for file paths and rule ids.
 - Fluid scale with `clamp()`: h1 `clamp(2.4rem, 5vw + 1rem, 4.25rem)`, h2 `clamp(1.6rem, 2.5vw + 1rem, 2.4rem)`, body 1rem/1.6, small .875rem.
 
 ## Layout & components

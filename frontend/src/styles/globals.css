@@ -6,6 +6,7 @@
  */
 @import "tailwindcss";
 @import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/geist";
 @import "./tokens.css";
 
 @theme inline {
@@ -38,68 +39,74 @@
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-html {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
-}
+/* Element defaults live in the base layer so Tailwind utilities (e.g. a link styled as a button) always win. */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  font-size: 1rem;
-  line-height: 1.6;
-}
+  body {
+    margin: 0;
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100dvh;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
 
-h1,
-h2 {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: 560;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
+  /* Headings: tight, heavy sans (Geist); the serif appears only as an italic accent word (.serif-accent). */
+  h1,
+  h2 {
+    font-family: var(--font-sans);
+    font-weight: 620;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
 
-h1 {
-  font-size: clamp(2.4rem, 5vw + 1rem, 4.25rem);
-}
+  h1 {
+    font-size: clamp(2.4rem, 5vw + 1rem, 4.25rem);
+  }
 
-h2 {
-  font-size: clamp(1.6rem, 2.5vw + 1rem, 2.4rem);
-}
+  h2 {
+    font-size: clamp(1.6rem, 2.5vw + 1rem, 2.4rem);
+  }
 
-p {
-  text-wrap: pretty;
-}
+  p {
+    text-wrap: pretty;
+  }
 
-code,
-kbd,
-.font-mono {
-  font-family: var(--font-mono);
-}
+  code,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
 
-::selection {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-}
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
 
-/* DESIGN.md: 2px ring + 2px offset, grows in 120 ms. Mouse clicks do not show it; keyboard focus always does. */
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  transition: outline-offset 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
+  /* DESIGN.md: 2px ring + 2px offset, grows in 120 ms. Mouse clicks do not show it; keyboard focus always does. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    transition: outline-offset 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 
-/* <main> receives focus after navigation so screen readers start at the new page; it is not a control, so no ring. */
-#main:focus-visible {
-  outline: none;
-}
+  /* <main> receives focus after navigation so screen readers start at the new page; it is not a control, so no ring. */
+  #main:focus-visible {
+    outline: none;
+  }
 
-a {
-  color: var(--accent);
-  text-underline-offset: 3px;
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
 }
 
 /* Reduced motion: every transition and animation completes immediately; final states are already visible. */
@@ -115,8 +122,8 @@ a {
 }
 
 /*
- * Small shared component classes used across the shell. Interactive elements always show a pointer (Tailwind v4
- * preflight resets buttons to the default cursor).
+ * Shared component classes. Visual language: neutral paper, ink, hairline borders, very soft layered shadows,
+ * one accent used sparingly. Interactive elements always show a pointer (Tailwind v4 preflight resets buttons).
  */
 @layer components {
   button:not(:disabled),
@@ -126,57 +133,89 @@ a {
   select:not(:disabled) {
     cursor: pointer;
   }
+
+  /* Header controls */
   .icon-button {
-    @apply inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] text-ink-muted no-underline transition-[color,background-color,transform] duration-[120ms] hover:bg-surface-2 hover:text-ink active:scale-[0.94];
+    @apply inline-flex size-10 items-center justify-center rounded-[var(--radius-control)] text-ink-muted no-underline transition-[color,background-color,transform] duration-[120ms] hover:bg-surface-2 hover:text-ink active:scale-[0.94];
   }
   .nav-link {
-    @apply relative inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-control)] px-3 text-[0.95rem] font-medium text-ink-muted no-underline transition-colors duration-[120ms] hover:text-ink;
-  }
-  /* Active route: an ink underline that grows from the centre (transform only). */
-  .nav-link::after {
-    content: "";
-    @apply absolute inset-x-3 bottom-1.5 h-0.5 origin-center scale-x-0 rounded-full bg-accent transition-transform duration-200 ease-[cubic-bezier(.2,.8,.2,1)];
+    @apply relative inline-flex min-h-10 shrink-0 items-center rounded-[var(--radius-control)] px-3 text-[0.9rem] font-medium text-ink-muted no-underline transition-colors duration-[120ms] hover:text-ink;
   }
   .nav-link-active {
-    @apply text-ink;
+    @apply bg-surface-2 text-ink;
   }
-  .nav-link-active::after {
-    @apply scale-x-100;
-  }
+
   /* Each routed page fades up 6 px on arrival; the View Transitions API cross-fades on top where supported. */
   .route-enter > * {
     animation: rr-page 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
+  /* Section label: small, muted, sentence case. Restraint reads as confidence. */
   .eyebrow {
-    @apply font-mono text-xs font-medium tracking-[0.08em] text-accent uppercase;
+    @apply text-sm font-medium text-accent;
   }
+  .lede {
+    @apply max-w-2xl text-[1.075rem] leading-relaxed text-ink-muted;
+  }
+  /* One serif italic word inside a sans headline, for editorial contrast. */
+  .serif-accent {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  /* Hero */
+  .hero {
+    @apply relative isolate;
+  }
+  /* Fine grid that fades out from the centre, plus one faint indigo glow; static and decorative. */
+  .hero::before {
+    content: "";
+    @apply pointer-events-none absolute -inset-x-8 -top-24 -bottom-10 -z-10 sm:-inset-x-24;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--ink) 5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--ink) 5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+  }
+  .hero::after {
+    content: "";
+    @apply pointer-events-none absolute -top-40 left-1/2 -z-10 h-96 w-[48rem] max-w-[120vw] -translate-x-1/2 rounded-full blur-3xl;
+    background: radial-gradient(closest-side, var(--glow-1), transparent);
+  }
+
+  /* Start form: one quiet surface holding role, username and the primary action. */
   .start-form {
-    @apply flex flex-col gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[0_1px_0_var(--border)] sm:flex-row sm:flex-wrap sm:items-end sm:p-4;
+    @apply grid gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-[var(--shadow-card)] sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:p-4 xl:grid-cols-[10.5rem_minmax(0,1fr)_auto] xl:items-end;
   }
   .start-control {
-    @apply min-h-11 w-full rounded-[var(--radius-control)] border border-border-strong bg-bg px-3 text-ink transition-[border-color] duration-[120ms] placeholder:text-ink-muted focus-visible:border-accent aria-[invalid=true]:border-danger;
+    @apply min-h-12 w-full rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink transition-[border-color,box-shadow] duration-[120ms] placeholder:text-ink-muted/70 hover:border-border-strong focus-visible:border-accent aria-[invalid=true]:border-danger;
   }
-  /* Hand-drawn underline under the hero's last word; draws once after first paint. */
-  .hero-underline {
-    @apply relative inline-block;
+
+  /* Product window frame: makes the hero demo read as the real app, not an illustration. */
+  .app-window {
+    @apply relative overflow-hidden rounded-[calc(var(--radius-card)+2px)] border border-border bg-surface shadow-[var(--shadow-overlay)];
   }
-  .hero-underline::after {
-    content: "";
-    @apply absolute inset-x-0 -bottom-1 h-[0.14em] origin-left rounded-full bg-accent/70;
-    animation: rr-draw 280ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  .app-window-bar {
+    @apply flex items-center gap-2 border-b border-border bg-surface-2/60 px-4 py-2.5;
+  }
+  .app-window-dot {
+    @apply size-2.5 rounded-full bg-border-strong/40;
   }
   .hero-demo {
-    @apply relative rounded-[var(--radius-card)] border border-border bg-surface p-5 pb-12 sm:p-6 sm:pb-12;
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      color-mix(in srgb, var(--ink) 7%, transparent) 1px,
-      transparent 0
-    );
-    background-size: 18px 18px;
+    @apply relative p-5 pb-14 sm:p-6 sm:pb-14;
   }
   .demo-file {
-    @apply truncate rounded-md border border-transparent bg-surface-2 px-2 py-1 font-mono text-[0.78rem] text-ink-muted transition-[color,border-color,background-color] duration-[120ms];
+    @apply truncate rounded-md border border-border bg-bg px-2 py-1 font-mono text-[0.76rem] text-ink-muted transition-[color,border-color,background-color] duration-[120ms];
   }
   .demo-file-active {
     @apply border-accent text-ink;
@@ -195,6 +234,18 @@ a {
     stroke: var(--evidence);
     stroke-dashoffset: 0;
   }
+
+  /* Feature tiles (bento): hairline grid, icon in a bordered square, no decoration for its own sake. */
+  .bento {
+    @apply grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-border bg-border;
+  }
+  .bento-tile {
+    @apply flex flex-col gap-3 bg-surface p-6 sm:p-8;
+  }
+  .icon-tile {
+    @apply inline-flex size-9 items-center justify-center rounded-[var(--radius-control)] border border-border bg-bg text-ink;
+  }
+
   .ladder-range {
     accent-color: var(--accent);
     @apply h-11;
@@ -218,35 +269,28 @@ a {
       animation-range: entry 0% entry 40%;
     }
   }
+
+  /* App surfaces */
   .card-block {
-    @apply flex flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:p-6;
+    @apply flex flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6;
   }
   .card-title {
-    @apply text-lg font-semibold tracking-tight text-ink;
+    @apply text-base font-semibold tracking-tight text-ink;
   }
-  /* The one full-bleed accent surface: the dashboard's next action. */
+  /* The one dark surface: the dashboard's next action, ink on paper inverted. */
   .next-card {
-    @apply relative overflow-hidden rounded-[var(--radius-card)] bg-accent p-6 text-accent-ink sm:p-8;
-    background-image:
-      radial-gradient(
-        120% 140% at 100% 0%,
-        color-mix(in srgb, var(--accent-ink) 14%, transparent),
-        transparent 55%
-      ),
-      radial-gradient(
-        circle at 1px 1px,
-        color-mix(in srgb, var(--accent-ink) 10%, transparent) 1px,
-        transparent 0
-      );
-    background-size:
-      auto,
-      20px 20px;
+    @apply relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-6 text-bg shadow-[var(--shadow-overlay)] sm:p-8;
+  }
+  .next-card::after {
+    content: "";
+    @apply pointer-events-none absolute -top-24 -right-24 size-72 rounded-full blur-3xl;
+    background: radial-gradient(closest-side, rgb(99 102 241 / 0.45), transparent);
   }
   .row-button {
     @apply flex w-full cursor-pointer flex-col px-4 py-3 text-left transition-colors duration-[120ms] hover:bg-surface-2;
   }
   .map-node {
-    @apply flex h-11 w-full items-center gap-2 rounded-[var(--radius-control)] border border-border bg-surface px-3 text-left text-sm text-ink transition-[opacity,border-color,background-color] duration-[160ms] hover:border-border-strong aria-pressed:border-accent aria-pressed:bg-surface-2;
+    @apply flex h-11 w-full items-center gap-2 rounded-[var(--radius-control)] border border-border bg-surface px-3 text-left text-sm text-ink transition-[opacity,border-color,background-color,box-shadow] duration-[160ms] hover:border-border-strong aria-pressed:border-accent aria-pressed:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_15%,transparent)];
   }
   .map-link {
     stroke: var(--border-strong);
@@ -255,16 +299,16 @@ a {
       stroke 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .map-link-lit {
-    stroke: var(--evidence);
+    stroke: var(--accent);
   }
   .gap-chip {
-    @apply inline-flex min-h-9 items-center rounded-full border border-dashed border-border-strong px-3 text-sm text-ink-muted transition-colors duration-[120ms] hover:border-accent hover:text-ink;
+    @apply inline-flex min-h-9 items-center rounded-full border border-dashed border-border-strong/70 px-3 text-sm text-ink-muted transition-colors duration-[120ms] hover:border-accent hover:text-ink;
   }
   .cite-mark {
-    @apply mx-0.5 inline-flex h-5 min-w-5 -translate-y-0.5 items-center justify-center rounded-md bg-surface-2 px-1 font-mono text-[0.7rem] font-semibold text-accent align-middle transition-colors duration-[120ms] hover:bg-accent hover:text-accent-ink;
+    @apply mx-0.5 inline-flex h-5 min-w-5 -translate-y-0.5 items-center justify-center rounded-md border border-border bg-surface-2 px-1 align-middle font-mono text-[0.7rem] font-semibold text-accent transition-colors duration-[120ms] hover:border-accent hover:bg-accent hover:text-accent-ink;
   }
   .project-card {
-    @apply flex h-full flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5 text-inherit no-underline transition-[border-color,transform,box-shadow] duration-[160ms] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-overlay)] sm:p-6;
+    @apply flex h-full flex-col rounded-[var(--radius-card)] border border-border bg-surface p-5 text-inherit no-underline shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-[160ms] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-overlay)] sm:p-6;
   }
   /* Roadmap spine: a vertical rule with a coloured dot per phase. */
   .spine {
@@ -280,7 +324,7 @@ a {
     @apply border-b border-border pb-6;
   }
   .file-input {
-    @apply text-sm text-ink-muted file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-[var(--radius-control)] file:border file:border-border-strong file:bg-surface file:px-4 file:font-semibold file:text-ink hover:file:bg-surface-2;
+    @apply text-sm text-ink-muted file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-[var(--radius-control)] file:border file:border-border file:bg-surface file:px-4 file:font-medium file:text-ink hover:file:bg-surface-2;
   }
   .route-progress {
     @apply pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-accent;

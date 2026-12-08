@@ -2,7 +2,7 @@
  * @file Theme preference: system, light or dark, remembered per browser.
  * Owns: reading/writing the preference and applying `data-theme` on <html>.
  * Does not: define colours (tokens.css does).
- * Why: DESIGN.md §Theme - follow the OS by default, let students override, and never crash when storage is blocked.
+ * Why: DESIGN.md §Theme - light by default (the editorial design), dark or follow-the-OS on request, and never crash when storage is blocked.
  */
 import { useCallback, useEffect, useState } from "react";
 
@@ -13,14 +13,14 @@ const STORAGE_KEY = "rr-theme";
 
 /**
  * Reads the stored preference.
- * @returns Stored preference, or "system" when unset or storage is unavailable.
+ * @returns Stored preference, or "light" (the default) when unset or storage is unavailable.
  */
 export function readThemePreference(): ThemePreference {
   try {
     const value = window.localStorage.getItem(STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : "system";
+    return value === "system" || value === "dark" ? value : "light";
   } catch {
-    return "system";
+    return "light";
   }
 }
 
@@ -29,12 +29,10 @@ export function readThemePreference(): ThemePreference {
  * @param preference - Choice to apply.
  */
 export function applyThemePreference(preference: ThemePreference): void {
-  const root = document.documentElement;
-  if (preference === "system") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", preference);
+  // data-theme is always set: "system" lets tokens.css follow the OS, light/dark force a theme.
+  document.documentElement.setAttribute("data-theme", preference);
   try {
-    if (preference === "system") window.localStorage.removeItem(STORAGE_KEY);
-    else window.localStorage.setItem(STORAGE_KEY, preference);
+    window.localStorage.setItem(STORAGE_KEY, preference);
   } catch {
     // Storage can be blocked (private mode); the theme still applies for this visit.
   }
@@ -42,7 +40,7 @@ export function applyThemePreference(preference: ThemePreference): void {
 
 /**
  * React hook for the theme toggle.
- * @returns Current preference and a function that cycles system → light → dark.
+ * @returns Current preference and a function that cycles light → dark → system.
  * @public
  */
 export function useTheme(): { preference: ThemePreference; cycle: () => void } {
@@ -52,7 +50,7 @@ export function useTheme(): { preference: ThemePreference; cycle: () => void } {
   }, [preference]);
   const cycle = useCallback(() => {
     setPreference((current) =>
-      current === "system" ? "light" : current === "light" ? "dark" : "system",
+      current === "light" ? "dark" : current === "dark" ? "system" : "light",
     );
   }, []);
   return { preference, cycle };

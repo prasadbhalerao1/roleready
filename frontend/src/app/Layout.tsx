@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { Monitor, Moon, Settings2, Sun } from "lucide-react";
 import { SkipLink } from "../components/ui/Feedback.tsx";
+import { buttonClass } from "../components/ui/Button.tsx";
 import { cx } from "../lib/cx.ts";
 import { useTheme } from "../styles/theme.ts";
 import { ROUTES } from "./routes.ts";
@@ -73,9 +74,9 @@ function PrimaryNav() {
  */
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
       <SkipLink />
-      <header className="sticky top-0 z-30 border-b border-border/70 bg-bg/85 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-bg">
+      <header className="sticky top-0 z-30 border-b border-border/60 bg-bg/75 backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(1px))]:bg-bg">
         <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2.5 sm:px-8">
           <Link
             href={ROUTES.home}
@@ -95,6 +96,12 @@ export function Layout({ children }: { children: ReactNode }) {
               <Settings2 aria-hidden className="size-[18px]" />
             </Link>
             <ThemeToggle />
+            {/* Wrapper controls visibility: buttonClass already sets a display value that would beat `hidden`. */}
+            <span className="ml-2 hidden sm:block">
+              <Link href={ROUTES.analyze} className={buttonClass("primary", "sm")}>
+                Analyse GitHub
+              </Link>
+            </span>
           </div>
         </div>
       </header>

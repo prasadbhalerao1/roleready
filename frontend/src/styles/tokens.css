@@ -1,87 +1,103 @@
 /*
  * @file Design tokens (DESIGN.md §Tokens). Values are binding; contrast ratios are verified by tokens.test.ts.
- * Owns: colour, radius, shadow and font tokens for light and dark themes.
+ * Owns: colour, glow, radius, shadow and font tokens for the light (default) and dark themes.
  * Does not: style components (globals.css and Tailwind utilities do).
  * Why: one source of colour truth keeps both themes accessible and lets the theme switch without re-rendering.
+ * Light is the default (neutral paper + ink, indigo used sparingly); dark applies when the student picks it or picks "system" on a dark OS.
  */
 :root {
   color-scheme: light;
-  --bg: #faf8f4;
+  --bg: #fafaf9;
   --surface: #ffffff;
-  --surface-2: #f2eee7;
-  --ink: #16181d;
-  --ink-muted: #4b505a;
-  --border: #e2dcd2;
-  --border-strong: #8a8f98;
-  --accent: #1f3a5f;
+  --surface-2: #f3f3f1;
+  --ink: #0c0c0e;
+  --ink-muted: #5b5e66;
+  --border: #e7e6e2;
+  --border-strong: #8b8e96;
+  --accent: #4338ca;
   --accent-ink: #ffffff;
-  --evidence: #2e6a4e;
-  --signal: #8a5a00;
-  --claim: #5a5f6b;
-  --danger: #a23b2a;
-  --focus: #1f3a5f;
-  --phase-1: #1f5f8b;
-  --phase-2: #2e6a4e;
-  --phase-3: #8a5a00;
-  --phase-4: #a23b2a;
-  --phase-5: #3d5a80;
-  --phase-6: #6b5b2e;
-  --shadow-overlay: 0 12px 32px -12px rgb(22 24 29 / 0.28);
-  --radius-card: 10px;
-  --radius-control: 8px;
+  --evidence: #166534;
+  --signal: #92400e;
+  --claim: #565b6b;
+  --danger: #b42318;
+  --focus: #4338ca;
+  --phase-1: #4338ca;
+  --phase-2: #0f766e;
+  --phase-3: #b45309;
+  --phase-4: #be185d;
+  --phase-5: #1d4ed8;
+  --phase-6: #6d28d9;
+  --glow-1: rgb(79 70 229 / 0.1);
+  --glow-2: rgb(14 165 233 / 0.06);
+  --glow-3: rgb(16 185 129 / 0.05);
+  --shadow-card: 0 1px 0 rgb(12 12 14 / 0.03), 0 1px 3px rgb(12 12 14 / 0.04);
+  --shadow-overlay:
+    0 1px 1px rgb(12 12 14 / 0.04), 0 8px 16px -4px rgb(12 12 14 / 0.08),
+    0 32px 64px -24px rgb(12 12 14 / 0.22);
+  --radius-card: 14px;
+  --radius-control: 10px;
   --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-sans:
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root[data-theme="system"] {
     color-scheme: dark;
-    --bg: #111317;
-    --surface: #191c22;
-    --surface-2: #20242b;
-    --ink: #eeeae2;
-    --ink-muted: #a7acb5;
-    --border: #2c3139;
-    --border-strong: #6b717c;
-    --accent: #9dbce6;
-    --accent-ink: #0c1726;
-    --evidence: #7dc4a0;
-    --signal: #e2b866;
-    --claim: #b3b8c2;
-    --danger: #f09080;
-    --focus: #9dbce6;
-    --phase-1: #8ec1e6;
-    --phase-2: #7dc4a0;
-    --phase-3: #e2b866;
-    --phase-4: #f09080;
-    --phase-5: #a9c1e0;
-    --phase-6: #d4c08a;
-    --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+    --bg: #09090b;
+    --surface: #111113;
+    --surface-2: #18181b;
+    --ink: #fafafa;
+    --ink-muted: #a1a1aa;
+    --border: #27272a;
+    --border-strong: #71717a;
+    --accent: #a5b4fc;
+    --accent-ink: #18181b;
+    --evidence: #4ade80;
+    --signal: #fbbf24;
+    --claim: #b4b4bd;
+    --danger: #f87171;
+    --focus: #a5b4fc;
+    --phase-1: #a5b4fc;
+    --phase-2: #5eead4;
+    --phase-3: #fcd34d;
+    --phase-4: #f9a8d4;
+    --phase-5: #93c5fd;
+    --phase-6: #c4b5fd;
+    --glow-1: rgb(129 140 248 / 0.12);
+    --glow-2: rgb(255 255 255 / 0.04);
+    --glow-3: rgb(255 255 255 / 0.03);
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02), 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.04), 0 24px 64px -24px rgb(0 0 0 / 0.8);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111317;
-  --surface: #191c22;
-  --surface-2: #20242b;
-  --ink: #eeeae2;
-  --ink-muted: #a7acb5;
-  --border: #2c3139;
-  --border-strong: #6b717c;
-  --accent: #9dbce6;
-  --accent-ink: #0c1726;
-  --evidence: #7dc4a0;
-  --signal: #e2b866;
-  --claim: #b3b8c2;
-  --danger: #f09080;
-  --focus: #9dbce6;
-  --phase-1: #8ec1e6;
-  --phase-2: #7dc4a0;
-  --phase-3: #e2b866;
-  --phase-4: #f09080;
-  --phase-5: #a9c1e0;
-  --phase-6: #d4c08a;
-  --shadow-overlay: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-2: #18181b;
+  --ink: #fafafa;
+  --ink-muted: #a1a1aa;
+  --border: #27272a;
+  --border-strong: #71717a;
+  --accent: #a5b4fc;
+  --accent-ink: #18181b;
+  --evidence: #4ade80;
+  --signal: #fbbf24;
+  --claim: #b4b4bd;
+  --danger: #f87171;
+  --focus: #a5b4fc;
+  --phase-1: #a5b4fc;
+  --phase-2: #5eead4;
+  --phase-3: #fcd34d;
+  --phase-4: #f9a8d4;
+  --phase-5: #93c5fd;
+  --phase-6: #c4b5fd;
+  --glow-1: rgb(129 140 248 / 0.12);
+  --glow-2: rgb(255 255 255 / 0.04);
+  --glow-3: rgb(255 255 255 / 0.03);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02), 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.04), 0 24px 64px -24px rgb(0 0 0 / 0.8);
 }

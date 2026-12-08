@@ -61,11 +61,8 @@ export function StartForm({ idPrefix }: { idPrefix: string }) {
 
   return (
     <form onSubmit={submit} noValidate className="start-form">
-      <div className="flex flex-col gap-1 sm:w-48">
-        <label
-          htmlFor={ids.role}
-          className="text-xs font-semibold tracking-wide text-ink-muted uppercase"
-        >
+      <div className="flex flex-col gap-1">
+        <label htmlFor={ids.role} className="text-[0.8rem] font-medium text-ink-muted">
           Target role
         </label>
         <select
@@ -84,10 +81,7 @@ export function StartForm({ idPrefix }: { idPrefix: string }) {
         </select>
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <label
-          htmlFor={ids.user}
-          className="text-xs font-semibold tracking-wide text-ink-muted uppercase"
-        >
+        <label htmlFor={ids.user} className="text-[0.8rem] font-medium text-ink-muted">
           GitHub username
         </label>
         <input
@@ -106,11 +100,16 @@ export function StartForm({ idPrefix }: { idPrefix: string }) {
           className={cx("start-control", error && "animate-[rr-shake_200ms_ease-out]")}
         />
       </div>
-      <Button type="submit" loading={busy} loadingLabel="Opening…" className="sm:self-end">
+      <Button
+        type="submit"
+        loading={busy}
+        loadingLabel="Opening…"
+        className="min-h-12 sm:col-span-2 xl:col-span-1"
+      >
         Analyse my GitHub
       </Button>
       {error ? (
-        <p id={ids.error} role="alert" className="text-sm font-medium text-danger sm:basis-full">
+        <p id={ids.error} role="alert" className="text-sm font-medium text-danger sm:col-span-full">
           {error}
         </p>
       ) : null}

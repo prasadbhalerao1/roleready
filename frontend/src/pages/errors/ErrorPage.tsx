@@ -73,7 +73,7 @@ export function ErrorPage({ kind, onRetry, retryAfterSeconds, children }: ErrorP
       </span>
       <h1
         id="error-title"
-        className="font-display text-[clamp(2rem,4vw+1rem,3.2rem)] leading-[1.05] font-semibold tracking-tight text-ink"
+        className="text-[clamp(2rem,4vw+1rem,3.2rem)] leading-[1.05] font-semibold tracking-tight text-ink"
       >
         {title}
       </h1>

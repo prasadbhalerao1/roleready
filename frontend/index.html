@@ -8,25 +8,24 @@
       name="description"
       content="RoleReady reads your public GitHub work, shows which skills for your target role it demonstrates with file citations, and plans what to build next."
     />
-    <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F5F0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <style>
       /* Branded first paint (DESIGN.md §Loading): page colour and wordmark before any JavaScript runs. */
       html {
-        background: #faf8f4;
-        color: #16181d;
-      }
-      @media (prefers-color-scheme: dark) {
-        html:not([data-theme="light"]) {
-          background: #111317;
-          color: #eeeae2;
-        }
+        background: #f7f5f0;
+        color: #121318;
       }
       html[data-theme="dark"] {
-        background: #111317;
-        color: #eeeae2;
+        background: #09090b;
+        color: #fafafa;
+      }
+      @media (prefers-color-scheme: dark) {
+        html[data-theme="system"] {
+          background: #09090b;
+          color: #fafafa;
+        }
       }
       .boot {
         max-width: 1120px;
