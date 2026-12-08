@@ -90,7 +90,8 @@ ML Specialists**, usually with a handful of public GitHub repositories, a resume
   weekly hours. The suggested next step prefers a skill code can show (undetectable fundamentals stay as self-checks).
 - **Proof Check:** each project criterion matches dependencies, paths or README terms; owner and fork guards; at least
   70% found upgrades the covered skills.
-- Details: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md), [docs/PRODUCT_DIFFERENTIATION.md](docs/PRODUCT_DIFFERENTIATION.md).
+- System diagram (mermaid): [docs/ARCHITECTURE.md#system-diagram](docs/ARCHITECTURE.md#system-diagram). Details:
+  [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md), [docs/PRODUCT_DIFFERENTIATION.md](docs/PRODUCT_DIFFERENTIATION.md).
 
 ## How AI is used responsibly
 
@@ -211,4 +212,5 @@ docs/      product and engineering documentation       devDocs/  build log, task
 
 ## License
 
-MIT.
+MIT ([LICENSE](LICENSE)). Third-party packages, fonts and the self-hosted OCR engine keep their own licenses:
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
