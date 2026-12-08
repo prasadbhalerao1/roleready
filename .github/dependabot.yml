@@ -1,5 +1,6 @@
 # Weekly dependency and GitHub Actions updates. Minor and patch updates are grouped into one pull request so CI
-# (the same gate as `npm run verify`) checks them together; majors arrive one per package for review.
+# (the same gate as `npm run verify`) checks them together. Major versions are upgraded by hand: eslint 10 and
+# @types/node beyond the Node 22 runtime need code and config changes, not a lockfile bump.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,6 +8,9 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -14,3 +18,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
