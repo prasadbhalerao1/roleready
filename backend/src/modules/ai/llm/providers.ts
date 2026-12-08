@@ -2,7 +2,7 @@
  * @file Fixed endpoint allowlist for bring-your-own-key providers, and per-request transport selection.
  * Owns: provider → endpoint mapping, the local-only rule for Ollama, and building a one-request pool.
  * Does not: accept any URL from the client (no SSRF surface) or keep keys after the request.
- * Why: SECURITY.md — the server only ever calls these hosts; a student's key lives for one request.
+ * Why: SECURITY.md - the server only ever calls these hosts; a student's key lives for one request.
  */
 import { BYOK_PROVIDER_INFO, type Byok } from "@roleready/shared/schemas/byok";
 import { AppError } from "../../../platform/lib/app-error.js";
