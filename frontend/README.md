@@ -1,4 +1,4 @@
-# RoleReady web app (frontend)
+# Sarathi web app (frontend)
 
 React 19 + Vite single-page app: onboarding, Evidence Map, roadmap canvas, project workspace with Proof Check, and
 shareable receipts. Talks to the API through a same-origin `/api` proxy.

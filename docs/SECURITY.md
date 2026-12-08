@@ -69,4 +69,4 @@ do not apply. Every row below names a real control and the test file that exerci
 - Every AI-extracted JD requirement must quote the JD verbatim; quotes not found in the text are dropped.
 - Every briefing sentence may cite only evidence IDs we sent; unknown citations or numbers not present in the input cause rejection → template fallback.
 - AI and template outputs are visibly labelled. Failures fall back silently to deterministic output with a small "AI unavailable" note - never fake AI text.
-- Disclaimer shown on dashboard and receipt: "RoleReady reports signals found in public code. It is a planning aid, not an assessment of ability or a hiring prediction."
+- Disclaimer shown on dashboard and receipt: "Sarathi reports signals found in public code. It is a planning aid, not an assessment of ability or a hiring prediction."

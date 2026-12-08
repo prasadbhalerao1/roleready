@@ -1,4 +1,4 @@
-# RoleReady API (backend)
+# Sarathi API (backend)
 
 Hono service that analyses public GitHub repositories, checks project proof, extracts job-description requirements,
 writes grounded briefings, and stores optional account progress.

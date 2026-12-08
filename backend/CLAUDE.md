@@ -1,6 +1,6 @@
 # backend/ - agent rules (read root CLAUDE.md first; this file adds backend specifics)
 
-Hono API service for RoleReady. Deployed as its own Vercel project (`roleready-web-api`) as one esbuild-bundled
+Hono API service for Sarathi. Deployed as its own Vercel project (`roleready-web-api`) as one esbuild-bundled
 serverless function; runs locally / in Docker via `@hono/node-server`. The ONLY workspace holding secrets or doing
 network I/O (GitHub, Gemini, Postgres, Langfuse).
 

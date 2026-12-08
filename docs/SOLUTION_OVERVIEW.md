@@ -1,8 +1,8 @@
 # Solution overview
 
-## What RoleReady does
+## What Sarathi does
 
-A student chooses a target role and enters their GitHub username. RoleReady reads their public repositories
+A student chooses a target role and enters their GitHub username. Sarathi reads their public repositories
 (languages, dependency manifests, file structure, tests, CI configuration, README, commit history) and shows,
 skill by skill, what their own code demonstrates - each finding citing the repository and file it came from.
 An optional resume adds *claims*; an optional job description adds *employer emphasis*. The student then gets
@@ -46,4 +46,4 @@ Choose role → Connect GitHub username → (optional) resume, job description
 - Quality of portfolio projects: from tutorial clones to projects with tests, CI and deployment.
 - Credibility of a student's claims in placement conversations: from "I know Redis" to a receipt showing where.
 
-These are design goals; RoleReady has not been evaluated with a user study.
+These are design goals; Sarathi has not been evaluated with a user study.

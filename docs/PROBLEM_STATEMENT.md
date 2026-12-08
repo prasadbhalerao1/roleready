@@ -25,9 +25,9 @@ evaluation) and what single project would show production-grade ML (serving, mon
 The core failure: **no tool connects what the employer asks for, to what the student has actually
 built, to what they should build next - with evidence a recruiter or placement officer could check.**
 
-## Our solution - RoleReady
+## Our solution - Sarathi
 
-RoleReady treats the student's **own code** as the primary evidence and reconciles three sources with
+Sarathi treats the student's **own code** as the primary evidence and reconciles three sources with
 three distinct jobs:
 
 | Source | Question it answers | Trust level |
@@ -44,7 +44,7 @@ From these it produces:
    × evidence gap), topologically sorted so no skill appears before its prerequisites.
 3. **One recommended project** - chosen because it covers the most high-priority gaps, with milestones
    and acceptance criteria written like a real engineering ticket.
-4. **Proof Check** - the student links their project repository; RoleReady checks it against the
+4. **Proof Check** - the student links their project repository; Sarathi checks it against the
    project's acceptance criteria (tests present and non-empty, CI configured, required dependencies,
    implementation files, commit history spread over days, README sections, repo ownership) and moves
    the related skills to *Proof-checked* with every signal cited.
@@ -56,7 +56,7 @@ From these it produces:
 - **Evidence over self-assessment.** Claims and evidence are separate states; a resume mention can never
   turn a skill green.
 - **Explainable by construction.** Every status has a rule ID and a file path. No black-box score.
-- **Closes the loop.** Most guidance ends at "learn X". RoleReady ends at "here is checked evidence that
+- **Closes the loop.** Most guidance ends at "learn X". Sarathi ends at "here is checked evidence that
   you built X" - the thing that actually changes a placement interview.
 - **Responsible AI.** The LLM never sees the resume, never decides a status, and every AI sentence is
   validated against the computed analysis before it is shown.

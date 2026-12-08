@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "RoleReady Hono API: GitHub evidence analysis, Proof Check, guarded Gemini calls, GitHub sign-in.",
+  "description": "Sarathi Hono API: GitHub evidence analysis, Proof Check and guarded, grounded AI calls.",
   "engines": {
     "node": "22.x"
   },

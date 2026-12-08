@@ -1,4 +1,4 @@
-# Portable container for the RoleReady API (same Hono app as the Vercel function).
+# Portable container for the Sarathi API (same Hono app as the Vercel function).
 # Build from the repository root:  docker build -f backend/Dockerfile -t roleready-api .
 # Run:                             docker run --env-file backend/.env.local -p 8787:8787 roleready-api
 

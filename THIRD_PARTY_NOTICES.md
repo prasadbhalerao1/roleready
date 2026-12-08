@@ -1,6 +1,6 @@
 # Third-party notices
 
-RoleReady is MIT-licensed (see [LICENSE](LICENSE)). It ships or runs the open-source software listed below. Each
+Sarathi is MIT-licensed (see [LICENSE](LICENSE)). It ships or runs the open-source software listed below. Each
 package keeps its own license; the full texts are in that package's repository and in `node_modules/<package>/` after
 `npm ci`. Development-only tools (test runners, linters, build tools) are not distributed and are not listed.
 
@@ -43,4 +43,4 @@ Versions were read from the installed packages on 2026-12-08.
 - **GitHub REST and GraphQL APIs:** public repository metadata and file contents are read at request time and are
   not redistributed. Use is subject to the GitHub Terms of Service.
 - **Google Gemini API:** used only for job-description extraction and the briefing, when a key is configured.
-- **Learning resources** linked from skills belong to their publishers. RoleReady stores only a title, the provider name, a short note of its own and the URL; no content is copied.
+- **Learning resources** linked from skills belong to their publishers. Sarathi stores only a title, the provider name, a short note of its own and the URL; no content is copied.

@@ -1,11 +1,11 @@
-# CLAUDE.md - Engineering rulebook for RoleReady
+# CLAUDE.md - Engineering rulebook for Sarathi
 
 Read this file fully before touching code. It is binding for every human and AI contributor.
 Then read, in order: `devDocs/STATE.md` (where we are), `devDocs/TASKS.md` (what to do next), `docs/IMPLEMENTATION.md` (how), `docs/ARCHITECTURE.md` (where).
 
 ## 1. Product in one paragraph
 
-RoleReady (Campus vertical - career development & placement preparation) helps Indian engineering
+Sarathi (Campus vertical - career development & placement preparation) helps Indian engineering
 students answer: *"What does my target role need, what does my real work already prove, and what
 should I build next?"* The student picks a role, connects a public GitHub username (primary evidence),
 optionally adds a resume (claims) and a job description (employer requirements). A deterministic

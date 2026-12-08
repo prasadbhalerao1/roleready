@@ -1,7 +1,7 @@
-# Product differentiation: why RoleReady is more than a prompt
+# Product differentiation: why Sarathi is more than a prompt
 
 The question we design against: *"Why not paste my resume and GitHub link into ChatGPT or Claude and ask?"*
-A capable LLM can read code and give an opinion. RoleReady's value is the **integrated, repeatable, evidence-grounded
+A capable LLM can read code and give an opinion. Sarathi's value is the **integrated, repeatable, evidence-grounded
 workflow** around that: structured evidence, a deterministic engine, a roadmap tied to real gaps, projects with
 acceptance criteria, and an independent Proof Check that feeds back into the assessment.
 
@@ -14,7 +14,7 @@ acceptance criteria, and an independent Proof Check that feeds back into the ass
   role, in what order, or how they will know they closed it.
 - **No closing of the loop.** Nothing checks the project the student builds next.
 
-## 2. What RoleReady does differently
+## 2. What Sarathi does differently
 
 | Step | What happens | Where it lives |
 |---|---|---|
@@ -55,7 +55,7 @@ analyses (large repos, truncated trees) say what was skipped.
 - Only public repositories are read. Private work, coursework and team contributions in other accounts are not seen.
 - Few repositories means few signals; the roadmap still works from the role definition and claims.
 - Proof Check reads the repo as it was at check time; the receipt records that date.
-- Human judgement remains necessary: RoleReady never predicts hiring outcomes or shows a readiness percentage.
+- Human judgement remains necessary: Sarathi never predicts hiring outcomes or shows a readiness percentage.
 
 ## 6. Working demonstration (about two minutes)
 
@@ -69,7 +69,7 @@ analyses (large repos, truncated trees) say what was skipped.
 
 ## 7. Honest comparison with a manual ChatGPT/Claude workflow
 
-| Capability | Manual LLM chat | RoleReady |
+| Capability | Manual LLM chat | Sarathi |
 |---|---|---|
 | Read code and comment on it | Yes | Yes (rules, not opinions) |
 | Same answer for the same input | Not guaranteed | Yes (deterministic engine) |
@@ -92,7 +92,7 @@ analyses (large repos, truncated trees) say what was skipped.
 - **Can someone game it?** Claims are capped at *claimed*; Proof Check requires the student's own non-fork repo and
   70% of criteria; receipts are validated and dated.
 - **Does a higher result guarantee a job?** No, and the product says so on every receipt.
-- **How is this different from an ATS?** An ATS matches keywords in a resume; RoleReady looks for evidence in code
+- **How is this different from an ATS?** An ATS matches keywords in a resume; Sarathi looks for evidence in code
   and tells the student what to build.
 - **Is the roadmap relevant?** Role requirements carry importance, tiers and a written "why"; JD emphasis boosts them.
 - **GitHub or Gemini down?** Designed error states with retry; AI features fall back to labelled keyword/template

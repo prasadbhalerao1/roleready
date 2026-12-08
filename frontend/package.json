@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "RoleReady React SPA: evidence map, two-lens roadmap, projects, Proof Check and receipts.",
+  "description": "Sarathi React SPA: evidence map, roadmap, projects, Proof Check and receipts.",
   "engines": {
     "node": "22.x"
   },

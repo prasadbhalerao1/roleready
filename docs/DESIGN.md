@@ -49,7 +49,7 @@ and focus vs bg (≥ 3:1). If a value fails, adjust lightness only, keep hue, an
 - Hairline borders over shadows; one soft shadow token for overlays only.
 - **Evidence citation chip** (signature element): mono path in a `--surface-2` chip with repo name and rule ID, e.g. `campus-canteen-api / prisma/schema.prisma · db.prisma-postgres`.
 - **Status pill:** icon + label + colour (`CheckCircle2` Proof-checked, `FlaskConical` Tested, `Hammer` Implementation, `Package` Dependency, `MessageSquare` Claimed, `CircleDashed` Not observed, `Lock` Locked, `ArrowRight` Next).
-- Header: wordmark "RoleReady" (Fraunces), nav (Dashboard, Roadmap, Projects), theme toggle. Footer: privacy line + disclaimer.
+- Header: wordmark "Sarathi" (Fraunces), nav (Dashboard, Roadmap, Projects), theme toggle. Footer: privacy line + disclaimer.
 
 ## Motion (`frontend/src/styles/motion.ts`)
 

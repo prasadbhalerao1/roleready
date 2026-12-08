@@ -1,6 +1,6 @@
 # frontend/ - agent rules (read root CLAUDE.md first; this file adds frontend specifics)
 
-React 19 + Vite SPA for RoleReady. Deployed as its own Vercel project (`roleready`); `vercel.json` reverse-proxies
+React 19 + Vite SPA for Sarathi. Deployed as its own Vercel project (`roleready`); `vercel.json` reverse-proxies
 `/api/*` to the backend project so the browser talks to a single origin. Holds **no secrets**: only `VITE_*` public values.
 
 ## Layout
