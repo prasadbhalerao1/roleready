@@ -341,6 +341,9 @@ describe("proof evidence and receipts", () => {
       true,
     );
     expect(evidence.find((e) => e.skillId === "redis")?.path).toBe("src/token-bucket-limiter.ts");
+    const uncited = { ...result, criteria: result.criteria.map((c) => ({ ...c, citations: [] })) };
+    // No file citation means no path: a proof item never points at a file the check did not read.
+    expect(proofEvidence(uncited).every((e) => e.path === undefined)).toBe(true);
   });
 
   it("round-trips a receipt and rejects tampering, junk and oversize links", () => {

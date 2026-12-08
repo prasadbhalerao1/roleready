@@ -15,14 +15,9 @@ import { nextSkill, type DerivedProfile } from "../profile/derive.ts";
  * Facts sent to /api/ai/briefing.
  * @param view - Derived profile.
  * @param weeklyHours - Study hours per week.
- * @param skills - Knowledge skills, to prefer a detectable next skill.
  * @returns Briefing request.
  */
-export function briefingRequest(
-  view: DerivedProfile,
-  weeklyHours: number,
-  skills?: Knowledge["skills"],
-): BriefingRequest {
+export function briefingRequest(view: DerivedProfile, weeklyHours: number): BriefingRequest {
   const strengths = view.roadmap
     .flatMap((item) => {
       const top = view.evidence.get(item.skillId)?.items[0];
@@ -41,9 +36,7 @@ export function briefingRequest(
       band: i.band,
       reasons: i.reasons.slice(0, 4).map((r) => r.slice(0, 160)),
     }));
-  const next = skills
-    ? nextSkill(view.roadmap, skills)
-    : view.roadmap.find((i) => i.status === "next");
+  const next = nextSkill(view.roadmap);
   const project = view.projects[0];
   return {
     roleId: view.role.slug,

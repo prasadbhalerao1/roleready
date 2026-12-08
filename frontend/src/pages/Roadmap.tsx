@@ -22,7 +22,7 @@ import { PhaseSpine, rowContext, WeeklyPlan } from "../features/roadmap/RoadmapL
 function RoadmapContent({ profile, view, knowledge }: ProfilePageProps) {
   const [tab, setTab] = useState("map");
   const allItems = view.phases.flatMap((p) => p.items);
-  const next = nextSkill(view.roadmap, knowledge.skills);
+  const next = nextSkill(view.roadmap);
   const [skillId, setSkillId] = useState<string | null>(null);
   const ctx = rowContext(view.schedule, knowledge, setSkillId);
   const items = [

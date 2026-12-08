@@ -26,8 +26,8 @@ interface CardProps {
  * Full-width "what to do next" card.
  * @param props - Card props.
  */
-export function NextActionCard({ view, knowledge, onOpenSkill }: CardProps) {
-  const next = nextSkill(view.roadmap, knowledge.skills);
+export function NextActionCard({ view, onOpenSkill }: CardProps) {
+  const next = nextSkill(view.roadmap);
   return (
     <section aria-labelledby="next-title" className="next-card">
       <p className="eyebrow">Next action</p>

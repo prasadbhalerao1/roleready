@@ -8,6 +8,7 @@
 import type { Knowledge } from "@roleready/shared/knowledge";
 import type { EvidenceLevel } from "@roleready/shared/constants/evidence";
 import { mergeEvidence, type SkillEvidence } from "@roleready/shared/domain/evidence/merge";
+import { proofEvidence } from "@roleready/shared/domain/proof/evaluate";
 import { buildRoadmap, type RoadmapItem } from "@roleready/shared/domain/roadmap/build-roadmap";
 import { groupByPhase, type RoadmapPhase } from "@roleready/shared/domain/roadmap/group-phases";
 import { scheduleRoadmap, type ScheduledSkill } from "@roleready/shared/domain/roadmap/schedule";
@@ -36,27 +37,10 @@ export interface DerivedProfile {
  * @param profile - Stored profile.
  * @returns Proof-checked evidence items.
  */
-export function proofEvidence(profile: Profile): Evidence[] {
-  return Object.entries(profile.projects).flatMap(([projectId, progress]) => {
-    const check = progress.lastCheck;
-    if (!check?.upgradesSkills) return [];
-    return check.upgradedSkillIds.map((skillId) => {
-      const criterion = check.criteria.find(
-        (c) => c.status === "found" && c.skillIds.includes(skillId),
-      );
-      const path = criterion?.citations[0]?.path;
-      return {
-        id: `proof-check:${projectId}:${skillId}`,
-        skillId,
-        level: "proof-checked" as const,
-        source: "proof-check" as const,
-        ruleId: criterion?.id ?? "proof-check",
-        repo: check.repo,
-        ...(path ? { path } : {}),
-        detail: `Proof Check found ${String(check.summary.found)} of ${String(check.criteria.length)} criteria in ${check.repo}`,
-      };
-    });
-  });
+export function passedProofEvidence(profile: Profile): Evidence[] {
+  return Object.values(profile.projects).flatMap((progress) =>
+    progress.lastCheck ? proofEvidence(progress.lastCheck) : [],
+  );
 }
 
 /**
@@ -88,32 +72,17 @@ function countLevels(roadmap: readonly RoadmapItem[]): Record<EvidenceLevel, num
 }
 
 /**
- * The skill to suggest next: in progress first, then the first "next" skill that code can show, then any "next".
- * Why: undetectable fundamentals (e.g. DSA) sit first in prerequisite order and would otherwise be "next" for every
- * student, even ones whose repos clearly go beyond them; they stay on the roadmap as self-check items.
- * @param roadmap - Roadmap items in order.
- * @param skills - Knowledge skills (for `detectable`).
+ * The skill to suggest next: the earliest skill the student marked as in progress, otherwise the roadmap's `next`.
+ * Why: choosing `next` is a domain decision. `buildRoadmap` marks exactly one item, already skipping foundations that
+ * proven work implies (D-067), so the UI does not re-rank it.
+ * @param roadmap - Roadmap items.
  * @returns The suggested item, if any.
- * @example nextSkill(view.roadmap, knowledge.skills)?.name // "PostgreSQL"
+ * @example nextSkill(view.roadmap)?.name // "PostgreSQL"
  */
-export function nextSkill(
-  roadmap: readonly RoadmapItem[],
-  skills: Knowledge["skills"],
-): RoadmapItem | undefined {
+export function nextSkill(roadmap: readonly RoadmapItem[]): RoadmapItem | undefined {
   const ordered = [...roadmap].sort((a, b) => a.order - b.order);
-  // A foundation under a skill the code already proves is implied, so suggesting it first reads as an insult.
-  const implied = new Set(
-    ordered
-      .filter((i) => i.status === "done")
-      .flatMap((i) => skills.get(i.skillId)?.prerequisites.map((p) => p.slug) ?? []),
-  );
-  const showable = (i: RoadmapItem) =>
-    i.status === "next" && skills.get(i.skillId)?.detectable !== false;
   return (
-    ordered.find((i) => i.status === "in-progress") ??
-    ordered.find((i) => showable(i) && !implied.has(i.skillId)) ??
-    ordered.find(showable) ??
-    ordered.find((i) => i.status === "next")
+    ordered.find((i) => i.status === "in-progress") ?? ordered.find((i) => i.status === "next")
   );
 }
 
@@ -128,7 +97,7 @@ export function deriveProfile(profile: Profile, knowledge: Knowledge): DerivedPr
   const role = knowledge.roles.get(profile.roleId);
   if (!role) return null;
   const evidence = mergeEvidence(
-    [...(profile.analysis?.evidence ?? []), ...proofEvidence(profile)],
+    [...(profile.analysis?.evidence ?? []), ...passedProofEvidence(profile)],
     {
       resumeSkillIds: profile.resumeSkillIds,
       selfSkillIds: profile.selfSkillIds,

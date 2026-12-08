@@ -77,6 +77,8 @@ export function evaluateProof(input: ProofInput): ProofResult {
 
 /**
  * Converts an upgrading result into proof-checked evidence for the merge step.
+ * The citation is the first file of a found criterion for that skill; when no criterion cites a file the item
+ * carries no path rather than an invented one (principle 2: every citation is real).
  * @param result - Proof Check result.
  * @returns One proof-checked item per upgraded skill (empty when no upgrade).
  */
@@ -86,16 +88,16 @@ export function proofEvidence(result: ProofResult): Evidence[] {
     const criterion = result.criteria.find(
       (c) => c.status === "found" && c.skillIds.includes(skillId),
     );
-    const path = criterion?.citations[0]?.path ?? "README.md";
+    const path = criterion?.citations[0]?.path;
     return {
-      id: `proof:${result.projectId}:${skillId}`,
+      id: `proof-check:${result.projectId}:${skillId}`,
       skillId,
       level: "proof-checked",
       source: "proof-check",
-      ruleId: criterion?.id ?? "proof",
+      ruleId: criterion?.id ?? "proof-check",
       repo: result.repo,
-      path,
-      detail: `Proof Check of ${result.repo} on ${result.checkedAt.slice(0, 10)}: ${criterion?.label ?? "criteria met"}`,
+      ...(path ? { path } : {}),
+      detail: `Proof Check found ${String(result.summary.found)} of ${String(result.criteria.length)} criteria in ${result.repo}`,
     };
   });
 }

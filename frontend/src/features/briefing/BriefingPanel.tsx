@@ -128,10 +128,7 @@ function useBriefing(
  * @param props - Panel props.
  */
 export function BriefingPanel({ view, knowledge, weeklyHours, onOpenSkill }: BriefingPanelProps) {
-  const request = useMemo(
-    () => briefingRequest(view, weeklyHours, knowledge.skills),
-    [view, weeklyHours, knowledge.skills],
-  );
+  const request = useMemo(() => briefingRequest(view, weeklyHours), [view, weeklyHours]);
   const fallback = useMemo(
     () => localBriefing(request, view, knowledge),
     [request, view, knowledge],

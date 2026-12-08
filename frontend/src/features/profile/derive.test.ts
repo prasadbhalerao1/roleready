@@ -20,7 +20,7 @@ import { buildMapData, describeActive } from "../evidence/map-data.ts";
 import { columnOffset, strokeFor } from "../evidence/map-layout.ts";
 import { briefingRequest, localBriefing } from "../briefing/briefing-input.ts";
 import { toggleRepo } from "../analysis/use-analysis.ts";
-import { deriveProfile, proofEvidence } from "./derive.ts";
+import { deriveProfile, passedProofEvidence } from "./derive.ts";
 
 const knowledge = await loadKnowledge();
 
@@ -86,13 +86,13 @@ describe("deriveProfile", () => {
     const passed = applyProof(emptyProfile("backend-developer", "prasadbhalerao1"), proof(true), {
       repoUrl: "https://github.com/x/y",
     });
-    expect(proofEvidence(passed).map((e) => e.level)).toEqual(["proof-checked"]);
+    expect(passedProofEvidence(passed).map((e) => e.level)).toEqual(["proof-checked"]);
     expect(deriveProfile(passed, knowledge)?.evidence.get("redis")?.level).toBe("proof-checked");
     const failed = applyProof(passed, proof(false), {
       repoUrl: "https://github.com/x/y",
       demoUrl: "https://demo.example",
     });
-    expect(proofEvidence(failed)).toEqual([]);
+    expect(passedProofEvidence(failed)).toEqual([]);
     expect(failed.projects["be-api-rate-limiter"]).toMatchObject({
       status: "in-progress",
       demoUrl: "https://demo.example",
@@ -222,47 +222,26 @@ describe("edge branches", () => {
 });
 
 describe("nextSkill", () => {
-  it("prefers in-progress, then a next skill code can show, then any next skill", async () => {
+  it("returns the roadmap's single next skill, which never is a foundation proven work implies", async () => {
     const { nextSkill } = await import("./derive.ts");
     const view = deriveProfile(demoProfile(), knowledge);
     if (!view) throw new Error("view");
-    const pick = nextSkill(view.roadmap, knowledge.skills);
-    expect(pick?.status).toBe("next");
-    expect(knowledge.skills.get(pick?.skillId ?? "")?.detectable).not.toBe(false);
-    const onlyUndetectable = view.roadmap.map((i) => ({
-      ...i,
-      status:
-        knowledge.skills.get(i.skillId)?.detectable === false
-          ? ("next" as const)
-          : ("done" as const),
-    }));
-    expect(nextSkill(onlyUndetectable, knowledge.skills)?.status).toBe("next");
-    const learning = view.roadmap.map((i, n) =>
-      n === 3 ? { ...i, status: "in-progress" as const } : i,
-    );
-    expect(nextSkill(learning, knowledge.skills)?.status).toBe("in-progress");
-    expect(nextSkill([], knowledge.skills)).toBeUndefined();
+    const marked = view.roadmap.filter((i) => i.status === "next");
+    expect(marked).toHaveLength(1);
+    expect(nextSkill(view.roadmap)).toBe(marked[0]);
+    expect(nextSkill([])).toBeUndefined();
   });
 
-  it("skips a foundation that a proven skill already builds on", async () => {
+  it("prefers the earliest skill the student marked as in progress", async () => {
     const { nextSkill } = await import("./derive.ts");
     const view = deriveProfile(demoProfile(), knowledge);
     if (!view) throw new Error("view");
-    const built = view.roadmap.find(
-      (i) => (knowledge.skills.get(i.skillId)?.prerequisites.length ?? 0) > 0,
+    const learning = view.roadmap.map((i, n) =>
+      n === 3 || n === 5 ? { ...i, status: "in-progress" as const } : i,
     );
-    const foundationId = knowledge.skills.get(built?.skillId ?? "")?.prerequisites[0]?.slug;
-    const foundation = view.roadmap.find((i) => i.skillId === foundationId);
-    const other = view.roadmap.find(
-      (i) =>
-        i !== built && i !== foundation && knowledge.skills.get(i.skillId)?.detectable !== false,
+    expect(nextSkill(learning)?.skillId).toBe(
+      [...learning].sort((a, b) => a.order - b.order).find((i) => i.status === "in-progress")
+        ?.skillId,
     );
-    if (!built || !foundation || !other) throw new Error("fixture");
-    const roadmap = [
-      { ...built, status: "done" as const },
-      { ...foundation, status: "next" as const, order: 0 },
-      { ...other, status: "next" as const, order: 1 },
-    ];
-    expect(nextSkill(roadmap, knowledge.skills)?.skillId).toBe(other.skillId);
   });
 });
