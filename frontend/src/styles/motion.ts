@@ -40,6 +40,13 @@ export const PROGRESS_DELAY_MS = 150;
 export const SLOW_REQUEST_MS = 6_000;
 
 /**
+ * After this long a wait says GitHub is slower than usual and suggests Cancel and retry. A first analysis of a
+ * large account measured 22-24 s on a cold server (2026-12-08), so the message appears before that point.
+ * @public
+ */
+export const VERY_SLOW_REQUEST_MS = 20_000;
+
+/**
  * Builds a CSS transition string from tokens.
  * @param properties - CSS properties to transition (prefer transform and opacity).
  * @param duration - Duration token.

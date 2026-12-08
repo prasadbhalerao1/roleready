@@ -12,6 +12,7 @@ import { catalog } from "@roleready/shared/knowledge";
 import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/constants/limits";
 import { Button } from "../components/ui/Button.tsx";
 import { Alert, EmptyState, Skeleton } from "../components/ui/Feedback.tsx";
+import { WaitNote } from "../features/analysis/WaitNote.tsx";
 import { AnalysisProgress } from "../features/analysis/AnalysisProgress.tsx";
 import { RepoPicker } from "../features/analysis/RepoPicker.tsx";
 import { SourcesPanel } from "../features/analysis/SourcesPanel.tsx";
@@ -91,9 +92,7 @@ function AnalysisFlow({ username, roleId }: { username: string; roleId: string }
   if (state.phase === "loading-repos")
     return (
       <div aria-busy="true" className="flex flex-col gap-3">
-        <p role="status" className="text-ink-muted">
-          Listing public repositories for @{username}…
-        </p>
+        <WaitNote label={`Listing public repositories for @${username}`} />
         {[0, 1, 2, 3].map((i) => (
           <Skeleton key={i} className="h-14" />
         ))}

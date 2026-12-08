@@ -5,13 +5,12 @@
  * States: each step pending / active (with "repos 3/8") / done; after 6 s a "still working" note appears.
  * A11y: an ordered list; the current step is announced through a polite live region; Cancel is always reachable.
  */
-import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import type { AnalysisStage } from "@roleready/shared/schemas/github";
 import { Button } from "../../components/ui/Button.tsx";
 import { cx } from "../../lib/cx.ts";
-import { SLOW_REQUEST_MS } from "../../styles/motion.ts";
 import type { StageProgress } from "./use-analysis.ts";
+import { WaitNote } from "./WaitNote.tsx";
 
 const STEPS: { label: string; stages: AnalysisStage[] }[] = [
   { label: "Fetching your repositories", stages: ["listing", "fetching"] },
@@ -43,15 +42,6 @@ export function AnalysisProgress({
   progress: StageProgress | null;
   onCancel: () => void;
 }) {
-  const [slow, setSlow] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setSlow(true);
-    }, SLOW_REQUEST_MS);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, []);
   const active = activeStep(progress);
   const count =
     progress && progress.total > 0 ? ` (${String(progress.done)}/${String(progress.total)})` : "";
@@ -104,10 +94,7 @@ export function AnalysisProgress({
           );
         })}
       </ol>
-      <p role="status" aria-live="polite" className="text-sm text-ink-muted">
-        {`${STEPS[active]?.label ?? "Working"}${count}.`}
-        {slow ? " Still working: large repositories take longer." : ""}
-      </p>
+      <WaitNote label={`${STEPS[active]?.label ?? "Working"}${count}`} canCancel />
       <Button variant="secondary" size="sm" className="self-start" onClick={onCancel}>
         Cancel
       </Button>
