@@ -181,6 +181,33 @@
         },
         {
           "dep": "sqlalchemy"
+        },
+        {
+          "dep": "postgres"
+        },
+        {
+          "dep": "psycopg2"
+        },
+        {
+          "dep": "psycopg2-binary"
+        },
+        {
+          "dep": "asyncpg"
+        },
+        {
+          "dep": "@neondatabase/serverless"
+        },
+        {
+          "dep": "@prisma/client"
+        },
+        {
+          "dep": "sequelize"
+        },
+        {
+          "dep": "typeorm"
+        },
+        {
+          "dep": "knex"
         }
       ]
     },
@@ -199,6 +226,12 @@
         },
         {
           "dep": "@upstash/redis"
+        },
+        {
+          "dep": "@upstash/ratelimit"
+        },
+        {
+          "dep": "aioredis"
         }
       ]
     },
@@ -223,6 +256,30 @@
         },
         {
           "dep": "passport"
+        },
+        {
+          "dep": "jose"
+        },
+        {
+          "dep": "next-auth"
+        },
+        {
+          "dep": "@auth/core"
+        },
+        {
+          "dep": "lucia"
+        },
+        {
+          "dep": "better-auth"
+        },
+        {
+          "dep": "python-jose"
+        },
+        {
+          "dep": "passlib"
+        },
+        {
+          "dep": "pyjwt"
         }
       ]
     },

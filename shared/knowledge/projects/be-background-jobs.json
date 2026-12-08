@@ -189,6 +189,21 @@
         },
         {
           "dep": "agenda"
+        },
+        {
+          "dep": "bee-queue"
+        },
+        {
+          "dep": "rq"
+        },
+        {
+          "dep": "dramatiq"
+        },
+        {
+          "dep": "kafkajs"
+        },
+        {
+          "dep": "amqplib"
         }
       ]
     },

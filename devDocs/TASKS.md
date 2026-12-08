@@ -185,7 +185,7 @@ The GitHub repo is **private** during development; it is made public only at sub
   are not supported yet" state). Assert: no 5xx, valid schema, every evidence item has ruleId + path, a recommendation or a
   clear empty state, < 6 s. Pick the concrete logins by checking them live with the API first; record the list in DEMO.md.
 - [x] No code path may special-case a username, repo name or role output (architecture test greps `shared/` and `backend/src` for the presenter's login and repo names).
-- [ ] Per docs/DEMO.md §Live demo: `tests/live/presenter-account.spec.ts` + `npm run smoke:presenter -- <url>`; store last analysis in the signed-in profile; verify Proof Check results for `interviewAI` and `High_Throughput_System`; fix any detector gaps found. Run after every production deploy from Gate 5 onward.
+- [~] (2026-12-09: Proof Check run live via POST /api/github/proof for both repos; guest mode has no signed-in profile (D-065), so no presenter spec; detector gap fixed: 16 criteria now accept every library their skill's rules accept) Per docs/DEMO.md §Live demo: `tests/live/presenter-account.spec.ts` + `npm run smoke:presenter -- <url>`; store last analysis in the signed-in profile; verify Proof Check results for `interviewAI` and `High_Throughput_System`; fix any detector gaps found. Run after every production deploy from Gate 5 onward.
 
 ### T-31 `perf: verify bundle budgets, lazy chunks and caching headers`
 - [x] Run `npm run size`, inspect `dist/assets`; confirm graph and pdf.js are separate chunks; fix regressions. (2026-12-08: 91.3 kB gzip initial JS; pdf.js and OCR lazy; React Flow removed; zod off the landing, D-062.)

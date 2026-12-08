@@ -127,6 +127,36 @@
         },
         {
           "dep": "jsonwebtoken"
+        },
+        {
+          "dep": "argon2"
+        },
+        {
+          "dep": "jose"
+        },
+        {
+          "dep": "passport"
+        },
+        {
+          "dep": "next-auth"
+        },
+        {
+          "dep": "@auth/core"
+        },
+        {
+          "dep": "lucia"
+        },
+        {
+          "dep": "better-auth"
+        },
+        {
+          "dep": "python-jose"
+        },
+        {
+          "dep": "passlib"
+        },
+        {
+          "dep": "pyjwt"
         }
       ]
     },

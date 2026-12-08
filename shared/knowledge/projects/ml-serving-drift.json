@@ -183,6 +183,18 @@
         },
         {
           "dep": "bentoml"
+        },
+        {
+          "dep": "onnxruntime"
+        },
+        {
+          "dep": "torchserve"
+        },
+        {
+          "dep": "ray[serve]"
+        },
+        {
+          "dep": "uvicorn"
         }
       ]
     },

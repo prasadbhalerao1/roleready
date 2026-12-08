@@ -183,6 +183,12 @@
         },
         {
           "dep": "@upstash/redis"
+        },
+        {
+          "dep": "@upstash/ratelimit"
+        },
+        {
+          "dep": "aioredis"
         }
       ]
     },

@@ -96,6 +96,18 @@
         },
         {
           "dep": "google-genai"
+        },
+        {
+          "dep": "@xenova/transformers"
+        },
+        {
+          "dep": "@huggingface/transformers"
+        },
+        {
+          "dep": "fastembed"
+        },
+        {
+          "dep": "voyageai"
         }
       ]
     },
@@ -114,6 +126,27 @@
         },
         {
           "dep": "lancedb"
+        },
+        {
+          "dep": "faiss-gpu"
+        },
+        {
+          "dep": "pgvector"
+        },
+        {
+          "dep": "@pinecone-database/pinecone"
+        },
+        {
+          "dep": "pinecone-client"
+        },
+        {
+          "dep": "qdrant-client"
+        },
+        {
+          "dep": "weaviate-client"
+        },
+        {
+          "dep": "@qdrant/js-client-rest"
         }
       ]
     }

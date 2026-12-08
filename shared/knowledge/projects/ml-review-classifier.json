@@ -94,6 +94,9 @@
       "anyOf": [
         {
           "dep": "scikit-learn"
+        },
+        {
+          "dep": "sklearn"
         }
       ]
     },

@@ -8,6 +8,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { catalog as unvalidatedCatalog } from "./catalog.ts";
 import { loadKnowledge, type Knowledge } from "./index.ts";
+import type { Project } from "../schemas/knowledge.ts";
 
 let k: Knowledge;
 beforeAll(async () => {
@@ -48,6 +49,36 @@ function requiredPrerequisites(slug: string): string[] {
   return (k.skills.get(slug)?.prerequisites ?? [])
     .filter((p) => p.strength === "required")
     .map((p) => p.slug);
+}
+
+/**
+ * Libraries each skill's dependency rules accept.
+ * @param knowledge - Loaded knowledge base.
+ * @returns Skill slug to accepted package names.
+ */
+function dependenciesBySkill(knowledge: Knowledge): Map<string, Set<string>> {
+  const bySkill = new Map<string, Set<string>>();
+  for (const rule of knowledge.rules.filter((r) => r.evidenceType === "dependency"))
+    bySkill.set(
+      rule.skill,
+      new Set([...(bySkill.get(rule.skill) ?? []), ...(rule.dependencies ?? [])]),
+    );
+  return bySkill;
+}
+
+/**
+ * A criterion's skill and libraries when it checks only libraries for exactly one skill.
+ * @param criterion - Proof criterion.
+ * @returns The skill and package names, or undefined for any other criterion.
+ */
+function libraryOnlyCheck(
+  criterion: Project["proofCriteria"][number],
+): { skill: string; deps: string[] } | undefined {
+  const [skill, ...others] = criterion.skillSlugs;
+  const deps = criterion.anyOf.flatMap((m) => ("dep" in m ? [m.dep] : []));
+  if (skill === undefined || others.length > 0 || deps.length !== criterion.anyOf.length)
+    return undefined;
+  return { skill, deps };
 }
 
 describe("knowledge base", () => {
@@ -139,6 +170,21 @@ describe("roles", () => {
 });
 
 describe("projects", () => {
+  it("accept every library the evidence rules accept for a library-only criterion's skill", () => {
+    // A criterion that listed fewer libraries than the rule for the same skill failed real repos (kafkajs for queues,
+    // @google/genai for LLM calls), so the rules are the single source of truth for accepted libraries.
+    const ruleDeps = dependenciesBySkill(k);
+    for (const project of k.projects.values())
+      for (const criterion of project.proofCriteria) {
+        const check = libraryOnlyCheck(criterion);
+        if (!check) continue;
+        const missing = [...(ruleDeps.get(check.skill) ?? [])].filter(
+          (d) => !check.deps.includes(d),
+        );
+        expect(missing, `${project.slug}/${criterion.id}`).toEqual([]);
+      }
+  });
+
   it("reference existing roles and skills", () => {
     for (const project of k.projects.values()) {
       for (const role of project.roleSlugs)

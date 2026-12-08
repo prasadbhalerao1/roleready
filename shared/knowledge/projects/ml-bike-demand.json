@@ -101,6 +101,12 @@
         },
         {
           "dep": "scikit-learn"
+        },
+        {
+          "dep": "numpy"
+        },
+        {
+          "dep": "polars"
         }
       ]
     },

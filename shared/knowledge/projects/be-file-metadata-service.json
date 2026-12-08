@@ -121,6 +121,24 @@
         },
         {
           "dep": "pydantic"
+        },
+        {
+          "dep": "yup"
+        },
+        {
+          "dep": "express-validator"
+        },
+        {
+          "dep": "class-validator"
+        },
+        {
+          "dep": "valibot"
+        },
+        {
+          "dep": "ajv"
+        },
+        {
+          "dep": "marshmallow"
         }
       ]
     },

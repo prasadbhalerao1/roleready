@@ -205,6 +205,30 @@
         },
         {
           "dep": "langchain"
+        },
+        {
+          "dep": "google-generativeai"
+        },
+        {
+          "dep": "@anthropic-ai/sdk"
+        },
+        {
+          "dep": "@langchain/core"
+        },
+        {
+          "dep": "langchain-openai"
+        },
+        {
+          "dep": "ai"
+        },
+        {
+          "dep": "groq"
+        },
+        {
+          "dep": "groq-sdk"
+        },
+        {
+          "dep": "ollama"
         }
       ]
     },

@@ -112,6 +112,12 @@
         },
         {
           "dep": "seaborn"
+        },
+        {
+          "dep": "numpy"
+        },
+        {
+          "dep": "polars"
         }
       ]
     }
