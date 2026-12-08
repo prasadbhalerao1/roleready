@@ -35,26 +35,39 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 
 | Metric | Result | Command | Environment | Date |
 |---|---|---|---|---|
-| Tests (total / passed / failed / skipped) | - | `npm run test` | local | - |
-| Coverage global / `shared/domain` | - | `npm run coverage` | local | - |
-| E2E flows | - | `npm run test:e2e` | local prod build | - |
-| axe violations (light / dark) | - | axe suites | local + prod | - |
-| Lighthouse mobile Perf / A11y / BP / SEO | - | `npm run lighthouse -- <url>` | production URL | - |
-| Lighthouse desktop Perf / A11y / BP / SEO | - | same, desktop preset | production URL | - |
-| LCP / CLS / TBT (mobile) | - | Lighthouse | production URL | - |
-| Initial JS (gzip) | - | `npm run size` | build | - |
-| API p95 warm (health, analyze cached) | - | `npm run smoke -- <url>` | production URL | - |
+| Tests (total / passed / failed / skipped) | 508 / 508 / 0 / 0 (shared, backend, frontend projects) | `npm run coverage` | local | 2026-12-08 |
+| Coverage global (statements / branches / functions / lines) | 96.3% / 90.2% / 95.5% / 97.0%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds | `npm run coverage` | local | 2026-12-08 |
+| User journeys (full router, jsdom, D-054) | demo → dashboard → skill → roadmap → project → Proof Check → receipt; analysis stream; every failure state: all pass | `npm run coverage` | local | 2026-12-08 |
+| axe violations | 0 on every page and component test (light); Lighthouse accessibility 100 on production | `expectAccessible`, Lighthouse | local + production | 2026-12-08 |
+| Lighthouse mobile Perf / A11y / BP / SEO | 97 / 100 / 96 / 100 (BP: CSP flagged the inline JSON-LD; hash added to CSP in the following deploy) | `npx lighthouse@12.8.2 <url>` | https://roleready-web.vercel.app | 2026-12-08 |
+| Lighthouse desktop Perf / A11y / BP / SEO | 100 / 100 / 96 / 100 | `--preset=desktop` | https://roleready-web.vercel.app | 2026-12-08 |
+| LCP / CLS / TBT (mobile) | 2.4 s / 0 / 100 ms (desktop LCP 0.5 s) | Lighthouse | production URL | 2026-12-08 |
+| Initial JS (gzip) | 119.13 kB (budget 150 kB); pdf.js, OCR and demo data load on demand | `npm run size` | build | 2026-12-08 |
+| Live smoke | 10 / 10 checks pass (pages, deep links, headers, robots/sitemap/llms.txt, health, 400/403/404/415 contracts, real repo listing); health 0.7 s, repos 1.4 s | `npm run smoke` | production URL | 2026-12-08 |
 | `npm audit` high/critical | - | `npm audit --audit-level=high` | local | - |
 | AI JD extraction precision / recall (keyword vs +AI) | keyword-only 95.7% / 95.7%; keyword+AI 95.8% / 100% (12 labelled JDs incl. 2 prompt-injection cases) | `npm run eval:ai` | local, gemini-3.5-flash-lite | 2026-12-08 |
 | GitHub snapshot load, 10 repos (presenter account) | 3.1 s warm / 8.5 s cold (parallel plan, D-046); single-batch plan measured 12 s | live probe script against api.github.com | local, server token | 2026-12-08 |
 | Repo size: tracked files / `.git` pack | - | `git ls-files -z \| xargs -0 du -cb \| tail -1`, `git count-objects -vH` | local | - |
+
+## Live end-to-end on real public profiles (production API + shared engine, no fixtures)
+
+| Account / role | Repos analysed | Evidence items | Skills at implementation | Next skill | Recommended project | Time |
+|---|---|---|---|---|---|---|
+| prasadbhalerao1 / Backend | 6 | 98 | 16 | Programming fundamentals | be-background-jobs | 6.1 s |
+| octocat / Backend | 6 | 5 | 1 | Command line and Linux | be-notes-api | 2.2 s |
+| karpathy / AI Engineer | 6 | 82 | 8 | Programming fundamentals | ai-citation-rag | 4.9 s |
+| torvalds / Backend | 6 | 21 | 3 | Programming fundamentals | be-notes-api | 5.4 s |
+
+Same sample resume for all four: matched claims `python, deep-learning, docker, postgresql, retrieval-rag` (counted as claimed only).
+Production JD extraction (Gemini): mode `ai`, 11 keyword requirements plus 1 AI-added grounded requirement, unmapped `kafka, kubernetes, fastify`.
+Local BYOK with Ollama `qwen2.5:7b-instruct`: reply failed grounding checks, labelled keyword fallback returned (by design). Measured 2026-12-08.
 
 ## Manual checks
 
 | Check | Result | Date |
 |---|---|---|
 | Keyboard-only run of the demo path | - | - |
-| 320 px width, no horizontal scroll | - | - |
+| 320-375 px width, no horizontal scroll (every route, 375 px iframe in Chrome) | pass after clipping decorative hero overflow | 2026-12-08 |
 | 200% zoom | - | - |
 | NVDA spot check (onboarding, Proof Check) | - | - |
 | Design review (DESIGN.md §Review) on every route, both themes | - | - |

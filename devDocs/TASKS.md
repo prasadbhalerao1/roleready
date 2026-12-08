@@ -127,9 +127,9 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ## Phase 5 - Features (the product)
 
-- [~] Loading system per DESIGN.md §Loading & waiting: branded shell + critical CSS in `frontend/index.html`, `RouteProgress` (150 ms delay, stepped bar), `useDelayedFlag`, prefetch-on-hover for lazy routes, `StageProgress` component, `SlowRequestNotice` (Cancel / Continue with partial), optimistic save indicator. Tests: no full-page spinner exists (grep test), skeleton → content without layout shift, slow-request actions appear after 6 s (fake timers).
+- [x] Loading system per DESIGN.md §Loading & waiting: branded shell + critical CSS in `frontend/index.html`, `RouteProgress` (150 ms delay, stepped bar), `useDelayedFlag`, prefetch-on-hover for lazy routes, `StageProgress` component, `SlowRequestNotice` (Cancel / Continue with partial), optimistic save indicator. Tests: no full-page spinner exists (grep test), skeleton → content without layout shift, slow-request actions appear after 6 s (fake timers).
 
-- [~] Demo assets per docs/DEMO.md: `samples/resume-sample.md` → `scripts/make-sample-resume.mjs` (pdf-lib, devDep) → `samples/resume-sample.pdf` (< 50 KB); `samples/jd-backend-intern.txt`; `scripts/snapshot-demo.mjs` runs the real analyser on `prasadbhalerao1` and writes `shared/data/demo-profile.ts` (6 repos, dated). Verify DEMO.md acceptance table against live analysis; fix detectors where it fails.
+- [x] Demo assets per docs/DEMO.md: `samples/resume-sample.md` → `scripts/make-sample-resume.mjs` (pdf-lib, devDep) → `samples/resume-sample.pdf` (< 50 KB); `samples/jd-backend-intern.txt`; `scripts/snapshot-demo.mjs` runs the real analyser on `prasadbhalerao1` and writes `shared/data/demo-profile.ts` (6 repos, dated). Verify DEMO.md acceptance table against live analysis; fix detectors where it fails.
 
 ### T-22 `feat(onboarding): landing with role + GitHub entry and demo profile`
 - [x] `frontend/src/pages/Landing.tsx` + `frontend/src/features/landing/*` (one component per section: Hero, HeroEvidenceDemo, SourcesSection, EvidenceLadder, RoadmapPreview, ProofDemo, HonestyStrip, FinalCta) exactly per DESIGN.md §Landing; micro-interactions per §Micro-interaction catalogue. Tests: axe, reduced-motion shows final states, demo pause control, slider keyboard. "Explore a demo profile" loads `shared/data/demo-profile.ts` into the store and navigates to dashboard.
@@ -142,7 +142,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [x] `frontend/src/pages/Dashboard.tsx` + `frontend/src/features/{evidence,briefing}/*`: counts by level (no %), top gaps with reasons, recommended project card ("because…"), briefing panel (`/api/ai/briefing`, labelled mode, citations rendered as chips), repo cards with activity facts, reset + export.
 
 ### T-25 `feat(roadmap): role roadmaps and personalised path on one spine canvas`
-- [~] Per IMPLEMENTATION §9: `frontend/src/pages/{Roadmap,RoleRoadmap}.tsx` (lazy), `frontend/src/features/roadmap/{layout.ts,SpineMap,TimelineView,ListView,DetailPanel,LensToggle,PathLine,RoadmapToolbar}.tsx`. Public `/roadmaps/:roleId(/:skillId)` (generic lens, no sign-in) and `/roadmap` (personal lens, toggle to generic). Opening + lens animations per §9 (≤ 300 ms steps, viewport-only, reduced-motion final state). Tests: layout determinism and no overlaps (property test over all roles), keyboard navigation, focus return, axe on all views, lens switch keeps node positions.
+- [x] Per IMPLEMENTATION §9: `frontend/src/pages/{Roadmap,RoleRoadmap}.tsx` (lazy), `frontend/src/features/roadmap/{layout.ts,SpineMap,TimelineView,ListView,DetailPanel,LensToggle,PathLine,RoadmapToolbar}.tsx`. Public `/roadmaps/:roleId(/:skillId)` (generic lens, no sign-in) and `/roadmap` (personal lens, toggle to generic). Opening + lens animations per §9 (≤ 300 ms steps, viewport-only, reduced-motion final state). Tests: layout determinism and no overlaps (property test over all roles), keyboard navigation, focus return, axe on all views, lens switch keeps node positions.
 
 ### T-26 `feat(projects): project catalogue and workspace with milestones`
 - [x] `frontend/src/pages/{Projects,ProjectWorkspace}.tsx` + `frontend/src/features/projects/*`: cards, recommended badge, brief, milestones (sequential unlock, persisted), acceptance criteria section separate from milestones, stretch goals.
@@ -176,7 +176,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] `playwright.config.ts` (webServer = `npm run build && npm start`, API mocked via `page.route` with fixtures), `tests/e2e/*.spec.ts` (4 flows per TESTING.md, axe each page both themes).
 
 ### T-30 `test(smoke): add live deployment smoke and Lighthouse CI config`
-- [ ] `scripts/smoke.mjs` (checks + timings, exit code), `lighthouserc.json` (mobile+desktop, assertions per TESTING.md), run against production; fix anything below target before continuing.
+- [x] `scripts/smoke.mjs` (checks + timings, exit code), `lighthouserc.json` (mobile+desktop, assertions per TESTING.md), run against production; fix anything below target before continuing.
 
 ### T-30B `test(live): presenter-account acceptance and any-account robustness on production`
 - [ ] **Any-account robustness** (`tests/live/accounts.spec.ts`, `npm run smoke:accounts -- <url>`): analyse a fixed list of diverse
@@ -197,13 +197,13 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ### T-31B `feat(seo): crawlable pages, llms.txt, sitemap and structured data`
 - [ ] Build-time prerender of public routes (`/`, `/roadmaps/:roleId`, `/roadmaps/:roleId/:skillId`, `/projects`, `/projects/:id`, `/how-it-works`) to static HTML (`frontend/scripts/prerender.mjs` using `react-dom/server` `renderToString` + shared data; client hydrates) so crawlers and AI agents read real content without JS.
-- [ ] `frontend/public/robots.txt`, generated `sitemap.xml`, `llms.txt` (product summary, how it works, links to public pages and docs) and `llms-full.txt` (projects, skills, methodology), per-route `<title>`/meta description/canonical/Open Graph/Twitter tags (`frontend/src/app/seo.ts`), JSON-LD `WebApplication` + `Course`-like `ItemList` for projects. Private routes (`/dashboard`, `/roadmap`, `/receipt`) get `noindex`.
+- [x] `frontend/public/robots.txt`, generated `sitemap.xml`, `llms.txt` (product summary, how it works, links to public pages and docs) and `llms-full.txt` (projects, skills, methodology), per-route `<title>`/meta description/canonical/Open Graph/Twitter tags (`frontend/src/app/seo.ts`), JSON-LD `WebApplication` + `Course`-like `ItemList` for projects. Private routes (`/dashboard`, `/roadmap`, `/receipt`) get `noindex`.
 - [ ] Tests: prerendered HTML contains h1 + description per route; sitemap lists only public routes; Lighthouse SEO 100.
 
 ### T-32 `docs: complete README with required sections and measured quality results`
 - [ ] README sections (exact order): Title + one-line pitch + **Live link**; Chosen vertical; Problem identified; Target audience & persona; Proposed solution; Approach and logic (workflows, decision rules, formula, evidence ladder, Proof Check, mermaid diagram link); How AI is used responsibly; Technology stack (table with why); How it works (features + 2-minute demo path + sample inputs/outputs); Security / Efficiency / Accessibility / Testing summaries (link docs, numbers only from EVALUATION_EVIDENCE); Running locally; Deployment (Vercel + Docker); Assumptions and limitations; Project structure; Documentation index; License (MIT) + `THIRD_PARTY_NOTICES.md`.
 - [ ] README opens with a 10-line **Engineering highlights** block (each line = a fact + link to the file/test/doc proving it) and a **Reviewer's path** ("read these 8 files to understand the system": domain engine, Proof Check, GitHub adapter, AI orchestrator, auth service, Evidence Map, a route test, the CI workflow).
-- [ ] Fill `docs/EVALUATION_EVIDENCE.md` with real measured values and dates. Update PROBLEM_ALIGNMENT file paths to actual paths.
+- [x] Fill `docs/EVALUATION_EVIDENCE.md` with real measured values and dates. Update PROBLEM_ALIGNMENT file paths to actual paths.
 - [ ] Verify: `git branch -a` → only main; `git count-objects -vH` < 10 MB; no secrets (`git log -p | grep -iE "AIza|ghp_|github_pat_|sk-lf-"` empty).
 
 ---

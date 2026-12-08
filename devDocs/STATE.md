@@ -74,3 +74,4 @@ Uncommitted work on disk (finish, gate, commit in this order):
    (grid `md:grid-cols-2 lg:grid-cols-3`).
 Then: gate (scratchpad precommit: whitespace, secrets, em dash, `npm run verify`), commit, deploy, Lighthouse on prod,
 SEO files (robots, sitemap, llms.txt), README rewrite, EVALUATION_EVIDENCE with measured numbers, submit before 14:00.
+- T-22..T-31B | 2026-12-08 07:05 | Composer hero (role chips, username, resume PDF/image read on device, JD), product shot, roadmap spine map, stat strip, FM-style project cards, resume viewer with quotes, SEO files + OG/JSON-LD, live smoke 10/10, live E2E on 4 real accounts, Gemini JD live (mode ai), Ollama BYOK fallback verified, Lighthouse mobile 97/100/96/100 desktop 100/100/96/100. Auth/DB (T-36..T-38) not built: guest mode only.
