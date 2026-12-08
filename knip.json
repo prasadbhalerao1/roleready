@@ -2,16 +2,25 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.mjs!", "tests/**/*.ts!"],
-      "ignoreDependencies": ["@axe-core/playwright"]
+      "entry": [
+        "scripts/*.mjs!",
+        "tests/**/*.ts!"
+      ],
+      "ignoreDependencies": [
+        "@axe-core/playwright"
+      ]
     },
     "shared": {},
     "backend": {
-      "entry": ["src/vercel.ts", "scripts/*.mjs"],
-      "ignoreDependencies": ["@neondatabase/serverless", "drizzle-orm"]
+      "entry": [
+        "src/vercel.ts",
+        "scripts/*.mjs"
+      ]
     },
     "frontend": {
-      "entry": ["src/main.tsx"],
+      "entry": [
+        "src/main.tsx"
+      ],
       "ignoreDependencies": []
     }
   }

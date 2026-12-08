@@ -24,8 +24,11 @@ export const DEMO_CHECK_TIMEOUT_MS = 5_000;
 /** Redirects followed (each re-validated) during the demo check. */
 export const DEMO_MAX_REDIRECTS = 2;
 /** Total budget for one Gemini call including key/model fallbacks (AI_ORCHESTRATION step 4). */
-export const AI_DEADLINE_MS = 12_000;
-/** Per-attempt Gemini timeout. */
-export const AI_ATTEMPT_TIMEOUT_MS = 10_000;
+export const AI_DEADLINE_MS = 20_000;
+/**
+ * Per-attempt Gemini timeout. Measured 2026-12-08: most briefing calls finish in 1.5-3.5 s, the occasional one in
+ * over 10 s; cutting a slow attempt at 8 s and retrying (within the 20 s deadline) beats waiting on it.
+ */
+export const AI_ATTEMPT_TIMEOUT_MS = 8_000;
 /** JD extraction cache lifetime (AI_ORCHESTRATION step 2). */
 export const JD_CACHE_TTL_MS = 24 * 60 * 60 * 1000;

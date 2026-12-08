@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Sparkles } from "lucide-react";
 import type { Knowledge } from "@roleready/shared/knowledge";
 import type { BriefingRequest, BriefingResponse } from "@roleready/shared/schemas/ai";
+import { Button } from "../../components/ui/Button.tsx";
 import { Skeleton } from "../../components/ui/Feedback.tsx";
 import { api } from "../../lib/api-client.ts";
 import { useSettingsStore } from "../../store/settings-store.ts";
@@ -69,25 +70,22 @@ function CitedParagraph({
 }
 
 /**
- * Written briefing.
- * @param props - Panel props.
+ * Requests the briefing for a set of facts; falls back to the local template (labelled) when the API fails.
+ * @param request - Facts sent to the API.
+ * @param fallback - Template briefing for the same facts.
+ * @returns The current result (null while loading) and a retry function.
  */
-export function BriefingPanel({ view, knowledge, weeklyHours, onOpenSkill }: BriefingPanelProps) {
+function useBriefing(
+  request: BriefingRequest,
+  fallback: { paragraphs: string[]; citations: string[] },
+) {
   const byok = useSettingsStore((s) => s.byok);
-  const request = useMemo(
-    () => briefingRequest(view, weeklyHours, knowledge.skills),
-    [view, weeklyHours, knowledge.skills],
-  );
-  const fallback = useMemo(
-    () => localBriefing(request, view, knowledge),
-    [request, view, knowledge],
-  );
   // The result remembers which request it answers, so a stale reply never shows after the profile changes.
   const [answer, setAnswer] = useState<{ request: BriefingRequest; data: BriefingResponse } | null>(
     null,
   );
-  const result = answer?.request === request ? answer.data : null;
-
+  // Bumped by "Try AI again"; part of the effect dependencies so a retry re-requests the briefing.
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     api
@@ -109,7 +107,28 @@ export function BriefingPanel({ view, knowledge, weeklyHours, onOpenSkill }: Bri
     return () => {
       controller.abort();
     };
-  }, [request, fallback, byok]);
+  }, [request, fallback, byok, attempt]);
+  const retry = () => {
+    setAnswer(null);
+    setAttempt((n) => n + 1);
+  };
+  return { result: answer?.request === request ? answer.data : null, retry };
+}
+
+/**
+ * Written briefing.
+ * @param props - Panel props.
+ */
+export function BriefingPanel({ view, knowledge, weeklyHours, onOpenSkill }: BriefingPanelProps) {
+  const request = useMemo(
+    () => briefingRequest(view, weeklyHours, knowledge.skills),
+    [view, weeklyHours, knowledge.skills],
+  );
+  const fallback = useMemo(
+    () => localBriefing(request, view, knowledge),
+    [request, view, knowledge],
+  );
+  const { result, retry } = useBriefing(request, fallback);
 
   const skillOf = (evidenceId: string) => {
     for (const item of view.roadmap)
@@ -148,6 +167,11 @@ export function BriefingPanel({ view, knowledge, weeklyHours, onOpenSkill }: Bri
             />
           ))}
           {result.note ? <p className="text-sm text-ink-muted">{result.note}</p> : null}
+          {result.mode === "template" ? (
+            <Button variant="ghost" size="sm" className="-ml-3 self-start" onClick={retry}>
+              Try AI again
+            </Button>
+          ) : null}
         </div>
       ) : (
         <div aria-busy="true" className="flex flex-col gap-2">

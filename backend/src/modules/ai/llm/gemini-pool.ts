@@ -37,6 +37,13 @@ export interface PoolTimeouts {
 }
 
 /** Rotates keys and models with cooldowns. */
+/** Mutable state shared by the passes of one pool call. */
+interface PoolRun {
+  started: number;
+  attempts: number;
+  last: LlmFailure;
+}
+
 export class GeminiPool {
   private readonly coolUntil = new Map<string, number>();
   /** Overrides the default budget (local models are slower; see providers.ts). */
@@ -68,27 +75,66 @@ export class GeminiPool {
     deadlineMs: number,
     attemptTimeoutMs: number,
   ): Promise<PooledReply> {
-    const started = this.now();
-    let last: LlmFailure = new LlmFailure("quota");
-    let attempts = 0;
+    const run: PoolRun = { started: this.now(), attempts: 0, last: new LlmFailure("quota") };
+    // A second pass runs only when the first ended on a timeout: a slow reply is usually a one-off, and the same
+    // model often answers in 2 s on the next try (measured 2026-12-08), as long as the deadline still allows it.
+    for (let pass = 0; pass < 2; pass += 1) {
+      const reply = await this.pass(request, run, deadlineMs, attemptTimeoutMs);
+      if (reply) return reply;
+      if (run.last.kind !== "timeout") break;
+    }
+    throw run.last;
+  }
+
+  /**
+   * Tries every available (model, key) pair once, in order.
+   * @param request - Prompt request.
+   * @param run - Shared run state (start time, attempt count, last failure).
+   * @param deadlineMs - Total time budget.
+   * @param attemptTimeoutMs - Per-attempt timeout.
+   * @returns The reply, or undefined when this pass found none.
+   */
+  private async pass(
+    request: Omit<LlmRequest, "apiKey" | "model" | "signal">,
+    run: PoolRun,
+    deadlineMs: number,
+    attemptTimeoutMs: number,
+  ): Promise<PooledReply | undefined> {
     for (const model of this.models) {
       for (const [keyIndex, apiKey] of this.keys.entries()) {
         if ((this.coolUntil.get(`${model}#${keyIndex}`) ?? 0) > this.now()) continue;
-        const remaining = deadlineMs - (this.now() - started);
+        const remaining = deadlineMs - (this.now() - run.started);
         if (remaining <= 0) throw new LlmFailure("timeout");
-        attempts += 1;
+        run.attempts += 1;
         const signal = AbortSignal.timeout(Math.min(attemptTimeoutMs, remaining));
-        const outcome = await this.transport
-          .generate({ ...request, apiKey, model, signal })
-          .catch((error: unknown) =>
-            error instanceof LlmFailure ? error : new LlmFailure("upstream"),
-          );
-        if (!(outcome instanceof LlmFailure)) return { ...outcome, model, keyIndex, attempts };
-        last = outcome;
+        const outcome = await this.attempt(request, { apiKey, model, signal });
+        if (!(outcome instanceof LlmFailure))
+          return { ...outcome, model, keyIndex, attempts: run.attempts };
+        run.last = outcome;
         if (this.react(outcome, model, keyIndex) === "next-model") break;
       }
     }
-    throw last;
+    return undefined;
+  }
+
+  /**
+   * One transport call; any unexpected error becomes an "upstream" failure.
+   * @param request - Prompt request.
+   * @param target - Key, model and abort signal for this attempt.
+   * @param target.apiKey - API key.
+   * @param target.model - Model id.
+   * @param target.signal - Attempt timeout signal.
+   * @returns Reply or classified failure.
+   */
+  private attempt(
+    request: Omit<LlmRequest, "apiKey" | "model" | "signal">,
+    target: { apiKey: string; model: string; signal: AbortSignal },
+  ) {
+    return this.transport
+      .generate({ ...request, ...target })
+      .catch((error: unknown) =>
+        error instanceof LlmFailure ? error : new LlmFailure("upstream"),
+      );
   }
 
   /**

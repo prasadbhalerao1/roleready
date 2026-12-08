@@ -297,3 +297,30 @@ describe("hand-off from the landing composer", () => {
     window.localStorage.removeItem("roleready.roadmap-legend-dismissed");
   });
 });
+
+describe("briefing retry", () => {
+  it("offers Try AI again after a template fallback and shows the AI briefing on success", async () => {
+    let calls = 0;
+    server.use(
+      http.post("*/api/ai/briefing", () => {
+        calls += 1;
+        return calls === 1
+          ? HttpResponse.json(
+              { error: { code: "INTERNAL", message: "x", requestId: "r" } },
+              { status: 500 },
+            )
+          : HttpResponse.json({
+              paragraphs: ["Your code shows real backend work."],
+              citations: [],
+              mode: "ai",
+            });
+      }),
+    );
+    renderAt("/dashboard", demoProfile());
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Try AI again" }, { timeout: 4000 }),
+    );
+    expect(await screen.findByText(/Written by AI from the facts below/)).toBeInTheDocument();
+    expect(calls).toBe(2);
+  });
+});

@@ -191,6 +191,15 @@ describe("pool and guards", () => {
     ]);
   });
 
+  it("retries once after timeouts and succeeds when the model answers", async () => {
+    const result = await setup([
+      new LlmFailure("timeout"),
+      new LlmFailure("timeout"),
+      goodJd,
+    ]).ai.run(jdExtractV1, jdInput);
+    expect(result).toMatchObject({ ok: true });
+  });
+
   it("falls back on quota, timeout and upstream failures", async () => {
     expect(
       await setup([
@@ -201,10 +210,13 @@ describe("pool and guards", () => {
       ]).ai.run(briefingV1, briefingInput),
     ).toEqual({ ok: false, reason: "quota" });
     expect(
-      await setup([new LlmFailure("timeout"), new LlmFailure("timeout")]).ai.run(
-        briefingV1,
-        briefingInput,
-      ),
+      // Timeouts earn one retry pass, so two pairs fail twice each.
+      await setup([
+        new LlmFailure("timeout"),
+        new LlmFailure("timeout"),
+        new LlmFailure("timeout"),
+        new LlmFailure("timeout"),
+      ]).ai.run(briefingV1, briefingInput),
     ).toEqual({ ok: false, reason: "timeout" });
     expect(
       await setup([new LlmFailure("bad-request"), new LlmFailure("bad-request")]).ai.run(
