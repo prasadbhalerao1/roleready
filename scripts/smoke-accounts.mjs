@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * @file Any-account robustness check against a deployed RoleReady API.
+ * @file Any-account robustness check against a deployed Sarathi API.
  * Owns: analysing a fixed, diverse list of public accounts across all three roles, plus the organisation and
  * unknown-user edge cases, and asserting the contract each must meet.
  * Does not: call AI or store anything; it reads public GitHub data through the app's own API.

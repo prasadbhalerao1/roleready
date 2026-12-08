@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * @file Live smoke test for a deployed RoleReady: pages, API health, security headers, validation and timings.
+ * @file Live smoke test for a deployed Sarathi: pages, API health, security headers, validation and timings.
  * Owns: a short list of checks that prove the production deployment works end to end, with an exit code.
  * Does not: create data or call paid AI (the JD check uses the keyword-capable endpoint once).
  * Why: TESTING.md "deployed reliability" - unit tests cannot catch a broken rewrite, header or environment.
@@ -40,7 +40,7 @@ const json = { "content-type": "application/json", origin };
 await check("landing page 200 + HTML shell", async () => {
   const r = await fetch(`${base}/`);
   assert(r.status === 200, `status ${r.status}`);
-  assert((await r.text()).includes("RoleReady"), "missing wordmark");
+  assert((await r.text()).includes("Sarathi"), "missing wordmark");
 });
 await check("SPA deep link serves the app (no 404)", async () => {
   const r = await fetch(`${base}/dashboard`);
@@ -56,7 +56,7 @@ await check("robots.txt, sitemap.xml, llms.txt and ard.json", async () => {
   const expected = {
     "/robots.txt": "User-agent",
     "/sitemap.xml": "<urlset",
-    "/llms.txt": "# RoleReady",
+    "/llms.txt": "# Sarathi",
     "/.well-known/ard.json": '"entries"',
   };
   for (const [p, marker] of Object.entries(expected)) assert((await (await fetch(`${base}${p}`)).text()).includes(marker), `${p} missing`);
