@@ -11,6 +11,20 @@ against real acceptance criteria.
 > **Live:** https://midnight-ciphers.cv (also https://roleready-web.vercel.app) · **API index:** https://midnight-ciphers.cv/api ·
 > **Health:** https://midnight-ciphers.cv/api/health · **For AI agents:** https://midnight-ciphers.cv/llms.txt
 
+## The flow in 30 seconds
+
+```
+Pick a role  →  Enter a public GitHub username  →  (optional) add a resume and a job description
+      →  Sarathi reads your repositories (never runs them) and cites every finding: repo, file, line, rule
+      →  Dashboard: what your code proves, what is only claimed, what is missing, and your next action
+      →  Roadmap: the missing skills in prerequisite order, planned at your weekly hours
+      →  Project: an industry-style brief with milestones and acceptance criteria
+      →  Proof Check: point it at your project repository; skills it really shows move up to "proof-checked"
+```
+
+No sign-up, nothing to install: open https://midnight-ciphers.cv and press **Explore a demo profile** to see the whole
+flow on real data in one click. (The repository, URLs and packages keep the original working name, `roleready`.)
+
 ## Measured results
 
 | | Result |
