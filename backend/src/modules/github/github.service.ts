@@ -19,6 +19,7 @@ import type {
   ReposResponse,
 } from "@roleready/shared/schemas/github";
 import {
+  LIST_CACHE_SIZE,
   REPO_LIST_CACHE_TTL_MS,
   SNAPSHOT_CACHE_SIZE,
   SNAPSHOT_CACHE_TTL_MS,
@@ -37,9 +38,6 @@ export interface SnapshotOptions {
   /** Bypass the repository-list cache so a just-pushed commit changes the snapshot key (Proof Check). */
   fresh?: boolean;
 }
-
-/** Repository lists kept per instance. */
-const LIST_CACHE_SIZE = 500;
 
 /** GitHub-backed use cases with per-instance caches. */
 export class GithubService {

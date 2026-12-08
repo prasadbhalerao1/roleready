@@ -13,6 +13,8 @@ export const JD_BODY_LIMIT_BYTES = 32 * 1024;
 export const GITHUB_TIMEOUT_MS = 8_000;
 /** Jitter base before the single retry on a GitHub 5xx or network error. */
 export const GITHUB_RETRY_DELAY_MS = 300;
+/** Repository lists kept per warm instance (one per looked-up username, 5-minute TTL). */
+export const LIST_CACHE_SIZE = 500;
 /** Snapshots kept per warm instance; key `owner/name@pushedAt` (EFFICIENCY.md). */
 export const SNAPSHOT_CACHE_SIZE = 300;
 /** Snapshot lifetime; a new push changes the key anyway. */

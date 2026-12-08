@@ -36,7 +36,6 @@ export interface PoolTimeouts {
   attemptMs: number;
 }
 
-/** Rotates keys and models with cooldowns. */
 /** Mutable state shared by the passes of one pool call. */
 interface PoolRun {
   started: number;
@@ -44,6 +43,7 @@ interface PoolRun {
   last: LlmFailure;
 }
 
+/** Rotates keys and models with cooldowns. */
 export class GeminiPool {
   private readonly coolUntil = new Map<string, number>();
   /** Overrides the default budget (local models are slower; see providers.ts). */

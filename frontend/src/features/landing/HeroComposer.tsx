@@ -11,11 +11,12 @@ import { useId, useState, type ChangeEvent, type SubmitEvent } from "react";
 import { useLocation } from "wouter";
 import { ArrowRight, AtSign, FileText, Paperclip, X } from "lucide-react";
 import { catalog } from "@roleready/shared/knowledge/catalog.ts";
-import { GITHUB_LOGIN_PATTERN, JD_MAX_CHARS } from "@roleready/shared/constants/limits";
+import { JD_MAX_CHARS } from "@roleready/shared/constants/limits";
 import { Button } from "../../components/ui/Button.tsx";
 import { cx } from "../../lib/cx.ts";
 import { useDraftStore } from "../../store/draft-store.ts";
 import { useLatestResumeRead } from "../resume/use-latest-resume-read.ts";
+import { parseGithubLogin } from "./github-login.ts";
 import { analyzeUrl, DEFAULT_ROLE } from "./StartForm.tsx";
 
 type AttachedResume = { name: string; text: string } | null;
@@ -173,15 +174,12 @@ export function HeroComposer() {
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const login = username.trim().replace(/^@/, "");
-    if (!GITHUB_LOGIN_PATTERN.test(login)) {
-      setError(
-        login
-          ? "GitHub usernames use letters, numbers and single hyphens."
-          : "Enter your GitHub username.",
-      );
+    const parsed = parseGithubLogin(username);
+    if (!parsed.ok) {
+      setError(parsed.error);
       return;
     }
+    const { login } = parsed;
     setDraft({ resumeText: resume?.text ?? "", jdText: jd });
     navigate(analyzeUrl(login, roleId));
   };

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Pure, isomorphic RoleReady logic: zod contracts, the evidence/priority/roadmap engine and the curated knowledge base.",
+  "description": "Pure, isomorphic Sarathi logic: zod contracts, the evidence/priority/roadmap engine and the curated knowledge base.",
   "exports": {
     "./schemas/*": "./schemas/*.ts",
     "./domain/*": "./domain/*.ts",

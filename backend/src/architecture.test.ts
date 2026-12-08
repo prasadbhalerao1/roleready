@@ -125,6 +125,27 @@ describe("network boundary", () => {
   });
 });
 
+/** The one allowed cross-module import: Proof Check reuses the GitHub service and its caches. */
+const ALLOWED_MODULE_IMPORTS = new Set([
+  "backend/src/modules/proof/proof.service.ts -> github/github.service",
+]);
+
+describe("backend module boundaries", () => {
+  it("imports another module only through the documented exception", () => {
+    const crossings = backend
+      .filter((file) => file.startsWith("backend/src/modules/"))
+      .flatMap((file) => {
+        const own = file.split("/")[3];
+        const code = readFileSync(join(ROOT, file), "utf8");
+        return [...code.matchAll(/from\s+["']\.\.\/(\w+)\/([\w./-]+?)(?:\.js)?["']/g)]
+          .filter((m) => m[1] !== own && m[1] !== undefined && m[1] !== "..")
+          .map((m) => `${file} -> ${m[1] ?? ""}/${m[2] ?? ""}`);
+      });
+    // Equality (not "no extras") also proves the scan finds the one import it allows.
+    expect(crossings).toEqual([...ALLOWED_MODULE_IMPORTS]);
+  });
+});
+
 describe("no special-casing", () => {
   it("never names a development account in product code", () => {
     const accounts = new RegExp(DEVELOPMENT_ACCOUNTS.join("|"), "i");

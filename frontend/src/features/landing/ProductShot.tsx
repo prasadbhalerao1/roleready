@@ -61,7 +61,7 @@ export function ProductShot() {
         <span className="app-window-dot" />
         <span className="app-window-dot" />
         <span className="ml-3 truncate rounded-md border border-border bg-surface px-2.5 py-0.5 text-xs text-ink-muted">
-          roleready · dashboard · Backend Developer
+          sarathi · dashboard · Backend Developer
         </span>
       </div>
       <p className="sr-only">

@@ -8,7 +8,7 @@
 import { useId, useState, type SubmitEvent } from "react";
 import { useLocation } from "wouter";
 import { catalog } from "@roleready/shared/knowledge/catalog.ts";
-import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/constants/limits";
+import { parseGithubLogin } from "./github-login.ts";
 import { Button } from "../../components/ui/Button.tsx";
 import { cx } from "../../lib/cx.ts";
 import { ROUTES } from "../../app/routes.ts";
@@ -46,15 +46,12 @@ export function StartForm({ idPrefix }: { idPrefix: string }) {
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const login = username.trim().replace(/^@/, "");
-    if (!GITHUB_LOGIN_PATTERN.test(login)) {
-      setError(
-        login
-          ? "GitHub usernames use letters, numbers and single hyphens."
-          : "Enter your GitHub username.",
-      );
+    const parsed = parseGithubLogin(username);
+    if (!parsed.ok) {
+      setError(parsed.error);
       return;
     }
+    const { login } = parsed;
     setBusy(true);
     navigate(analyzeUrl(login, roleId));
   };

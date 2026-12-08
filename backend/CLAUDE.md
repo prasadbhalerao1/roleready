@@ -17,7 +17,8 @@ src/platform/               cross-cutting only - never imports a module
   observability/*           Tracer interface, log tracer, Langfuse OTLP tracer (D-047, D-064)
 src/modules/<feature>/      github (adapter/: GraphQL + REST clients, payload schemas, snapshot mapping) · proof ·
                             ai (orchestrator, prompts/, llm/ transports, __eval__/) · meta (API index page).
-                            Modules import platform + @roleready/shared only, never another module's internals.
+                            Modules import platform + @roleready/shared only, never another module's internals. One exception, by design:
+                            proof uses `GithubService` (type import) so Proof Check shares analysis's snapshot caches. Enforced by architecture.test.ts.
 ```
 
 ## Rules
