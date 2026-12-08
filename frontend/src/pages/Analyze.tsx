@@ -6,7 +6,7 @@
  * with cause-specific actions), empty account.
  * A11y: h1 names the account; every state has a heading or status; Cancel and Retry are always keyboard reachable.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import { catalog } from "@roleready/shared/knowledge";
 import { GITHUB_LOGIN_PATTERN } from "@roleready/shared/schemas/common";
@@ -66,7 +66,15 @@ function AnalysisFlow({ username, roleId }: { username: string; roleId: string }
   const [, navigate] = useLocation();
   const knowledge = useKnowledge();
   // Sources attached on the landing composer arrive once through the in-memory draft store.
-  const [draft] = useState(() => useDraftStore.getState().take());
+  // Read (not consume) during render: React may discard a render (Suspense, StrictMode) and run initializers again.
+  // The draft is cleared only once the page has mounted.
+  const [draft] = useState(() => {
+    const { resumeText, jdText } = useDraftStore.getState();
+    return { resumeText, jdText };
+  });
+  useEffect(() => {
+    useDraftStore.getState().take();
+  }, []);
   const [jdText, setJdText] = useState(draft.jdText);
   const [resumeSkills, setResumeSkills] = useState<string[]>(() =>
     draft.resumeText

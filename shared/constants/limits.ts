@@ -30,6 +30,11 @@ export const NESTED_MANIFESTS_PER_REPO = 4;
 /** Briefing input caps (PROMPTS.md P2). */
 export const BRIEFING_MAX_STRENGTHS = 8;
 export const BRIEFING_MAX_GAPS = 5;
+/**
+ * Character cap per briefing paragraph. Prose is capped at 90 words by grounding (citations excluded); the rest of
+ * this allowance is for [E:id] citation markers, whose evidence ids can each be up to 300 characters.
+ */
+export const BRIEFING_PARAGRAPH_MAX_CHARS = 2_000;
 /** Encoded Proof Receipt size cap; keeps share links short and bounds decoding work. */
 export const RECEIPT_MAX_CHARS = 4_096;
 /** Free-text notes on a roadmap skill. */

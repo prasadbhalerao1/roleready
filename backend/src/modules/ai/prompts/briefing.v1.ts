@@ -5,6 +5,7 @@
  * Why: language models are good at explaining; grounding guarantees they add no facts, numbers or promises.
  */
 import { z } from "zod";
+import { BRIEFING_PARAGRAPH_MAX_CHARS } from "@roleready/shared/constants/limits";
 import type { PromptModule } from "./prompt-module.js";
 
 /** Facts sent to the model: skill names and levels only, never personal text (SECURITY.md). */
@@ -61,7 +62,11 @@ export const briefingV1: PromptModule<BriefingInput, BriefingOutput> = {
       JSON.stringify(input.facts),
       "</facts>",
     ].join("\n"),
-  schema: () => z.strictObject({ paragraphs: z.array(z.string().max(600)).min(2).max(4) }),
+  // Character cap leaves room for citation markers; prose length is enforced in words by `ground` below.
+  schema: () =>
+    z.strictObject({
+      paragraphs: z.array(z.string().max(BRIEFING_PARAGRAPH_MAX_CHARS)).min(2).max(4),
+    }),
   modelSchema: z.object({ paragraphs: z.array(z.string()) }),
   ground: (output, input) => {
     const factsText = `${JSON.stringify(input.facts)} ${input.weeklyHours}`;

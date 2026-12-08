@@ -8,6 +8,7 @@ import { z } from "zod";
 import { EvidenceLevelSchema, SlugSchema } from "./common.ts";
 import {
   BRIEFING_MAX_GAPS,
+  BRIEFING_PARAGRAPH_MAX_CHARS,
   BRIEFING_MAX_STRENGTHS,
   JD_MAX_CHARS,
   JD_MIN_CHARS,
@@ -69,7 +70,7 @@ export const BriefingRequestSchema = z.strictObject({
 
 /** `POST /api/ai/briefing` response. */
 export const BriefingResponseSchema = z.strictObject({
-  paragraphs: z.array(z.string().max(700)).min(1).max(4),
+  paragraphs: z.array(z.string().max(BRIEFING_PARAGRAPH_MAX_CHARS)).min(1).max(4),
   citations: z.array(z.string()),
   mode: z.enum(["ai", "template"]),
   note: z.string().optional(),
