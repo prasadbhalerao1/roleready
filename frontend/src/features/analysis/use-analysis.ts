@@ -1,23 +1,17 @@
 /**
  * @file State machine for the Analyze page: load repos → pick → run (streamed stages) → save → dashboard.
- * Owns: API calls for repos, analysis and JD extraction, cancellation, and writing the result to the profile store.
+ * Owns: API calls for repos and analysis (JD extraction via extract-jd.ts), cancellation, and writing the result to the profile store.
  * Does not: render UI or read the resume file (read-resume.ts does).
  * Why: one hook keeps the page component declarative and makes every state (including errors) explicit and testable.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { JD_MIN_CHARS, MAX_REPOS_PER_ANALYSIS } from "@roleready/shared/constants/limits";
-import type { JdResponse } from "@roleready/shared/schemas/ai";
+import { MAX_REPOS_PER_ANALYSIS } from "@roleready/shared/constants/limits";
 import type { AnalysisStage, ReposResponse } from "@roleready/shared/schemas/github";
-import {
-  api,
-  ApiError,
-  errorMessage,
-  isAbortError,
-  type CallOptions,
-} from "../../lib/api-client.ts";
+import { api, ApiError, errorMessage } from "../../lib/api-client.ts";
 import { useProfileStore } from "../../store/profile-store.ts";
 import { useSettingsStore } from "../../store/settings-store.ts";
 import type { Byok } from "@roleready/shared/schemas/byok";
+import { extractJd } from "./extract-jd.ts";
 
 /** Progress of one streamed stage. */
 export interface StageProgress {
@@ -87,59 +81,6 @@ function fetchRepos(input: {
     .catch((error: unknown) => {
       if (!input.signal.aborted) input.onState(toErrorState(error));
     });
-}
-
-/**
- * Deterministic keyword matching in the browser, used when the JD endpoint is unreachable.
- * The matcher and knowledge base are imported on demand so they stay out of the initial bundle.
- * @param roleId - Role slug.
- * @param text - Trimmed JD text.
- * @returns Keyword-mode JD response, or undefined for an unknown role.
- */
-async function matchJdLocally(roleId: string, text: string): Promise<JdResponse | undefined> {
-  const [{ matchJobDescription }, { loadKnowledge }] = await Promise.all([
-    import("@roleready/shared/domain/skills/match-jd"),
-    import("@roleready/shared/knowledge"),
-  ]);
-  const knowledge = await loadKnowledge();
-  const role = knowledge.roles.get(roleId);
-  if (!role) return undefined;
-  const roleSlugs = new Set(role.requirements.map((r) => r.skillSlug));
-  const skills = [...knowledge.skills.values()];
-  const matched = matchJobDescription(
-    text,
-    skills.filter((s) => roleSlugs.has(s.slug)),
-    skills.filter((s) => !roleSlugs.has(s.slug)),
-  );
-  return {
-    requirements: matched.requirements,
-    unmapped: matched.unmapped,
-    mode: "keyword",
-    note: "AI service was unavailable, so deterministic keyword matching ran locally.",
-  };
-}
-
-/**
- * Starts JD extraction; on API failure falls back to local keyword matching so requirements are kept.
- * @param roleId - Role slug.
- * @param text - JD text.
- * @param options - Signal and BYOK settings.
- * @returns JD response, or undefined when the JD is shorter than the API accepts or the run was cancelled.
- */
-async function extractJd(
-  roleId: string,
-  text: string,
-  options: CallOptions,
-): Promise<JdResponse | undefined> {
-  const trimmed = text.trim();
-  // Shorter text is ignored rather than sent: the API would reject it with a 400.
-  if (trimmed.length < JD_MIN_CHARS) return undefined;
-  try {
-    return await api.jd({ roleId, text: trimmed }, options);
-  } catch (error) {
-    if (isAbortError(error)) return undefined;
-    return matchJdLocally(roleId, trimmed);
-  }
 }
 
 /** Everything one analysis run needs. */

@@ -26,7 +26,8 @@ import {
 } from "../../platform/config/limits.js";
 import { AppError } from "../../platform/lib/app-error.js";
 import { LruCache } from "../../platform/lib/lru-cache.js";
-import type { GithubClient, RepoList, SnapshotBatch } from "./adapter/github-client.js";
+import type { GithubClient } from "./adapter/github-client.js";
+import type { RepoList, SnapshotBatch } from "./adapter/snapshot-batch.js";
 
 /** Progress callback for streamed analysis. */
 export type ProgressListener = (stage: AnalysisStage, done: number, total: number) => void;

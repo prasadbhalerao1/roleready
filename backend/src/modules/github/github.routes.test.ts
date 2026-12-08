@@ -14,7 +14,8 @@ import { createApp } from "../../app.js";
 import { buildConfig } from "../../platform/config/env.js";
 import { createLogger } from "../../platform/lib/logger.js";
 import { checkDemoUrl, isBlockedAddress, isSafeTarget } from "../../platform/lib/safe-head.js";
-import { GithubClient, type RepoList } from "./adapter/github-client.js";
+import { GithubClient } from "./adapter/github-client.js";
+import type { RepoList } from "./adapter/snapshot-batch.js";
 import { GithubService } from "./github.service.js";
 
 /** Counts calls and serves fixtures instead of GitHub. */

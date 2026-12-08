@@ -7,7 +7,7 @@
 import { selectSampleFiles } from "@roleready/shared/domain/detectors/sampling";
 import type { RepoSnapshot } from "@roleready/shared/schemas/github";
 import type { EvidenceRule } from "@roleready/shared/schemas/knowledge";
-import type { SnapshotBatch } from "./github-client.js";
+import type { SnapshotBatch } from "./snapshot-batch.js";
 import { MANIFEST_KINDS, mapSnapshot, nestedManifestPaths } from "./map-snapshot.js";
 import type { RepoCore } from "./payloads.js";
 import {
