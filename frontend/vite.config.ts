@@ -28,8 +28,33 @@ function stripJsonImportAttributes(): Plugin {
   };
 }
 
+/**
+ * Inlines the entry stylesheet into index.html at build time.
+ * Why: the separate CSS request blocked the first render for about 300 ms on mobile (Lighthouse); inline styles are
+ * already allowed by the CSP (style-src 'unsafe-inline'), and the file stays emitted for anything that links it.
+ * @returns Vite plugin.
+ */
+function inlineEntryCss(): Plugin {
+  return {
+    name: "roleready:inline-entry-css",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        let out = html;
+        for (const [fileName, chunk] of Object.entries(ctx.bundle ?? {})) {
+          if (chunk.type !== "asset" || !fileName.endsWith(".css")) continue;
+          const tag = new RegExp(`<link rel="stylesheet"[^>]*href="/${fileName}"[^>]*>`);
+          out = out.replace(tag, () => `<style>${String(chunk.source)}</style>`);
+        }
+        return out;
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [stripJsonImportAttributes(), react(), tailwindcss()],
+  plugins: [stripJsonImportAttributes(), react(), tailwindcss(), inlineEntryCss()],
   server: {
     port: 5173,
     strictPort: true,

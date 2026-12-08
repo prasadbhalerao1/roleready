@@ -239,12 +239,9 @@
     @apply size-1 rounded-full bg-evidence;
   }
   /* Opening sequence: children rise in, 200 ms each with a 25 ms stagger, so the whole sequence ends by 300 ms. */
+  /* Rise without fading: hero text is the page's largest paint, so it must never start invisible. */
   .hero-stagger > * {
-    animation: rr-rise-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  /* The headline is the page's largest paint: it rises without fading, so it is never invisible. */
-  .hero-stagger > h1 {
-    animation-name: rr-rise-only;
+    animation: rr-rise-only 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
   .hero-stagger > :nth-child(2) {
     animation-delay: 25ms;
@@ -509,16 +506,9 @@
   }
 }
 
-@keyframes rr-rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
-  }
-}
-
+/* Page arrival moves content only (no fade), so the first paint is always visible content. */
 @keyframes rr-page {
   from {
-    opacity: 0;
     transform: translateY(6px);
   }
 }
