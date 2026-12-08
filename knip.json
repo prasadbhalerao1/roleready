@@ -5,9 +5,6 @@
       "entry": [
         "scripts/*.mjs!",
         "tests/**/*.ts!"
-      ],
-      "ignoreDependencies": [
-        "@axe-core/playwright"
       ]
     },
     "shared": {},

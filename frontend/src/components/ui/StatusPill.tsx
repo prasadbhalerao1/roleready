@@ -1,6 +1,7 @@
 /**
  * @file StatusPill: evidence level or roadmap status shown as icon + label + colour (never colour alone).
  * Owns: the level/status → icon, label and tone mapping (DESIGN.md §Status pill).
+ * Does not: compute a level or status; it only presents the one it is given.
  * Props: `status` (an evidence level or roadmap status), optional `size`.
  * States: one per status; colour changes cross-fade in 200 ms.
  * A11y: the label is visible text; the icon is decorative.

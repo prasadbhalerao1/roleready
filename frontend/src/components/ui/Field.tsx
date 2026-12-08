@@ -1,6 +1,7 @@
 /**
  * @file Form field wrapper plus styled TextInput, TextArea and Select.
  * Owns: label, hint and error wiring (ids, aria-describedby, aria-invalid) and the shared control style.
+ * Does not: validate values or hold form state; callers pass the error message.
  * Props: Field takes `label`, optional `hint`, `error`, and a render function receiving the control's ARIA props.
  * States: default, focus (border-strong + focus ring), invalid (danger border + message, short shake), disabled.
  * A11y: visible <label>; the error is announced with role="alert"; hints are linked by aria-describedby.

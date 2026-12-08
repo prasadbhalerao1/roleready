@@ -1,6 +1,7 @@
 /**
  * @file Dialog and Drawer built on Radix Dialog, and Tabs built on Radix Tabs.
  * Owns: overlay styling, slide/fade motion (enter ≤ 240 ms, exit 150 ms) and the active-tab underline.
+ * Does not: own open state or content; callers control `open` and render the body.
  * Props: Drawer/Dialog take `open`, `onOpenChange`, `title`, optional `description` and children; Tabs take `items`.
  * States: closed, opening, open; Drawer is a right panel on desktop and a bottom sheet under 640 px.
  * A11y: Radix provides focus trap, Escape to close and aria wiring; useFocusReturn restores focus to whatever opened

@@ -1,6 +1,7 @@
 /**
  * @file Small presentational primitives: Badge, Card, Alert, EmptyState, Skeleton, VisuallyHidden, SkipLink.
  * Owns: consistent surfaces and feedback messages built only from tokens.
+ * Does not: hold state or fetch; callers decide when a message or skeleton is shown.
  * Props: see each component; all accept `className` for layout.
  * States: Alert tones (info, success, warning, danger); Skeleton is static (no shimmer loop, DESIGN.md).
  * A11y: Alert uses role="alert" for danger/warning and role="status" otherwise; Skeleton is aria-hidden;

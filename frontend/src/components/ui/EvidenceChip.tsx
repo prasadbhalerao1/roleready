@@ -1,6 +1,7 @@
 /**
  * @file EvidenceChip: the signature citation - `repo / path · rule` in mono, linking to the file on GitHub.
  * Owns: citation formatting and the safe GitHub link.
+ * Does not: decide whether evidence is valid or build URLs from untrusted hosts (github.com only).
  * Props: `repo`, `path`, `ruleId`, optional `line` and `owner` (enables the link).
  * States: static; link variant shows a focus ring.
  * A11y: the link text is the full citation; it opens on github.com (rel noopener).

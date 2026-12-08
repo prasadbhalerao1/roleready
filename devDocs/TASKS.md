@@ -202,9 +202,9 @@ The GitHub repo is **private** during development; it is made public only at sub
 
 ### T-32 `docs: complete README with required sections and measured quality results`
 - [ ] README sections (exact order): Title + one-line pitch + **Live link**; Chosen vertical; Problem identified; Target audience & persona; Proposed solution; Approach and logic (workflows, decision rules, formula, evidence ladder, Proof Check, mermaid diagram link); How AI is used responsibly; Technology stack (table with why); How it works (features + 2-minute demo path + sample inputs/outputs); Security / Efficiency / Accessibility / Testing summaries (link docs, numbers only from EVALUATION_EVIDENCE); Running locally; Deployment (Vercel + Docker); Assumptions and limitations; Project structure; Documentation index; License (MIT) + `THIRD_PARTY_NOTICES.md`.
-- [ ] README opens with a 10-line **Engineering highlights** block (each line = a fact + link to the file/test/doc proving it) and a **Reviewer's path** ("read these 8 files to understand the system": domain engine, Proof Check, GitHub adapter, AI orchestrator, auth service, Evidence Map, a route test, the CI workflow).
+- [x] README opens with a 10-line **Engineering highlights** block (each line = a fact + link to the file/test/doc proving it) and a **Reviewer's path** ("read these 8 files to understand the system": domain engine, Proof Check, GitHub adapter, AI orchestrator, auth service, Evidence Map, a route test, the CI workflow).
 - [x] Fill `docs/EVALUATION_EVIDENCE.md` with real measured values and dates. Update PROBLEM_ALIGNMENT file paths to actual paths.
-- [ ] Verify: `git branch -a` → only main; `git count-objects -vH` < 10 MB; no secrets (`git log -p | grep -iE "AIza|ghp_|github_pat_|sk-lf-"` empty).
+- [x] Verify (2026-12-08: only main, 3.6 MB, 0 secret matches in history): `git branch -a` → only main; `git count-objects -vH` < 10 MB; no secrets (`git log -p | grep -iE "AIza|ghp_|github_pat_|sk-lf-"` empty).
 
 ---
 
@@ -214,7 +214,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 - [ ] Review every screen against DESIGN.md at 320 / 768 / 1280 px in both themes (Playwright screenshots into `test-results/`, not committed); tighten copy (short, human, specific); ensure every empty state has a sample-data action; signature analysis animation done; reduced-motion verified.
 
 ### T-34 `refactor: code-quality audit - file sizes, docs headers, dead code`
-- [ ] Script check (`scripts/check-headers.mjs`, run in CI): every source file starts with the §5A header containing `@file`, `Owns:`, `Does not:`, `Why:`; no file > limits, `knip` clean, no TODO/console. Split any oversized file. Re-run `npm run verify`.
+- [x] Script check (`scripts/check-headers.mjs`, run in CI and `npm run verify`; 194 files, 0 violations on 2026-12-08): every source file starts with the §5A header containing `@file`, `Owns:`, `Does not:`, `Why:`; no file > limits, `knip` clean, no TODO/console. Split any oversized file. Re-run `npm run verify`.
 
 ### T-35 `chore: final verification and redeploy`
 - [ ] Full gate (TASKS Gate 6 + Phase 7 checks), redeploy prod, smoke, update EVALUATION_EVIDENCE dates, update `devDocs/STATE.md` with "READY FOR SUBMISSION" and the live URL.

@@ -1,6 +1,7 @@
 /**
  * @file Button: the one clickable control style (primary, secondary, ghost) with a loading state.
  * Owns: variants, sizes, press/hover micro-interactions and the loading swap.
+ * Does not: navigate or fetch; links use <a>/wouter Link, and callers own what a click does.
  * Props: native button props plus `variant`, `size`, `loading`, `loadingLabel`.
  * States: idle, hover (lift 1px), pressed (scale .97), loading (spinner + label, aria-busy, not clickable), disabled.
  * A11y: real <button>; loading keeps focus and announces through aria-busy and the visible label.
