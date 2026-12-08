@@ -195,7 +195,7 @@ export function HeroComposer() {
             setUsername(e.target.value);
             setError(null);
           }}
-          placeholder="Your GitHub username"
+          placeholder="GitHub username"
           autoComplete="username"
           autoCapitalize="none"
           spellCheck={false}

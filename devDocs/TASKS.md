@@ -211,7 +211,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 8 - Fine-tuning pass (only after Gate 6; no new features)
 
 ### T-33 `refactor: polish pass across UI copy, empty/error states and micro-interactions`
-- [ ] Review every screen against DESIGN.md at 320 / 768 / 1280 px in both themes (Playwright screenshots into `test-results/`, not committed); tighten copy (short, human, specific); ensure every empty state has a sample-data action; signature analysis animation done; reduced-motion verified.
+- [~] (2026-12-08: 320 px checked on production, no horizontal overflow; nav scrollbar hidden, wrapped role switch uses a rounded rectangle, username placeholder shortened) Review every screen against DESIGN.md at 320 / 768 / 1280 px in both themes (Playwright screenshots into `test-results/`, not committed); tighten copy (short, human, specific); ensure every empty state has a sample-data action; signature analysis animation done; reduced-motion verified.
 
 ### T-34 `refactor: code-quality audit - file sizes, docs headers, dead code`
 - [x] Script check (`scripts/check-headers.mjs`, run in CI and `npm run verify`; 194 files, 0 violations on 2026-12-08): every source file starts with the §5A header containing `@file`, `Owns:`, `Does not:`, `Why:`; no file > limits, `knip` clean, no TODO/console. Split any oversized file. Re-run `npm run verify`.
@@ -219,7 +219,7 @@ The GitHub repo is **private** during development; it is made public only at sub
 ### T-35 `chore: final verification and redeploy`
 - [ ] Full gate (TASKS Gate 6 + Phase 7 checks), redeploy prod, smoke, update EVALUATION_EVIDENCE dates, update `devDocs/STATE.md` with "READY FOR SUBMISSION" and the live URL.
 - [ ] Write the final handover report in STATE.md: features (IMPLEMENTED / TESTED / VERIFIED IN PRODUCTION / BLOCKED), exact test counts from tool output, Lighthouse + axe results with URLs, repo sizes, commit list, remaining blockers, start commands.
-- [ ] Leave the repo **private**. Add a line to STATE.md: "Owner action: `gh repo edit --visibility public --accept-visibility-change-consequences` before submitting."
+- [x] Leave the repo **private**. Add a line to STATE.md: "Owner action: `gh repo edit --visibility public --accept-visibility-change-consequences` before submitting."
 
 ---
 

@@ -48,7 +48,7 @@ function PrimaryNav() {
   return (
     <nav
       aria-label="Primary"
-      className="order-last -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:mx-0 sm:w-auto"
+      className="order-last -mx-1 flex w-full gap-1 overflow-x-auto [scrollbar-width:none] sm:order-none sm:mx-0 sm:w-auto [&::-webkit-scrollbar]:hidden"
     >
       {NAV.map((item) => {
         const active = location === item.href || location.startsWith(`${item.href}/`);

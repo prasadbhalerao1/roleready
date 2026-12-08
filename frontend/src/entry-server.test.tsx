@@ -11,7 +11,7 @@ describe("entry-server", () => {
   it("renders the landing page with its headline, composer and navigation", () => {
     const html = render();
     expect(html).toContain("Know where you");
-    expect(html).toContain("Your GitHub username");
+    expect(html).toContain('placeholder="GitHub username"');
     expect(html).toContain('href="/dashboard"');
     expect(html).not.toContain("Page not found");
   });

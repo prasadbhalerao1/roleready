@@ -34,3 +34,6 @@ frontend/dist/
 .claude/
 frontend/public/ocr/
 dist-ssr/
+
+# Playwright MCP browser session output
+.playwright-mcp/

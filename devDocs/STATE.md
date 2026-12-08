@@ -20,7 +20,7 @@ Append one line per completed task: `T-xx | <IST time> | <notes / fallbacks used
 ## Status
 
 - Production URL: https://roleready-web.vercel.app (frontend) · https://roleready-web-api.vercel.app (API, sin1). Deploy: `npm run deploy:api`, `npm run deploy:web` (prebuilt, D-041). Both workspaces linked (`.vercel/` gitignored).
-- Current phase: next task **T-20**
+- Current phase: **READY FOR SUBMISSION** (2026-12-08). Live: https://roleready-web.vercel.app
 
 ## Resume here (handover for a fresh session)
 
@@ -100,3 +100,28 @@ Live at `b6bc40f` (bundle index-BrYu_BbO.js). Open items, in order:
    the in-memory draft was lost; re-run from a fresh load and confirm the AI briefing is "Written by AI" and the JD
    mode is "ai" in the setup panel, then skill drawer, roadmap, Proof Check on a real repo.
 4. Owner: make the repo public, submit before 14:00.
+
+## Final handover (2026-12-08 09:30) - READY FOR SUBMISSION
+
+Verified on production (https://roleready-web.vercel.app), all dated 2026-12-08, details in docs/EVALUATION_EVIDENCE.md:
+- PageSpeed Insights mobile and desktop: 100 / 100 / 100 / 100; Agentic Browsing 4/4 (llms.txt links, ARD manifest).
+- Mozilla Observatory A+ (125, 12/12); npm audit 0; axe 0 on every page and component test.
+- Live smoke 10/10 (`npm run smoke`); any-account robustness 8/8 (`npm run smoke:accounts`).
+- Real AI through the UI: Gemini JD extraction mode `ai` and briefing "Written by AI" with citations (earlier runs).
+- Tests: 518 passing at commit b051af1; initial JS 91.3 kB gzip; header check 194 files, 0 violations.
+
+Done in this stretch: zod removed from the landing (D-062), Latin font preloads, ARD manifest + llms.txt links (D-063),
+README measured-results block and screenshot gallery, docs/WEB_QUALITY.md, architecture test, smoke:accounts,
+check-headers in CI, unused Playwright job and packages removed.
+
+Not mine, left untouched: at 09:25 the working tree had uncommitted edits to shared/domain/detectors/*,
+shared/domain/proof/*, shared/knowledge/{evidence-rules,skills}.json, shared/schemas/knowledge.ts,
+backend github-client.ts and safe-head.ts, frontend derive.ts, ProofCheck.tsx and ProjectWorkspace.tsx. With them,
+one detector test fails and lint reports 3 size/complexity errors. They are not committed or deployed.
+
+Open, by priority:
+1. Gemini keys: put the new keys in backend/.env.local as `GEMINI_API_KEYS=k1,k2,...` (keys from different Google
+   Cloud projects) and `GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.5-flash`; then copy to the Vercel project
+   `roleready-web-api` (`vercel env`) and redeploy.
+2. Owner action: `gh repo edit --visibility public --accept-visibility-change-consequences`, then submit the live URL
+   before 14:00 IST.
