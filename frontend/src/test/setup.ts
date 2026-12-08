@@ -27,11 +27,3 @@ Object.defineProperty(window, "matchMedia", {
 
 // jsdom does not implement scrolling; route changes call window.scrollTo.
 Object.defineProperty(window, "scrollTo", { writable: true, value: () => undefined });
-
-// jsdom has no ResizeObserver; the roadmap canvas (React Flow) measures its container with it.
-class ResizeObserverStub {
-  observe = (): undefined => undefined;
-  unobserve = (): undefined => undefined;
-  disconnect = (): undefined => undefined;
-}
-Object.defineProperty(window, "ResizeObserver", { writable: true, value: ResizeObserverStub });

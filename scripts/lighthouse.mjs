@@ -13,19 +13,33 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const url = process.argv[2] ?? "https://roleready-web.vercel.app/";
+const url = process.argv[2] ?? "https://midnight-ciphers.cv/";
 const min = Number(process.argv[3] ?? 95);
 const dir = mkdtempSync(join(tmpdir(), "rr-lh-"));
 let failed = false;
 for (const preset of ["mobile", "desktop"]) {
   const out = join(dir, `${preset}.json`);
-  const args = ["-y", "lighthouse@12.8.2", url, "--quiet", "--output=json", `--output-path=${out}`, "--chrome-flags=--headless=new"];
+  const args = [
+    "-y",
+    "lighthouse@12.8.2",
+    url,
+    "--quiet",
+    "--output=json",
+    `--output-path=${out}`,
+    "--chrome-flags=--headless=new",
+  ];
   if (preset === "desktop") args.push("--preset=desktop");
   execFileSync("npx", args, { stdio: "ignore", shell: process.platform === "win32" });
   const report = JSON.parse(readFileSync(out, "utf8"));
-  const scores = Object.values(report.categories).map((c) => `${c.id} ${Math.round(c.score * 100)}`);
-  const vitals = ["largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift"].map((a) => report.audits[a].displayValue);
-  process.stdout.write(`${preset.padEnd(8)} ${scores.join(" | ")} | LCP ${vitals[0]} TBT ${vitals[1]} CLS ${vitals[2]}\n`);
+  const scores = Object.values(report.categories).map(
+    (c) => `${c.id} ${Math.round(c.score * 100)}`,
+  );
+  const vitals = ["largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift"].map(
+    (a) => report.audits[a].displayValue,
+  );
+  process.stdout.write(
+    `${preset.padEnd(8)} ${scores.join(" | ")} | LCP ${vitals[0]} TBT ${vitals[1]} CLS ${vitals[2]}\n`,
+  );
   if (Object.values(report.categories).some((c) => c.score * 100 < min)) failed = true;
 }
 process.exit(failed ? 1 : 0);

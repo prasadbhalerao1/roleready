@@ -6,7 +6,7 @@
 - **Route changes:** focus moves to the new page `h1` and `document.title` updates (`frontend/src/app/use-route-focus.ts`).
 - **Forms:** every input has a visible `<label>`; errors use `aria-invalid` + `aria-describedby` and clear when fixed; the first invalid field receives focus on submit.
 - **Live regions:** analysis progress, AI briefing, Proof Check results and toasts announce via `aria-live="polite"`; errors via `role="alert"`; loading regions set `aria-busy`.
-- **Keyboard:** all flows operable by keyboard. Radix primitives provide focus trapping, Escape-to-close and focus return to the opener for dialogs/drawers. React Flow graph nodes are focusable buttons; the **list view is a full equivalent** and the default on small screens.
+- **Keyboard:** all flows operable by keyboard. Radix primitives provide focus trapping, Escape-to-close and focus return to the opener for dialogs/drawers. Roadmap map nodes are real buttons in reading order (phase, then its skills); the **Phases** and **Weekly plan** tabs are full text equivalents, and on small screens the map collapses to one column.
 - **Colour is never the only signal:** evidence levels and roadmap statuses always pair colour with an icon and a text label.
 - **Contrast:** tokens chosen to pass by construction and verified by an automated contrast test in both themes (DESIGN.md lists ratios).
 - **Focus:** visible `:focus-visible` ring using a dedicated token (≥ 3:1 against adjacent colours), never removed.

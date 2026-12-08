@@ -27,7 +27,7 @@ function exportProfile(profile: Profile) {
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = `roleready-${profile.githubUsername ?? "profile"}.json`;
+  link.download = `sarathi-${profile.githubUsername ?? "profile"}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -99,10 +99,9 @@ function RepoActivity({ analysis }: { analysis: AnalysisResult }) {
               {r.name}
             </a>
             <span className="text-ink-muted">
-              {r.totalCommits} {r.totalCommits === 1 ? "commit" : "commits"} on {r.distinctCommitDays}{" "}
-              {r.distinctCommitDays === 1 ? "day" : "days"} · {r.evidenceCount}{" "}
-              {r.evidenceCount === 1 ? "signal" : "signals"} ·{" "}
-              {age(r.pushedAt)}
+              {r.totalCommits} {r.totalCommits === 1 ? "commit" : "commits"} on{" "}
+              {r.distinctCommitDays} {r.distinctCommitDays === 1 ? "day" : "days"} ·{" "}
+              {r.evidenceCount} {r.evidenceCount === 1 ? "signal" : "signals"} · {age(r.pushedAt)}
             </span>
           </li>
         ))}

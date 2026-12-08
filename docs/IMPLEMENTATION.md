@@ -228,8 +228,8 @@ Error body always `{ error: { code, message, requestId, retryAfterSeconds? } }`.
 3. **Dashboard `/dashboard`** - **Evidence Map** (repos ↔ skills, DESIGN.md §Signature), next action card, evidence summary counts (Proof-checked / Built / Used / Claimed / Not observed
    - counts, no %), top 3 gaps with "why", recommended project card, AI briefing panel (labelled AI or template),
    repo cards with activity facts, reset/export buttons.
-4. **Roadmap `/roadmap`** - React Flow DAG (lazy chunk) + list view toggle (list is default under 768 px), legend with
-   icons+text, filters (status, category), node click → skill drawer (Radix Dialog): what/why/why-for-you, prerequisites,
+4. **Roadmap `/roadmap`** - Map (vertical phase spine, D-055), Phases and Weekly plan tabs, legend with
+   icons+text, node click → skill drawer (Radix Dialog): what/why/why-for-you, prerequisites,
    effort, resources, evidence list with repo/path citations, actions "I know this" / "Start learning".
 5. **Projects `/projects`** - cards (role, difficulty, hours, skills covered, "Recommended because…").
 6. **Project workspace `/projects/:id`** - brief, milestones checklist (sequential unlock), acceptance criteria (separate
@@ -265,9 +265,9 @@ phases top → bottom; each phase's skills branch alternately left/right in prer
 per phase (`--phase-n` + number); prerequisite edges across phases drawn as thin dashed lines. Deterministic coordinates
 from data, so the generic page can be prerendered as static SVG.
 
-**Views (Radix tabs):** **Map** (spine canvas, React Flow for zoom/pan/fit/fullscreen; default ≥ 768 px), **Timeline**
-(phases as week bands from weekly hours, `shared/domain/roadmap/schedule.ts`, never exceeds hours/week), **List**
-(grouped by phase; default < 768 px and the accessible equivalent).
+**Views (Radix tabs):** **Map** (vertical spine that scrolls like a page; no graph library, D-055), **Weekly plan**
+(phases as week bands from weekly hours, `shared/domain/roadmap/schedule.ts`, never exceeds hours/week), **Phases**
+(grouped by phase; the accessible text equivalent).
 
 **Opening animation (all steps ≤ 300 ms, reduced motion → final state):** spine line grows phase by phase (each segment
 200 ms); phase badge pops (scale .8 → 1, 160 ms); its skill branches draw (`stroke-dashoffset`, 240 ms) and nodes fade

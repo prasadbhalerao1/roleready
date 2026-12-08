@@ -60,7 +60,7 @@ From these it produces:
   you built X" - the thing that actually changes a placement interview.
 - **Responsible AI.** The LLM never sees the resume, never decides a status, and every AI sentence is
   validated against the computed analysis before it is shown.
-- **Works on day one with zero setup.** Login is optional (an account keeps progress across devices); no paid key required by the student; a seeded demo
+- **Works on day one with zero setup.** No login or sign-up (progress stays in the browser and can be exported or deleted); no paid key required by the student; a seeded demo
   profile shows the full loop in under two minutes.
 
 ## Success criteria for a student session

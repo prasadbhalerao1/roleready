@@ -12,9 +12,8 @@ optionally adds a resume (claims) and a job description (employer requirements).
 engine reconciles the three sources into an evidence profile where **every finding links to the repo
 and file that produced it**, builds a prerequisite-ordered roadmap, recommends an industry-style
 project, and later runs a **Proof Check** of the student's project repo against that project's
-acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); code decides. Optional "Sign in with GitHub" (GitHub App, identity only)
-keeps progress (completed projects, proof history) across devices without overwrites; guest mode (typed username, browser storage) is the fallback.
-Only public repositories are analysed.
+acceptance criteria. Gemini only reads (JD extraction) and explains (briefing); code decides. There are no accounts
+(D-065): progress lives in the browser (versioned, schema-validated, exportable, deletable). Only public repositories are analysed.
 
 ## 2. Non-negotiable principles
 
@@ -39,16 +38,16 @@ Two **separate deployments**, both on the free Vercel Hobby plan. **No paid serv
 | Layer | Choice |
 |---|---|
 | Frontend | **Vite 8 + React 19** + TypeScript strict, Tailwind CSS v4 (`@tailwindcss/vite`), Radix primitives, `wouter` router, `zustand` store |
-| Frontend → API | `frontend/vercel.json` rewrite `/api/(.*)` → `https://<api-project>.vercel.app/api/$1` (Vercel external rewrite = reverse proxy). Browser sees ONE origin: first-party cookies, no CORS. Locally Vite `server.proxy` does the same |
-| Graph | `@xyflow/react` (lazy route chunk) |
-| Resume | `pdfjs-dist` (dynamic import on file pick only) |
+| Frontend → API | `frontend/vercel.json` rewrite `/api/(.*)` → `https://<api-project>.vercel.app/api/$1` (Vercel external rewrite = reverse proxy). Browser sees ONE origin, so no CORS. Locally Vite `server.proxy` does the same |
+| Roadmap | Plain React + CSS phase spine and weekly plan (D-052, D-055); no graph library |
+| Resume | `pdfjs-dist` and `tesseract.js` (dynamic import on file pick only; the file never leaves the browser) |
 | Backend | **Hono** on Node 22. `scripts/build.mjs` bundles `backend/src/vercel.ts` with esbuild into one self-contained function written as Vercel Build Output (`backend/.vercel/output/functions/api.func`, Node listener from `@hono/node-server`, D-041) - avoids monorepo module-resolution failures on Vercel. Same app runs via `@hono/node-server` (`backend/src/node.ts`) for local dev and the Dockerfile |
-| Data | Neon Postgres (free tier, `@neondatabase/serverless`) + Drizzle ORM - optional; guest mode (localStorage) when `DATABASE_URL` is absent |
+| Data | No database (D-065). Curriculum is versioned JSON in `shared/knowledge`; student progress is browser storage |
 | Validation | Zod v4 (`import { z } from "zod"`; prefer `z.strictObject`) - schemas in `shared/schemas` used by frontend AND backend |
 | AI | `@google/genai` (Gemini free tier), structured output via `responseMimeType: "application/json"` + `responseJsonSchema: z.toJSONSchema(schema)` |
-| Observability | Langfuse (free cloud tier; `@langfuse/tracing` + `@langfuse/otel`) behind `backend/src/observability/tracer.ts`; no-op when keys absent |
-| Tests | Vitest (workspace projects) + Testing Library + `vitest-axe` + MSW; Playwright + `@axe-core/playwright`; `scripts/smoke.mjs` for live URLs |
-| Quality gates | ESLint flat config (type-checked) `--max-warnings 0`, Prettier, `knip`, `size-limit`, Lighthouse CI |
+| Observability | Langfuse (free cloud tier) via OTLP/HTTP with plain `fetch` behind `backend/src/platform/observability/tracer.ts` (D-047, D-064); a log tracer when keys are absent |
+| Tests | Vitest (workspace projects) + Testing Library + `vitest-axe` + MSW; full-router journey tests in jsdom (D-054); `scripts/smoke.mjs` for live URLs |
+| Quality gates | ESLint flat config (type-checked) `--max-warnings 0`, Prettier check, file-header check, `knip`, coverage thresholds, `size-limit`, Lighthouse script |
 | Hosting | Vercel project `roleready-web` (root `frontend/`), Vercel project `roleready-web-api` (root `backend/`). Dockerfile (backend) for portability |
 
 Before using any third-party API, open its installed type definitions in `node_modules/<pkg>` and code
@@ -57,15 +56,15 @@ against those, not memory. If an API differs from this file, follow the types an
 ## 4. Folder ownership (see docs/ARCHITECTURE.md for the diagram)
 
 ```
-shared/    workspace package `@roleready/shared`: domain/, schemas/, data/, constants/.
+shared/    workspace package `@roleready/shared`: domain/, schemas/, knowledge/ (curriculum JSON), constants/.
            Pure and isomorphic: NO I/O, NO React, NO Node APIs.
-backend/   Hono API: src/{app.ts, node.ts, vercel.ts, config, middleware, routes, services, adapters, db, ai,
-           observability, lib}. The ONLY place with secrets and network I/O (GitHub, Gemini, Postgres).
+backend/   Hono API: src/{app.ts, node.ts, vercel.ts, modules/{github,proof,ai,meta}, platform/{config,http,lib,
+           middleware,observability}} (D-044). The ONLY place with secrets and network I/O (GitHub, Gemini, Langfuse).
            .vercel/output and dist/ are build artefacts (gitignored). Own package.json, .env.example, vercel.json, Dockerfile.
 frontend/  React SPA: src/{main.tsx, app/, pages/, features/, components/ui/, lib/, store/, styles/}.
            Talks to the backend only through src/lib/api-client.ts (relative /api). Own package.json,
            .env.example (no secrets - only VITE_ public values), vercel.json (rewrites + security headers).
-tests/     cross-app e2e (Playwright), smoke, shared fixtures. Unit tests live next to code as *.test.ts(x).
+tests/     shared fixtures (snapshots). Live smoke checks live in scripts/smoke.mjs. Unit tests live next to code as *.test.ts(x).
 docs/      product + engineering docs (single source of truth per topic).
 devDocs/   contributor/agent docs: TASKS, STATE, CODEBASE_MAP, runbooks.
 research/  GITIGNORED. Never import from it, never reference it in code or public docs.
@@ -99,7 +98,7 @@ Every file opens with this header (adapt wording, keep the four parts):
  */
 ```
 - Exported functions: JSDoc with one-sentence purpose, `@param`, `@returns`, and `@example` for non-trivial domain functions.
-- Inline comments explain **why** (a threshold, a security choice, a trade-off), never restate the code. Cite the decision: `// D-027: same-origin proxy keeps the session cookie first-party`.
+- Inline comments explain **why** (a threshold, a security choice, a trade-off), never restate the code. Cite the decision: `// D-066: a token in a test file is not an implementation`.
 - Names say what things are (`buildRoadmap`, `isCommitSpreadSufficient`), no abbreviations, no generic `utils.ts` / `helpers.ts`.
 - Each workspace and each `features/<name>` folder has a short README (what it owns, entry points, how to test).
 - Commit bodies name the decision, the rejected alternative and the risk handled; mention test counts only from real runs.

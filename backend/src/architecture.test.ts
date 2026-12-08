@@ -16,7 +16,13 @@ const SKIPPED_DIRS = new Set(["node_modules", "dist", ".vercel", "coverage", "__
  * Accounts used during development and live testing; no product code may mention them. `octocat` (GitHub's public
  * mascot) is allowed: it appears only as a placeholder and in doc examples.
  */
-const DEVELOPMENT_ACCOUNTS = ["prasadbhalerao", "aayush-deshpande", "laukikrathod", "karpathy", "torvalds"];
+const DEVELOPMENT_ACCOUNTS = [
+  "prasadbhalerao",
+  "aayush-deshpande",
+  "laukikrathod",
+  "karpathy",
+  "torvalds",
+];
 
 /**
  * Lists product source files (tests, fixtures and generated output excluded) under a workspace folder.

@@ -33,8 +33,8 @@ Compression handled by Vercel (Brotli). The backend ships as one esbuild bundle 
 
 ## Dependencies - each one justified
 
-Runtime (client): react, react-dom, wouter, zustand, zod, @xyflow/react (lazy), pdfjs-dist (lazy), lucide-react, Radix primitives used (dialog, tabs, tooltip), one variable font package.
-Runtime (server): hono, @hono/node-server (container only), @google/genai, @langfuse/tracing + @langfuse/otel (lazy, only when keys set), zod.
+Runtime (client): react, react-dom, wouter, zustand, zod, pdfjs-dist and tesseract.js (lazy, on file pick), lucide-react, Radix primitives used (dialog, tabs), two variable font packages.
+Runtime (server): hono, @hono/node-server, @google/genai, zod. Langfuse tracing uses plain `fetch` to the OTLP endpoint (D-047, D-064), so it adds no dependency.
 Everything else is a devDependency. `knip` in CI fails on unused files, exports or dependencies.
 Measured numbers live in EVALUATION_EVIDENCE.md.
 

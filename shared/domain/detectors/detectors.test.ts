@@ -136,7 +136,10 @@ describe("sampling", () => {
 
   it("reads files whose path names a rule token before generic files (D-066)", () => {
     // Shape of a real Express repo where the JWT and bcrypt code sat after 30 alphabetically earlier files.
-    const generic = Array.from({ length: 30 }, (_, i) => ({ path: `backend/src/a${i}.js`, size: 100 }));
+    const generic = Array.from({ length: 30 }, (_, i) => ({
+      path: `backend/src/a${i}.js`,
+      size: 100,
+    }));
     const tree = [
       ...generic,
       { path: "backend/src/core/security/jwt.js", size: 300 },

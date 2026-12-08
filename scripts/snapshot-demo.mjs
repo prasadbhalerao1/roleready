@@ -6,12 +6,12 @@
  * Why: judges browsing without a GitHub account still see real output, and the snapshot is reproducible.
  *
  * Usage: node scripts/snapshot-demo.mjs [apiBase] [username] [roleId]
- *   apiBase defaults to https://roleready-web.vercel.app (the frontend proxies /api to the API project).
+ *   apiBase defaults to https://midnight-ciphers.cv (the frontend proxies /api to the API project).
  */
 import { readFile, writeFile } from "node:fs/promises";
 
 const [
-  apiBase = "https://roleready-web.vercel.app",
+  apiBase = "https://midnight-ciphers.cv",
   username = "prasadbhalerao1",
   roleId = "backend-developer",
 ] = process.argv.slice(2);

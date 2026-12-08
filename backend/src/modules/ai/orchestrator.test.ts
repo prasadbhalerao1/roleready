@@ -151,7 +151,10 @@ describe("briefing grounding", () => {
 
   it.each([
     ["an invented citation", "Your code shows Redis [E:made-up]."],
-    ["an invented id hidden in a grouped citation", "Redis [E:dep-redis:api:package.json, E:made-up]."],
+    [
+      "an invented id hidden in a grouped citation",
+      "Redis [E:dep-redis:api:package.json, E:made-up].",
+    ],
     ["a number not in the facts", "You are 87 steps away."],
     ["a guarantee", "This guarantees an offer."],
     ["a paragraph over 90 words", "word ".repeat(91)],

@@ -2,22 +2,14 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": [
-        "scripts/*.mjs!",
-        "tests/**/*.ts!"
-      ]
+      "entry": ["scripts/*.mjs!", "tests/**/*.ts!"]
     },
     "shared": {},
     "backend": {
-      "entry": [
-        "src/vercel.ts",
-        "scripts/*.mjs"
-      ]
+      "entry": ["src/vercel.ts", "scripts/*.mjs"]
     },
     "frontend": {
-      "entry": [
-        "src/main.tsx"
-      ],
+      "entry": ["src/main.tsx"],
       "ignoreDependencies": []
     }
   }

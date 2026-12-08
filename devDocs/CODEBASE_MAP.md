@@ -1,34 +1,34 @@
 # Codebase map
 
 Keep this file current: when a file is added or moved, update its row in the same commit.
-Planned paths come from docs/IMPLEMENTATION.md; mark rows ✅ once the file exists.
 
 | Concern | Path | Notes |
 |---|---|---|
-| Workspace root | `package.json` (workspaces: shared, backend, frontend), `tsconfig.base.json`, `eslint.config.js`, `vitest.workspace.ts` | root scripts orchestrate all three |
-| Shared package | `shared/package.json` (`@roleready/shared`, TS source exports) | pure |
+| Workspace root | `package.json` (workspaces: shared, backend, frontend), `tsconfig.base.json`, `eslint.config.js`, `vitest.config.ts`, `knip.json` | root scripts orchestrate all three; `npm run verify` is the gate CI runs |
+| Shared package | `shared/package.json` (`@roleready/shared`, TS source exports) | pure, no I/O |
 | Contracts | `shared/schemas/*` | zod, used by frontend and backend |
-| Static content | `shared/data/*` | skills, roles (+phases), resources, projects, demo profile |
-| Constants | `shared/constants/*` | weights (with rationale), limits |
-| Decision logic | `shared/domain/{skills,detectors,evidence,priority,roadmap,recommend,proof,receipt,briefing}` | pure, 100% covered |
-| API composition | `backend/src/app.ts` | request-id → security headers → origin check → body limit → rate limit → session → routes → error handler |
-| API entries | `backend/src/vercel.ts` (→ `.vercel/output/functions/api.func/index.js` via esbuild), `backend/src/node.ts` (dev + Docker, graceful shutdown) | |
-| Env & flags | `backend/src/config/env.ts` | zod-validated |
-| Middleware | `backend/src/middleware/*` | one concern per file |
-| Routes | `backend/src/routes/{health,github,ai,auth,profile}.ts` | parse → service → respond |
-| Services | `backend/src/services/*` | one use case per file |
-| Database | `backend/src/db/{client,schema}.ts`, `backend/src/db/repositories/*`, `backend/drizzle/` | every repo fn takes `userId` |
-| AI pipeline | `backend/src/ai/{orchestrator,budget,grounding}.ts`, `backend/src/ai/prompts/*.v1.ts` | versioned prompts |
-| GitHub / LLM I/O | `backend/src/adapters/{github,llm}/*` | only places calling external APIs |
-| Tracing | `backend/src/observability/*` | interface + Langfuse + noop |
-| Backend utilities | `backend/src/lib/*` | app-error, logger, lru-cache, rate-limiter, hash, session-token, signed-cookie, safe-head |
+| Curriculum | `shared/knowledge/{skills,catalog,evidence-rules,resources}.json`, `roles/*`, `projects/*`, loaded by `knowledge/index.ts` | validated on load, integrity-tested |
+| Constants | `shared/constants/{weights,evidence,limits}.ts` | every value has a rationale |
+| Decision logic | `shared/domain/{skills,detectors,evidence,priority,roadmap,recommend,proof,receipt,repos,briefing}` | pure, coverage thresholds 100% lines/functions |
+| API composition | `backend/src/app.ts` | request-id → security headers → origin check → body limits → module routers (rate limits per group) → error handler |
+| API entries | `backend/src/vercel.ts` (→ `.vercel/output/functions/api.func` via `backend/scripts/build.mjs`), `backend/src/node.ts` (dev + Docker, graceful shutdown) | |
+| Env and budgets | `backend/src/platform/config/{env,limits}.ts` | zod-validated env, every budget with its reason |
+| Middleware | `backend/src/platform/middleware/{origin-check,body-limits,rate-limit,error-handler}.ts` | one concern per file |
+| Backend utilities | `backend/src/platform/lib/{app-error,logger,lru-cache,rate-limiter,hash,safe-head}.ts` | |
+| Tracing | `backend/src/platform/observability/{tracer,langfuse-tracer}.ts` | interface + log tracer + Langfuse OTLP |
+| GitHub module | `backend/src/modules/github/{github.routes,github.service}.ts`, `adapter/*` | only place calling GitHub |
+| Proof module | `backend/src/modules/proof/{proof.routes,proof.service}.ts` | snapshot → shared Proof Check |
+| AI module | `backend/src/modules/ai/{ai.routes,ai.service,orchestrator}.ts`, `prompts/*.v1.ts`, `llm/*`, `__eval__/*` | versioned prompts, grounding, BYOK transports |
+| API index | `backend/src/modules/meta/api-index.ts` | HTML/JSON guide at `/api` |
 | Backend deploy | `backend/vercel.json`, `backend/Dockerfile`, `backend/.env.example` | |
-| App shell | `frontend/src/app/*` | router, layout, error boundary, route focus, providers |
+| App shell | `frontend/src/main.tsx`, `entry-server.tsx`, `app/*` | hydrate or render, routes, layout, error boundary |
 | Pages | `frontend/src/pages/*` | one per route, compose features |
-| Features | `frontend/src/features/*` | onboarding, analysis, evidence, roadmap, projects, proof, receipt, briefing, account |
+| Features | `frontend/src/features/*` | landing, analysis, resume, dashboard, evidence, roadmap, projects, proof, briefing, demo, profile |
 | UI kit | `frontend/src/components/ui/*` | accessible primitives |
 | API client | `frontend/src/lib/api-client.ts` | only place calling `/api` |
-| State | `frontend/src/store/{profile-store,sync}.ts` | zustand + versioned persistence + account sync |
-| Styles | `frontend/src/styles/*` | tokens, globals, motion |
-| Frontend deploy | `frontend/vercel.json`, `frontend/.env.example` | rewrites + headers |
-| E2E / smoke / fixtures | `tests/e2e/*`, `scripts/smoke.mjs`, `tests/fixtures/*` | |
+| State | `frontend/src/store/{profile-store,profile-transforms,draft-store,settings-store}.ts` | zustand + versioned, validated persistence |
+| Styles | `frontend/src/styles/*` | tokens, globals, motion, theme |
+| Build-time HTML | `frontend/scripts/{prerender,static-pages,copy-ocr-assets}.mjs` | prerendered landing, crawlable route pages, sitemap |
+| Frontend deploy | `frontend/vercel.json`, `frontend/.env.example` | rewrites + headers + CSP |
+| Fixtures | `tests/fixtures/snapshots.ts` | shared repository snapshots for tests |
+| Tooling scripts | `scripts/{check-headers,smoke,smoke-accounts,lighthouse,snapshot-demo,verify-resources,import-knowledge-seed}.mjs` | gate checks and live checks |

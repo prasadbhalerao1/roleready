@@ -1,5 +1,5 @@
 # Quality gate for every push and pull request to main: the same checks as `npm run verify`,
-# plus a dependency audit and the Playwright end-to-end suite once it exists.
+# plus a formatting check and a production dependency audit.
 name: CI
 
 on:
@@ -27,6 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run format:check
       - run: npm run headers
       - run: npm run typecheck
       - run: npm run knip

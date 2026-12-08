@@ -40,21 +40,19 @@ Redis; good to have Docker, CI/CD, message queues; mentions Kafka and Kubernetes
 
 ## Live demo = the presenter's own account (primary path)
 
-The pitch runs the **real** pipeline: "Sign in with GitHub" as `prasadbhalerao1` → analyse → dashboard → roadmap →
-project → Proof Check → receipt. Therefore:
+The pitch runs the **real** pipeline as a guest (there are no accounts, D-065): type `prasadbhalerao1` → analyse →
+dashboard → roadmap → project → Proof Check → receipt. Therefore:
 
-- **Live-account acceptance test** (`tests/live/presenter-account.spec.ts`, run by `npm run smoke:presenter -- <url>`):
-  calls production `/api/github/analyze` for `prasadbhalerao1` (Backend role, sample JD) and asserts the acceptance table
-  above, stream progress events, total time < 6 s cold / < 1 s warm, zero console errors in the UI flow.
-- **Persistence makes it instant:** for signed-in users the last `AnalysisResult` is stored in `profiles.data`; the dashboard
-  renders from it immediately and offers "Re-analyse" (which uses the `@pushedAt` cache). Before the pitch, sign in once so the
-  account already holds a fresh analysis.
+- **Live checks:** `npm run smoke -- <url>` covers pages, headers, the API index and an analysis;
+  `npm run smoke:accounts -- <url>` runs the analyser on real public accounts and prints what each one shows.
+- **Repeat runs are fast:** the API caches repository snapshots keyed by `pushedAt`, so a second analysis of the same
+  account returns in a few seconds; the first cold run of a large account can take about 20 s and the UI shows a
+  live elapsed-time note while it works.
 - **Proof Check on real repos** (no fake repo needed) - the engine scores these existing public repos against project criteria:
   `interviewAI` → *API Rate Limiter* (`@upstash/redis`, `@upstash/ratelimit`), `High_Throughput_System` → *Background Job
   Processing* (`kafkajs`, `docker-compose.yml`). The demo shows honest partial results (e.g. missing tests/CI) - that is the point.
 - **Failure rehearsal:** with Gemini keys removed the flow still completes (labelled template/keyword modes); with GitHub
-  rate-limited, the stored analysis still renders.
-- **Guest path** (typed username, no sign-in) must produce the same analysis for `prasadbhalerao1`.
+  rate-limited, the analysis already stored in the browser still renders.
 
 ## Judge self-serve profile (secondary)
 
@@ -63,10 +61,10 @@ project → Proof Check → receipt. Therefore:
 
 ## Two-minute demo script (live)
 
-1. Landing (10 s) → "Sign in with GitHub" (already authorised → one click back).
+1. Landing (10 s) → type `prasadbhalerao1`, pick Backend Developer, Analyse.
 2. Dashboard: Evidence Map - focus `High_Throughput_System` (Kafka, WebSockets, Docker lines); click PostgreSQL → "Claimed" only.
 3. Next action + "why" (JD must-have, resume-only claim).
-4. Roadmap mind map → PostgreSQL node panel.
+4. Roadmap map → PostgreSQL skill panel.
 5. Recommended project → acceptance criteria.
 6. Proof Check `interviewAI` against API Rate Limiter → signals tick in → roadmap re-ranks.
 7. Share receipt; open it in a private window.

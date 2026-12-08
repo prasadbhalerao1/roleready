@@ -125,11 +125,9 @@ export class AiService {
     const ai = await this.orchestrator.run(briefingV1, { roleName, weeklyHours, facts: rest });
     if (ai.ok) {
       const ids = new Set(facts.strengths.map((s) => s.evidenceId));
-      const citations = [
-        ...new Set(
-          ai.data.paragraphs.flatMap((p) => citationsIn(p)),
-        ),
-      ].filter((id) => ids.has(id));
+      const citations = [...new Set(ai.data.paragraphs.flatMap((p) => citationsIn(p)))].filter(
+        (id) => ids.has(id),
+      );
       return { paragraphs: ai.data.paragraphs, citations, mode: "ai" };
     }
     return {

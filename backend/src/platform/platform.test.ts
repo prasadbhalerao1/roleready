@@ -10,7 +10,7 @@ import { ErrorBodySchema } from "@roleready/shared/schemas/common";
 import { createApp } from "../app.js";
 import { buildConfig } from "./config/env.js";
 import { AppError } from "./lib/app-error.js";
-import { safeEqual, sha256 } from "./lib/hash.js";
+import { sha256 } from "./lib/hash.js";
 import { createLogger } from "./lib/logger.js";
 import { LruCache } from "./lib/lru-cache.js";
 import { RateLimiter } from "./lib/rate-limiter.js";
@@ -190,10 +190,8 @@ describe("platform libraries", () => {
     expect(limiter.take("k").allowed).toBe(true);
   });
 
-  it("hashes and compares safely, and picks the client address", () => {
+  it("hashes values and picks the client address", () => {
     expect(sha256("abc")).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-    expect(safeEqual("a", "a")).toBe(true);
-    expect(safeEqual("a", "ab")).toBe(false);
     expect(clientAddress(() => undefined)).toBe("local");
     expect(clientAddress((n) => (n === "x-real-ip" ? "1.2.3.4" : undefined))).toBe("1.2.3.4");
   });

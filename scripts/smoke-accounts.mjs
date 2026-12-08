@@ -7,9 +7,9 @@
  * Why: the product claim is "works for any student", so the same checks run on prolific, sparse and invalid inputs:
  * no 5xx, every evidence item cites a rule and a repository, and a clear typed error where analysis cannot run.
  *
- * Usage: node scripts/smoke-accounts.mjs [baseUrl]   (default https://roleready-web.vercel.app)
+ * Usage: node scripts/smoke-accounts.mjs [baseUrl]   (default https://midnight-ciphers.cv)
  */
-const base = (process.argv[2] ?? "https://roleready-web.vercel.app").replace(/\/$/, "");
+const base = (process.argv[2] ?? "https://midnight-ciphers.cv").replace(/\/$/, "");
 const headers = { "content-type": "application/json", origin: new URL(base).origin };
 /** Analyses must finish within this many milliseconds (TASKS.md T-30B). */
 const ANALYSIS_BUDGET_MS = 15_000;
@@ -54,11 +54,15 @@ async function analyse({ username, roleId }) {
   const repoNames = repos.suggested.slice(0, REPOS_PER_ACCOUNT);
   const response = await post("/api/github/analyze", { username, roleId, repoNames });
   if (response.status >= 500) throw new Error(`analyze ${response.status}`);
-  const events = (await response.text()).split("\n").filter(Boolean).map((line) => JSON.parse(line));
+  const events = (await response.text())
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
   const result = events.find((event) => event.type === "result");
   if (!result) throw new Error(`no result: ${JSON.stringify(events.at(-1))}`);
   const uncited = result.data.evidence.filter((item) => !item.ruleId || !item.repo);
-  if (uncited.length > 0) throw new Error(`${uncited.length} evidence items without ruleId or repo`);
+  if (uncited.length > 0)
+    throw new Error(`${uncited.length} evidence items without ruleId or repo`);
   const ms = Math.round(performance.now() - started);
   if (ms > ANALYSIS_BUDGET_MS) throw new Error(`took ${ms} ms`);
   return `${result.data.evidence.length} cited findings from ${result.data.repos.length} repos in ${ms} ms`;
@@ -72,14 +76,21 @@ async function analyse({ username, roleId }) {
 async function expectError({ username, code }) {
   const response = await post("/api/github/repos", { username, roleId: "backend-developer" });
   const body = await response.json();
-  if (response.status >= 500 || body.error?.code !== code) throw new Error(`got ${response.status} ${JSON.stringify(body)}`);
+  if (response.status >= 500 || body.error?.code !== code)
+    throw new Error(`got ${response.status} ${JSON.stringify(body)}`);
   return `${response.status} ${code}`;
 }
 
 let failed = 0;
 const cases = [
-  ...ACCOUNTS.map((account) => [`${account.username} as ${account.roleId}`, () => analyse(account)]),
-  ...EXPECTED_ERRORS.map((input) => [`${input.username} is rejected clearly`, () => expectError(input)]),
+  ...ACCOUNTS.map((account) => [
+    `${account.username} as ${account.roleId}`,
+    () => analyse(account),
+  ]),
+  ...EXPECTED_ERRORS.map((input) => [
+    `${input.username} is rejected clearly`,
+    () => expectError(input),
+  ]),
 ];
 for (const [name, run] of cases) {
   try {
@@ -89,5 +100,7 @@ for (const [name, run] of cases) {
     process.stdout.write(`FAIL  ${name}: ${String(error)}\n`);
   }
 }
-process.stdout.write(`\n${cases.length - failed}/${cases.length} account checks passed against ${base}\n`);
+process.stdout.write(
+  `\n${cases.length - failed}/${cases.length} account checks passed against ${base}\n`,
+);
 process.exitCode = failed > 0 ? 1 : 0;

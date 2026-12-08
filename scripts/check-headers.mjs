@@ -29,8 +29,11 @@ const BANNED = [
 function problemsIn(file) {
   const text = readFileSync(file, "utf8");
   const header = text.slice(0, HEADER_CHARS);
-  const problems = REQUIRED.filter((part) => !header.includes(part)).map((part) => `header missing "${part}"`);
-  const hasReason = header.includes("Why:") || (file.endsWith(".tsx") && /States:|A11y:/.test(header));
+  const problems = REQUIRED.filter((part) => !header.includes(part)).map(
+    (part) => `header missing "${part}"`,
+  );
+  const hasReason =
+    header.includes("Why:") || (file.endsWith(".tsx") && /States:|A11y:/.test(header));
   if (!hasReason) problems.push('header missing "Why:"');
   const isProduct = !/\.test\.tsx?$/.test(file) && !/^(scripts|frontend\/scripts)\//.test(file);
   if (isProduct) {

@@ -15,7 +15,7 @@ const knowledge = new URL("../../shared/knowledge/", import.meta.url);
 /**
  * Reads a JSON file from the knowledge base.
  * @param {string} path - Path relative to shared/knowledge.
- * @returns {Promise<any>} Parsed JSON.
+ * @returns {Promise<unknown>} Parsed JSON.
  */
 async function readKnowledge(path) {
   return JSON.parse(await readFile(new URL(path, knowledge), "utf8"));
