@@ -17,6 +17,15 @@ import { Button } from "../../components/ui/Button.tsx";
 import { EvidenceChip } from "../../components/ui/EvidenceChip.tsx";
 import { StatusPill } from "../../components/ui/StatusPill.tsx";
 import { useProfileStore } from "../../store/profile-store.ts";
+import type { PriorityBand } from "@roleready/shared/schemas/ai";
+
+/** Priority bands in words a student reads without knowing the scoring formula. */
+const BAND_LABEL: Record<PriorityBand, string> = {
+  critical: "Learn first",
+  high: "High priority",
+  medium: "Medium priority",
+  later: "Can wait",
+};
 
 /** Panel props. */
 export interface SkillPanelProps {
@@ -186,7 +195,7 @@ export function SkillPanel({ skillId, view, knowledge, profile }: SkillPanelProp
     <div className="text-[0.95rem]">
       <div className="flex flex-wrap items-center gap-2">
         <StatusPill status={item.level} />
-        <Badge tone={item.band}>{item.band} priority</Badge>
+        <Badge tone={item.band}>{BAND_LABEL[item.band]}</Badge>
         {requirement ? <Badge>{requirement.tier}</Badge> : null}
       </div>
       <p className="mt-3 text-ink">{skill.description}</p>

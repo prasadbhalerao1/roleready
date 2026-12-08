@@ -32,12 +32,12 @@ const PILL: Record<
     Icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   }
 > = {
-  "proof-checked": { label: "Proof-checked", tone: "text-evidence", Icon: CircleCheck },
-  tested: { label: "Tested", tone: "text-evidence", Icon: FlaskConical },
-  implementation: { label: "Implementation", tone: "text-evidence", Icon: Hammer },
-  dependency: { label: "Dependency", tone: "text-signal", Icon: Package },
-  claimed: { label: "Claimed", tone: "text-claim", Icon: MessageSquare },
-  "not-observed": { label: "Not observed", tone: "text-ink-muted", Icon: CircleDashed },
+  "proof-checked": { label: "Project checked", tone: "text-evidence", Icon: CircleCheck },
+  tested: { label: "Built and tested", tone: "text-evidence", Icon: FlaskConical },
+  implementation: { label: "Built in code", tone: "text-evidence", Icon: Hammer },
+  dependency: { label: "Library installed", tone: "text-signal", Icon: Package },
+  claimed: { label: "Mentioned only", tone: "text-claim", Icon: MessageSquare },
+  "not-observed": { label: "Not found yet", tone: "text-ink-muted", Icon: CircleDashed },
   locked: { label: "Locked", tone: "text-ink-muted", Icon: Lock },
   next: { label: "Next", tone: "text-accent", Icon: ArrowRight },
   "in-progress": { label: "In progress", tone: "text-signal", Icon: Timer },

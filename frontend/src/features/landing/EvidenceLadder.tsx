@@ -37,12 +37,12 @@ const LEVEL_COPY: Record<EvidenceLevel, { means: string; example: string }> = {
 };
 
 const LABEL: Record<EvidenceLevel, string> = {
-  "not-observed": "Not observed",
-  claimed: "Claimed",
-  dependency: "Dependency",
-  implementation: "Implementation",
-  tested: "Tested",
-  "proof-checked": "Proof-checked",
+  "not-observed": "Not found yet",
+  claimed: "Mentioned only",
+  dependency: "Library installed",
+  implementation: "Built in code",
+  tested: "Built and tested",
+  "proof-checked": "Project checked",
 };
 
 /** The ladder slider. */
