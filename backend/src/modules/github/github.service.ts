@@ -111,8 +111,14 @@ export class GithubService {
       : { snapshots: [], notes: [], partial: false };
     for (const snapshot of loaded.snapshots)
       this.snapshots.set(cacheKey(snapshot.name, snapshot.pushedAt), snapshot);
+    // Keep the requested order whether a repository came from the cache or from GitHub.
+    const position = new Map(names.map((name, index) => [name.toLowerCase(), index]));
+    const snapshots = [...cached, ...loaded.snapshots].sort(
+      (a, b) =>
+        (position.get(a.name.toLowerCase()) ?? 0) - (position.get(b.name.toLowerCase()) ?? 0),
+    );
     return {
-      snapshots: [...cached, ...loaded.snapshots],
+      snapshots,
       notes: loaded.notes,
       partial: loaded.partial,
     };

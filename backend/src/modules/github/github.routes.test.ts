@@ -14,7 +14,8 @@ import { createApp } from "../../app.js";
 import { buildConfig } from "../../platform/config/env.js";
 import { createLogger } from "../../platform/lib/logger.js";
 import { checkDemoUrl, isBlockedAddress, isSafeTarget } from "../../platform/lib/safe-head.js";
-import { GithubClient, type ListedRepo } from "./adapter/github-client.js";
+import { GithubClient, type RepoList } from "./adapter/github-client.js";
+import { GithubService } from "./github.service.js";
 
 /** Counts calls and serves fixtures instead of GitHub. */
 class FakeGithub extends GithubClient {
@@ -23,7 +24,7 @@ class FakeGithub extends GithubClient {
   constructor(private readonly repos: Record<string, RepoSnapshot>) {
     super("fake");
   }
-  override listRepos(): Promise<{ avatarUrl: string | undefined; repos: ListedRepo[] }> {
+  override listRepos(): Promise<RepoList> {
     this.listCalls += 1;
     const repos = Object.values(this.repos).map((r) => ({
       name: r.name,
@@ -73,6 +74,19 @@ function setup(repos: Record<string, RepoSnapshot> = { "notes-api": owned }) {
     });
   return { fake, post };
 }
+
+describe("GithubService.snapshotsFor", () => {
+  it("keeps the requested order when some repositories come from the cache", async () => {
+    const alpha = { ...owned, name: "alpha" };
+    const beta = { ...owned, name: "beta" };
+    const fake = new FakeGithub({ alpha, beta });
+    const service = new GithubService(fake, () => Date.parse("2026-12-08T00:00:00Z"));
+    await service.snapshotsFor("student", ["beta"]);
+    const { snapshots } = await service.snapshotsFor("student", ["alpha", "beta"]);
+    expect(snapshots.map((s) => s.name)).toEqual(["alpha", "beta"]);
+    expect(fake.loadCalls).toBe(2);
+  });
+});
 
 describe("POST /api/github/repos", () => {
   it("lists repositories with a default selection", async () => {

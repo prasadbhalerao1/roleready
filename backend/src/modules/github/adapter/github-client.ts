@@ -5,6 +5,7 @@
  * Does not: cache (the service does), decide evidence (shared/domain does) or log file contents.
  * Why: EFFICIENCY.md - ~12 requests for 10 repositories; every input is validated before use.
  */
+import { MANIFEST_MAX_BYTES, SAMPLED_FILE_MAX_BYTES } from "@roleready/shared/constants/limits";
 import { selectSampleFiles } from "@roleready/shared/domain/detectors/sampling";
 import type { RepoSnapshot } from "@roleready/shared/schemas/github";
 import type { EvidenceRule } from "@roleready/shared/schemas/knowledge";
@@ -18,6 +19,11 @@ import { loadWithoutToken } from "./tokenless.js";
 
 /** Repositories per core GraphQL request: small chunks run in parallel and keep each request fast (D-046). */
 const CORE_CHUNK = 2;
+/**
+ * Longest text kept from a fetched blob. Blobs here are nested manifests or sampled source files; mapSnapshot trims
+ * each to its own limit, so this cap only has to cover the larger of the two.
+ */
+const BLOB_MAX_BYTES = Math.max(MANIFEST_MAX_BYTES, SAMPLED_FILE_MAX_BYTES);
 /** Tree used when a repository is empty or its tree is unavailable. */
 const EMPTY_TREE = { entries: [], truncated: false } as const satisfies {
   entries: TreeEntry[];
@@ -280,7 +286,7 @@ function readBlobs(data: unknown, index: number, paths: readonly string[]): Map<
   const out = new Map<string, string>();
   for (const [alias, blob] of Object.entries(repo ?? {})) {
     const path = paths[Number(alias.slice(1))];
-    const text = blobText(blob, Number.MAX_SAFE_INTEGER);
+    const text = blobText(blob, BLOB_MAX_BYTES);
     if (path !== undefined && text !== undefined) out.set(path, text);
   }
   return out;
