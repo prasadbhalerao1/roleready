@@ -31,7 +31,7 @@ const EMPTY_TREE = { entries: [], truncated: false } as const satisfies {
 };
 
 /** A repository in the picker. */
-export interface ListedRepo {
+interface ListedRepo {
   name: string;
   pushedAt: string;
   description: string | null;

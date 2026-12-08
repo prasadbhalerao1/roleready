@@ -35,8 +35,8 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 
 | Metric | Result | Command | Environment | Date |
 |---|---|---|---|---|
-| Tests (total / passed / failed / skipped) | 548 / 548 / 0 / 0 across 36 files (shared, backend, frontend projects) | `npm run coverage` (inside `npm run verify`) | local, Node 22.23.4 | 2026-12-08 |
-| Coverage global (statements / branches / functions / lines) | 97.08% / 90.46% / 96.49% / 97.69%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds. Supersedes earlier same-day readings (96.3/90.2/95.5/97.0 and 96.91/90.39/96.3/97.6) taken at older commits | `npm run coverage` | local, Node 22.23.4 | 2026-12-08 |
+| Tests (total / passed / failed / skipped) | 564 / 564 / 0 / 0 across 39 files (shared, backend, frontend projects) | `npm run coverage` (inside `npm run verify`) | local, Node 22.23.4 | 2026-12-08 |
+| Coverage global (statements / branches / functions / lines) | 96.97% / 90.42% / 96.49% / 97.62%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds. Supersedes earlier same-day readings (96.3/90.2/95.5/97.0, 96.91/90.39/96.3/97.6 and 97.08/90.46/96.49/97.69) taken at older commits | `npm run coverage` | local, Node 22.23.4 | 2026-12-08 |
 | User journeys (full router, jsdom, D-054) | demo → dashboard → skill → roadmap → project → Proof Check → receipt; analysis stream; every failure state: all pass | `npm run coverage` | local | 2026-12-08 |
 | axe violations | 0 on every page and component test (light); Lighthouse accessibility 100 on production | `expectAccessible`, Lighthouse | local + production | 2026-12-08 |
 | PageSpeed Insights mobile Perf / A11y / BP / SEO | 100 / 100 / 100 / 100 (FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0.004); screenshot `docs/screenshots/pagespeed-mobile.jpg` | https://pagespeed.web.dev (Lighthouse run by Google) | https://roleready-web.vercel.app | 2026-12-08 |
@@ -46,7 +46,7 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 | Cold end-to-end run in a fresh headless browser (prasadbhalerao1, Backend Developer) | Repo list 15.1 s (cold function), analysis of 10 repos 5.7 s; 15 of 23 skills proven by code, 2 mentioned, 6 not found; next action SQL fundamentals. Screenshots in `docs/screenshots/` are from this run | Playwright, production UI | https://roleready-web.vercel.app | 2026-12-08 |
 | Langfuse tracing | Production `jd-extract.v1` call appears as a GENERATION trace in Langfuse Cloud; `/api/health` reports `tracing: true`; legacy ingestion API returned 410, fixed by OTLP (D-064) | Langfuse UI, `vercel logs` | https://roleready-web.vercel.app | 2026-12-08 |
 | Local Lighthouse CLI mobile / desktop Performance | 96 / 99 (A11y, BP, SEO 100 on both); the gap to PageSpeed is server response time from a home connection in India under simulated throttling | `npm run lighthouse` | https://roleready-web.vercel.app | 2026-12-08 |
-| Initial JS (gzip) | 91.37 kB (budget 150 kB); pdf.js, OCR and demo data load on demand. Was 119.13 kB before D-062 removed zod from the landing | `npm run size` | build | 2026-12-08 |
+| Initial JS (gzip) | 91.59 kB (budget 150 kB); pdf.js, OCR and demo data load on demand. Was 119.13 kB before D-062 removed zod from the landing | `npm run size` | build | 2026-12-08 |
 | Live smoke | 10 / 10 checks pass (pages, deep links, headers, robots/sitemap/llms.txt, health, 400/403/404/415 contracts, real repo listing); health 0.7 s, repos 1.4 s | `npm run smoke` | production URL | 2026-12-08 |
 | `npm audit` high/critical | - | `npm audit --audit-level=high` | local | - |
 | AI JD extraction precision / recall (keyword vs +AI) | keyword-only 95.7% / 95.7%; keyword+AI 95.8% / 100% (12 labelled JDs incl. 2 prompt-injection cases) | `npm run eval:ai` | local, gemini-3.5-flash-lite | 2026-12-08 |
