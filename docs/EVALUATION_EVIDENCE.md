@@ -35,7 +35,7 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 
 | Metric | Result | Command | Environment | Date |
 |---|---|---|---|---|
-| Tests (total / passed / failed / skipped) | 524 / 524 / 0 / 0 (shared, backend, frontend projects) | `npm run coverage` | local | 2026-12-08 |
+| Tests (total / passed / failed / skipped) | 537 / 537 / 0 / 0 (shared, backend, frontend projects); coverage 96.91% statements, 90.39% branches, 96.3% functions, 97.6% lines | `npm run coverage` | local | 2026-12-08 |
 | Coverage global (statements / branches / functions / lines) | 96.3% / 90.2% / 95.5% / 97.0%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds | `npm run coverage` | local | 2026-12-08 |
 | User journeys (full router, jsdom, D-054) | demo → dashboard → skill → roadmap → project → Proof Check → receipt; analysis stream; every failure state: all pass | `npm run coverage` | local | 2026-12-08 |
 | axe violations | 0 on every page and component test (light); Lighthouse accessibility 100 on production | `expectAccessible`, Lighthouse | local + production | 2026-12-08 |
@@ -64,6 +64,20 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 Same sample resume for all four: matched claims `python, deep-learning, docker, postgresql, retrieval-rag` (counted as claimed only).
 Production JD extraction (Gemini): mode `ai`, 11 keyword requirements plus 1 AI-added grounded requirement, unmapped `kafka, kubernetes, fastify`.
 Local BYOK with Ollama `qwen2.5:7b-instruct`: reply failed grounding checks, labelled keyword fallback returned (by design). Measured 2026-12-08.
+
+## Evidence-engine audit (2026-12-08, D-066, D-067)
+
+Measured on production after the fixes in commits 4a73754, 9301868, 102eeb3, d61c40f and acd7d67:
+
+| Check | Before | After |
+|---|---|---|
+| Proof Check `be-url-shortener` on `prasadbhalerao1/e-commerse-Nexus`, criterion `auth` | found from `bcryptjs` in package.json only | first partial ("listed, no source file read uses it"); after path-hint sampling found, citing `backend/src/core/security/bcrypt.js` |
+| Comment-line false positive | `websocket-code` matched `// Initialize socket.io connection handlers` (server.js:19) | not reported |
+| Demo profile next action (backend, 8 repos) | "Programming fundamentals", with SQL/PostgreSQL locked behind it | SQL and PostgreSQL unlocked; fundamentals implied by built JavaScript, level unchanged |
+| AI briefing with grouped citations `[E:a, E:b]` | ids skipped grounding, raw markers shown on the dashboard | split and grounded; an invented id in a group is rejected |
+| Live smoke | 10/10 | 10/10 (one transient 9/10 immediately after the alias switch, 10/10 on re-run) |
+| Any-account robustness | 8/8 | 8/8 warm (1.4-4.8 s per account); first cold run 6/8, two accounts took 22.7 s and 24.1 s against a 20 s budget |
+| JD with an embedded "ignore previous instructions" line, through the UI | - | no effect on levels; 8 requirements matched |
 
 ## Manual checks
 
