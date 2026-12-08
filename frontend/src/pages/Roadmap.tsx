@@ -17,6 +17,7 @@ import { StatusPill } from "../components/ui/StatusPill.tsx";
 import { Tabs } from "../components/ui/Overlay.tsx";
 import { SkillDrawer } from "../features/evidence/SkillDrawer.tsx";
 import { RequireProfile, type ProfilePageProps } from "../features/profile/RequireProfile.tsx";
+import { nextSkill } from "../features/profile/derive.ts";
 import { cx } from "../lib/cx.ts";
 import { RoadmapMap } from "../features/roadmap/RoadmapMap.tsx";
 import { RoadmapLegend } from "../features/roadmap/RoadmapLegend.tsx";
@@ -188,8 +189,7 @@ function WeeklyPlan({
 function RoadmapContent({ profile, view, knowledge }: ProfilePageProps) {
   const [tab, setTab] = useState("map");
   const allItems = view.phases.flatMap((p) => p.items);
-  const next =
-    allItems.find((i) => i.status === "next") ?? allItems.find((i) => i.status === "in-progress");
+  const next = nextSkill(view.roadmap, knowledge.skills);
   const [skillId, setSkillId] = useState<string | null>(null);
   const ctx = rowContext(view.schedule, knowledge, setSkillId);
   const items = [

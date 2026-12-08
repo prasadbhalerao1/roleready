@@ -74,7 +74,10 @@ function CitedParagraph({
  */
 export function BriefingPanel({ view, knowledge, weeklyHours, onOpenSkill }: BriefingPanelProps) {
   const byok = useSettingsStore((s) => s.byok);
-  const request = useMemo(() => briefingRequest(view, weeklyHours), [view, weeklyHours]);
+  const request = useMemo(
+    () => briefingRequest(view, weeklyHours, knowledge.skills),
+    [view, weeklyHours, knowledge.skills],
+  );
   const fallback = useMemo(
     () => localBriefing(request, view, knowledge),
     [request, view, knowledge],

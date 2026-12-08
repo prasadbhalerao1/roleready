@@ -287,7 +287,7 @@ describe("dashboard controls", () => {
     };
     render(
       <>
-        <NextActionCard view={done} onOpenSkill={vi.fn()} />
+        <NextActionCard view={done} knowledge={knowledge} onOpenSkill={vi.fn()} />
         <TopGaps view={done} knowledge={knowledge} onOpenSkill={vi.fn()} />
         <RecommendedProject view={done} knowledge={knowledge} />
       </>,

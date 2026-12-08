@@ -9,15 +9,20 @@ import { BRIEFING_MAX_GAPS, BRIEFING_MAX_STRENGTHS } from "@roleready/shared/con
 import { templateBriefing, type Briefing } from "@roleready/shared/domain/briefing/template";
 import type { Knowledge } from "@roleready/shared/knowledge";
 import type { BriefingRequest } from "@roleready/shared/schemas/ai";
-import type { DerivedProfile } from "../profile/derive.ts";
+import { nextSkill, type DerivedProfile } from "../profile/derive.ts";
 
 /**
  * Facts sent to /api/ai/briefing.
  * @param view - Derived profile.
  * @param weeklyHours - Study hours per week.
+ * @param skills - Knowledge skills, to prefer a detectable next skill.
  * @returns Briefing request.
  */
-export function briefingRequest(view: DerivedProfile, weeklyHours: number): BriefingRequest {
+export function briefingRequest(
+  view: DerivedProfile,
+  weeklyHours: number,
+  skills?: Knowledge["skills"],
+): BriefingRequest {
   const strengths = view.roadmap
     .flatMap((item) => {
       const top = view.evidence.get(item.skillId)?.items[0];
@@ -36,7 +41,9 @@ export function briefingRequest(view: DerivedProfile, weeklyHours: number): Brie
       band: i.band,
       reasons: i.reasons.slice(0, 4).map((r) => r.slice(0, 160)),
     }));
-  const next = view.roadmap.find((i) => i.status === "next");
+  const next = skills
+    ? nextSkill(view.roadmap, skills)
+    : view.roadmap.find((i) => i.status === "next");
   const project = view.projects[0];
   return {
     roleId: view.role.slug,

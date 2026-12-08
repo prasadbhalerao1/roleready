@@ -49,6 +49,13 @@
           color: #fafafa;
         }
       }
+      .boot-copy {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
       .boot {
         max-width: 1120px;
         margin: 0 auto;
@@ -61,7 +68,27 @@
     </style>
   </head>
   <body>
-    <div id="root"><div class="boot">RoleReady</div></div>
+    <div id="root">
+      <div class="boot">RoleReady</div>
+      <!-- Server-visible summary for crawlers and AI agents; React replaces #root on load. -->
+      <main class="boot-copy">
+        <h1>RoleReady - know where you stand</h1>
+        <p>
+          Placement preparation for engineering students. Pick a target role (Backend Developer, AI Engineer, ML
+          Specialist), enter a public GitHub username and optionally add a resume and a job description. RoleReady
+          reads your public repositories (never runs them), shows which role skills your code demonstrates with a link
+          to the file and rule behind every finding, builds a prerequisite-ordered roadmap, recommends an
+          industry-style project and checks your project repository against its acceptance criteria (Proof Check).
+        </p>
+        <ul>
+          <li>Evidence ladder: not observed, claimed, dependency, implementation, tested, proof-checked.</li>
+          <li>Resume skills stay "claimed" until code backs them up; the resume is read in the browser.</li>
+          <li>AI only extracts job requirements with quotes and explains computed facts; code decides.</li>
+          <li>No job-readiness percentages or hiring predictions.</li>
+        </ul>
+        <p><a href="/llms.txt">Product summary for AI agents</a> · <a href="/api">API index</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

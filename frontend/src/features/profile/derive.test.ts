@@ -220,3 +220,27 @@ describe("edge branches", () => {
     expect(briefing.paragraphs.join(" ")).toContain("made-up");
   });
 });
+
+describe("nextSkill", () => {
+  it("prefers in-progress, then a next skill code can show, then any next skill", async () => {
+    const { nextSkill } = await import("./derive.ts");
+    const view = deriveProfile(demoProfile(), knowledge);
+    if (!view) throw new Error("view");
+    const pick = nextSkill(view.roadmap, knowledge.skills);
+    expect(pick?.status).toBe("next");
+    expect(knowledge.skills.get(pick?.skillId ?? "")?.detectable).not.toBe(false);
+    const onlyUndetectable = view.roadmap.map((i) => ({
+      ...i,
+      status:
+        knowledge.skills.get(i.skillId)?.detectable === false
+          ? ("next" as const)
+          : ("done" as const),
+    }));
+    expect(nextSkill(onlyUndetectable, knowledge.skills)?.status).toBe("next");
+    const learning = view.roadmap.map((i, n) =>
+      n === 3 ? { ...i, status: "in-progress" as const } : i,
+    );
+    expect(nextSkill(learning, knowledge.skills)?.status).toBe("in-progress");
+    expect(nextSkill([], knowledge.skills)).toBeUndefined();
+  });
+});

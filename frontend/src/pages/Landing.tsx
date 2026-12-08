@@ -12,6 +12,7 @@ import { HonestyStrip, ProofDemo, SourcesSection } from "../features/landing/Lan
 import { StartForm } from "../features/landing/StartForm.tsx";
 import { DemoButton } from "../features/demo/DemoButton.tsx";
 import { ROUTES } from "../app/routes.ts";
+import { catalog } from "@roleready/shared/knowledge";
 
 /**
  * Section wrapper with an eyebrow and heading.
@@ -46,17 +47,22 @@ function Section({
 export default function Landing() {
   return (
     <div className="flex flex-col gap-16 sm:gap-24">
-      <section className="hero flex flex-col items-center gap-7 pt-6 text-center sm:pt-12">
+      <section className="hero hero-stagger flex flex-col items-center gap-6 pt-6 text-center sm:pt-14">
         <p className="eyebrow">Placement prep for engineering students</p>
-        <h1 className="max-w-3xl text-[clamp(2.5rem,5vw+1rem,4.5rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
+        <h1 className="max-w-4xl text-[clamp(2.6rem,6vw+0.5rem,5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-ink">
           Know where you <span className="serif-accent">stand.</span>
         </h1>
-        <p className="lede text-center">
-          Connect your GitHub, optionally add your resume and a job description. RoleReady shows
-          which skills your code actually proves, with a link to every file, and tells you what to
-          build next.
+        <p className="lede max-w-xl text-center">
+          Your GitHub shows what you can actually build. RoleReady turns it into cited evidence, a
+          roadmap for your target role, and the next project to prove it.
         </p>
         <HeroComposer />
+        <ul className="hero-facts" aria-label="At a glance">
+          <li>{catalog.roles.length} roles</li>
+          <li>{catalog.projects.length} industry-style projects</li>
+          <li>No sign-up</li>
+          <li>Resume stays on your device</li>
+        </ul>
         <DemoButton redirectTo={ROUTES.dashboard} />
       </section>
 

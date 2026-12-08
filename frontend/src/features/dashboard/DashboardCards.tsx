@@ -13,7 +13,7 @@ import { Badge } from "../../components/ui/Feedback.tsx";
 import { buttonClass } from "../../components/ui/Button.tsx";
 import { StatusPill } from "../../components/ui/StatusPill.tsx";
 import { projectPath, ROUTES } from "../../app/routes.ts";
-import type { DerivedProfile } from "../profile/derive.ts";
+import { nextSkill, type DerivedProfile } from "../profile/derive.ts";
 
 /** Shared card props. */
 interface CardProps {
@@ -26,10 +26,8 @@ interface CardProps {
  * Full-width "what to do next" card.
  * @param props - Card props.
  */
-export function NextActionCard({ view, onOpenSkill }: Omit<CardProps, "knowledge">) {
-  const next =
-    view.roadmap.find((i) => i.status === "next") ??
-    view.roadmap.find((i) => i.status === "in-progress");
+export function NextActionCard({ view, knowledge, onOpenSkill }: CardProps) {
+  const next = nextSkill(view.roadmap, knowledge.skills);
   return (
     <section aria-labelledby="next-title" className="next-card">
       <p className="eyebrow">Next action</p>

@@ -54,7 +54,7 @@ function DashboardContent({ profile, view, knowledge }: ProfilePageProps) {
       </header>
       <StatStrip view={view} profile={profile} />
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <NextActionCard view={view} onOpenSkill={setSkillId} />
+        <NextActionCard view={view} knowledge={knowledge} onOpenSkill={setSkillId} />
         <RecommendedProject view={view} knowledge={knowledge} />
       </div>
       <section aria-labelledby="map-title" className="card-block">

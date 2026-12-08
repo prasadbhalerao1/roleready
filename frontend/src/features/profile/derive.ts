@@ -81,6 +81,27 @@ function countLevels(roadmap: readonly RoadmapItem[]): Record<EvidenceLevel, num
 }
 
 /**
+ * The skill to suggest next: in progress first, then the first "next" skill that code can show, then any "next".
+ * Why: undetectable fundamentals (e.g. DSA) sit first in prerequisite order and would otherwise be "next" for every
+ * student, even ones whose repos clearly go beyond them; they stay on the roadmap as self-check items.
+ * @param roadmap - Roadmap items in order.
+ * @param skills - Knowledge skills (for `detectable`).
+ * @returns The suggested item, if any.
+ * @example nextSkill(view.roadmap, knowledge.skills)?.name // "PostgreSQL"
+ */
+export function nextSkill(
+  roadmap: readonly RoadmapItem[],
+  skills: Knowledge["skills"],
+): RoadmapItem | undefined {
+  const ordered = [...roadmap].sort((a, b) => a.order - b.order);
+  return (
+    ordered.find((i) => i.status === "in-progress") ??
+    ordered.find((i) => i.status === "next" && skills.get(i.skillId)?.detectable !== false) ??
+    ordered.find((i) => i.status === "next")
+  );
+}
+
+/**
  * Computes the derived view of a profile.
  * @param profile - Stored profile.
  * @param knowledge - Loaded knowledge base.

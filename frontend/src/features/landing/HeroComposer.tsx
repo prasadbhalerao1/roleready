@@ -29,11 +29,8 @@ type AttachedResume = { name: string; text: string } | null;
  */
 function RoleChips({ value, onChange }: { value: string; onChange: (slug: string) => void }) {
   return (
-    <fieldset className="flex flex-wrap items-center gap-2">
+    <fieldset className="role-switch">
       <legend className="sr-only">Target role</legend>
-      <span className="mr-1 text-sm text-ink-muted" aria-hidden="true">
-        Aiming for
-      </span>
       {catalog.roles.map((role) => (
         <label
           key={role.slug}
