@@ -101,7 +101,11 @@ Live at `b6bc40f` (bundle index-BrYu_BbO.js). Open items, in order:
    mode is "ai" in the setup panel, then skill drawer, roadmap, Proof Check on a real repo.
 4. Owner: make the repo public, submit before 14:00.
 
-## Final handover (2026-12-08 11:00) - READY FOR SUBMISSION
+## Final handover (2026-12-08 12:40) - READY FOR SUBMISSION
+
+Product renamed to Sarathi (D-068, commit 6d248cc); README screenshots retaken after the rename; CI green on
+14f3f3e; smoke 10/10; 539 tests; production uses 2 Gemini keys with flash-lite first.
+
 
 Live: https://roleready-web.vercel.app (API https://roleready-web-api.vercel.app). Latest commit 1833b2f (code), CI green.
 Verified 2026-12-08 (details in docs/EVALUATION_EVIDENCE.md): PageSpeed 100/100/100/100 mobile and desktop, Agentic
