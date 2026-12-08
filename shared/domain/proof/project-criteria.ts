@@ -2,7 +2,7 @@
  * @file Grades a project's own Proof Check criteria against implementation evidence.
  * Owns: found / partial / missing per project criterion, and the skills a check is allowed to upgrade.
  * Does not: perform I/O, apply the 70% threshold (evaluate.ts) or grade the generic criteria (criteria.ts).
- * Why (D-066): a dependency or a README word can never prove a skill. A criterion is found only when the
+ * Why: a dependency or a README word can never prove a skill (D-066). A criterion is found only when the
  * evidence engine sees one of its skills implemented in this repository, or a committed file the criterion
  * names; a dependency- or README-only match is partial and says what is missing.
  */

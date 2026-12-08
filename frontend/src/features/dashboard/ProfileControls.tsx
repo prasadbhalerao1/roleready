@@ -99,7 +99,9 @@ function RepoActivity({ analysis }: { analysis: AnalysisResult }) {
               {r.name}
             </a>
             <span className="text-ink-muted">
-              {r.totalCommits} commits on {r.distinctCommitDays} days · {r.evidenceCount} signals ·{" "}
+              {r.totalCommits} {r.totalCommits === 1 ? "commit" : "commits"} on {r.distinctCommitDays}{" "}
+              {r.distinctCommitDays === 1 ? "day" : "days"} · {r.evidenceCount}{" "}
+              {r.evidenceCount === 1 ? "signal" : "signals"} ·{" "}
               {age(r.pushedAt)}
             </span>
           </li>

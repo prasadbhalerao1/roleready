@@ -9,7 +9,12 @@ import { noopTracer, type GenerationRecord } from "../../platform/observability/
 import { GeminiPool } from "./llm/gemini-pool.js";
 import { classifyError, LlmFailure, type LlmRequest, type LlmTransport } from "./llm/transport.js";
 import { AiOrchestrator } from "./orchestrator.js";
-import { briefingV1, citationsIn, type BriefingInput } from "./prompts/briefing.v1.js";
+import {
+  briefingV1,
+  citationsIn,
+  normalizeCitations,
+  type BriefingInput,
+} from "./prompts/briefing.v1.js";
 import { jdExtractV1, type JdExtractInput } from "./prompts/jd-extract.v1.js";
 
 type Step = string | LlmFailure;
@@ -146,6 +151,7 @@ describe("briefing grounding", () => {
 
   it.each([
     ["an invented citation", "Your code shows Redis [E:made-up]."],
+    ["an invented id hidden in a grouped citation", "Redis [E:dep-redis:api:package.json, E:made-up]."],
     ["a number not in the facts", "You are 87 steps away."],
     ["a guarantee", "This guarantees an offer."],
     ["a paragraph over 90 words", "word ".repeat(91)],
@@ -156,8 +162,19 @@ describe("briefing grounding", () => {
     });
   });
 
-  it("finds citations", () => {
+  it("finds citations, including grouped ones", () => {
     expect(citationsIn("a [E:x1] b [E:y-2]")).toEqual(["x1", "y-2"]);
+    expect(citationsIn("a [E:x1, E:y 2]")).toEqual(["x1", "y 2"]);
+  });
+
+  it("splits a grouped citation into one marker per id in the accepted briefing", async () => {
+    expect(normalizeCitations("SQL [E:a, E:b].")).toBe("SQL [E:a] [E:b].");
+    const result = await setup([
+      para("Redis [E:dep-redis:api:package.json, E:dep-redis:api:package.json]."),
+    ]).ai.run(briefingV1, briefingInput);
+    expect(result.ok && result.data.paragraphs).toContain(
+      "Redis [E:dep-redis:api:package.json] [E:dep-redis:api:package.json].",
+    );
   });
 });
 

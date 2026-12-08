@@ -17,7 +17,7 @@ import type {
 } from "@roleready/shared/schemas/ai";
 import { AppError } from "../../platform/lib/app-error.js";
 import type { AiOrchestrator, FallbackReason } from "./orchestrator.js";
-import { briefingV1 } from "./prompts/briefing.v1.js";
+import { briefingV1, citationsIn } from "./prompts/briefing.v1.js";
 import { jdExtractV1 } from "./prompts/jd-extract.v1.js";
 
 /** Most unmapped terms shown. */
@@ -127,9 +127,7 @@ export class AiService {
       const ids = new Set(facts.strengths.map((s) => s.evidenceId));
       const citations = [
         ...new Set(
-          ai.data.paragraphs.flatMap((p) =>
-            [...p.matchAll(/\[E:([^\]\s]+)\]/g)].flatMap((m) => m.slice(1, 2)),
-          ),
+          ai.data.paragraphs.flatMap((p) => citationsIn(p)),
         ),
       ].filter((id) => ids.has(id));
       return { paragraphs: ai.data.paragraphs, citations, mode: "ai" };

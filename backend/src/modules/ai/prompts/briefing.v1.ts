@@ -39,13 +39,31 @@ Output JSON only.`;
 const FORBIDDEN = /guarantee|% ready|job-ready|hired/i;
 const MAX_WORDS = 90;
 
+/** Any citation bracket, including grouped ones such as `[E:a, E:b]` that models sometimes write. */
+const CITATION_GROUP = /\[E:([^\]]+)\]/g;
+
 /**
- * Every [E:id] citation in the text.
+ * Splits grouped citations into one `[E:id]` marker per id, so each id is grounded and rendered on its own.
+ * @param text - Paragraph text.
+ * @returns The text with `[E:a, E:b]` rewritten as `[E:a] [E:b]`.
+ * @example normalizeCitations("SQL [E:a, E:b].") // "SQL [E:a] [E:b]."
+ */
+export function normalizeCitations(text: string): string {
+  return text.replace(CITATION_GROUP, (_match, group: string) =>
+    group
+      .split(",")
+      .map((id) => `[E:${id.trim().replace(/^E:/, "")}]`)
+      .join(" "),
+  );
+}
+
+/**
+ * Every cited id in the text, grouped brackets included (an id the facts do not contain fails grounding).
  * @param text - Paragraph text.
  * @returns Cited ids.
  */
 export function citationsIn(text: string): string[] {
-  return [...text.matchAll(/\[E:([^\]\s]+)\]/g)].flatMap((m) => m.slice(1, 2));
+  return [...normalizeCitations(text).matchAll(CITATION_GROUP)].flatMap((m) => m.slice(1, 2));
 }
 
 /** P2 module. */
@@ -71,7 +89,9 @@ export const briefingV1: PromptModule<BriefingInput, BriefingOutput> = {
   ground: (output, input) => {
     const factsText = `${JSON.stringify(input.facts)} ${input.weeklyHours}`;
     const ids = new Set(input.facts.strengths.map((s) => s.evidenceId));
-    const ok = output.paragraphs.every((p) => {
+    // Grouped citations once escaped this check and reached the UI as raw text; split them first.
+    const paragraphs = output.paragraphs.map(normalizeCitations);
+    const ok = paragraphs.every((p) => {
       const words = p
         .replace(/\[E:[^\]]+\]/g, "")
         .trim()
@@ -86,6 +106,6 @@ export const briefingV1: PromptModule<BriefingInput, BriefingOutput> = {
         citationsIn(p).every((id) => ids.has(id))
       );
     });
-    return ok ? output : null;
+    return ok ? { paragraphs } : null;
   },
 };

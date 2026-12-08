@@ -44,7 +44,15 @@ function CitedParagraph({
   skillOf: (id: string) => { id: string; name: string } | undefined;
   onOpenSkill: (skillId: string) => void;
 }) {
-  const parts = text.split(/\[E:([^\]\s]+)\]/g);
+  // Grouped markers ([E:a, E:b]) become one button each; ids may contain spaces (file paths).
+  const parts = text
+    .replace(/\[E:([^\]]+)\]/g, (_m, group: string) =>
+      group
+        .split(",")
+        .map((id) => `[E:${id.trim().replace(/^E:/, "")}]`)
+        .join(" "),
+    )
+    .split(/\[E:([^\]]+)\]/g);
   return (
     <p className="text-ink">
       {parts.map((part, i) => {
