@@ -52,7 +52,7 @@ function DashboardContent({ profile, view, knowledge }: ProfilePageProps) {
           </p>
         ) : null}
       </header>
-      <StatStrip view={view} profile={profile} />
+      <StatStrip view={view} profile={profile} onOpenSkill={setSkillId} />
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
         <NextActionCard view={view} knowledge={knowledge} onOpenSkill={setSkillId} />
         <RecommendedProject view={view} knowledge={knowledge} />
