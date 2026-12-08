@@ -19,9 +19,11 @@ against real acceptance criteria.
 | axe accessibility violations | **0** on every page and component test |
 | Mozilla HTTP Observatory | **A+** (125 / 100, 12 of 12 tests passed) |
 | npm audit | **0** vulnerabilities |
-| Automated tests | **514** passing; 96.9% statements, 90.3% branches, engine 100% lines |
+| Automated tests | **518** passing; 96.9% statements, 90.3% branches, engine 100% lines |
 | Initial JavaScript | **91 kB** gzip (budget 150 kB) |
 | Live production smoke | **10 / 10** checks passing |
+| Any-account robustness (6 real accounts across 3 roles, plus organisation and unknown user) | **8 / 8**: every finding cites its rule and repository; invalid inputs get typed errors, never a 5xx |
+| Architecture test | one-way dependencies, a pure `shared` package, and no code path that names a specific account |
 | Lint and types | ESLint 0 errors and 0 warnings, strict TypeScript 0 errors, knip clean |
 
 All measured on 2026-12-08 against https://roleready-web.vercel.app or in this repository. How each was reached:
@@ -41,7 +43,7 @@ All measured on 2026-12-08 against https://roleready-web.vercel.app or in this r
    ([`backend/src/platform`](backend/src/platform)).
 7. **Bring your own AI key** (Gemini, OpenAI, Claude, Groq, OpenRouter, local Ollama), never stored or logged ([`llm/`](backend/src/modules/ai/llm)).
 8. **Fast:** 91 kB initial JS (gzip), lazy routes and lazy heavy libraries; parallel batched GitHub fetching (D-046).
-9. **Tested:** 514 tests, branches ≥ 90% (engine at 100% lines), axe on every page, live smoke 10/10 on production.
+9. **Tested:** 518 tests, branches ≥ 90% (engine at 100% lines), axe on every page, live smoke 10/10 on production.
 10. **Measured:** PageSpeed Insights 100 / 100 / 100 / 100 on mobile and desktop; Mozilla Observatory A+; npm audit 0 ([evidence](docs/EVALUATION_EVIDENCE.md)).
 
 **Reviewer's path:** [`shared/domain/detectors/engine.ts`](shared/domain/detectors/engine.ts) →
@@ -143,7 +145,9 @@ command so anyone can re-run it.
 | Mozilla HTTP Observatory | **A+** (125, 12/12 tests) | [observatory](https://developer.mozilla.org/en-US/observatory) on `roleready-web.vercel.app` |
 | axe accessibility | 0 violations on every page and component test; Lighthouse accessibility 100 | `npm run coverage` |
 | npm audit (all dependencies) | 0 vulnerabilities | `npm run audit` |
-| Live smoke (pages, headers, robots/sitemap/llms.txt, API contracts, real GitHub call) | 10/10 | `npm run smoke` |
+| Live smoke (pages, headers, robots/sitemap/llms.txt/ard.json, API contracts, real GitHub call) | 10/10 | `npm run smoke` |
+| Any-account robustness | 8/8 (prasadbhalerao1, Aayush-Deshpande, Laukikrathod2007, torvalds, karpathy x2 roles; org and unknown user rejected with typed errors) | `npm run smoke:accounts` |
+| Architecture (dependency direction, nothing special-cased) | passing | `backend/src/architecture.test.ts` |
 | Real AI end to end in the UI (Gemini) | JD extraction mode `ai` with grounded quotes; briefing "Written by AI" with working citations | [EVALUATION_EVIDENCE](docs/EVALUATION_EVIDENCE.md) |
 | CSP inline-script hashes | enforced by a test; no `'unsafe-inline'` scripts | `frontend/src/csp.test.ts` |
 | Coverage gate | ≥ 90% statements, branches, functions, lines; engine 100% lines | `npm run coverage` |
@@ -158,7 +162,7 @@ command so anyone can re-run it.
 | Security | Zod validation at every boundary, origin check, JSON-only, body limits, rate limits, SSRF guard, strict CSP and headers, no secrets in the client, resume never uploaded | [SECURITY.md](docs/SECURITY.md) |
 | Efficiency | Parallel batched GitHub GraphQL, snapshot cache, lazy routes and libraries, 91 kB initial JS | [EFFICIENCY.md](docs/EFFICIENCY.md) |
 | Accessibility | WCAG 2.2 AA: real buttons everywhere, focus management, keyboard map navigation, skip link, reduced motion, AA contrast in both themes (tested), 320 px layouts | [ACCESSIBILITY.md](docs/ACCESSIBILITY.md) |
-| Testing | 514 tests: engine, API routes (invalid input, origins, limits), AI safety, components, full user journeys with axe, live smoke | [TESTING.md](docs/TESTING.md) |
+| Testing | 518 tests: engine, API routes (invalid input, origins, limits), AI safety, components, full user journeys with axe, live smoke | [TESTING.md](docs/TESTING.md) |
 
 All numbers above are measured; dates and commands are in [docs/EVALUATION_EVIDENCE.md](docs/EVALUATION_EVIDENCE.md).
 

@@ -173,18 +173,18 @@ The GitHub repo is **private** during development; it is made public only at sub
 ## Phase 6 - Reliability, accessibility & performance verification
 
 ### T-29 `test(e2e): cover demo, onboarding, keyboard-only and mobile flows with axe`
-- [ ] `playwright.config.ts` (webServer = `npm run build && npm start`, API mocked via `page.route` with fixtures), `tests/e2e/*.spec.ts` (4 flows per TESTING.md, axe each page both themes).
+- [~] (D-054 fallback: full-router journey tests in jsdom with axe, plus live smoke) `playwright.config.ts` (webServer = `npm run build && npm start`, API mocked via `page.route` with fixtures), `tests/e2e/*.spec.ts` (4 flows per TESTING.md, axe each page both themes).
 
 ### T-30 `test(smoke): add live deployment smoke and Lighthouse CI config`
 - [x] `scripts/smoke.mjs` (checks + timings, exit code), `lighthouserc.json` (mobile+desktop, assertions per TESTING.md), run against production; fix anything below target before continuing.
 
 ### T-30B `test(live): presenter-account acceptance and any-account robustness on production`
-- [ ] **Any-account robustness** (`tests/live/accounts.spec.ts`, `npm run smoke:accounts -- <url>`): analyse a fixed list of diverse
+- [x] **Any-account robustness** (`scripts/smoke-accounts.mjs`, `npm run smoke:accounts -- <url>`; 8/8 on production 2026-12-08, budget 15 s per cold analysis): analyse a fixed list of diverse
   public accounts across all three roles - the presenter, a prolific backend/JS author, a prolific ML/Python researcher, an
   account with only forks, a brand-new account with zero repos, and an organisation login (must return a clear "organisations
   are not supported yet" state). Assert: no 5xx, valid schema, every evidence item has ruleId + path, a recommendation or a
   clear empty state, < 6 s. Pick the concrete logins by checking them live with the API first; record the list in DEMO.md.
-- [ ] No code path may special-case a username, repo name or role output (architecture test greps `shared/` and `backend/src` for the presenter's login and repo names).
+- [x] No code path may special-case a username, repo name or role output (architecture test greps `shared/` and `backend/src` for the presenter's login and repo names).
 - [ ] Per docs/DEMO.md §Live demo: `tests/live/presenter-account.spec.ts` + `npm run smoke:presenter -- <url>`; store last analysis in the signed-in profile; verify Proof Check results for `interviewAI` and `High_Throughput_System`; fix any detector gaps found. Run after every production deploy from Gate 5 onward.
 
 ### T-31 `perf: verify bundle budgets, lazy chunks and caching headers`

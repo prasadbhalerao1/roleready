@@ -25,6 +25,7 @@
     "test:e2e": "playwright test",
     "knip": "knip",
     "size": "npm run size -w frontend",
+    "smoke:accounts": "node scripts/smoke-accounts.mjs",
     "smoke": "node scripts/smoke.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "eval:ai": "npm run eval:ai -w backend",
