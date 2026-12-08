@@ -39,10 +39,9 @@ export function retryAfterFrom(headers: Headers, nowMs: number): number | undefi
  */
 function mapFailure(response: Response, notFound: GithubHttpOptions["notFound"]): AppError {
   if (response.status === 404) return new AppError(notFound ?? "GITHUB_USER_NOT_FOUND");
-  const limited =
-    response.status === 429 ||
-    (response.status === 403 && response.headers.get("x-ratelimit-remaining") === "0");
-  if (limited || response.status === 403) {
+  // Every 403 is treated as a rate limit: GitHub's secondary (abuse) limits answer 403 without
+  // `x-ratelimit-remaining: 0`, and public-read calls have no other 403 cause we could explain better.
+  if (response.status === 429 || response.status === 403) {
     const retryAfterSeconds = retryAfterFrom(response.headers, Date.now());
     return new AppError(
       "GITHUB_RATE_LIMITED",

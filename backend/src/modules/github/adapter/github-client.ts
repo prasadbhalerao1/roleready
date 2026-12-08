@@ -34,6 +34,22 @@ export interface ListedRepo {
   empty: boolean;
 }
 
+/** A user's avatar and own public repositories. */
+export interface RepoList {
+  avatarUrl: string | undefined;
+  repos: ListedRepo[];
+}
+
+/** Snapshots loaded in one batch, with notes about anything skipped and whether the batch is incomplete. */
+export interface SnapshotBatch {
+  snapshots: RepoSnapshot[];
+  notes: string[];
+  partial: boolean;
+}
+
+/** Progress callback for the adapter's two streamed stages. */
+export type StageListener = (stage: "fetching" | "reading", done: number, total: number) => void;
+
 /** GitHub access for one server token (or none). */
 export class GithubClient {
   /**
@@ -55,7 +71,7 @@ export class GithubClient {
    * @returns Avatar URL and repositories.
    * @throws {AppError} GITHUB_USER_NOT_FOUND, GITHUB_ORG_NOT_SUPPORTED, GITHUB_RATE_LIMITED, GITHUB_UNAVAILABLE.
    */
-  async listRepos(login: string): Promise<{ avatarUrl: string | undefined; repos: ListedRepo[] }> {
+  async listRepos(login: string): Promise<RepoList> {
     if (!this.token) {
       const { avatarUrl, repos } = await restListRepos(login);
       const own = repos.filter((r) => !r.fork);
@@ -106,8 +122,8 @@ export class GithubClient {
     owner: string,
     names: readonly string[],
     rules: readonly EvidenceRule[],
-    onStage: (stage: "fetching" | "reading", done: number, total: number) => void = () => undefined,
-  ): Promise<{ snapshots: RepoSnapshot[]; notes: string[]; partial: boolean }> {
+    onStage: StageListener = () => undefined,
+  ): Promise<SnapshotBatch> {
     const token = this.token;
     if (!token) return loadWithoutToken(owner, names, rules);
     onStage("fetching", 0, names.length);
@@ -146,7 +162,7 @@ export class GithubClient {
     owner: string,
     names: readonly string[],
     token: string,
-    onStage: (stage: "fetching" | "reading", done: number, total: number) => void,
+    onStage: StageListener,
   ): Promise<Map<string, { tree: { entries: TreeEntry[]; truncated: boolean }; failed: boolean }>> {
     let fetched = 0;
     const entries = await Promise.all(
@@ -238,7 +254,7 @@ function assembleSnapshotBatch(
   cores: readonly RepoCore[],
   treeOf: ReadonlyMap<string, { failed: boolean }>,
   snapshots: RepoSnapshot[],
-): { snapshots: RepoSnapshot[]; notes: string[]; partial: boolean } {
+): SnapshotBatch {
   const missing = names.filter((n) => !cores.some((c) => c.name.toLowerCase() === n.toLowerCase()));
   const treeFailures = cores.filter(
     (c) => c.defaultBranchRef !== null && treeOf.get(c.name.toLowerCase())?.failed,

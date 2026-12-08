@@ -7,6 +7,7 @@
  */
 import { TREE_MAX_ENTRIES } from "@roleready/shared/constants/limits";
 import { z } from "zod";
+import { GITHUB_TIMEOUT_MS } from "../../../platform/config/limits.js";
 import { AppError } from "../../../platform/lib/app-error.js";
 import { GITHUB_API, githubFetch } from "./http.js";
 import { TreePayload } from "./payloads.js";
@@ -102,7 +103,7 @@ export async function rawFile(
 ): Promise<string | undefined> {
   const url = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/HEAD/${path.split("/").map(encodeURIComponent).join("/")}`;
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(8_000) });
+    const response = await fetch(url, { signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS) });
     return response.ok ? await response.text() : undefined;
   } catch {
     return undefined;

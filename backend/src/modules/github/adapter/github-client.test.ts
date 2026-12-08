@@ -163,6 +163,20 @@ describe("listRepos", () => {
     expect(retry ?? 0).toBeGreaterThan(100);
   });
 
+  it.each([
+    [429, {}],
+    [403, {}],
+    [403, { "x-ratelimit-remaining": "12" }],
+  ])(
+    "treats %i with headers %j as a rate limit (secondary limits omit remaining: 0)",
+    async (status, headers) => {
+      server.use(http.post(GQL, () => new HttpResponse(null, { status, headers })));
+      await expect(new GithubClient("t").listRepos("x")).rejects.toMatchObject({
+        code: "GITHUB_RATE_LIMITED",
+      });
+    },
+  );
+
   it("retries once after a 502 and then succeeds", async () => {
     let calls = 0;
     server.use(

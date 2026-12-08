@@ -32,7 +32,10 @@ import { byokPool } from "./modules/ai/llm/providers.js";
 import { LangfuseTracer, logTracer } from "./platform/observability/langfuse-tracer.js";
 import type { Tracer } from "./platform/observability/tracer.js";
 
-/** Calls one BYOK request may make (one prompt; the student pays for their own key). */
+/**
+ * Model calls allowed per BYOK orchestrator. Each request builds its own orchestrator and runs exactly one prompt,
+ * so this is a backstop: a future code path can never loop on a student's own (paid) key.
+ */
 const BYOK_CALL_LIMIT = 2;
 
 /** API version reported by the health check; bumped with breaking contract changes. */

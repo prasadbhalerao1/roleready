@@ -7,6 +7,7 @@
 import { selectSampleFiles } from "@roleready/shared/domain/detectors/sampling";
 import type { RepoSnapshot } from "@roleready/shared/schemas/github";
 import type { EvidenceRule } from "@roleready/shared/schemas/knowledge";
+import type { SnapshotBatch } from "./github-client.js";
 import { MANIFEST_KINDS, mapSnapshot, nestedManifestPaths } from "./map-snapshot.js";
 import type { RepoCore } from "./payloads.js";
 import {
@@ -73,7 +74,7 @@ export async function loadWithoutToken(
   owner: string,
   names: readonly string[],
   rules: readonly EvidenceRule[],
-): Promise<{ snapshots: RepoSnapshot[]; notes: string[]; partial: boolean }> {
+): Promise<SnapshotBatch> {
   const { repos } = await restListRepos(owner);
   const requested = new Set(names.map((n) => n.toLowerCase()));
   const chosen = repos

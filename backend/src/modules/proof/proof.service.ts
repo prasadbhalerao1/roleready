@@ -40,7 +40,7 @@ export class ProofService {
     if (!project) throw new AppError("UNKNOWN_PROJECT");
     const [, owner = "", repo = ""] = GITHUB_REPO_URL_PATTERN.exec(request.repoUrl) ?? [];
     const [{ snapshots }, demo] = await Promise.all([
-      this.github.snapshotsFor(owner, [repo], undefined, true),
+      this.github.snapshotsFor(owner, [repo], { fresh: true }),
       request.demoUrl ? this.demoCheck(request.demoUrl) : Promise.resolve("absent" as const),
     ]);
     const snapshot = snapshots[0];

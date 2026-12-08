@@ -25,17 +25,25 @@ import {
 } from "../../platform/config/limits.js";
 import { AppError } from "../../platform/lib/app-error.js";
 import { LruCache } from "../../platform/lib/lru-cache.js";
-import type { GithubClient, ListedRepo } from "./adapter/github-client.js";
+import type { GithubClient, RepoList, SnapshotBatch } from "./adapter/github-client.js";
 
 /** Progress callback for streamed analysis. */
 export type ProgressListener = (stage: AnalysisStage, done: number, total: number) => void;
+
+/** Options for loading snapshots. */
+export interface SnapshotOptions {
+  /** Stage listener for streamed progress. */
+  onProgress?: ProgressListener;
+  /** Bypass the repository-list cache so a just-pushed commit changes the snapshot key (Proof Check). */
+  fresh?: boolean;
+}
 
 /** Repository lists kept per instance. */
 const LIST_CACHE_SIZE = 500;
 
 /** GitHub-backed use cases with per-instance caches. */
 export class GithubService {
-  private readonly lists: LruCache<{ avatarUrl: string | undefined; repos: ListedRepo[] }>;
+  private readonly lists: LruCache<RepoList>;
   private readonly snapshots: LruCache<RepoSnapshot>;
 
   /**
@@ -77,17 +85,15 @@ export class GithubService {
    * Snapshots for repositories of one owner, using the pushedAt-keyed cache.
    * @param owner - GitHub login.
    * @param names - Repository names.
-   * @param onProgress - Stage listener.
-   * @param fresh - Bypass the repository-list cache so a just-pushed commit changes the snapshot key (Proof Check).
+   * @param options - Progress listener and cache bypass.
    * @returns Snapshots, notes and the partial flag.
    */
   async snapshotsFor(
     owner: string,
     names: readonly string[],
-    onProgress: ProgressListener = () => undefined,
-    fresh = false,
-  ): Promise<{ snapshots: RepoSnapshot[]; notes: string[]; partial: boolean }> {
-    if (fresh) this.lists.delete(owner.toLowerCase());
+    options: SnapshotOptions = {},
+  ): Promise<SnapshotBatch> {
+    if (options.fresh) this.lists.delete(owner.toLowerCase());
     const list = await this.cachedList(owner);
     const pushed = new Map(list.repos.map((r) => [r.name.toLowerCase(), r.pushedAt]));
     const cacheKey = (name: string, pushedAt: string) =>
@@ -101,7 +107,7 @@ export class GithubService {
     );
     const rules = (await loadKnowledge()).rules;
     const loaded = toFetch.length
-      ? await this.client.loadSnapshots(owner, toFetch, rules, onProgress)
+      ? await this.client.loadSnapshots(owner, toFetch, rules, options.onProgress)
       : { snapshots: [], notes: [], partial: false };
     for (const snapshot of loaded.snapshots)
       this.snapshots.set(cacheKey(snapshot.name, snapshot.pushedAt), snapshot);
@@ -130,7 +136,7 @@ export class GithubService {
     const { snapshots, notes, partial } = await this.snapshotsFor(
       request.username,
       request.repoNames,
-      onProgress,
+      { onProgress },
     );
     onProgress("mapping", 0, snapshots.length);
     const roleSkills = role.requirements.flatMap((r) => knowledge.skills.get(r.skillSlug) ?? []);
@@ -172,9 +178,7 @@ export class GithubService {
    * @param username - GitHub login.
    * @returns Avatar and repositories.
    */
-  private async cachedList(
-    username: string,
-  ): Promise<{ avatarUrl: string | undefined; repos: ListedRepo[] }> {
+  private async cachedList(username: string): Promise<RepoList> {
     const key = username.toLowerCase();
     const hit = this.lists.get(key);
     if (hit) return hit;
