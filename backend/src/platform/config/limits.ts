@@ -23,6 +23,8 @@ export const REPO_LIST_CACHE_TTL_MS = 5 * 60 * 1000;
 export const DEMO_CHECK_TIMEOUT_MS = 5_000;
 /** Redirects followed (each re-validated) during the demo check. */
 export const DEMO_MAX_REDIRECTS = 2;
+/** DNS lookup budget for the SSRF check; a resolver slower than this counts as unsafe (fail closed). */
+export const DNS_LOOKUP_TIMEOUT_MS = 2_000;
 /** Total budget for one Gemini call including key/model fallbacks (AI_ORCHESTRATION step 4). */
 export const AI_DEADLINE_MS = 20_000;
 /**

@@ -9,7 +9,11 @@
  */
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
-import { DEMO_CHECK_TIMEOUT_MS, DEMO_MAX_REDIRECTS } from "../config/limits.js";
+import {
+  DEMO_CHECK_TIMEOUT_MS,
+  DEMO_MAX_REDIRECTS,
+  DNS_LOOKUP_TIMEOUT_MS,
+} from "../config/limits.js";
 
 /** Outcome of the demo check. */
 export type DemoReachability = "reachable" | "unreachable";
@@ -60,7 +64,27 @@ export function isBlockedAddress(address: string): boolean {
 }
 
 /**
- * Validates a URL: https, no credentials, and every resolved address public.
+ * Resolves every address of a host within the DNS budget.
+ * @param host - Host name.
+ * @returns Resolved addresses.
+ * @throws {Error} When the lookup fails or exceeds DNS_LOOKUP_TIMEOUT_MS (callers treat it as unsafe).
+ */
+async function lookupWithin(host: string): Promise<{ address: string }[]> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error("DNS lookup timed out"));
+    }, DNS_LOOKUP_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([lookup(host, { all: true, order: "verbatim" }), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Validates a URL: https, no credentials, and every resolved address public (resolved within the DNS budget).
  * @param url - Candidate URL.
  * @returns True when the server may request it.
  */
@@ -68,9 +92,7 @@ export async function isSafeTarget(url: URL): Promise<boolean> {
   if (url.protocol !== "https:" || url.username || url.password) return false;
   const host = url.hostname.replace(/^\[|\]$/g, "");
   try {
-    const addresses = isIP(host)
-      ? [{ address: host }]
-      : await lookup(host, { all: true, order: "verbatim" });
+    const addresses = isIP(host) ? [{ address: host }] : await lookupWithin(host);
     return addresses.length > 0 && addresses.every((a) => !isBlockedAddress(a.address));
   } catch {
     return false;
