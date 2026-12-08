@@ -119,3 +119,4 @@ Owner actions left:
 
 Optional follow-ups: plain-language labels in the skill drawer, roadmap and projects pages; T-188 presenter Proof
 Check; T-199 prerender of other public routes.
+- QUALITY | 2026-12-08 14:15 | Code-quality pass (local, not pushed): misleading 403 check, duplicated timeout/JD minimum, boolean-flag API, repeated inline types, proof thresholds named, one client error path (health now BAD_RESPONSE), Roadmap list views moved to features/roadmap, network-boundary architecture test (doc claimed it, nothing enforced it), shared + features READMEs. 548 tests; coverage 97.08/90.46/96.49/97.69; 91.37 kB; audit 0.
