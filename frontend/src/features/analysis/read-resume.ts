@@ -1,6 +1,6 @@
 /**
  * @file Reads a resume (PDF, or a PNG/JPEG/WebP image) in the browser and returns its text; nothing is uploaded.
- * Owns: size and type checks (magic bytes for PDF), lazy loading of pdf.js or the OCR engine, and text extraction
+ * Owns: size and type checks (magic bytes for PDF and images), lazy loading of pdf.js or the OCR engine, and text extraction
  * that keeps line breaks so sections can be detected.
  * Does not: interpret the text (structure-resume.ts and the shared alias matcher do) or keep the file.
  * Why: resumes hold personal data; reading them on the device means the server never sees one (SECURITY.md).
@@ -12,7 +12,17 @@ import { RESUME_MAX_BYTES } from "@roleready/shared/constants/limits";
 const MAX_PAGES = 6;
 /** Below this many characters the file has no usable text (a scanned PDF, or an unreadable image). */
 const MIN_TEXT_CHARS = 80;
-const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
+/** File signatures per accepted image type; WebP is a RIFF container whose form type ("WEBP") sits at byte 8. */
+const IMAGE_SIGNATURES: Readonly<
+  Record<string, readonly (readonly [offset: number, bytes: number[]])[]>
+> = {
+  "image/png": [[0, [0x89, 0x50, 0x4e, 0x47]]],
+  "image/jpeg": [[0, [0xff, 0xd8, 0xff]]],
+  "image/webp": [
+    [0, [0x52, 0x49, 0x46, 0x46]],
+    [8, [0x57, 0x45, 0x42, 0x50]],
+  ],
+};
 
 /** Outcome of reading a file. */
 export type ResumeRead = { ok: true; text: string } | { ok: false; reason: string };
@@ -24,6 +34,18 @@ export type ResumeRead = { ok: true; text: string } | { ok: false; reason: strin
  */
 function isPdf(bytes: Uint8Array): boolean {
   return [0x25, 0x50, 0x44, 0x46, 0x2d].every((byte, i) => bytes[i] === byte);
+}
+
+/**
+ * True when the declared image type is one we read and the bytes carry that format's signature.
+ * Why: like the PDF check, the file's own bytes decide; a renamed text or archive file never reaches the OCR engine.
+ * @param type - Declared MIME type.
+ * @param bytes - File bytes.
+ * @returns Whether the file is a supported image.
+ */
+function isImage(type: string, bytes: Uint8Array): boolean {
+  const parts = IMAGE_SIGNATURES[type];
+  return parts?.every(([offset, sig]) => sig.every((b, i) => bytes[offset + i] === b)) === true;
 }
 
 /**
@@ -99,19 +121,19 @@ export async function readResume(file: File): Promise<ResumeRead> {
       reason: "That file is larger than 5 MB. Export a smaller file or paste the text instead.",
     };
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const isImage = IMAGE_TYPES.has(file.type);
-  if (!isImage && !isPdf(bytes))
+  const image = isImage(file.type, bytes);
+  if (!image && !isPdf(bytes))
     return {
       ok: false,
       reason:
         "That is not a PDF or an image. Upload a PDF, PNG or JPG, or paste your resume text below.",
     };
   try {
-    const text = tidy(isImage ? await imageText(file) : await pdfText(bytes));
+    const text = tidy(image ? await imageText(file) : await pdfText(bytes));
     if (text.length >= MIN_TEXT_CHARS) return { ok: true, text };
     return {
       ok: false,
-      reason: isImage
+      reason: image
         ? "We could not read enough text from that image. Try a sharper photo or paste the text."
         : "This PDF looks like a scanned image. Upload it as a PNG or JPG instead, or paste the text.",
     };
