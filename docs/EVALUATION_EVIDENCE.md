@@ -35,7 +35,7 @@ TESTED · VERIFIED IN PRODUCTION · BLOCKED. A row moves to VERIFIED only with a
 
 | Metric | Result | Command | Environment | Date |
 |---|---|---|---|---|
-| Tests (total / passed / failed / skipped) | 537 / 537 / 0 / 0 (shared, backend, frontend projects); coverage 96.91% statements, 90.39% branches, 96.3% functions, 97.6% lines | `npm run coverage` | local | 2026-12-08 |
+| Tests (total / passed / failed / skipped) | 539 / 539 / 0 / 0 (shared, backend, frontend projects); coverage 96.91% statements, 90.39% branches, 96.3% functions, 97.6% lines | `npm run coverage` | local | 2026-12-08 |
 | Coverage global (statements / branches / functions / lines) | 96.3% / 90.2% / 95.5% / 97.0%; `shared/domain/**` held at 100% lines/functions/statements, ≥ 95% branches by enforced thresholds | `npm run coverage` | local | 2026-12-08 |
 | User journeys (full router, jsdom, D-054) | demo → dashboard → skill → roadmap → project → Proof Check → receipt; analysis stream; every failure state: all pass | `npm run coverage` | local | 2026-12-08 |
 | axe violations | 0 on every page and component test (light); Lighthouse accessibility 100 on production | `expectAccessible`, Lighthouse | local + production | 2026-12-08 |

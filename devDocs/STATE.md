@@ -103,9 +103,9 @@ Live at `b6bc40f` (bundle index-BrYu_BbO.js). Open items, in order:
 
 ## Final handover (2026-12-08 11:00) - READY FOR SUBMISSION
 
-Live: https://roleready-web.vercel.app (API https://roleready-web-api.vercel.app). Latest commit 15ad31e, CI green.
+Live: https://roleready-web.vercel.app (API https://roleready-web-api.vercel.app). Latest commit 1833b2f (code), CI green.
 Verified 2026-12-08 (details in docs/EVALUATION_EVIDENCE.md): PageSpeed 100/100/100/100 mobile and desktop, Agentic
-Browsing 4/4, axe 0, Observatory A+, npm audit 0, 524 tests, 91 kB initial JS, smoke 10/10, smoke:accounts 8/8,
+Browsing 4/4, axe 0, Observatory A+, npm audit 0, 539 tests, 91 kB initial JS, smoke 10/10, smoke:accounts 8/8,
 Gemini JD extraction mode `ai`, Langfuse traces arriving via OTLP (D-064), health `{github, ai, tracing}` all true.
 
 Owner actions left:
