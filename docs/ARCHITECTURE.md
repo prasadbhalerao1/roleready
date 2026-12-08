@@ -4,7 +4,8 @@
 
 **AI reads and explains. Code decides. The student confirms.** All decisions (evidence levels,
 priorities, ordering, recommendations, proof results) are pure, deterministic, unit-tested functions in
-`shared/domain`. Network I/O lives only in `backend/src/adapters`. The LLM is an optional, validated helper.
+`shared/domain`. Network I/O lives only in the backend's adapter and transport files (see "Network boundary"
+below). The LLM is an optional, validated helper.
 
 ## System diagram
 
@@ -24,13 +25,13 @@ flowchart LR
     R3[/POST /api/ai/jd/]
     R4[/POST /api/ai/briefing/]
     R5[/GET /api/health/]
-    S1[analyze-profile service]
-    S2[check-proof service]
+    S1[GithubService<br/>list · analyze]
+    S2[ProofService]
     S3[AI orchestrator<br/>guard → prompt → call → validate → ground → fallback]
     D[shared/domain detectors & proof rules]
     C[(LRU+TTL cache<br/>key: repo@pushedAt / input hash)]
     GH[GitHub adapter<br/>1 GraphQL batch + REST trees]
-    GM[Gemini adapter<br/>timeout · retry · model fallback]
+    GM[LLM pool<br/>Gemini keys or BYOK · timeout · model fallback]
     T[Tracer → Langfuse<br/>no-op without keys]
   end
 
@@ -50,7 +51,7 @@ flowchart LR
 
 1. Client posts `{ username, roleId, repoNames? }` (validated by `shared/schemas/github.ts`).
 2. Middleware: request id → origin check → body ≤ 16 KB → per-IP rate limit.
-3. `analyze-profile` lists public repos (1 GraphQL call), auto-selects ≤ 10 (most recently pushed, role
+3. `GithubService.analyze` lists public repos (1 GraphQL call), auto-selects ≤ 10 (most recently pushed, role
    languages first), then fetches **all selected repos in one aliased GraphQL query** (languages,
    README, manifests, commit dates, PR count) plus **one REST recursive tree per repo**.
 4. Each repo snapshot is cached under `owner/name@pushedAt` - unchanged repos cost zero calls.
@@ -71,7 +72,8 @@ File-level map: `devDocs/CODEBASE_MAP.md`. Summary:
 
 ```
 shared/    @roleready/shared - domain/, schemas/, data/, constants/   (pure, used by both apps)
-backend/   src/app.ts · routes/ · services/ · adapters/{github,llm}/ · db/ · ai/ · middleware/ · observability/ · lib/ · config/
+backend/   src/app.ts (composition root) · modules/{github,proof,ai,meta}/ (routes + service per use case;
+           github/adapter, ai/llm) · platform/{config,http,lib,middleware,observability}/ (cross-cutting, D-044)
            entries: src/vercel.ts (serverless) · src/node.ts (local dev / Docker)
 frontend/  src/main.tsx · app/ · pages/ · features/ · components/ui/ · lib/api-client.ts · store/ · styles/
 ```
@@ -79,10 +81,21 @@ frontend/  src/main.tsx · app/ · pages/ · features/ · components/ui/ · lib/
 ## Deployment shape
 
 Two independent Vercel projects on the free tier. The frontend project reverse-proxies `/api/*` to the backend
-project, so the browser talks to one origin (first-party session cookie, no CORS) while the tiers deploy and scale
+project, so the browser talks to one origin (no CORS, and the API's origin check sees the app's own origin) while
+the tiers deploy and scale
 independently. Details: DEPLOYMENT.md.
 
 ## Boundaries enforced by tests
 
-`tests/architecture.test.ts` fails if `shared/` imports from `frontend/src/` or `backend/src/`, if `frontend/src/` imports
-`backend/src/`, or if any file outside `backend/src/adapters` calls `fetch` to an external host.
+`backend/src/architecture.test.ts` runs in every `npm run coverage` (and so in CI). It fails when:
+
+- `shared/` imports app code, Node APIs or React, or calls `fetch`;
+- `frontend/src/` imports `backend/` code, or `backend/src/` imports `frontend/` code;
+- **Network boundary:** a backend file outside this allowlist uses the global `fetch`, `node:http(s)`/`net`/`tls`/`dns`/`dgram`
+  or the Gemini SDK: `modules/github/adapter/**`, `modules/ai/llm/**`, `platform/lib/safe-head.ts` (SSRF-guarded demo
+  check), `platform/observability/langfuse-tracer.ts`. The test also fails if an allowlist entry no longer contains
+  network code, so the list cannot go stale;
+- an SPA file other than `frontend/src/lib/api-client.ts` uses `fetch`, `XMLHttpRequest`, `WebSocket` or `sendBeacon`;
+- product code names a development account (results must never be special-cased).
+
+ESLint (`no-restricted-imports`) enforces the same import directions in the editor.

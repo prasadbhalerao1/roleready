@@ -84,6 +84,47 @@ describe("dependency direction", () => {
   });
 });
 
+/**
+ * The only backend files allowed to open outbound connections (ARCHITECTURE.md "Network boundary"): the GitHub
+ * adapter, the LLM transports, the SSRF-guarded demo check and the trace exporter. Everything else gets data from them.
+ */
+const BACKEND_NETWORK_FILES = [
+  /^backend\/src\/modules\/github\/adapter\//,
+  /^backend\/src\/modules\/ai\/llm\//,
+  /^backend\/src\/platform\/lib\/safe-head\.ts$/,
+  /^backend\/src\/platform\/observability\/langfuse-tracer\.ts$/,
+];
+/**
+ * Any use of the global `fetch` (a call, or passed as a default `fetchImpl`), raw sockets/DNS, or the Gemini SDK.
+ * `app.fetch` and `{ fetch: ... }` keys are server entry wiring, not outbound calls, so they are excluded.
+ */
+const NETWORK_PRIMITIVE =
+  /(?<![.\w])fetch\b(?!\s*:)|from\s+["']node:(?:https?|net|tls|dns(?:\/promises)?|dgram)["']|@google\/genai/;
+/** Browser primitives that reach the network; the SPA uses them only in its API client. */
+const BROWSER_NETWORK_PRIMITIVE = /(?<![.\w])fetch\(|XMLHttpRequest|new WebSocket|sendBeacon/;
+
+describe("network boundary", () => {
+  it("lets only the adapters, transports, demo check and trace exporter reach the network", () => {
+    const offenders = matching(backend, NETWORK_PRIMITIVE).filter(
+      (file) => !BACKEND_NETWORK_FILES.some((allowed) => allowed.test(file)),
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it("detects the real network code, so every allowlist entry is still needed", () => {
+    const networked = matching(backend, NETWORK_PRIMITIVE);
+    for (const allowed of BACKEND_NETWORK_FILES) {
+      expect(networked.some((file) => allowed.test(file))).toBe(true);
+    }
+  });
+
+  it("sends every SPA request through the typed API client", () => {
+    expect(matching(frontend, BROWSER_NETWORK_PRIMITIVE)).toEqual([
+      "frontend/src/lib/api-client.ts",
+    ]);
+  });
+});
+
 describe("no special-casing", () => {
   it("never names a development account in product code", () => {
     const accounts = new RegExp(DEVELOPMENT_ACCOUNTS.join("|"), "i");
