@@ -86,6 +86,11 @@ Guest-only is a recorded decision (D-057); auth/DB tasks stay unticked on purpos
 
 ## Resume here (2026-12-08 08:10)
 
+**STEP 0 (do before anything else, owner's explicit request): full real-AI run through the UI on production from a
+fresh load** - random GitHub user + PDF resume + typed JD; confirm on screen: resume claims, JD mode "ai" in Your
+setup, briefing labelled "Written by AI" with working citation buttons, skill drawer, roadmap, Proof Check on a real
+repo. Then the same with Ollama via Settings on the local build. Record results in EVALUATION_EVIDENCE.md.
+
 Live at `b6bc40f` (bundle index-BrYu_BbO.js). Open items, in order:
 1. Verify the zod jitless fix removed the CSP eval report (ReportingObserver buffered on production), then re-run
    Lighthouse mobile+desktop and record in EVALUATION_EVIDENCE (last: mobile 94-97/100/96/100, desktop 100/100/96/100).
