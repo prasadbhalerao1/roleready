@@ -35,7 +35,8 @@ export class ProofService {
    * @throws {AppError} UNKNOWN_PROJECT, GITHUB_REPO_NOT_FOUND or mapped GitHub errors.
    */
   async check(request: ProofRequest): Promise<ProofResult> {
-    const project = (await loadKnowledge()).projects.get(request.projectId);
+    const knowledge = await loadKnowledge();
+    const project = knowledge.projects.get(request.projectId);
     if (!project) throw new AppError("UNKNOWN_PROJECT");
     const [, owner = "", repo = ""] = GITHUB_REPO_URL_PATTERN.exec(request.repoUrl) ?? [];
     const [{ snapshots }, demo] = await Promise.all([
@@ -50,6 +51,7 @@ export class ProofService {
       username: request.username,
       demo,
       now: new Date(this.now()).toISOString(),
+      rules: knowledge.rules,
     });
   }
 }

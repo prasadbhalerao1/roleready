@@ -7,7 +7,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { snapshot } from "../../../tests/fixtures/snapshots.ts";
 import { loadKnowledge } from "../../knowledge/index.ts";
-import type { Project } from "../../schemas/knowledge.ts";
+import type { EvidenceRule, Project } from "../../schemas/knowledge.ts";
 import { decodeReceipt, encodeReceipt, toReceipt } from "../receipt/codec.ts";
 import { genericCriteria, matchMatcher } from "./criteria.ts";
 import { evaluateProof, proofEvidence, UPGRADE_THRESHOLD } from "./evaluate.ts";
@@ -15,10 +15,13 @@ import { checkGuards, GUARD_NOT_FORK, GUARD_OWNER } from "./guards.ts";
 import { indexDependencies } from "../detectors/manifests.ts";
 
 let limiter: Project;
+let rules: readonly EvidenceRule[];
 beforeAll(async () => {
-  const project = (await loadKnowledge()).projects.get("be-api-rate-limiter");
+  const knowledge = await loadKnowledge();
+  const project = knowledge.projects.get("be-api-rate-limiter");
   if (!project) throw new Error("project missing");
   limiter = project;
+  rules = knowledge.rules;
 });
 
 const now = "2026-12-08T08:00:00.000Z";
@@ -36,8 +39,34 @@ const strong = snapshot({
     { path: ".github/workflows/ci.yml", size: 300 },
     { path: "Dockerfile", size: 200 },
   ],
+  samples: [
+    {
+      path: "src/token-bucket-limiter.ts",
+      text: [
+        "import Redis from 'ioredis';",
+        "const redis = new Redis(process.env.REDIS_URL);",
+        "export async function take(key: string, res: Response) {",
+        "  const tokens = await redis.get(key);",
+        "  if (Number(tokens) <= 0) return res.status(429).set('Retry-After', '1');",
+        "}",
+      ].join("\n"),
+    },
+    {
+      path: "tests/limiter.test.ts",
+      text: "describe('limiter', () => it('429s', () => expect(1).toBe(1)));",
+    },
+    { path: ".github/workflows/ci.yml", text: "steps:\n  - run: npm test" },
+    { path: "Dockerfile", text: "FROM node:22-alpine\nEXPOSE 3000" },
+  ],
   commitDates: ["2026-12-01T18:00:00Z", "2026-12-02T09:00:00+05:30", "2026-12-04T10:00:00Z"],
 });
+
+/** Same project, but the Redis client is only listed in package.json and the README only talks. */
+const dependencyOnly = {
+  ...strong,
+  name: "listed-only",
+  samples: strong.samples.filter((s) => s.path !== "src/token-bucket-limiter.ts"),
+};
 
 describe("guards", () => {
   it("passes for the owner (case-insensitive) and a non-fork", () => {
@@ -60,6 +89,7 @@ describe("evaluateProof", () => {
       username: "student",
       demo: "reachable",
       now,
+      rules,
     });
     expect(result.summary).toEqual({ found: result.criteria.length, partial: 0, missing: 0 });
     expect(result.upgradesSkills).toBe(true);
@@ -68,8 +98,59 @@ describe("evaluateProof", () => {
     );
     expect(result.checkedAt).toBe(now);
     expect(result.criteria.find((c) => c.id === "redis-client")?.citations).toEqual([
+      { path: "src/token-bucket-limiter.ts" },
       { path: "package.json" },
     ]);
+  });
+
+  it("never proves a skill from a listed dependency or a README word (D-066)", () => {
+    const result = evaluateProof({
+      project: limiter,
+      snapshot: dependencyOnly,
+      username: "student",
+      demo: "reachable",
+      now,
+      rules,
+    });
+    const redis = result.criteria.find((c) => c.id === "redis-client");
+    expect(redis?.status).toBe("partial");
+    expect(redis?.detail).toContain("ioredis is listed in package.json");
+    expect(result.criteria.find((c) => c.id === "documents-429")?.status).toBe("partial");
+    expect(result.upgradedSkillIds).not.toContain("redis");
+    expect(result.upgradedSkillIds).not.toContain("http");
+  });
+
+  it("does not upgrade a skill whose only proof is a file name", () => {
+    const named = {
+      ...dependencyOnly,
+      manifests: [],
+      readme: "# x\n## Setup\n## Usage\n## Testing",
+    };
+    const result = evaluateProof({
+      project: limiter,
+      snapshot: named,
+      username: "student",
+      demo: "reachable",
+      now,
+      rules,
+    });
+    expect(result.criteria.find((c) => c.id === "limiter-code")?.status).toBe("found");
+    expect(result.upgradedSkillIds).not.toContain("redis");
+  });
+
+  it("treats test and CI files it could not read as unverified, not found", () => {
+    const unread = { ...strong, samples: [] };
+    const result = evaluateProof({
+      project: limiter,
+      snapshot: unread,
+      username: "student",
+      demo: "reachable",
+      now,
+      rules,
+    });
+    const byId = Object.fromEntries(result.criteria.map((c) => [c.id, c.status]));
+    expect(byId["proof.tests-present"]).toBe("partial");
+    expect(byId["proof.ci"]).toBe("partial");
   });
 
   it("blocks upgrades when a guard fails, even with every criterion found", () => {
@@ -79,6 +160,7 @@ describe("evaluateProof", () => {
       username: "student",
       demo: "reachable",
       now,
+      rules,
     });
     expect(result.guardFailures).toEqual([GUARD_NOT_FORK]);
     expect(result.upgradesSkills).toBe(false);
@@ -92,6 +174,7 @@ describe("evaluateProof", () => {
       username: "student",
       demo: "absent",
       now,
+      rules,
     });
     expect(result.summary.found).toBe(0);
     expect(result.upgradesSkills).toBe(false);
@@ -112,6 +195,7 @@ describe("evaluateProof", () => {
       username: "student",
       demo: "reachable",
       now,
+      rules,
     });
     expect(base.criteria).toHaveLength(10);
     const withoutDocker = { ...strong, paths: strong.paths.filter((p) => p.path !== "Dockerfile") };
@@ -121,6 +205,7 @@ describe("evaluateProof", () => {
       username: "student",
       demo: "absent",
       now,
+      rules,
     });
     expect(seven.summary.found).toBe(7);
     expect(seven.upgradesSkills).toBe(true);
@@ -130,6 +215,7 @@ describe("evaluateProof", () => {
       username: "student",
       demo: "absent",
       now,
+      rules,
     });
     expect(six.summary.found).toBe(6);
     expect(six.upgradesSkills).toBe(false);
@@ -158,6 +244,7 @@ describe("evaluateProof", () => {
       username: "student",
       demo: "reachable",
       now,
+      rules,
     });
     expect(result.summary.found).toBe(5);
     expect(result.criteria).toHaveLength(7);
@@ -247,12 +334,13 @@ describe("proof evidence and receipts", () => {
       username: "student",
       demo: "reachable",
       now,
+      rules,
     });
     const evidence = proofEvidence(result);
     expect(evidence.every((e) => e.level === "proof-checked" && e.source === "proof-check")).toBe(
       true,
     );
-    expect(evidence.find((e) => e.skillId === "redis")?.path).toBe("package.json");
+    expect(evidence.find((e) => e.skillId === "redis")?.path).toBe("src/token-bucket-limiter.ts");
   });
 
   it("round-trips a receipt and rejects tampering, junk and oversize links", () => {
@@ -262,6 +350,7 @@ describe("proof evidence and receipts", () => {
       username: "student",
       demo: "reachable",
       now,
+      rules,
     });
     const receipt = toReceipt(result, "student", "backend-developer");
     const encoded = encodeReceipt(receipt);
@@ -281,6 +370,7 @@ describe("proof evidence and receipts", () => {
       username: "student",
       demo: "reachable",
       now,
+      rules,
     });
     const big = {
       ...toReceipt(result, "student", "backend-developer"),

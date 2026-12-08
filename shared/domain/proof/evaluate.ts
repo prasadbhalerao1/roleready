@@ -6,11 +6,11 @@
  */
 import type { Evidence } from "../../schemas/evidence.ts";
 import type { RepoSnapshot } from "../../schemas/github.ts";
-import type { Project } from "../../schemas/knowledge.ts";
+import type { EvidenceRule, Project } from "../../schemas/knowledge.ts";
 import type { ProofCriterionResult, ProofResult } from "../../schemas/proof.ts";
-import { indexDependencies } from "../detectors/manifests.ts";
-import { genericCriteria, matchMatcher, type DemoStatus } from "./criteria.ts";
+import { genericCriteria, type DemoStatus } from "./criteria.ts";
 import { checkGuards } from "./guards.ts";
+import { gradeProjectCriteria } from "./project-criteria.ts";
 
 /** Share of criteria that must be found before skills are upgraded to proof-checked. */
 export const UPGRADE_THRESHOLD = 0.7;
@@ -23,40 +23,25 @@ export interface ProofInput {
   demo: DemoStatus;
   /** ISO timestamp supplied by the caller (keeps the function pure). */
   now: string;
-}
-
-/**
- * Evaluates the project's own proof criteria.
- * @param input - Proof input.
- * @returns One result per project criterion.
- */
-function projectCriteria(input: ProofInput): ProofCriterionResult[] {
-  const deps = indexDependencies(input.snapshot);
-  return input.project.proofCriteria.map((criterion) => {
-    const paths = criterion.anyOf
-      .map((m) => matchMatcher(m, input.snapshot, deps))
-      .filter((p): p is string => p !== null);
-    return {
-      id: criterion.id,
-      label: criterion.label,
-      status: paths.length ? "found" : "missing",
-      detail: paths.length ? `Found in ${paths[0] ?? ""}` : "Not found in the repository",
-      skillIds: criterion.skillSlugs,
-      citations: [...new Set(paths)].slice(0, 5).map((path) => ({ path })),
-    };
-  });
+  /** Evidence rules: project criteria are graded against implementation evidence (D-066). */
+  rules: readonly EvidenceRule[];
 }
 
 /**
  * Runs a Proof Check.
- * @param input - Project, repository snapshot, username, demo status and current time.
- * @returns The full result; skills upgrade only when guards pass and ≥ 70% of criteria are found.
- * @example evaluateProof({ project, snapshot, username: "octocat", demo: "absent", now }).summary
+ * @param input - Project, repository snapshot, username, demo status, current time and evidence rules.
+ * @returns The full result; skills upgrade only when guards pass, ≥ 70% of criteria are found and the
+ * repository's own code implements the skill.
+ * @example evaluateProof({ project, snapshot, username: "octocat", demo: "absent", now, rules }).summary
  */
 export function evaluateProof(input: ProofInput): ProofResult {
   const guardFailures = checkGuards(input.snapshot, input.username);
   const generic = genericCriteria(input.snapshot, input.demo);
-  const project = projectCriteria(input);
+  const { criteria: project, provenSkillIds } = gradeProjectCriteria(
+    input.project,
+    input.snapshot,
+    input.rules,
+  );
   const criteria = [...generic, ...project];
   const count = (status: ProofCriterionResult["status"]) =>
     criteria.filter((c) => c.status === status).length;
@@ -67,7 +52,15 @@ export function evaluateProof(input: ProofInput): ProofResult {
     summary.found / criteria.length >= UPGRADE_THRESHOLD &&
     projectFound >= Math.ceil(project.length / 2);
   const upgradedSkillIds = upgradesSkills
-    ? [...new Set(criteria.filter((c) => c.status === "found").flatMap((c) => c.skillIds))]
+    ? [
+        ...new Set(
+          criteria
+            .filter((c) => c.status === "found")
+            .flatMap((c) => c.skillIds)
+            // A found criterion upgrades only skills the code itself shows, never a listed dependency.
+            .filter((skill) => provenSkillIds.has(skill)),
+        ),
+      ]
     : [];
   return {
     projectId: input.project.slug,

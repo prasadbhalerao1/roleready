@@ -122,7 +122,8 @@ function sampledFilesCriterion(opts: {
   if (!paths.length) return result(base, "missing", texts[2]);
   const pathSet = new Set(paths);
   const sampled = snapshot.samples.filter((s) => pathSet.has(s.path));
-  if (!sampled.length || sampled.some((s) => tokens.some((t) => s.text.includes(t)))) {
+  // A file we did not read is unverified, not found: a test file can exist and assert nothing (D-066).
+  if (sampled.some((s) => tokens.some((t) => s.text.includes(t)))) {
     return result(base, "found", texts[0], paths);
   }
   return result(base, "partial", texts[1], paths);
@@ -159,7 +160,7 @@ export function genericCriteria(snapshot: RepoSnapshot, demo: DemoStatus): Resul
       tokens: TEST_ASSERTION_TOKENS,
       texts: [
         `${tests.length} non-empty test file(s)`,
-        "Test file(s) found, but no test assertions were detected in sampled files",
+        "Test file(s) found, but no test assertions were found in the files read",
         "No non-empty test files found",
       ],
     }),
@@ -170,7 +171,7 @@ export function genericCriteria(snapshot: RepoSnapshot, demo: DemoStatus): Resul
       tokens: CI_STEP_TOKENS,
       texts: [
         "Workflow file present",
-        "Workflow file present, but no test or build step was detected",
+        "Workflow file present, but no test or build step was found in the files read",
         "No CI workflow file found",
       ],
     }),

@@ -171,7 +171,7 @@
       "alibi-detect",
       "nannyml"
     ],
-    "caveat": "Listed only."
+    "caveat": "Listed only; no drift report or reference-versus-current comparison was found in code."
   },
   {
     "key": "dep-embeddings",
@@ -216,7 +216,7 @@
       "interpret",
       "eli5"
     ],
-    "caveat": "Listed only."
+    "caveat": "Listed only; no SHAP, LIME or permutation-importance call on a trained model was found."
   },
   {
     "key": "dep-express",
@@ -253,7 +253,7 @@
       "imbalanced-learn",
       "imblearn"
     ],
-    "caveat": "Listed only."
+    "caveat": "Listed only; no resampling or class weighting applied to training data was found."
   },
   {
     "key": "dep-ingestion",
@@ -510,7 +510,7 @@
       "statsmodels",
       "pingouin"
     ],
-    "caveat": "Listed only."
+    "caveat": "Listed only; no hypothesis test or confidence interval computed on data was found."
   },
   {
     "key": "dep-test",
@@ -546,7 +546,7 @@
       "ray[tune]",
       "scikit-optimize"
     ],
-    "caveat": "Listed only."
+    "caveat": "Listed only; no search space or tuning study over a model was found."
   },
   {
     "key": "dep-validation",
@@ -1948,7 +1948,6 @@
     "strength": "strong",
     "weight": 3,
     "pathPatterns": [
-      "**/*.py",
       "**/test_*.py",
       "**/*_test.py",
       "**/tests/**"

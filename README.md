@@ -89,8 +89,13 @@ ML Specialists**, usually with a handful of public GitHub repositories, a resume
   later) with written reasons, never as a percentage.
 - **Roadmap:** Kahn topological sort over skill prerequisites, grouped into role phases, scheduled at the student's
   weekly hours. The suggested next step prefers a skill code can show (undetectable fundamentals stay as self-checks).
-- **Proof Check:** each project criterion matches dependencies, paths or README terms; owner and fork guards; at least
-  70% found upgrades the covered skills.
+- **What counts as implementation:** a rule token must sit on a code line (comments are skipped) in a source file;
+  test files and prose (`.md`, `.txt`) never count as implementation, and a test only lifts a skill to *tested* when
+  the same repository also implements it.
+- **Proof Check:** each project criterion needs its own matcher (a dependency, file path or README term) to hit; a
+  dependency or README match counts as *found* only when the evidence engine also finds the skill implemented in that
+  repository's source, otherwise it is *partial* and says what code is missing. Test and CI files must be read and
+  contain assertions or steps. Owner and fork guards; at least 70% found upgrades only skills the code itself shows.
 - System diagram (mermaid): [docs/ARCHITECTURE.md#system-diagram](docs/ARCHITECTURE.md#system-diagram). Details:
   [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md), [docs/PRODUCT_DIFFERENTIATION.md](docs/PRODUCT_DIFFERENTIATION.md).
 
@@ -175,13 +180,27 @@ All numbers above are measured; dates and commands are in [docs/EVALUATION_EVIDE
 
 ```bash
 npm ci
-cp backend/.env.example backend/.env.local   # optional: GITHUB_TOKEN, GEMINI_API_KEY
+cp backend/.env.example backend/.env.local   # optional: GITHUB_TOKEN, GEMINI_API_KEYS
 npm run dev                                   # API on :8787, web on :5173 (Vite proxies /api)
 npm run verify                                # lint, typecheck, knip, tests with coverage, build, bundle budget
 npm run smoke -- https://roleready-web.vercel.app
 ```
 
 Without keys the app still works: tokenless GitHub (lower rate limit) and keyword/template AI fallbacks.
+
+### Environment variables (names only; values live in `backend/.env.local` and the Vercel project settings)
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `GITHUB_TOKEN` | No | Fine-grained, public-repos read-only token; without it GitHub is read tokenless at a lower rate limit |
+| `GEMINI_API_KEYS` | No | Comma-separated Gemini keys for JD extraction and the briefing; without them keyword/template fallbacks run |
+| `GEMINI_MODELS` | No | Model order, first is tried first |
+| `AI_DAILY_CALL_LIMIT` | No | Server-wide daily AI call budget |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | No | AI tracing (metadata only); without them traces go to the JSON log |
+| `ALLOWED_ORIGINS`, `APP_URL` | Yes in production | Origin check for API calls |
+| `RATE_LIMIT_GITHUB_PER_MIN`, `RATE_LIMIT_AI_PER_MIN` | No | Per-client rate limits |
+| `NODE_ENV`, `PORT`, `LOG_LEVEL` | No | Runtime settings |
+| `VITE_APP_URL` (frontend) | No | Public site URL used in meta tags; never a secret |
 
 ## Deployment
 

@@ -153,6 +153,73 @@ describe("content matching", () => {
     });
     expect(findContent(samples, ["src/**"], ["nope"])).toBeNull();
   });
+
+  it("skips tokens on comment lines and finds the first one on a code line (D-066)", () => {
+    const commented = [
+      "// jwt.sign the session later",
+      "# jwt.sign later",
+      " * jwt.sign in a doc block",
+      "-- jwt.sign in SQL",
+      '    "# jwt.sign in a notebook comment\\n",',
+    ].join("\n");
+    expect(
+      findContent([{ path: "src/a.ts", text: commented }], ["src/**"], ["jwt.sign"]),
+    ).toBeNull();
+    const real = `${commented}\nconst token = jwt.sign(payload, key);`;
+    expect(findContent([{ path: "src/a.ts", text: real }], ["src/**"], ["jwt.sign"])).toEqual({
+      path: "src/a.ts",
+      line: 6,
+      token: "jwt.sign",
+    });
+  });
+
+  it("keeps shebangs, Rust attributes and C includes as code", () => {
+    const text = "#!/usr/bin/env python\n#[derive(Debug)]\n#include <redis.h>";
+    expect(findContent([{ path: "a.py", text }], ["*.py"], ["python"])?.line).toBe(1);
+    expect(findContent([{ path: "a.rs", text }], ["*.rs"], ["derive("])?.line).toBe(2);
+    expect(findContent([{ path: "a.c", text }], ["*.c"], ["redis.h"])?.line).toBe(3);
+  });
+});
+
+describe("implementation versus tests and docs (D-066)", () => {
+  const authOnlyInTestsAndDocs = snapshot({
+    name: "claims-only",
+    paths: [
+      { path: "src/auth.test.ts", size: 300 },
+      { path: "src/NOTES.md", size: 300 },
+      { path: "tests/test_login.py", size: 300 },
+    ],
+    samples: [
+      {
+        path: "src/auth.test.ts",
+        text: "it('hashes', () => expect(bcrypt.hashSync('x')).toBeTruthy());",
+      },
+      { path: "src/NOTES.md", text: "Plan: use bcrypt and jwt.sign for sessions" },
+      { path: "tests/test_login.py", text: "def test_login():\n    assert bcrypt" },
+    ],
+  });
+
+  it("does not report an implementation from test files or prose", () => {
+    const l = levels(authOnlyInTestsAndDocs);
+    expect(l.authentication).toBeUndefined();
+    expect(l.testing).toBe("implementation");
+  });
+
+  it("still reports the implementation once real source code uses it", () => {
+    const withSource = {
+      ...authOnlyInTestsAndDocs,
+      paths: [...authOnlyInTestsAndDocs.paths, { path: "src/auth.ts", size: 400 }],
+      samples: [
+        ...authOnlyInTestsAndDocs.samples,
+        { path: "src/auth.ts", text: "export const hash = (p: string) => bcrypt.hash(p, 12);" },
+      ],
+    };
+    const found = evaluateRepository(withSource, rules).evidence.find(
+      (e) => e.skillId === "authentication",
+    );
+    expect(found?.path).toBe("src/auth.ts");
+    expect(found?.level).toBe("implementation");
+  });
 });
 
 describe("evaluateRepository", () => {
@@ -217,7 +284,9 @@ describe("evaluateRepository", () => {
     const l = levels(configOnly);
     expect(l["javascript-typescript"]).toBeUndefined();
     // A pushed repository is basic git use; the multi-day rule (git-history) still needs 2 days.
-    expect(evaluateRepository(configOnly, rules).evidence.some((e) => e.ruleId === "git-history")).toBe(false);
+    expect(
+      evaluateRepository(configOnly, rules).evidence.some((e) => e.ruleId === "git-history"),
+    ).toBe(false);
     expect(l["model-serving"]).toBeUndefined();
     expect(l["retrieval-rag"]).toBeUndefined();
 

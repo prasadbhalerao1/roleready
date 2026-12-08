@@ -2,6 +2,7 @@
  * @file Generic evidence rule engine: evaluates data rules against one repository snapshot.
  * Owns: dependency, path and content matching per rule, `requires` chains, and the rule-type → ladder mapping.
  * Does not: contain any skill-specific branch (D-038), perform I/O, or merge evidence across repositories.
+ * Implementation rules never match docs or test files; testing rules never count as implementation (D-066).
  * Why: every finding must cite the rule and file that produced it, and new skills must need only new data.
  */
 import type { EvidenceLevel } from "../../constants/evidence.ts";
@@ -31,6 +32,13 @@ interface RuleHit {
 /** Rule types that demonstrate building something (D-037). */
 const IMPLEMENTATION_TYPES = new Set(["implementation", "artifact", "workflow"]);
 
+/** Prose files: writing about a skill is a claim (readme.ts), never implementation (D-066). */
+const DOC_FILE = /\.(?:md|mdx|markdown|txt|rst|adoc)$/i;
+
+/** Test files and folders: code here exercises a skill; it is not where the skill is implemented (D-066). */
+export const TEST_FILE =
+  /(?:^|\/)(?:tests?|__tests__|spec)\/|\.(?:test|spec)\.[^/]+$|(?:^|\/)test_[^/]+\.py$|_test\.(?:py|go)$/i;
+
 /**
  * Matches a dependency rule against the manifest index.
  * @param rule - Rule with `dependencies`.
@@ -53,6 +61,10 @@ function matchDependency(rule: EvidenceRule, deps: DependencyIndex): RuleHit | n
  */
 function isRulePathAllowed(path: string, rule: EvidenceRule): boolean {
   if (isIgnoredPath(path)) return false;
+  // A doc file only counts for a rule that explicitly targets docs (e.g. a published README).
+  if (DOC_FILE.test(path) && !rule.pathPatterns?.some((glob) => DOC_FILE.test(glob))) return false;
+  // `bcrypt` inside auth.test.ts shows a test, not an auth implementation.
+  if (IMPLEMENTATION_TYPES.has(rule.evidenceType) && TEST_FILE.test(path)) return false;
   const excluded = rule.excludePathPatterns;
   return !excluded?.length || !matchesAny(path, excluded);
 }

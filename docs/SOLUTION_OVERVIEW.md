@@ -30,7 +30,7 @@ Choose role → Connect GitHub username → (optional) resume, job description
 | Transparent prioritisation | The formula and each factor are visible in the skill drawer ("Why is this next?"). |
 | Prerequisite-aware roadmap | A skill is never recommended before what it depends on. |
 | Engineering-grade project briefs | Six milestones, acceptance criteria separate from tasks, stretch goals. |
-| Proof Check | Ownership guard, non-empty tests, CI, required dependencies and implementation files, commit spread, README sections, live demo reachability. |
+| Proof Check | Ownership guard, read test files with assertions, CI steps, project criteria that need implementation in source (a listed dependency alone is partial), commit spread, README sections, live demo reachability. |
 | Proof Receipt | A link a placement officer or recruiter can open, stating exactly which signals were found and when. |
 
 ## Why this technical approach
