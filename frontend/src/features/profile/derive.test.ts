@@ -243,4 +243,26 @@ describe("nextSkill", () => {
     expect(nextSkill(learning, knowledge.skills)?.status).toBe("in-progress");
     expect(nextSkill([], knowledge.skills)).toBeUndefined();
   });
+
+  it("skips a foundation that a proven skill already builds on", async () => {
+    const { nextSkill } = await import("./derive.ts");
+    const view = deriveProfile(demoProfile(), knowledge);
+    if (!view) throw new Error("view");
+    const built = view.roadmap.find(
+      (i) => (knowledge.skills.get(i.skillId)?.prerequisites.length ?? 0) > 0,
+    );
+    const foundationId = knowledge.skills.get(built?.skillId ?? "")?.prerequisites[0]?.slug;
+    const foundation = view.roadmap.find((i) => i.skillId === foundationId);
+    const other = view.roadmap.find(
+      (i) =>
+        i !== built && i !== foundation && knowledge.skills.get(i.skillId)?.detectable !== false,
+    );
+    if (!built || !foundation || !other) throw new Error("fixture");
+    const roadmap = [
+      { ...built, status: "done" as const },
+      { ...foundation, status: "next" as const, order: 0 },
+      { ...other, status: "next" as const, order: 1 },
+    ];
+    expect(nextSkill(roadmap, knowledge.skills)?.skillId).toBe(other.skillId);
+  });
 });

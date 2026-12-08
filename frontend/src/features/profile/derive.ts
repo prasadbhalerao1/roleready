@@ -101,9 +101,18 @@ export function nextSkill(
   skills: Knowledge["skills"],
 ): RoadmapItem | undefined {
   const ordered = [...roadmap].sort((a, b) => a.order - b.order);
+  // A foundation under a skill the code already proves is implied, so suggesting it first reads as an insult.
+  const implied = new Set(
+    ordered
+      .filter((i) => i.status === "done")
+      .flatMap((i) => skills.get(i.skillId)?.prerequisites.map((p) => p.slug) ?? []),
+  );
+  const showable = (i: RoadmapItem) =>
+    i.status === "next" && skills.get(i.skillId)?.detectable !== false;
   return (
     ordered.find((i) => i.status === "in-progress") ??
-    ordered.find((i) => i.status === "next" && skills.get(i.skillId)?.detectable !== false) ??
+    ordered.find((i) => showable(i) && !implied.has(i.skillId)) ??
+    ordered.find(showable) ??
     ordered.find((i) => i.status === "next")
   );
 }
